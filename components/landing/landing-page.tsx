@@ -166,50 +166,6 @@ const productScreenshots = [
 
 export function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // Keep LCP light: only render 2 cards immediately, then hydrate the rest.
-  const [heroCards, setHeroCards] = useState(productScreenshots.slice(0, 2));
-  const pointerStartXRef = useRef<number | null>(null);
-  const swipeTriggeredRef = useRef(false);
-
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      setHeroCards(productScreenshots.slice(0, 5));
-    }, 1200);
-    return () => window.clearTimeout(id);
-  }, []);
-
-  const cycleHeroCards = () => {
-    setHeroCards((prev) => {
-      if (prev.length < 2) return prev;
-      return [...prev.slice(1), prev[0]];
-    });
-  };
-
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    pointerStartXRef.current = event.clientX;
-    swipeTriggeredRef.current = false;
-  };
-
-  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (pointerStartXRef.current === null) return;
-
-    const deltaX = event.clientX - pointerStartXRef.current;
-    pointerStartXRef.current = null;
-
-    if (Math.abs(deltaX) > 30) {
-      swipeTriggeredRef.current = true;
-      cycleHeroCards();
-    }
-  };
-
-  const handleCardClick = () => {
-    if (swipeTriggeredRef.current) {
-      swipeTriggeredRef.current = false;
-      return;
-    }
-
-    cycleHeroCards();
-  };
 
   return (
     <>
@@ -299,106 +255,78 @@ export function LandingPage() {
         {/* Hero Section - Split Layout */}
         <section
           id="hero"
-          className="relative overflow-hidden border-b border-black/10 bg-slate-50/50"
+          className="relative overflow-hidden bg-white pt-16 sm:pt-24 lg:pt-32 pb-16"
         >
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage: `
-                linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px)
-              `,
-              backgroundSize: "50px 50px",
-            }}
-          />
-          <div className="absolute -top-40 -right-40 hidden h-80 w-80 rounded-full bg-orange-500/10 blur-3xl md:block" />
-          <div className="absolute -bottom-40 -left-40 hidden h-80 w-80 rounded-full bg-[#047857]/10 blur-3xl md:block" />
-
-          <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:py-16 lg:py-24">
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-8">
               {/* Left: Headline + CTAs */}
               <div className="text-center lg:text-left">
-                <h1 className="text-balance text-2xl font-normal leading-tight tracking-normal text-black sm:text-3xl md:text-4xl lg:text-5xl xl:text-[2.75rem]">
-                  Lawyer Diary for Pakistani Advocates
-                  <span className="block text-[#047857]">Cases, hearings, billing—organized.</span>
+                <h1 className={`${prata.className} text-balance text-4xl tracking-tight text-slate-900 sm:text-5xl lg:text-6xl xl:text-7xl`}>
+                  Modern Legal Practice,
+                  <span className="block text-[#f97316] mt-2">Simplified.</span>
                 </h1>
-                <p className="mx-auto mt-4 max-w-xl text-pretty text-base text-black/80 sm:text-lg lg:mx-0">
-                  One workspace for cases, clients, court dates, and billing.
-                  Built for how law firms operate in Pakistan.
+                <p className="mx-auto mt-6 max-w-xl text-pretty text-lg text-slate-600 sm:text-xl lg:mx-0">
+                  The premier workspace for Pakistani advocates. Manage cases, track court dates, and streamline billing—all in one secure platform.
                 </p>
-                <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
+                <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
                   <Link
                     href="/sign-up"
-                    className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-xl bg-[#f97316] px-6 py-3 text-base font-semibold text-white shadow-lg transition hover:bg-[#ea580c] active:scale-[0.98] sm:w-auto"
+                    className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center whitespace-nowrap rounded-xl bg-[#f97316] px-8 py-4 text-lg font-semibold text-white shadow-xl shadow-orange-500/20 transition hover:bg-[#ea580c] active:scale-[0.98]"
                   >
                     Start Free Trial
-                    <ChevronRight className="ml-2 h-4 w-4" />
+                    <ChevronRight className="ml-2 h-5 w-5" />
                   </Link>
                   <Link
                     href="/sign-in"
-                    className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-xl border border-black/20 bg-white px-6 py-3 text-base font-semibold text-black shadow-sm transition hover:bg-black/5 active:scale-[0.98] sm:w-auto"
+                    className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center whitespace-nowrap rounded-xl border border-slate-200 bg-white px-8 py-4 text-lg font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-[0.98]"
                   >
                     Sign In
                   </Link>
                 </div>
-                <div className="mx-auto mt-6 flex max-w-xl flex-wrap justify-center gap-2 lg:mx-0 lg:justify-start">
-                  <span className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-black/70">
-                    PKR invoicing
-                  </span>
-                  <span className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-black/70">
-                    Hearing reminders
-                  </span>
-                  <span className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-black/70">
-                    Team access for firms
-                  </span>
-                  <span className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-black/70">
-                    No credit card
-                  </span>
+                <div className="mx-auto mt-10 flex max-w-xl flex-wrap justify-center gap-x-6 gap-y-3 lg:mx-0 lg:justify-start">
+                  <div className="flex items-center text-sm font-medium text-slate-600">
+                    <svg className="mr-2 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    PKR Invoicing
+                  </div>
+                  <div className="flex items-center text-sm font-medium text-slate-600">
+                    <svg className="mr-2 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    Hearing Reminders
+                  </div>
+                  <div className="flex items-center text-sm font-medium text-slate-600">
+                    <svg className="mr-2 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    No Credit Card
+                  </div>
                 </div>
               </div>
 
-              {/* Right: Swipeable product screenshots */}
-              <div className="flex justify-center lg:justify-end">
-                <div
-                  className="relative h-[250px] w-[320px] select-none sm:h-[320px] sm:w-[500px]"
-                  onPointerDown={handlePointerDown}
-                  onPointerUp={handlePointerUp}
-                  onPointerCancel={() => {
-                    pointerStartXRef.current = null;
-                  }}
-                  onClick={handleCardClick}
-                >
-                  {heroCards.map((item, index) => {
-                    const scale = Math.max(0.9, 1 - index * 0.03);
-                    const opacity = Math.max(0.7, 1 - index * 0.08);
-                    return (
-                    <article
-                      key={item.src}
-                      className="absolute left-0 top-0 h-[220px] w-[300px] rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:h-[280px] sm:w-[420px] sm:p-4"
-                      style={{
-                        transform: `translateX(${index * 20}px) translateY(${index * 10}px) rotate(${index * -2}deg) scale(${scale})`,
-                        zIndex: heroCards.length - index,
-                        opacity,
-                      }}
-                    >
-                      <span className="absolute left-4 top-4 rounded-md border border-black/10 bg-white/90 px-2 py-1 text-xs text-black/70">
-                        {item.label}
-                      </span>
-                      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-lg bg-white pt-7 sm:pt-8">
-                        <Image
-                          src={item.src}
-                          alt={`${item.label} screenshot`}
-                          width={900}
-                          height={600}
-                          className="h-full w-full object-contain"
-                          draggable={false}
-                          priority={index === 0}
-                          sizes="(max-width: 640px) 300px, 420px"
-                        />
-                      </div>
-                    </article>
-                    );
-                  })}
+              {/* Right: Hero Dashboard Image */}
+              <div className="flex justify-center lg:justify-end mt-12 lg:mt-0 relative">
+                <div className="relative rounded-2xl bg-white p-2 shadow-2xl ring-1 ring-slate-900/5 sm:rounded-3xl lg:p-4 w-full">
+                  <Image
+                    src="/images/landing/hero-dashboard.png"
+                    alt="Lawyer Diary Dashboard Overview"
+                    width={1000}
+                    height={700}
+                    className="rounded-xl shadow-sm ring-1 ring-slate-900/10 object-cover w-full h-auto"
+                    priority
+                  />
+                  <div className="absolute -bottom-6 -left-6 hidden sm:block">
+                     <div className="rounded-xl bg-white p-4 shadow-xl ring-1 ring-slate-900/5 flex items-center gap-4">
+                        <div className="bg-orange-100 rounded-full p-2">
+                           <CalendarDays className="h-6 w-6 text-orange-600" />
+                        </div>
+                        <div>
+                           <p className="text-sm font-bold text-slate-900">Next Hearing</p>
+                           <p className="text-xs text-slate-500">Tomorrow at 9:00 AM</p>
+                        </div>
+                     </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -420,39 +348,57 @@ export function LandingPage() {
         {/* Features Section - 2x2 with hover and metrics */}
         <section
           id="features"
-          className="border-b border-black/10 bg-white py-16 sm:py-20 lg:py-24"
+          className="border-y border-slate-200 bg-slate-50 py-16 sm:py-24 lg:py-32"
         >
-          <div className="mx-auto max-w-6xl px-4">
-            <h2 className={`${prata.className} text-center text-2xl font-normal leading-tight tracking-normal text-black sm:text-3xl`}>
-              Everything You Need to Run Your Practice
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-center text-base text-black/70">
-              Lawyer Diary helps Pakistani advocates and law firms manage
-              clients, cases, billing, and hearings efficiently.
-            </p>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:gap-8">
-              {features.map((feature) => {
-                const Icon = feature.icon;
-                return (
-                  <div
-                    key={feature.title}
-                    className="rounded-xl border border-black/10 bg-slate-50 p-6 shadow-lg transition-all duration-200 hover:-translate-y-1 hover:border-[#E9730C]/40 hover:shadow-xl hover:shadow-orange-500/10 lg:p-8"
-                  >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E9730C]/20">
-                      <Icon className="h-6 w-6 text-[#f97316]" />
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-3xl mx-auto">
+              <h2 className={`${prata.className} text-3xl font-normal tracking-tight text-slate-900 sm:text-4xl`}>
+                Everything You Need to Run Your Practice
+              </h2>
+              <p className="mt-4 text-lg text-slate-600">
+                Designed specifically for the Pakistani legal system. From managing cause lists to tracking PKR billing, Lawyer Diary fits your exact workflow.
+              </p>
+            </div>
+
+            <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-8 items-center">
+              {/* Features Grid */}
+              <div className="grid gap-6 sm:grid-cols-2">
+                {features.map((feature) => {
+                  const Icon = feature.icon;
+                  return (
+                    <div
+                      key={feature.title}
+                      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md lg:p-8"
+                    >
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-[#f97316]">
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <p className="mt-6 text-sm font-semibold text-[#f97316] uppercase tracking-wider">
+                        {feature.metric}
+                      </p>
+                      <h3 className={`${prata.className} mt-2 text-xl font-normal text-slate-900`}>
+                        {feature.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                        {feature.description}
+                      </p>
                     </div>
-                    <p className="mt-4 text-sm font-medium text-[#f97316]">
-                      {feature.metric}
-                    </p>
-                    <h3 className={`${prata.className} mt-2 font-normal leading-[1.3] tracking-normal text-black`}>
-                      {feature.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-black/70">
-                      {feature.description}
-                    </p>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
+
+              {/* Mobile Mockup */}
+              <div className="flex justify-center">
+                <div className="relative w-full max-w-[320px] lg:max-w-[400px]">
+                  <Image
+                    src="/images/landing/mobile-app.png"
+                    alt="Lawyer Diary Mobile App Mockup"
+                    width={800}
+                    height={800}
+                    className="h-auto w-full object-contain drop-shadow-2xl"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -460,35 +406,43 @@ export function LandingPage() {
         {/* Social Proof / Trust Section */}
         <section
           id="testimonials"
-          className="border-b border-black/10 bg-slate-50/50 py-16 sm:py-20 lg:py-24"
+          className="relative py-16 sm:py-24 lg:py-32"
         >
-          <div className="mx-auto max-w-6xl px-4">
-            <h2 className={`${prata.className} text-center text-2xl font-normal leading-tight tracking-normal text-black sm:text-3xl`}>
+          <div className="absolute inset-0 z-0">
+             <Image
+                src="/images/landing/legal-lifestyle.png"
+                alt="Legal desk background"
+                fill
+                className="object-cover opacity-10"
+             />
+          </div>
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className={`${prata.className} text-center text-3xl font-normal tracking-tight text-slate-900 sm:text-4xl`}>
               Trusted by Advocates Across Pakistan
             </h2>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-8 text-black/60">
-              <p className="flex items-center gap-2 text-sm">
-                <span className="text-2xl font-bold text-[#047857]">450+</span>
-                advocates in Lahore & Karachi
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 text-slate-600">
+              <p className="flex flex-col items-center gap-1 text-center">
+                <span className="text-4xl font-bold text-slate-900">450+</span>
+                <span className="text-sm font-medium uppercase tracking-wider">Advocates</span>
               </p>
-              <p className="flex items-center gap-2 text-sm">
-                <span className="text-2xl font-bold text-[#047857]">Local</span>
-                currency support
+              <p className="flex flex-col items-center gap-1 text-center">
+                <span className="text-4xl font-bold text-slate-900">PKR</span>
+                <span className="text-sm font-medium uppercase tracking-wider">Local Currency</span>
               </p>
-              <p className="flex items-center gap-2 text-sm">
-                <span className="text-2xl font-bold text-[#047857]">Free</span>
-                trial, no credit card
+              <p className="flex flex-col items-center gap-1 text-center">
+                <span className="text-4xl font-bold text-slate-900">24/7</span>
+                <span className="text-sm font-medium uppercase tracking-wider">Cloud Access</span>
               </p>
             </div>
-            <div className="mx-auto mt-12 max-w-3xl">
-              <blockquote className="rounded-xl border border-black/10 bg-white p-6 shadow-lg sm:p-8">
-                <p className="text-base italic text-black/90 sm:text-lg">
+            <div className="mx-auto mt-16 max-w-4xl">
+              <blockquote className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50 sm:p-12 text-center">
+                <p className="text-xl sm:text-2xl italic leading-relaxed text-slate-800">
                   &ldquo;Lawyer Diary streamlined our case management. We cut
                   billing time by half and never miss a court date. Built for
                   how we actually work in Pakistan.&rdquo;
                 </p>
-                <footer className="mt-4 text-sm text-black/60">
-                  Adv Ali Hassan from Lahore
+                <footer className="mt-8 text-base font-semibold text-slate-900">
+                  Adv. Ali Hassan <span className="text-slate-500 font-normal ml-2">Lahore High Court</span>
                 </footer>
               </blockquote>
             </div>

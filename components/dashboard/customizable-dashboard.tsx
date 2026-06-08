@@ -28,6 +28,7 @@ import type { DashboardWidget, WidgetType, WidgetSize } from "@/lib/types/dashbo
 import { DashboardKpiCards } from "./dashboard-kpi-cards";
 import { DashboardCustomizationPanel } from "./dashboard-customization-panel";
 import { TemplatesWidget } from "./templates-widget";
+import { AiAssistantWidget } from "./ai-assistant-widget";
 import { saveDashboardPreferences } from "@/app/(app)/dashboard/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
@@ -295,6 +296,12 @@ function WidgetRenderer({ widget, kpis, hearingsToday }: WidgetRendererProps) {
       return (
         <div className={sizeClasses[widget.size]} style={style}>
           <TemplatesWidget />
+        </div>
+      );
+    case "ai_assistant":
+      return (
+        <div className={sizeClasses[widget.size]} style={style}>
+          <AiAssistantWidget />
         </div>
       );
     default:

@@ -266,6 +266,13 @@ export default async function DashboardPage() {
         size: "medium",
         isVisible: true,
       },
+      {
+        id: "ai-assistant-widget",
+        type: "ai_assistant",
+        position: 2,
+        size: "medium",
+        isVisible: true,
+      },
     ];
   }
 
