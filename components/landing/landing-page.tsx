@@ -166,6 +166,50 @@ const productScreenshots = [
 
 export function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Keep LCP light: only render 2 cards immediately, then hydrate the rest.
+  const [heroCards, setHeroCards] = useState(productScreenshots.slice(0, 2));
+  const pointerStartXRef = useRef<number | null>(null);
+  const swipeTriggeredRef = useRef(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setHeroCards(productScreenshots.slice(0, 5));
+    }, 1200);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  const cycleHeroCards = () => {
+    setHeroCards((prev) => {
+      if (prev.length < 2) return prev;
+      return [...prev.slice(1), prev[0]];
+    });
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    pointerStartXRef.current = event.clientX;
+    swipeTriggeredRef.current = false;
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerStartXRef.current === null) return;
+
+    const deltaX = event.clientX - pointerStartXRef.current;
+    pointerStartXRef.current = null;
+
+    if (Math.abs(deltaX) > 30) {
+      swipeTriggeredRef.current = true;
+      cycleHeroCards();
+    }
+  };
+
+  const handleCardClick = () => {
+    if (swipeTriggeredRef.current) {
+      swipeTriggeredRef.current = false;
+      return;
+    }
+
+    cycleHeroCards();
+  };
 
   return (
     <>
@@ -341,6 +385,61 @@ export function LandingPage() {
           <div className="mx-auto max-w-6xl px-4">
             <div className="min-h-[120px] overflow-hidden rounded-xl border border-black/10 bg-white/80">
               <AdSenseDisplayUnit adSlot="4852509648" className="p-2 sm:p-4" />
+            </div>
+          </div>
+        </section>
+
+        {/* Product Tour Section */}
+        <section className="border-b border-slate-200 bg-white py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <h2 className={`${prata.className} text-3xl font-normal tracking-tight text-slate-900 sm:text-4xl`}>
+                Take a Tour of Lawyer Diary
+              </h2>
+              <p className="mt-4 text-lg text-slate-600">
+                Explore the powerful tools designed to help you run your practice smoothly.
+              </p>
+            </div>
+            <div className="flex justify-center">
+              <div
+                className="relative h-[280px] w-[340px] select-none sm:h-[400px] sm:w-[600px] cursor-grab active:cursor-grabbing"
+                onPointerDown={handlePointerDown}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={() => {
+                  pointerStartXRef.current = null;
+                }}
+                onClick={handleCardClick}
+              >
+                {heroCards.map((item, index) => {
+                  const scale = Math.max(0.85, 1 - index * 0.05);
+                  const opacity = Math.max(0.5, 1 - index * 0.15);
+                  return (
+                    <article
+                      key={item.src}
+                      className="absolute left-1/2 top-0 h-[240px] w-[320px] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:h-[340px] sm:w-[500px] sm:p-6 transition-all duration-300"
+                      style={{
+                        transform: `translateX(calc(-50% + ${index * 15}px)) translateY(${index * 15}px) scale(${scale})`,
+                        zIndex: heroCards.length - index,
+                        opacity,
+                      }}
+                    >
+                      <span className="absolute left-4 top-4 rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm z-10">
+                        {item.label}
+                      </span>
+                      <div className="relative h-full w-full overflow-hidden rounded-lg bg-slate-50 pt-8 sm:pt-10">
+                        <Image
+                          src={item.src}
+                          alt={`${item.label} screenshot`}
+                          fill
+                          className="object-contain object-top"
+                          draggable={false}
+                          sizes="(max-width: 640px) 320px, 500px"
+                        />
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
