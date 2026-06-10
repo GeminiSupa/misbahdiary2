@@ -1,11 +1,9 @@
-// @ts-nocheck
-
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { updateBillingSettings } from "@/app/(app)/settings/actions";
 import {
   Form,
@@ -101,7 +99,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
   };
 
   const form = useForm<BillingSettingsSchema>({
-    resolver: zodResolver(billingSettingsSchema),
+    resolver: zodResolver(billingSettingsSchema) as Resolver<BillingSettingsSchema>,
     defaultValues: {
       invoicePrefix: safeInitialValues.invoicePrefix || "INV",
       invoiceNumberFormat: safeInitialValues.invoiceNumberFormat || "YYYY-####",

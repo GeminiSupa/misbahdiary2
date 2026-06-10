@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { generateJson, isGroqConfigured } from "@/lib/server/llm";
+import { legalDraftSystemPrompt } from "@/lib/ai/prompts";
 
 const templateTypes = [
   "generic",
@@ -54,48 +55,6 @@ type DraftResponse = {
   }>;
 };
 
-function templateHint(templateType: (typeof templateTypes)[number]): string {
-  switch (templateType) {
-    case "civil_plaint":
-      return "Draft a Pakistani civil plaint / suit pleading (declaration/injunction/possession as appropriate). Use structured headings (Parties, Jurisdiction, Facts, Cause of Action, Relief/Prayer, Verification).";
-    case "writ_petition":
-      return "Draft a High Court constitutional writ petition in Pakistani style. Use structured headings (Parties, Synopsis, Facts, Questions of Law, Grounds, Prayer/Relief, Interim Relief if relevant).";
-    case "bail_application":
-      return "Draft a bail application in Pakistani criminal practice. Include concise facts, allegations, legal grounds, and prayer; include conditions/undertaking if appropriate.";
-    case "criminal_complaint":
-      return "Draft a criminal complaint / application related to FIR proceedings in Pakistani practice. Use headings, facts, legal provisions (only if stated/obvious), and relief.";
-    case "appeal_memo":
-      return "Draft an appeal memo/revision petition in Pakistani practice. Include impugned order/judgment reference, facts, grounds of appeal, and prayer.";
-    default:
-      return "Draft a generic case note + structured pleading-style draft with headings (Facts, Issues, Grounds, Prayer, Annexures).";
-  }
-}
-
-function systemPrompt(templateType: (typeof templateTypes)[number]): string {
-  return `You are an assistant for Pakistani lawyers. You help draft case documents and also suggest intake fields.
-
-IMPORTANT RULES:
-- Return ONLY a single JSON object. No markdown, no prose outside JSON.
-- Do NOT invent citations, case numbers, dates, courts, or statute sections. If unsure, omit.
-- Write in formal legal English used in Pakistan.
-- Keep drafting practical and court-ready, but generic enough to be edited.
-- Include a client question list when facts are missing.
-
-OUTPUT SHAPE (all keys optional; omit unknowns):
-- suggestions: { clientBrief, againstParties, caseNumber, suggestedCourtName, suggestedDistrict }
-- draft: string (the full draft text with headings)
-- outline: string[] (section headings used)
-- grounds: string[] (bullet grounds)
-- prayer: string (requested relief)
-- checklist: string[] (annexures/filing checklist)
-- questionsForClient: string[] (clarifications needed)
-- riskNotes: string[] (procedural risks / missing facts)
-- citations: [] (leave empty; do not add web citations)
-
-TEMPLATE INSTRUCTIONS:
-${templateHint(templateType)}`;
-}
-
 export async function POST(request: NextRequest) {
   const supabase = await createSupabaseServerClient();
   const {
@@ -141,7 +100,7 @@ export async function POST(request: NextRequest) {
   );
 
   const result = await generateJson<DraftResponse>({
-    system: systemPrompt(templateType),
+    system: legalDraftSystemPrompt(templateType),
     user: userPromptParts.join("\n\n"),
     temperature: 0.2,
   });

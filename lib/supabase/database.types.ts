@@ -486,6 +486,86 @@ export type Database = {
           },
         ]
       }
+      document_embeddings: {
+        Row: {
+          id: string
+          document_id: string
+          chunk_index: number
+          chunk_text: string
+          embedding: number[] | string | null
+          metadata: Json | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          document_id: string
+          chunk_index: number
+          chunk_text: string
+          embedding?: number[] | string | null
+          metadata?: Json | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          document_id?: string
+          chunk_index?: number
+          chunk_text?: string
+          embedding?: number[] | string | null
+          metadata?: Json | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "document_embeddings_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_query_history: {
+        Row: {
+          id: string
+          firm_id: string | null
+          user_id: string | null
+          matter_id: string | null
+          query: string
+          response: string | null
+          sources: Json | null
+          query_type: string | null
+          metadata: Json | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          firm_id?: string | null
+          user_id?: string | null
+          matter_id?: string | null
+          query: string
+          response?: string | null
+          sources?: Json | null
+          query_type?: string | null
+          metadata?: Json | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          firm_id?: string | null
+          user_id?: string | null
+          matter_id?: string | null
+          query?: string
+          response?: string | null
+          sources?: Json | null
+          query_type?: string | null
+          metadata?: Json | null
+          created_at?: string
+        }
+        Relationships: []
+      }
       finances: {
         Row: {
           fee_paid: number

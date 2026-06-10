@@ -1,11 +1,9 @@
-// @ts-nocheck
-
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, type Resolver } from "react-hook-form";
 import { updateInvoice, type InvoiceFormValues } from "@/app/(app)/billing/actions";
 import { invoiceStatusOptions } from "@/lib/constants/invoices";
 import { invoiceFormSchema } from "@/lib/validation/invoices";
@@ -54,7 +52,7 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
   const timeEntryAmountMap = new Map(allTimeEntries.map((entry) => [entry.id, entry.amount]));
 
   const form = useForm<InvoiceFormValues>({
-    resolver: zodResolver(invoiceFormSchema),
+    resolver: zodResolver(invoiceFormSchema) as Resolver<InvoiceFormValues>,
     defaultValues: {
       invoiceNumber: invoice.invoiceNumber || "",
       clientId: invoice.clientId || "",

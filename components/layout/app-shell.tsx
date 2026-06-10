@@ -26,7 +26,7 @@ export function AppShell({ firmName, notifications, children }: AppShellProps) {
   return (
     <div className="sap-shell flex min-h-screen bg-background text-foreground">
       {/* Sidebar for desktop */}
-      <aside className="group hidden overflow-hidden border-r border-border/60 bg-card/80 backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-[width] duration-200 ease-out md:flex md:w-[4.5rem] md:flex-col md:hover:w-64">
+      <aside className="group hidden overflow-hidden border-r border-border/60 bg-card/80 backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-[width] duration-200 ease-out lg:flex lg:w-[4.5rem] lg:flex-col lg:hover:w-64">
         <div className="flex flex-col flex-1 min-h-0">
           <Link
             href="/dashboard"
@@ -61,7 +61,7 @@ export function AppShell({ firmName, notifications, children }: AppShellProps) {
         <header className="sap-shell-bar">
           <div className="sap-container flex flex-col gap-2.5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-3">
             {/* Mobile brand + nav */}
-            <div className="flex items-center justify-between gap-2 sm:gap-3 md:hidden w-full">
+            <div className="flex w-full items-center justify-between gap-2 sm:gap-3 lg:hidden">
               <Link href="/dashboard" className="flex items-center gap-2 sm:gap-3 shrink-0 transition-opacity hover:opacity-80 group/logo">
                 <div className="relative">
                   <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 blur-md opacity-0 group-hover/logo:opacity-100 transition-opacity" />
@@ -88,7 +88,7 @@ export function AppShell({ firmName, notifications, children }: AppShellProps) {
             </div>
 
             {/* Desktop header */}
-            <div className="hidden md:flex md:flex-1 md:items-center">
+            <div className="hidden lg:flex lg:flex-1 lg:items-center">
               <form action="/search" className="w-full max-w-xl">
                 <input
                   type="search"
@@ -99,7 +99,7 @@ export function AppShell({ firmName, notifications, children }: AppShellProps) {
               </form>
             </div>
 
-            <div className="hidden items-center justify-end gap-3 md:flex md:flex-none">
+            <div className="hidden items-center justify-end gap-3 lg:flex lg:flex-none">
               <ThemeToggle />
               <div className="relative">
                 <NotificationBell notifications={notifications} />

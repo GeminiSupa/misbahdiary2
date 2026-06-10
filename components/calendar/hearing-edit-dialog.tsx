@@ -1,9 +1,7 @@
-// @ts-nocheck
-
 "use client";
 
 import { useTransition } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import {
@@ -39,7 +37,7 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<HearingUpdateValues>({
-    resolver: zodResolver(updateSchema),
+    resolver: zodResolver(updateSchema) as Resolver<HearingUpdateValues>,
     defaultValues: {
       hearingId: hearing.id,
       matterId: hearing.matterId,

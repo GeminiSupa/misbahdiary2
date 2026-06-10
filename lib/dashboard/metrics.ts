@@ -85,7 +85,10 @@ export function buildAgingBuckets(
 
     const due = new Date(invoice.due_date);
     const diffDays = Math.floor((today.getTime() - due.getTime()) / (1000 * 60 * 60 * 24));
-    const outstanding = Math.max(Number(invoice.total_amount ?? 0) - Number(invoice.amount_paid ?? 0), 0);
+    const outstanding = Math.max(
+      Number(invoice.total_amount ?? 0) - Number(invoice.amount_paid ?? 0),
+      0,
+    );
 
     if (diffDays <= 7) {
       buckets[0].amount += outstanding;

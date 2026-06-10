@@ -1,11 +1,9 @@
-// @ts-nocheck
-
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, type Resolver } from "react-hook-form";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Form,
@@ -32,6 +30,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, User, Users, Briefcase, Calendar, FileText, CheckCircle2, XCircle, Sparkles, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
+import { Badge } from "@/components/ui/badge";
+import { getAiCapabilitiesStatus } from "@/lib/server/ai-status";
 
 const formSchema = z
   .object({
@@ -115,6 +115,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
   const [aiTemplateType, setAiTemplateType] = useState<
     "generic" | "civil_plaint" | "writ_petition" | "bail_application" | "criminal_complaint" | "appeal_memo"
   >("generic");
+  const [aiStatus, setAiStatus] = useState<{ openai: boolean; groq: boolean } | null>(null);
   const [aiDraft, setAiDraft] = useState<{
     draft?: string;
     checklist?: string[];
@@ -125,7 +126,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
   } | null>(null);
 
   const form = useForm<MatterFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema) as Resolver<MatterFormValues>,
     defaultValues: {
       clientId: "",
       matterType: "litigation",
@@ -151,6 +152,12 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
   const selectedCaseType = useWatch({ control: form.control, name: "caseType" });
   const selectedCourtName = useWatch({ control: form.control, name: "courtName" });
   const selectedAttorneys = useWatch({ control: form.control, name: "assignedAttorneys" }) || [];
+
+  useEffect(() => {
+    getAiCapabilitiesStatus().then((status) =>
+      setAiStatus({ openai: status.openai, groq: status.groq }),
+    );
+  }, []);
 
   const applyAiSuggestions = (s: Record<string, unknown>) => {
     if (typeof s.clientBrief === "string" && s.clientBrief.trim()) {
@@ -184,6 +191,10 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
 
   const handleAiSuggest = async () => {
     setAiMessage(null);
+    if (aiStatus && !aiStatus.openai) {
+      setAiMessage("Field suggestions require OPENAI_API_KEY to be configured.");
+      return;
+    }
     const text = aiNotes.trim();
     if (text.length < 12) {
       setAiMessage("Add a short description (at least a sentence or two) for better suggestions.");
@@ -225,6 +236,10 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
   const handleAiDraft = async () => {
     setAiMessage(null);
     setAiDraft(null);
+    if (aiStatus && !aiStatus.groq) {
+      setAiMessage("Document drafting requires GROQ_API_KEY to be configured.");
+      return;
+    }
     const text = aiNotes.trim();
     if (text.length < 12) {
       setAiMessage("Add a short description (at least a sentence or two) for better drafting.");
@@ -296,6 +311,50 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
     }
   };
 
+  const FORM_STEPS = [
+    { key: "assist", label: "AI Assist", fields: [] as const },
+    { key: "basic", label: "Basic", fields: ["clientId", "matterType", "assignedAttorneys"] as const },
+    {
+      key: "court",
+      label: "Court",
+      fields: [
+        "courtName",
+        "district",
+        "matterStatus",
+        "caseNumber",
+        "caseFileDate",
+        "caseType",
+        "caseTypeOther",
+        "courtNameOther",
+      ] as const,
+    },
+    {
+      key: "details",
+      label: "Details",
+      fields: ["clientBrief", "againstParties", "againstPartiesType"] as const,
+    },
+    {
+      key: "documents",
+      label: "Documents",
+      fields: ["evidenceProvided", "documentsProvided", "pendingDocuments"] as const,
+    },
+    { key: "review", label: "Review", fields: [] as const },
+  ] as const;
+
+  const [currentStep, setCurrentStep] = useState(0);
+  const isLastStep = currentStep === FORM_STEPS.length - 1;
+
+  const goNext = async () => {
+    const fields = FORM_STEPS[currentStep].fields;
+    if (fields.length > 0) {
+      const valid = await form.trigger([...fields]);
+      if (!valid) return;
+    }
+    setCurrentStep((s) => Math.min(s + 1, FORM_STEPS.length - 1));
+  };
+
+  const goBack = () => setCurrentStep((s) => Math.max(s - 1, 0));
+
   const toggleAttorney = (attorneyId: string) => {
     const current = form.getValues("assignedAttorneys") || [];
     const updated = current.includes(attorneyId)
@@ -364,10 +423,45 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <div className="rounded-lg border border-border bg-muted/20 p-3 sm:p-4">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-muted-foreground">
+                Step {currentStep + 1} of {FORM_STEPS.length}
+              </p>
+              <p className="text-sm font-semibold text-foreground">{FORM_STEPS[currentStep].label}</p>
+            </div>
+            <div className="flex gap-1">
+              {FORM_STEPS.map((step, index) => (
+                <button
+                  key={step.key}
+                  type="button"
+                  onClick={() => index < currentStep && setCurrentStep(index)}
+                  className={cn(
+                    "h-1.5 flex-1 rounded-full transition-colors",
+                    index <= currentStep ? "bg-primary" : "bg-border",
+                    index < currentStep && "cursor-pointer",
+                  )}
+                  aria-label={step.label}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className={cn("space-y-3", currentStep !== 0 && "hidden")}>
           <div className="rounded-lg border border-dashed border-primary/30 bg-primary/5 p-4 space-y-3">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-primary shrink-0" />
+            <div className="flex flex-wrap items-center gap-2">
+              <Sparkles className="h-4 w-4 shrink-0 text-primary" />
               <h3 className="text-sm font-medium text-foreground">AI draft assist</h3>
+              {aiStatus ? (
+                <div className="flex flex-wrap gap-1.5">
+                  <Badge variant={aiStatus.openai ? "secondary" : "outline"} className="text-[10px]">
+                    Suggest: {aiStatus.openai ? "ready" : "needs OpenAI key"}
+                  </Badge>
+                  <Badge variant={aiStatus.groq ? "secondary" : "outline"} className="text-[10px]">
+                    Draft: {aiStatus.groq ? "ready" : "needs Groq key"}
+                  </Badge>
+                </div>
+              ) : null}
             </div>
             <p className="text-xs text-muted-foreground">
               Describe the matter in your own words (parties, court, relief sought). AI can suggest text for several
@@ -383,8 +477,8 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
             <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto] sm:items-center">
               <select
                 value={aiTemplateType}
-                onChange={(e) => setAiTemplateType(e.target.value as any)}
-                className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                onChange={(e) => setAiTemplateType(e.target.value as typeof aiTemplateType)}
+                className="min-h-[48px] w-full rounded-lg border border-input bg-background px-3 text-base sm:min-h-[40px] sm:text-sm"
                 disabled={aiLoading}
               >
                 <option value="generic">Generic (case note + prayer)</option>
@@ -482,7 +576,9 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               </div>
             ) : null}
           </div>
+          </div>
 
+          <div className={cn("space-y-4", currentStep !== 1 && "hidden")}>
           {/* Basic Information Section */}
           <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
             <div className="flex items-center gap-2 py-2">
@@ -610,9 +706,9 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               )}
             />
           </div>
+          </div>
 
-          <Separator />
-
+          <div className={cn("space-y-4", currentStep !== 2 && "hidden")}>
           {/* Court & Case Details Section */}
           <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
             <div className="flex items-center gap-2 py-2">
@@ -809,9 +905,9 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               />
             )}
           </div>
+          </div>
 
-          <Separator />
-
+          <div className={cn("space-y-4", currentStep !== 3 && "hidden")}>
           {/* Case Details Section */}
           <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
             <div className="flex items-center gap-2 py-2">
@@ -886,9 +982,9 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               />
             </div>
           </div>
+          </div>
 
-          <Separator />
-
+          <div className={cn("space-y-4", currentStep !== 4 && "hidden")}>
           {/* Documents Section */}
           <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
             <div className="flex items-center gap-2 py-2">
@@ -961,33 +1057,79 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               )}
             />
           </div>
+          </div>
 
-          <Separator />
+          <div className={cn("space-y-4", currentStep !== 5 && "hidden")}>
+            <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-3">
+              <h3 className="text-sm font-medium text-foreground">Review before saving</h3>
+              <dl className="grid gap-2 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="text-muted-foreground">Client</dt>
+                  <dd className="font-medium">
+                    {clients.find((c) => c.id === form.getValues("clientId"))?.name || "—"}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">Matter type</dt>
+                  <dd className="font-medium capitalize">{form.getValues("matterType")}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">Court</dt>
+                  <dd className="font-medium">{form.getValues("courtName")}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">District</dt>
+                  <dd className="font-medium">{form.getValues("district")}</dd>
+                </div>
+              </dl>
+              {form.getValues("clientBrief") ? (
+                <p className="text-xs text-muted-foreground line-clamp-4">{form.getValues("clientBrief")}</p>
+              ) : null}
+            </div>
+          </div>
 
-          {/* Submit Button */}
-          <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => form.reset()}
-              disabled={isSubmitting}
-              className="w-full sm:w-auto"
-            >
-              <span>Reset</span>
-            </Button>
-            <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                  <span>Saving...</span>
-                </>
-              ) : (
-                <>
-                  <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
-                  <span>Save Matter</span>
-                </>
-              )}
-            </Button>
+          {/* Step nav + submit — sticky on mobile above bottom nav */}
+          <div className="sticky bottom-16 z-40 -mx-4 border-t border-border bg-background/95 px-4 py-3 backdrop-blur-sm sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none lg:bottom-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex gap-2">
+                {currentStep > 0 ? (
+                  <Button type="button" variant="outline" onClick={goBack} className="flex-1 sm:flex-none">
+                    Back
+                  </Button>
+                ) : null}
+                {!isLastStep ? (
+                  <Button type="button" onClick={() => void goNext()} className="flex-1 sm:flex-none">
+                    Next
+                  </Button>
+                ) : null}
+              </div>
+              <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => form.reset()}
+                  disabled={isSubmitting}
+                  className="w-full sm:w-auto"
+                >
+                  <span>Reset</span>
+                </Button>
+                {isLastStep ? (
+                  <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                        <span>Saving...</span>
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
+                        <span>Save Matter</span>
+                      </>
+                    )}
+                  </Button>
+                ) : null}
+              </div>
+            </div>
           </div>
         </form>
       </Form>

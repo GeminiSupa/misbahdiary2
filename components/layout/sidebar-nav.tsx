@@ -14,10 +14,12 @@ import {
   MessageSquare,
   BookOpen,
   Activity,
+  Sparkles,
 } from "lucide-react";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, color: "primary" },
+  { href: "/ai-assistant", label: "AI Assistant", icon: Sparkles, color: "primary" },
   { href: "/clients", label: "Clients", icon: Users, color: "info" },
   { href: "/cases", label: "Cases", icon: Briefcase, color: "primary" },
   { href: "/calendar", label: "Calendar", icon: CalendarDays, color: "warning" },

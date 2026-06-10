@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import { Separator } from "@/components/ui/separator";
 import { MatterDocumentUploader, DocumentDownloadButton } from "@/components/cases/matter-document-uploader";
+import { DocumentAnalysisCard } from "@/components/ai/document-analysis-card";
 import { FileText, Upload, Download, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -69,6 +70,9 @@ export function MatterDocumentsCard({ matterId, documents }: MatterDocumentsCard
                         <span>By <span className="font-semibold text-foreground">{doc.uploadedBy}</span></span>
                       </div>
                     )}
+                  </div>
+                  <div className="mt-3">
+                    <DocumentAnalysisCard documentId={doc.id} fileName={doc.fileName} />
                   </div>
                 </article>
               </div>

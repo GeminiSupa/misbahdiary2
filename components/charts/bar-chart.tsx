@@ -1,4 +1,4 @@
-// @ts-nocheck
+// @ts-nocheck — recharts dynamic imports conflict with Next.js ComponentType inference
 
 "use client";
 

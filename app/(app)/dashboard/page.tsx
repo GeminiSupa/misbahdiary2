@@ -3,8 +3,9 @@ import { redirect } from "next/navigation";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth } from "date-fns";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
-import { DashboardKpiCards } from "@/components/dashboard/dashboard-kpi-cards";
 import { TrialBanner } from "@/components/subscription/trial-banner";
+import { AppPageHero, AppPageSection, AppPageShell } from "@/components/layout/app-page-shell";
+import { buildMonthlySeries } from "@/lib/dashboard/metrics";
 import { getSubscriptionStatus } from "@/app/(app)/subscription/actions";
 import { getDashboardPreferences } from "@/app/(app)/dashboard/actions";
 import { CustomizableDashboard } from "@/components/dashboard/customizable-dashboard";
@@ -245,6 +246,8 @@ export default async function DashboardPage() {
       : null,
   }));
 
+  const revenueChartData = buildMonthlySeries(invoiceSummary);
+
   // Get dashboard preferences or use defaults
   const preferences = await getDashboardPreferences();
   let widgets: DashboardWidget[] = preferences?.widgets || [];
@@ -267,9 +270,16 @@ export default async function DashboardPage() {
         isVisible: true,
       },
       {
+        id: "chart-widget",
+        type: "chart",
+        position: 2,
+        size: "large",
+        isVisible: true,
+      },
+      {
         id: "ai-assistant-widget",
         type: "ai_assistant",
-        position: 2,
+        position: 3,
         size: "medium",
         isVisible: true,
       },
@@ -277,61 +287,47 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="dark -mx-4 rounded-3xl bg-linear-to-b from-slate-950 via-slate-950 to-slate-900 px-4 py-4 sm:-mx-6 sm:px-6 sm:py-6 lg:mx-0 lg:px-0">
-      <div className="space-y-3 sm:space-y-4 lg:px-4">
-        {/* Trial Banner (hidden for super admins) */}
-        {subscription && (
-          <TrialBanner
-            daysRemaining={subscription.days_remaining_in_trial}
-            trialEndsAt={subscription.trial_ends_at}
-            isTrialActive={subscription.is_trial_active}
-            subscriptionStatus={subscription.status}
-            isSuperAdmin={isSuperAdmin}
-          />
-        )}
+    <AppPageShell>
+      {subscription && (
+        <TrialBanner
+          daysRemaining={subscription.days_remaining_in_trial}
+          trialEndsAt={subscription.trial_ends_at}
+          isTrialActive={subscription.is_trial_active}
+          subscriptionStatus={subscription.status}
+          isSuperAdmin={isSuperAdmin}
+        />
+      )}
 
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-4 text-slate-100 shadow-[0_20px_60px_rgba(2,6,23,0.35)] backdrop-blur-xl sm:p-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-500/15 text-teal-200">
-                <LayoutDashboard className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <h1 className="truncate text-base font-black tracking-tight sm:text-lg">Dashboard</h1>
-                <p className="mt-0.5 line-clamp-2 text-xs text-slate-300/80">
-                  Practice metrics, today&apos;s agenda, and quick actions.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2">
-              <Button asChild variant="default" className="w-full sm:w-auto" size="sm">
-                <Link href="/cases" className="flex items-center whitespace-nowrap">
-                  <span>New case</span>
-                </Link>
-              </Button>
-              <Button asChild variant="outline" className="w-full sm:w-auto" size="sm">
-                <Link href="/calendar" className="flex items-center whitespace-nowrap">
-                  <span>Schedule hearing</span>
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
+      <AppPageHero
+        icon={<LayoutDashboard className="h-5 w-5" />}
+        title="Dashboard"
+        description="Practice metrics, today's agenda, and quick actions."
+        actions={
+          <>
+            <Button asChild variant="default" className="w-full sm:w-auto" size="sm">
+              <Link href="/cases" className="flex items-center whitespace-nowrap">
+                <span>New case</span>
+              </Link>
+            </Button>
+            <Button asChild variant="outline" className="w-full sm:w-auto" size="sm">
+              <Link href="/calendar" className="flex items-center whitespace-nowrap">
+                <span>Schedule hearing</span>
+              </Link>
+            </Button>
+          </>
+        }
+      />
 
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-4 shadow-[0_20px_60px_rgba(2,6,23,0.25)] backdrop-blur-xl sm:p-5">
-          <DashboardKpiCards kpis={kpis} tone="dark" />
-        </div>
-
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-4 shadow-[0_20px_60px_rgba(2,6,23,0.25)] backdrop-blur-xl sm:p-5">
-          <CustomizableDashboard
-            initialWidgets={widgets}
-            kpis={kpis}
-            hearingsToday={hearingsToday}
-            showHeader={true}
-          />
-        </div>
-      </div>
-    </div>
+      <AppPageSection variant="muted">
+        <CustomizableDashboard
+          initialWidgets={widgets}
+          kpis={kpis}
+          hearingsToday={hearingsToday}
+          revenueChartData={revenueChartData}
+          showHeader={true}
+        />
+      </AppPageSection>
+    </AppPageShell>
   );
 }
 

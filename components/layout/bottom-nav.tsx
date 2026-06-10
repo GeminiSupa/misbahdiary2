@@ -9,10 +9,12 @@ import {
   CalendarDays,
   Banknote,
   MoreHorizontal,
+  Sparkles,
 } from "lucide-react";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/ai-assistant", label: "AI", icon: Sparkles },
   { href: "/cases", label: "Cases", icon: Briefcase },
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/billing", label: "Billing", icon: Banknote },
@@ -35,7 +37,7 @@ export function BottomNav() {
   };
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur-sm lg:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur-sm lg:hidden" aria-label="Main navigation">
       <div className="flex h-16 items-center justify-around">
         {navItems.map((item) => {
           const Icon = item.icon;

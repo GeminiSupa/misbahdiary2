@@ -1,11 +1,9 @@
-// @ts-nocheck
-
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, type Resolver } from "react-hook-form";
 import { createInvoice, type InvoiceFormValues } from "@/app/(app)/billing/actions";
 import { invoiceStatusOptions } from "@/lib/constants/invoices";
 import { invoiceFormSchema } from "@/lib/validation/invoices";
@@ -43,7 +41,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<InvoiceFormValues>({
-    resolver: zodResolver(invoiceFormSchema),
+    resolver: zodResolver(invoiceFormSchema) as Resolver<InvoiceFormValues>,
     defaultValues: {
       invoiceNumber: "",
       clientId: "",

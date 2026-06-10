@@ -7,6 +7,7 @@ import { BillingStatsCards } from "@/components/billing/billing-stats-cards";
 import { buildAgingBuckets } from "@/lib/dashboard/metrics";
 import { AgingChartCard } from "@/components/billing/aging-chart-card";
 import { Banknote } from "lucide-react";
+import { AppPageHero, AppPageSection, AppPageShell } from "@/components/layout/app-page-shell";
 
 export const metadata: Metadata = {
   title: "Billing • Lawyer Diary",
@@ -226,61 +227,43 @@ export default async function BillingPage() {
   ];
 
   return (
-    <div className="dark -mx-4 rounded-3xl bg-linear-to-b from-slate-950 via-slate-950 to-slate-900 px-4 py-4 sm:-mx-6 sm:px-6 sm:py-6 lg:mx-0 lg:px-0">
-      <div className="space-y-3 sm:space-y-4 lg:px-4">
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-4 text-slate-100 shadow-[0_20px_60px_rgba(2,6,23,0.35)] backdrop-blur-xl sm:p-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-500/15 text-teal-200">
-                <Banknote className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <h1 className="truncate text-base font-black tracking-tight sm:text-lg">Billing & Finance</h1>
-                <p className="mt-0.5 line-clamp-2 text-xs text-slate-300/80">
-                  Generate invoices, track balances, and convert time entries into billable work.
-                </p>
-              </div>
-            </div>
-            <div className="w-full sm:w-auto">
-              <NewInvoiceSheet
-                clients={clientOptions}
-                matters={matterOptions}
-                unbilledTimeEntries={unbilledEntries}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-4 shadow-[0_20px_60px_rgba(2,6,23,0.25)] backdrop-blur-xl sm:p-5">
-          <BillingStatsCards stats={stats} />
-        </div>
-
-        <div
-          id="invoice-board"
-          className="rounded-[28px] border border-white/10 bg-white/5 p-4 shadow-[0_20px_60px_rgba(2,6,23,0.25)] backdrop-blur-xl sm:p-5"
-        >
-          <div className="mb-3">
-            <h2 className="text-base font-black tracking-tight text-slate-100 sm:text-lg">
-              Invoice ledger
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-300/80">
-              Filter invoices, open details, and create new invoices from the side drawer.
-            </p>
-          </div>
-
-          <InvoiceBoard
-            invoices={invoiceItems}
+    <AppPageShell>
+      <AppPageHero
+        icon={<Banknote className="h-5 w-5" />}
+        title="Billing & Finance"
+        description="Generate invoices, track balances, and convert time entries into billable work."
+        actions={
+          <NewInvoiceSheet
             clients={clientOptions}
             matters={matterOptions}
             unbilledTimeEntries={unbilledEntries}
           />
-        </div>
+        }
+      />
 
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-4 shadow-[0_20px_60px_rgba(2,6,23,0.25)] backdrop-blur-xl sm:p-5">
-          <AgingChartCard data={agingBuckets} />
+      <AppPageSection variant="muted">
+        <BillingStatsCards stats={stats} />
+      </AppPageSection>
+
+      <AppPageSection id="invoice-board">
+        <div className="mb-3">
+          <h2 className="text-base font-semibold text-foreground sm:text-lg">Invoice ledger</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+            Filter invoices, open details, and create new invoices from the side drawer.
+          </p>
         </div>
-      </div>
-    </div>
+        <InvoiceBoard
+          invoices={invoiceItems}
+          clients={clientOptions}
+          matters={matterOptions}
+          unbilledTimeEntries={unbilledEntries}
+        />
+      </AppPageSection>
+
+      <AppPageSection variant="muted">
+        <AgingChartCard data={agingBuckets} />
+      </AppPageSection>
+    </AppPageShell>
   );
 }
 

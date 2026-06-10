@@ -29,6 +29,8 @@ import { DashboardKpiCards } from "./dashboard-kpi-cards";
 import { DashboardCustomizationPanel } from "./dashboard-customization-panel";
 import { TemplatesWidget } from "./templates-widget";
 import { AiAssistantWidget } from "./ai-assistant-widget";
+import { RevenueChartCard } from "./revenue-chart-card";
+import type { MonthlyDatum } from "@/lib/dashboard/metrics";
 import { saveDashboardPreferences } from "@/app/(app)/dashboard/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
@@ -51,6 +53,7 @@ type CustomizableDashboardProps = {
     } | null;
   }>;
   showHeader?: boolean;
+  revenueChartData?: MonthlyDatum[];
 };
 
 export function CustomizableDashboard({
@@ -58,6 +61,7 @@ export function CustomizableDashboard({
   kpis,
   hearingsToday,
   showHeader = true,
+  revenueChartData = [],
 }: CustomizableDashboardProps) {
   const [widgets, setWidgets] = useState<DashboardWidget[]>(initialWidgets);
   const [isCustomizing, setIsCustomizing] = useState(false);
@@ -198,6 +202,7 @@ export function CustomizableDashboard({
                 onSelect={() => setSelectedWidget(widget)}
                 kpis={kpis}
                 hearingsToday={hearingsToday}
+                revenueChartData={revenueChartData}
               />
             ))}
           </div>
@@ -213,6 +218,7 @@ type SortableWidgetProps = {
   onSelect: () => void;
   kpis: CustomizableDashboardProps["kpis"];
   hearingsToday: CustomizableDashboardProps["hearingsToday"];
+  revenueChartData: MonthlyDatum[];
 };
 
 function SortableWidget({
@@ -221,6 +227,7 @@ function SortableWidget({
   onSelect,
   kpis,
   hearingsToday,
+  revenueChartData,
 }: SortableWidgetProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: widget.id,
@@ -233,26 +240,30 @@ function SortableWidget({
   };
 
   return (
-    <div ref={setNodeRef} style={style} className={cn("relative", isCustomizing && "group")}>
+    <div ref={setNodeRef} style={style} className={cn("relative", isCustomizing && "ring-1 ring-primary/20 rounded-xl")}>
       {isCustomizing && (
-        <div className="absolute -left-8 top-4 z-10 flex flex-col gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-dashed border-primary/30 bg-primary/5 px-2 py-1.5 sm:absolute sm:-top-10 sm:left-0 sm:right-0 sm:mb-0">
           <button
+            type="button"
             {...attributes}
             {...listeners}
-            className="cursor-grab rounded p-1 hover:bg-muted active:cursor-grabbing"
+            className="flex min-h-[44px] flex-1 cursor-grab items-center justify-center gap-2 rounded-md text-sm text-muted-foreground hover:bg-muted active:cursor-grabbing sm:min-h-0 sm:flex-none sm:p-1"
+            aria-label="Drag to reorder widget"
           >
-            <GripVertical className="h-5 w-5 text-muted-foreground" />
+            <GripVertical className="h-5 w-5 shrink-0" />
+            <span className="sm:hidden">Drag to reorder</span>
           </button>
-        </div>
-      )}
-      <WidgetRenderer widget={widget} kpis={kpis} hearingsToday={hearingsToday} />
-      {isCustomizing && (
-        <div className="absolute right-2 top-2 z-10 opacity-0 transition-opacity group-hover:opacity-100">
-          <Button variant="outline" size="sm" onClick={onSelect}>
+          <Button variant="outline" size="sm" onClick={onSelect} className="shrink-0">
             <Settings2 className="h-4 w-4" />
           </Button>
         </div>
       )}
+      <WidgetRenderer
+        widget={widget}
+        kpis={kpis}
+        hearingsToday={hearingsToday}
+        revenueChartData={revenueChartData}
+      />
     </div>
   );
 }
@@ -261,13 +272,14 @@ type WidgetRendererProps = {
   widget: DashboardWidget;
   kpis: CustomizableDashboardProps["kpis"];
   hearingsToday: CustomizableDashboardProps["hearingsToday"];
+  revenueChartData: MonthlyDatum[];
 };
 
-function WidgetRenderer({ widget, kpis, hearingsToday }: WidgetRendererProps) {
+function WidgetRenderer({ widget, kpis, hearingsToday, revenueChartData }: WidgetRendererProps) {
   const sizeClasses = {
-    small: "md:col-span-1",
-    medium: "md:col-span-2",
-    large: "md:col-span-2 lg:col-span-3",
+    small: "sm:col-span-1",
+    medium: "sm:col-span-2",
+    large: "sm:col-span-2 lg:col-span-3",
   };
 
   const style: React.CSSProperties = {
@@ -290,6 +302,12 @@ function WidgetRenderer({ widget, kpis, hearingsToday }: WidgetRendererProps) {
       return (
         <div className={sizeClasses[widget.size]} style={style}>
           <AgendaWidget hearings={hearingsToday} />
+        </div>
+      );
+    case "chart":
+      return (
+        <div className={sizeClasses[widget.size]} style={style}>
+          <RevenueChartCard data={revenueChartData} />
         </div>
       );
     case "templates":

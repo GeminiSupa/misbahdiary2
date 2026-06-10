@@ -5,10 +5,12 @@ import { Send, Sparkles, User, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { generateGeminiResponse } from "@/app/(app)/dashboard/ai-actions";
+import { getAiCapabilitiesStatus } from "@/lib/server/ai-status";
 
 type Message = {
   id: string;
@@ -21,24 +23,36 @@ export function AiAssistantWidget() {
     {
       id: "welcome",
       role: "assistant",
-      content: "Hello! I am your AI Legal Assistant. How can I help you today?",
+      content:
+        "Hello! I can answer questions about your practice metrics and today's schedule using live dashboard data. Ask about matters, clients, revenue, or hearings.",
     },
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [geminiReady, setGeminiReady] = useState<boolean | null>(null);
   const { toast } = useToast();
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Auto scroll to bottom when messages change
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages]);
+    getAiCapabilitiesStatus().then((status) => setGeminiReady(status.gemini));
+  }, []);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, isLoading]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim() || isLoading) return;
+
+    if (geminiReady === false) {
+      toast({
+        title: "AI not configured",
+        description: "GEMINI_API_KEY is not set. Contact your administrator.",
+        variant: "destructive",
+      });
+      return;
+    }
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -65,11 +79,11 @@ export function AiAssistantWidget() {
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("AI Error:", error);
       toast({
         title: "AI Request Failed",
-        description: error.message || "Something went wrong.",
+        description: error instanceof Error ? error.message : "Something went wrong.",
         variant: "destructive",
       });
     } finally {
@@ -78,29 +92,42 @@ export function AiAssistantWidget() {
   };
 
   return (
-    <Card className="flex flex-col h-full sm:min-h-[400px] max-h-[500px] overflow-hidden bg-card shadow-md">
-      <div className="flex items-center justify-between p-3 sm:p-4 border-b bg-muted/40">
+    <Card className="flex h-full max-h-[500px] flex-col overflow-hidden bg-card shadow-md sm:min-h-[400px]">
+      <div className="flex items-center justify-between border-b bg-muted/40 p-3 sm:p-4">
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold text-sm sm:text-base">AI Assistant</h3>
+          <h3 className="text-sm font-semibold sm:text-base">AI Assistant</h3>
         </div>
+        {geminiReady === null ? (
+          <Badge variant="outline" className="text-xs">
+            Checking…
+          </Badge>
+        ) : geminiReady ? (
+          <Badge variant="secondary" className="text-xs">
+            Connected
+          </Badge>
+        ) : (
+          <Badge variant="destructive" className="text-xs">
+            Not configured
+          </Badge>
+        )}
       </div>
 
-      <ScrollArea className="flex-1 p-3 sm:p-4" ref={scrollRef as any}>
+      <ScrollArea className="flex-1 p-3 sm:p-4">
         <div className="space-y-4 pb-4">
           {messages.map((msg) => (
             <div
               key={msg.id}
               className={cn(
-                "flex w-max max-w-[85%] sm:max-w-[75%] flex-col gap-2 rounded-2xl px-3 py-2 text-sm",
+                "flex w-max max-w-[85%] flex-col gap-2 rounded-2xl px-3 py-2 text-sm sm:max-w-[75%]",
                 msg.role === "user"
                   ? "ml-auto bg-primary text-primary-foreground"
-                  : "bg-muted"
+                  : "bg-muted",
               )}
             >
-              <div className="flex items-center gap-1.5 opacity-70 mb-1">
+              <div className="mb-1 flex items-center gap-1.5 opacity-70">
                 {msg.role === "user" ? <User className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />}
-                <span className="text-[10px] uppercase font-semibold">
+                <span className="text-[10px] font-semibold uppercase">
                   {msg.role === "user" ? "You" : "Gemini"}
                 </span>
               </div>
@@ -108,26 +135,27 @@ export function AiAssistantWidget() {
             </div>
           ))}
           {isLoading && (
-            <div className="flex w-max max-w-[85%] flex-col gap-2 rounded-2xl px-3 py-2 text-sm bg-muted">
+            <div className="flex w-max max-w-[85%] flex-col gap-2 rounded-2xl bg-muted px-3 py-2 text-sm">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-3 w-3 opacity-70" />
                 <Loader2 className="h-3 w-3 animate-spin opacity-70" />
               </div>
             </div>
           )}
+          <div ref={bottomRef} />
         </div>
       </ScrollArea>
 
-      <div className="p-3 border-t bg-muted/20">
+      <div className="border-t bg-muted/20 p-3">
         <form onSubmit={handleSendMessage} className="flex items-center gap-2">
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about legal strategies or case updates..."
-            disabled={isLoading}
+            placeholder="Ask about your matters, revenue, or today's hearings…"
+            disabled={isLoading || geminiReady === false}
             className="flex-1 bg-background"
           />
-          <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
+          <Button type="submit" size="icon" disabled={isLoading || !input.trim() || geminiReady === false}>
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           </Button>
         </form>

@@ -1,11 +1,9 @@
-// @ts-nocheck
-
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { scheduleHearing, type HearingFormValues } from "@/app/(app)/calendar/actions";
 import { hearingStatusOptions } from "@/lib/constants/hearings";
 import {
@@ -37,7 +35,7 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<HearingFormValues>({
-    resolver: zodResolver(scheduleValidationSchema),
+    resolver: zodResolver(scheduleValidationSchema) as Resolver<HearingFormValues>,
     defaultValues: {
       matterId: "",
       scheduledAt: "",

@@ -311,13 +311,13 @@
     @apply grid gap-3 sm:gap-4 md:grid-cols-2 md:gap-5;
   }
 
-  /* Mobile-first form inputs */
+  /* Mobile-first form inputs — 48px touch targets */
   .sap-form input,
   .sap-form textarea,
   .sap-form select {
     @apply w-full text-base sm:text-sm;
-    min-height: 44px; /* Mobile touch target */
-    padding: 0.75rem 1rem; /* Better mobile padding */
+    min-height: 48px;
+    padding: 0.75rem 1rem;
   }
 
   @media (min-width: 640px) {
@@ -338,7 +338,7 @@
   input[type="date"],
   textarea,
   select {
-    min-height: 44px;
+    min-height: 48px;
     font-size: 16px; /* Prevents zoom on iOS */
   }
 

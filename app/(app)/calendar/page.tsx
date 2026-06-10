@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { NewHearingSheet } from "@/components/calendar/new-hearing-sheet";
 import { HearingTimeline } from "@/components/calendar/hearing-timeline";
 import { Calendar as CalendarIcon } from "lucide-react";
+import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
 
 export const metadata: Metadata = {
   title: "Calendar • Lawyer Diary",
@@ -83,32 +84,15 @@ export default async function CalendarPage() {
     })) ?? [];
 
   return (
-    <div className="dark -mx-4 rounded-3xl bg-linear-to-b from-slate-950 via-slate-950 to-slate-900 px-4 py-4 sm:-mx-6 sm:px-6 sm:py-6 lg:mx-0 lg:px-0">
-      <div className="space-y-3 sm:space-y-4 lg:px-4">
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-4 text-slate-100 shadow-[0_20px_60px_rgba(2,6,23,0.35)] backdrop-blur-xl sm:p-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-500/15 text-teal-200">
-                <CalendarIcon className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <h1 className="truncate text-base font-black tracking-tight sm:text-lg">
-                  Calendar & Hearings
-                </h1>
-                <p className="mt-0.5 line-clamp-2 text-xs text-slate-300/80">
-                  Compact docket view built for mobile and fast scanning.
-                </p>
-              </div>
-            </div>
-            <div className="w-full sm:w-auto">
-              <NewHearingSheet matters={matterOptions} />
-            </div>
-          </div>
-        </div>
-
-        <HearingTimeline hearings={timelineHearings} matters={matterOptions} />
-      </div>
-    </div>
+    <AppPageShell>
+      <AppPageHero
+        icon={<CalendarIcon className="h-5 w-5" />}
+        title="Calendar & Hearings"
+        description="Compact docket view built for mobile and fast scanning."
+        actions={<NewHearingSheet matters={matterOptions} />}
+      />
+      <HearingTimeline hearings={timelineHearings} matters={matterOptions} />
+    </AppPageShell>
   );
 }
 
