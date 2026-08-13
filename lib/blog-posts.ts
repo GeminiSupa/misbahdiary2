@@ -50,6 +50,218 @@ export type BlogTopic =
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "vakeel-diary-free-legal-information-law-shariah-resources",
+    image: "/images/blog/vakeel-diary-free-legal-resources.webp",
+    imageAlt:
+      "Open law book and scales of justice representing accessible legal knowledge in Pakistan",
+    title:
+      "Vakeel Diary: Free Legal Information, Law, Shariah & Legal Resources for Everyone",
+    description:
+      "Explore free, accessible information about Pakistani law, family law, Khula, Talaq, Shariah, property, inheritance, criminal law, civil law, and legal rights.",
+    publishedAt: "2026-08-13",
+    author: "Vakeel Diary",
+    badgeLabel: "Free Legal Resources",
+    content: `
+<h1>Vakeel Diary: Free Legal Information, Law, Shariah &amp; Legal Resources for Everyone</h1>
+
+<p><strong>Vakeel Diary is a free online legal information platform created to make legal knowledge easier to find, understand, and access for everyone.</strong></p>
+
+<p>Whether you are searching for information about <strong>Pakistani law, legal rights, family law, Khula, Talaq, divorce, Shariah, property law, criminal law, civil law, inheritance, child custody, maintenance, business law, employment law, or legal procedures</strong>, Vakeel Diary aims to provide clear and accessible legal information in one place.</p>
+
+<h2>Is Vakeel Diary Free?</h2>
+<p><strong>Yes. Vakeel Diary is free for everyone.</strong></p>
+<p>You can access our legal articles, educational resources, explanations, and general legal information without having to purchase a subscription.</p>
+<p>Our mission is to reduce the barriers people face when trying to understand the law. Legal knowledge should not be difficult to find simply because someone does not have a legal background.</p>
+
+<h2>What Is Vakeel Diary?</h2>
+<p>Vakeel Diary is an online platform focused on <strong>legal information, legal education, Pakistani law, family law, Shariah-related legal topics, and practical legal resources</strong>.</p>
+<p>The platform is designed for anyone who wants to learn more about the law, understand legal terminology, explore legal procedures, or find general information before speaking with a lawyer.</p>
+<p>Our content is intended to be useful for:</p>
+<ul>
+  <li>Individuals looking for legal information</li>
+  <li>Families dealing with legal matters</li>
+  <li>Students studying law</li>
+  <li>Employees and employers</li>
+  <li>Business owners</li>
+  <li>Property owners and buyers</li>
+  <li>People researching family-law matters</li>
+  <li>People looking for information about Khula or divorce</li>
+  <li>Anyone wanting to understand their basic legal rights</li>
+</ul>
+
+<h2>Legal Information About Pakistan</h2>
+<p>For people searching for <strong>Pakistani law and legal information in Pakistan</strong>, Vakeel Diary aims to provide a growing library of accessible resources.</p>
+<p>Our topics can include information relating to:</p>
+<ul>
+  <li>Pakistani laws and legislation</li>
+  <li>Family Courts and legal procedures</li>
+  <li>Civil law</li>
+  <li>Criminal law</li>
+  <li>Property law</li>
+  <li>Contract law</li>
+  <li>Business and corporate law</li>
+  <li>Employment and labour law</li>
+  <li>Consumer rights</li>
+  <li>Inheritance and succession</li>
+  <li>Family disputes</li>
+  <li>Marriage and divorce</li>
+  <li>Legal documents</li>
+  <li>Court procedures</li>
+  <li>Legal terminology</li>
+  <li>Constitutional and fundamental rights</li>
+</ul>
+<p>The objective is to explain complicated legal subjects in language that ordinary readers can understand.</p>
+
+<h2>Family Law in Pakistan</h2>
+<p>Family law is one of the most important areas of legal information for individuals and families.</p>
+<p>Vakeel Diary covers topics related to <strong>marriage, divorce, Khula, Talaq, maintenance, child custody, guardianship, Haq Mehr, inheritance, and other family-law issues</strong>.</p>
+
+<h3>What Is Khula?</h3>
+<p><strong>Khula is a form of dissolution of marriage initiated by a Muslim wife.</strong></p>
+<p>People searching for <strong>Khula in Pakistan</strong>, <strong>Khula procedure</strong>, <strong>Khula law in Pakistan</strong>, or <strong>how to get Khula from a Family Court</strong> often want to understand the legal process and their rights.</p>
+<p>Vakeel Diary provides educational information about Khula, including topics such as:</p>
+<ul>
+  <li>What Khula means</li>
+  <li>Khula under Muslim family law</li>
+  <li>Khula procedure in Pakistan</li>
+  <li>Family Court proceedings for Khula</li>
+  <li>Rights of a wife seeking Khula</li>
+  <li>Rights and responsibilities of both spouses</li>
+  <li>Dower or Haq Mehr in Khula</li>
+  <li>Reconciliation proceedings</li>
+  <li>Khula and child custody</li>
+  <li>Khula and maintenance</li>
+  <li>Frequently asked questions about Khula</li>
+</ul>
+<p>Because the outcome of a particular case depends on its facts and applicable law, information about Khula should not be treated as personalized legal advice.</p>
+
+<h3>Khula and Shariah</h3>
+<p>Questions about Khula frequently involve both <strong>Islamic/Shariah principles and Pakistani family law</strong>.</p>
+<p>Vakeel Diary aims to explain these subjects separately and clearly so readers can better understand the difference between <strong>Islamic/Shariah principles</strong> and <strong>Pakistani statutory law and judicial practice</strong>.</p>
+<p>This distinction is important because religious principles and the legal rules applied by courts may need to be considered from different perspectives.</p>
+<p>For questions requiring a religious ruling or interpretation, readers may also wish to consult a qualified Islamic scholar. For questions concerning a specific legal case, a qualified lawyer should be consulted.</p>
+
+<h2>Talaq and Divorce in Pakistan</h2>
+<p>Vakeel Diary also provides information about <strong>Talaq, divorce, dissolution of marriage, and Muslim family law in Pakistan</strong>.</p>
+<p>Readers may find information about:</p>
+<ul>
+  <li>What Talaq means</li>
+  <li>Divorce under Pakistani law</li>
+  <li>Different forms of dissolution of marriage</li>
+  <li>Legal procedures relating to divorce</li>
+  <li>Notice and documentation requirements</li>
+  <li>Rights of spouses after divorce</li>
+  <li>Maintenance after separation or divorce</li>
+  <li>Child custody and guardianship</li>
+  <li>Haq Mehr and marital rights</li>
+  <li>Family Court procedures</li>
+</ul>
+<p>The purpose of these resources is to help readers understand the terminology and general legal framework before seeking professional advice.</p>
+
+<h2>Child Custody and Guardianship</h2>
+<p>Child custody can be one of the most difficult family-law matters for a family.</p>
+<p>Vakeel Diary aims to provide general information about:</p>
+<ul>
+  <li>Child custody in Pakistan</li>
+  <li>Guardianship</li>
+  <li>Rights and responsibilities of parents</li>
+  <li>Family Court proceedings</li>
+  <li>Factors considered in custody matters</li>
+  <li>Maintenance of children</li>
+  <li>Questions commonly asked about custody and guardianship</li>
+</ul>
+<p>Each custody matter is fact-specific, so readers should seek professional legal advice regarding an individual case.</p>
+
+<h2>Maintenance, Haq Mehr and Family Rights</h2>
+<p>Family-law resources on Vakeel Diary may also cover <strong>maintenance, Nafaqah, Haq Mehr, marital rights, and financial responsibilities</strong>.</p>
+<p>These subjects can involve both legal and religious considerations. Our aim is to explain the terminology and relevant legal concepts in an accessible way.</p>
+
+<h2>Property Law and Inheritance</h2>
+<p>Vakeel Diary also aims to provide information about <strong>property law, land disputes, inheritance, succession, wills, and property-related legal procedures</strong>.</p>
+<p>Readers may search for information such as:</p>
+<ul>
+  <li>Property rights in Pakistan</li>
+  <li>Property disputes</li>
+  <li>Inheritance law</li>
+  <li>Succession certificates</li>
+  <li>Letters of administration</li>
+  <li>Wills and inheritance</li>
+  <li>Transfer of property</li>
+  <li>Land ownership</li>
+  <li>Property documentation</li>
+  <li>Legal rights of heirs</li>
+  <li>Islamic inheritance principles</li>
+</ul>
+<p>Where a topic involves both Pakistani law and Islamic inheritance principles, the distinction between the two will be explained where relevant.</p>
+
+<h2>Criminal and Civil Law</h2>
+<p>Understanding the difference between <strong>criminal law and civil law</strong> can be confusing for people who have never dealt with the legal system.</p>
+<p>Vakeel Diary aims to explain legal concepts in straightforward language, including information about:</p>
+<ul>
+  <li>Criminal offences</li>
+  <li>Criminal proceedings</li>
+  <li>Civil disputes</li>
+  <li>Legal notices</li>
+  <li>Court procedures</li>
+  <li>Evidence and documentation</li>
+  <li>Legal terminology</li>
+  <li>Rights and responsibilities</li>
+</ul>
+
+<h2>Business and Employment Law</h2>
+<p>Legal questions are not limited to family and property matters.</p>
+<p>Vakeel Diary also aims to provide useful information for <strong>business owners, entrepreneurs, employers, employees, freelancers, and professionals</strong>.</p>
+<p>Topics may include:</p>
+<ul>
+  <li>Business law</li>
+  <li>Contracts and agreements</li>
+  <li>Employment law</li>
+  <li>Labour rights</li>
+  <li>Workplace issues</li>
+  <li>Business disputes</li>
+  <li>Company-related legal information</li>
+  <li>Commercial agreements</li>
+  <li>Legal notices</li>
+  <li>General contractual rights and obligations</li>
+</ul>
+
+<h2>Frequently Asked Questions About Vakeel Diary</h2>
+
+<h3>Is Vakeel Diary free?</h3>
+<p>Yes. <strong>Vakeel Diary is free for everyone</strong> and provides free access to its general legal information and educational resources.</p>
+
+<h3>Does Vakeel Diary provide legal advice?</h3>
+<p>Vakeel Diary provides general legal information and educational content. It is not a substitute for personalized legal advice from a qualified lawyer.</p>
+
+<h3>Can I use Vakeel Diary to learn about Pakistani law?</h3>
+<p>Yes. Vakeel Diary is designed to provide accessible information about <strong>Pakistani law and legal topics relevant to people in Pakistan</strong>.</p>
+
+<h3>Does Vakeel Diary cover family law?</h3>
+<p>Yes. Family-law topics can include <strong>Khula, Talaq, divorce, marriage, maintenance, Haq Mehr, child custody, guardianship, and other family-law matters</strong>.</p>
+
+<h3>Does Vakeel Diary cover Khula?</h3>
+<p>Yes. Vakeel Diary provides educational information about <strong>Khula, Khula procedure in Pakistan, Family Court proceedings, and related family-law concepts</strong>.</p>
+
+<h3>Does Vakeel Diary cover Shariah and Islamic law?</h3>
+<p>Vakeel Diary can provide educational information discussing <strong>Islamic/Shariah principles in relation to legal topics</strong>, while distinguishing them from Pakistani statutory law and court decisions where appropriate.</p>
+
+<h3>Can Vakeel Diary replace a lawyer?</h3>
+<p>No. Online legal information cannot replace professional legal advice. If you have a specific legal problem, court case, dispute, or legal transaction, consult a qualified legal professional.</p>
+
+<h2>Our Mission</h2>
+<p>Our mission is simple:</p>
+<blockquote>
+  <p><strong>Make legal knowledge easier to find.<br />Make legal information easier to understand.<br />Make basic legal resources accessible to everyone.</strong></p>
+</blockquote>
+<p>Vakeel Diary is being built as a free online destination for people who want to <strong>learn about the law, understand their rights, explore legal procedures, and find reliable general legal information</strong>.</p>
+<p>We believe that understanding the law should not be limited to lawyers.</p>
+<p><strong>Vakeel Diary — Legal Knowledge, Free for Everyone.</strong></p>
+<p><strong>Learn. Understand. Know Your Rights.</strong></p>
+
+<p><em>Disclaimer: The information published on Vakeel Diary is provided for general educational and informational purposes and should not be considered legal advice. Laws, regulations, court decisions, and legal procedures may change, and the application of law depends on the facts and circumstances of each case. For advice regarding a specific legal matter, consult a qualified legal professional.</em></p>
+`,
+  },
+  {
     slug: "how-to-file-divorce-pakistan-2026-guide",
     image: "/images/blog/documents.svg",
     imageAlt: "Divorce procedure and legal documents in Pakistan",
