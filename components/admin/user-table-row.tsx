@@ -1,9 +1,6 @@
 "use client";
 
-import { format } from "date-fns";
-import { BadgeCheck, Clock, XCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { RecordCashPaymentSheet } from "@/components/admin/record-cash-payment-sheet";
+import { BadgeCheck } from "lucide-react";
 
 type UserTableRowProps = {
   id: string;
@@ -22,12 +19,8 @@ export function UserTableRow({
   full_name,
   email,
   role,
-  firm_id,
   firm_name,
   is_firm_owner,
-  subscription_status,
-  subscription_ends_at,
-  trial_ends_at,
 }: UserTableRowProps) {
   return (
     <tr className="border-b hover:bg-muted/50">
@@ -45,42 +38,9 @@ export function UserTableRow({
       <td className="py-3 px-4">
         {is_firm_owner ? (
           <span className="flex items-center gap-1.5">
-            {subscription_status === "active" ? (
-              <>
-                <BadgeCheck className="h-4 w-4 text-green-600 shrink-0" />
-                {subscription_ends_at
-                  ? `Until ${format(new Date(subscription_ends_at), "MMM dd, yyyy")}`
-                  : "Active"}
-              </>
-            ) : subscription_status === "trial" ? (
-              <>
-                <Clock className="h-4 w-4 text-amber-600 shrink-0" />
-                {trial_ends_at
-                  ? `Trial until ${format(new Date(trial_ends_at), "MMM dd, yyyy")}`
-                  : "Trial"}
-              </>
-            ) : (
-              <>
-                <XCircle className="h-4 w-4 text-destructive shrink-0" />
-                {subscription_status || "Expired"}
-              </>
-            )}
+            <BadgeCheck className="h-4 w-4 shrink-0 text-green-600" />
+            Free access
           </span>
-        ) : (
-          <span className="text-muted-foreground">—</span>
-        )}
-      </td>
-      <td className="py-3 px-4">
-        {is_firm_owner && firm_id ? (
-          <RecordCashPaymentSheet
-            firmId={firm_id}
-            firmName={firm_name || "Firm"}
-            trigger={
-              <Button variant="outline" size="sm" className="min-h-[48px] min-w-[120px]">
-                Record Cash
-              </Button>
-            }
-          />
         ) : (
           <span className="text-muted-foreground">—</span>
         )}

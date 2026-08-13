@@ -1,8 +1,8 @@
 "use server";
 
-import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth } from "date-fns";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { canUserSeeAllCases } from "@/lib/server/access-control";
+import { getPakistanDashboardDates } from "@/lib/dashboard/date-ranges";
 
 export type DashboardAiContext = {
   firmId: string;
@@ -43,21 +43,22 @@ export async function buildDashboardAiContext(): Promise<DashboardAiContext | nu
   const canSeeAll = await canUserSeeAllCases(user.id, profile.firm_id);
   const displayName = profile.full_name || user.email?.split("@")[0] || "User";
 
-  const today = new Date();
-  const weekStart = startOfWeek(today, { weekStartsOn: 1 });
-  const weekEnd = endOfWeek(today, { weekStartsOn: 1 });
-  const monthStart = startOfMonth(today);
-  const monthEnd = endOfMonth(today);
-
-  const startOfDay = new Date(today);
-  startOfDay.setHours(0, 0, 0, 0);
-  const endOfDay = new Date(today);
-  endOfDay.setHours(23, 59, 59, 999);
+  const {
+    startOfDay,
+    endOfDay,
+    weekStart,
+    weekEnd,
+    monthStart,
+    monthEnd,
+    weekLabel,
+    monthName,
+  } = getPakistanDashboardDates();
 
   let mattersCountQuery = supabase
     .from("matters")
     .select("id", { count: "exact", head: true })
-    .eq("firm_id", profile.firm_id);
+    .eq("firm_id", profile.firm_id)
+    .not("matter_status", "in", '("decided","disposed off")');
 
   if (!canSeeAll) {
     const { data: roleProfile } = await supabase
@@ -119,7 +120,9 @@ export async function buildDashboardAiContext(): Promise<DashboardAiContext | nu
       .order("scheduled_at", { ascending: true }),
   ]);
 
-  const invoiceSummary = invoicesRes.data ?? [];
+  const invoiceSummary = (invoicesRes.data ?? []).filter(
+    (invoice) => invoice.status !== "draft" && invoice.status !== "void",
+  );
 
   const outstanding = invoiceSummary.reduce((sum, invoice) => {
     if (invoice.status === "sent" || invoice.status === "overdue") {
@@ -159,7 +162,12 @@ export async function buildDashboardAiContext(): Promise<DashboardAiContext | nu
   });
 
   const hearingsToday = (hearingsTodayRes.data ?? []).map((hearing) => ({
-    time: format(new Date(hearing.scheduled_at), "h:mm a"),
+    time: new Intl.DateTimeFormat("en-PK", {
+      timeZone: "Asia/Karachi",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    }).format(new Date(hearing.scheduled_at)),
     matter:
       hearing.matter?.serial_number || hearing.matter?.case_number || "Unnamed matter",
     court: hearing.matter?.court_name ?? "Court not set",
@@ -184,12 +192,12 @@ export async function buildDashboardAiContext(): Promise<DashboardAiContext | nu
       {
         label: "Hearings this week",
         value: hearingsThisWeekCount ?? 0,
-        hint: `${format(weekStart, "MMM d")} – ${format(weekEnd, "MMM d")}`,
+        hint: weekLabel,
       },
       {
-        label: "Revenue this month",
+        label: "Invoiced this month",
         value: currency.format(revenueThisMonth),
-        hint: `Invoices issued in ${format(today, "MMMM")}`,
+        hint: `Issued in ${monthName}`,
       },
       {
         label: "Outstanding invoices",

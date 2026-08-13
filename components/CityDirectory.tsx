@@ -144,7 +144,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
                 href="/sign-up"
                 className="mt-6 inline-flex w-full h-11 items-center justify-center rounded-lg bg-white px-4 text-sm font-bold text-black transition-all hover:bg-white/90"
               >
-                Start Free Trial
+                Create Free Account
               </Link>
             </aside>
 

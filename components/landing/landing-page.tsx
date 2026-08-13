@@ -8,13 +8,15 @@ import {
   CalendarDays,
   Scale,
   ChevronRight,
+  ChevronLeft,
   Menu,
   X,
+  CheckCircle2,
+  ShieldCheck,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Prata } from "next/font/google";
 import { LandingFooter } from "@/components/landing/landing-footer";
-import { AdSenseDisplayUnit } from "@/components/ads/adsense-display-unit";
 
 const prata = Prata({
   subsets: ["latin"],
@@ -115,7 +117,7 @@ const structuredData = [
 
 const navLinks = [
   { href: "#features", label: "Features" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "#free", label: "Free Access" },
   { href: "/blog", label: "Blog" },
   { href: "/guides", label: "Guides" },
   { href: "#lawyers", label: "Lawyers" },
@@ -136,14 +138,14 @@ const features = [
     title: "Billing & Invoicing",
     description:
       "Generate invoices, record payments, and manage time entries. Invoicing and payment tracking for Pakistani law firms.",
-    metric: "Save 12+ hours/week",
+    metric: "Faster daily admin",
   },
   {
     icon: CalendarDays,
     title: "Calendar & Hearings",
     description:
       "Schedule hearings, chamber meetings, and deadlines. Stay on top of court dates.",
-    metric: "Never miss a hearing",
+    metric: "Stay ahead of dates",
   },
   {
     icon: Scale,
@@ -166,49 +168,25 @@ const productScreenshots = [
 
 export function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // Keep LCP light: only render 2 cards immediately, then hydrate the rest.
-  const [heroCards, setHeroCards] = useState(productScreenshots.slice(0, 2));
-  const pointerStartXRef = useRef<number | null>(null);
-  const swipeTriggeredRef = useRef(false);
+  const [activeScreenshot, setActiveScreenshot] = useState(0);
 
   useEffect(() => {
-    const id = window.setTimeout(() => {
-      setHeroCards(productScreenshots.slice(0, 5));
-    }, 1200);
-    return () => window.clearTimeout(id);
-  }, []);
+    if (!mobileMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileMenuOpen]);
 
-  const cycleHeroCards = () => {
-    setHeroCards((prev) => {
-      if (prev.length < 2) return prev;
-      return [...prev.slice(1), prev[0]];
-    });
+  const showPreviousScreenshot = () => {
+    setActiveScreenshot((current) =>
+      current === 0 ? productScreenshots.length - 1 : current - 1,
+    );
   };
 
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    pointerStartXRef.current = event.clientX;
-    swipeTriggeredRef.current = false;
-  };
-
-  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (pointerStartXRef.current === null) return;
-
-    const deltaX = event.clientX - pointerStartXRef.current;
-    pointerStartXRef.current = null;
-
-    if (Math.abs(deltaX) > 30) {
-      swipeTriggeredRef.current = true;
-      cycleHeroCards();
-    }
-  };
-
-  const handleCardClick = () => {
-    if (swipeTriggeredRef.current) {
-      swipeTriggeredRef.current = false;
-      return;
-    }
-
-    cycleHeroCards();
+  const showNextScreenshot = () => {
+    setActiveScreenshot((current) => (current + 1) % productScreenshots.length);
   };
 
   return (
@@ -226,13 +204,13 @@ export function LandingPage() {
               className="flex shrink-0 items-center gap-2"
               onClick={() => setMobileMenuOpen(false)}
             >
-              <Image
-                src="/ux4u-logo.png"
-                alt="UX4U"
-                width={130}
-                height={46}
-                className="h-8 w-auto sm:h-9"
-              />
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm">
+                <Scale className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="hidden leading-tight min-[360px]:block">
+                <span className="block text-sm font-bold text-slate-900">Lawyer Diary</span>
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">by UX4U</span>
+              </span>
             </Link>
 
             {/* Desktop Nav */}
@@ -250,7 +228,7 @@ export function LandingPage() {
                 href="/sign-up"
                 className="ml-2 inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl bg-[#f97316] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#ea580c] active:scale-[0.98]"
               >
-                Start Free Trial
+                Create Free Account
               </Link>
             </div>
 
@@ -260,13 +238,15 @@ export function LandingPage() {
                 href="/sign-up"
                 className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl bg-[#f97316] px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#ea580c] active:scale-[0.98]"
               >
-                Start Trial
+                Join Free
               </Link>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-black/80 transition hover:bg-black/10"
-                aria-label="Toggle menu"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
               >
                 {mobileMenuOpen ? (
                   <X className="h-5 w-5" />
@@ -279,7 +259,7 @@ export function LandingPage() {
 
           {/* Mobile Menu Dropdown */}
           {mobileMenuOpen && (
-            <div className="border-t border-black/10 bg-white px-4 py-4 lg:hidden">
+            <div id="mobile-navigation" className="border-t border-black/10 bg-white px-4 py-4 lg:hidden">
               <div className="flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <Link
@@ -306,18 +286,18 @@ export function LandingPage() {
               {/* Left: Headline + CTAs */}
               <div className="text-center lg:text-left">
                 <h1 className={`${prata.className} text-balance text-4xl tracking-tight text-slate-900 sm:text-5xl lg:text-6xl xl:text-7xl`}>
-                  Modern Legal Practice,
-                  <span className="block text-[#f97316] mt-2">Simplified.</span>
+                  Run Your Legal Practice
+                  <span className="block text-[#f97316] mt-2">With Less Admin.</span>
                 </h1>
                 <p className="mx-auto mt-6 max-w-xl text-pretty text-lg text-slate-600 sm:text-xl lg:mx-0">
-                  The premier workspace for Pakistani advocates. Manage cases, track court dates, and streamline billing—all in one secure platform.
+                  Manage matters, clients, hearings, documents, and PKR invoicing in one secure workspace built for advocates in Pakistan.
                 </p>
                 <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
                   <Link
                     href="/sign-up"
                     className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center whitespace-nowrap rounded-xl bg-[#f97316] px-8 py-4 text-lg font-semibold text-white shadow-xl shadow-orange-500/20 transition hover:bg-[#ea580c] active:scale-[0.98]"
                   >
-                    Start Free Trial
+                    Create Your Free Account
                     <ChevronRight className="ml-2 h-5 w-5" />
                   </Link>
                   <Link
@@ -344,7 +324,7 @@ export function LandingPage() {
                     <svg className="mr-2 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    No Credit Card
+                    Free to Use
                   </div>
                 </div>
               </div>
@@ -377,18 +357,6 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* AdSense: firstux4u — responsive display (script is in root layout) */}
-        <section
-          aria-label="Advertisement"
-          className="border-b border-black/10 bg-slate-50/80 py-8 sm:py-10"
-        >
-          <div className="mx-auto max-w-6xl px-4">
-            <div className="min-h-[120px] overflow-hidden rounded-xl border border-black/10 bg-white/80">
-              <AdSenseDisplayUnit adSlot="4852509648" className="p-2 sm:p-4" />
-            </div>
-          </div>
-        </section>
-
         {/* Product Tour Section */}
         <section className="border-b border-slate-200 bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -400,45 +368,64 @@ export function LandingPage() {
                 Explore the powerful tools designed to help you run your practice smoothly.
               </p>
             </div>
-            <div className="flex justify-center">
-              <div
-                className="relative h-[280px] w-[340px] select-none sm:h-[400px] sm:w-[600px] cursor-grab active:cursor-grabbing"
-                onPointerDown={handlePointerDown}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={() => {
-                  pointerStartXRef.current = null;
-                }}
-                onClick={handleCardClick}
-              >
-                {heroCards.map((item, index) => {
-                  const scale = Math.max(0.85, 1 - index * 0.05);
-                  const opacity = Math.max(0.5, 1 - index * 0.15);
-                  return (
-                    <article
+            <div className="mx-auto max-w-5xl">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-xl shadow-slate-200/60">
+                <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 sm:px-5">
+                  <p className="font-semibold text-slate-900">
+                    {productScreenshots[activeScreenshot].label}
+                  </p>
+                  <p className="text-sm text-slate-500" aria-live="polite">
+                    {activeScreenshot + 1} of {productScreenshots.length}
+                  </p>
+                </div>
+                <div className="relative aspect-[16/10] w-full bg-white sm:aspect-[16/9]">
+                  <Image
+                    key={productScreenshots[activeScreenshot].src}
+                    src={productScreenshots[activeScreenshot].src}
+                    alt={`${productScreenshots[activeScreenshot].label} screen in Lawyer Diary`}
+                    fill
+                    className="object-contain object-top"
+                    sizes="(max-width: 1024px) 100vw, 1024px"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={showPreviousScreenshot}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-orange-300 hover:text-orange-700"
+                  aria-label="Show previous product screen"
+                >
+                  <ChevronLeft className="mr-1 h-4 w-4" />
+                  Previous
+                </button>
+                <div className="hidden flex-wrap justify-center gap-2 sm:flex" aria-label="Choose product screen">
+                  {productScreenshots.map((item, index) => (
+                    <button
                       key={item.src}
-                      className="absolute left-1/2 top-0 h-[240px] w-[320px] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:h-[340px] sm:w-[500px] sm:p-6 transition-all duration-300"
-                      style={{
-                        transform: `translateX(calc(-50% + ${index * 15}px)) translateY(${index * 15}px) scale(${scale})`,
-                        zIndex: heroCards.length - index,
-                        opacity,
-                      }}
+                      type="button"
+                      onClick={() => setActiveScreenshot(index)}
+                      className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                        activeScreenshot === index
+                          ? "bg-slate-900 text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
+                      aria-current={activeScreenshot === index ? "true" : undefined}
                     >
-                      <span className="absolute left-4 top-4 rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm z-10">
-                        {item.label}
-                      </span>
-                      <div className="relative h-full w-full overflow-hidden rounded-lg bg-slate-50 pt-8 sm:pt-10">
-                        <Image
-                          src={item.src}
-                          alt={`${item.label} screenshot`}
-                          fill
-                          className="object-contain object-top"
-                          draggable={false}
-                          sizes="(max-width: 640px) 320px, 500px"
-                        />
-                      </div>
-                    </article>
-                  );
-                })}
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={showNextScreenshot}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white transition hover:bg-slate-700"
+                  aria-label="Show next product screen"
+                >
+                  Next
+                  <ChevronRight className="ml-1 h-4 w-4" />
+                </button>
               </div>
             </div>
           </div>
@@ -502,9 +489,9 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* Social Proof / Trust Section */}
+        {/* Product principles */}
         <section
-          id="testimonials"
+          id="product-principles"
           className="relative py-16 sm:py-24 lg:py-32"
         >
           <div className="absolute inset-0 z-0">
@@ -517,33 +504,35 @@ export function LandingPage() {
           </div>
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className={`${prata.className} text-center text-3xl font-normal tracking-tight text-slate-900 sm:text-4xl`}>
-              Trusted by Advocates Across Pakistan
+              Designed Around Pakistani Legal Work
             </h2>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 text-slate-600">
-              <p className="flex flex-col items-center gap-1 text-center">
-                <span className="text-4xl font-bold text-slate-900">450+</span>
-                <span className="text-sm font-medium uppercase tracking-wider">Advocates</span>
-              </p>
-              <p className="flex flex-col items-center gap-1 text-center">
-                <span className="text-4xl font-bold text-slate-900">PKR</span>
-                <span className="text-sm font-medium uppercase tracking-wider">Local Currency</span>
-              </p>
-              <p className="flex flex-col items-center gap-1 text-center">
-                <span className="text-4xl font-bold text-slate-900">24/7</span>
-                <span className="text-sm font-medium uppercase tracking-wider">Cloud Access</span>
-              </p>
-            </div>
-            <div className="mx-auto mt-16 max-w-4xl">
-              <blockquote className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50 sm:p-12 text-center">
-                <p className="text-xl sm:text-2xl italic leading-relaxed text-slate-800">
-                  &ldquo;Lawyer Diary streamlined our case management. We cut
-                  billing time by half and never miss a court date. Built for
-                  how we actually work in Pakistan.&rdquo;
-                </p>
-                <footer className="mt-8 text-base font-semibold text-slate-900">
-                  Adv. Ali Hassan <span className="text-slate-500 font-normal ml-2">Lahore High Court</span>
-                </footer>
-              </blockquote>
+            <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-slate-600">
+              Practical tools for the way advocates and firms already manage their work—without forcing a foreign workflow.
+            </p>
+            <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
+              {[
+                {
+                  icon: Scale,
+                  title: "Matter-first workflow",
+                  text: "Keep parties, court details, history, documents, and assigned counsel together.",
+                },
+                {
+                  icon: CheckCircle2,
+                  title: "Clear daily priorities",
+                  text: "See hearings and practice metrics at a glance, then move directly into the work.",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Controlled access",
+                  text: "Use team roles and shared records to keep firm information organized and accountable.",
+                },
+              ].map(({ icon: Icon, title, text }) => (
+                <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <Icon className="h-7 w-7 text-orange-600" aria-hidden="true" />
+                  <h3 className={`${prata.className} mt-5 text-xl text-slate-900`}>{title}</h3>
+                  <p className="mt-3 text-sm text-slate-600">{text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -559,7 +548,7 @@ export function LandingPage() {
                 Connect with Prominent Lawyers
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-center text-base text-black/70">
-                Find highly experienced advocates and top-rated law firms across Pakistan's major legal hubs.
+                Browse lawyer profiles and legal resources across Pakistan&apos;s major legal hubs.
               </p>
             </div>
 
@@ -568,19 +557,19 @@ export function LandingPage() {
                 {
                   city: "Islamabad",
                   href: "/lawyers-in-islamabad",
-                  description: "High Court & Supreme Court litigation experts.",
+                  description: "Browse advocates serving Islamabad and the federal courts.",
                   image: "/images/blog/judge.svg",
                 },
                 {
                   city: "Lahore",
                   href: "/lawyers-in-lahore",
-                  description: "Specialists in civil, corporate, and criminal law.",
+                  description: "Explore legal professionals and resources in Lahore.",
                   image: "/images/blog/documents.svg",
                 },
                 {
                   city: "Karachi",
                   href: "/lawyers-in-karachi",
-                  description: "Top corporate and maritime legal practitioners.",
+                  description: "Explore legal professionals and resources in Karachi.",
                   image: "/images/blog/contract.svg",
                 },
               ].map((city) => (
@@ -613,58 +602,6 @@ export function LandingPage() {
               ))}
             </div>
 
-            {/* Featured Lawyer Spotlight */}
-            <div className="mt-16 rounded-3xl border border-black/10 bg-gradient-to-br from-slate-50 to-white p-8 shadow-sm lg:p-12">
-              <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-start lg:gap-12">
-                <div className="relative h-48 w-48 shrink-0 overflow-hidden rounded-2xl border-4 border-white shadow-xl lg:h-64 lg:w-64">
-                  <Image
-                    src="/images/blog/team.svg" // Placeholder for Misbah Akram's profile
-                    alt="Misbah Akram Advocate"
-                    width={256}
-                    height={256}
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                  <div className="absolute bottom-4 left-4 text-white">
-                    <p className="text-sm font-medium">Advocate High Court</p>
-                  </div>
-                </div>
-                <div className="flex-1 text-center lg:text-left">
-                  <span className="inline-flex items-center rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-[#ea580c] uppercase tracking-wider">
-                    Featured Spotlight
-                  </span>
-                  <h3 className={`${prata.className} mt-4 text-3xl font-normal text-black lg:text-4xl`}>
-                    Misbah Akram Rana
-                  </h3>
-                  <p className="mt-4 text-lg leading-relaxed text-black/80">
-                    A prominent Advocate of the High Court based in Islamabad, specialized in Family, Criminal, and Civil litigation. Known for her active role in the legal community and authoritative guides on Pakistani law.
-                  </p>
-                  <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-                    {["Family Law", "Criminal Defense", "Civil Litigation", "Legal Consultant"].map((tag) => (
-                      <span key={tag} className="rounded-lg border border-black/10 bg-white px-4 py-2 text-sm font-medium text-black/70 shadow-sm">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
-                    <Link
-                      href="/lawyers-in-islamabad"
-                      className="inline-flex h-12 items-center justify-center rounded-xl bg-black px-8 py-2 text-sm font-semibold text-white transition hover:bg-black/80"
-                    >
-                      View Profile
-                    </Link>
-                    <a
-                      href="https://www.linkedin.com/in/misbahakramadvocatehighcourt/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-12 items-center justify-center rounded-xl border border-black/20 bg-white px-8 py-2 text-sm font-semibold text-black transition hover:bg-black/5"
-                    >
-                      Connect on LinkedIn
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -697,25 +634,23 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* Pricing Teaser */}
+        {/* Free access */}
         <section
-          id="pricing"
+          id="free"
           className="border-b border-black/10 bg-slate-50/50 py-16 sm:py-20"
         >
           <div className="mx-auto max-w-3xl px-4 text-center">
             <h2 className={`${prata.className} text-2xl font-normal leading-tight tracking-normal text-black sm:text-3xl`}>
-              Built for Pakistani Legal Practice
+              Full Practice Management, Free to Use
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base text-black/70">
-              Local invoicing, court structures, and workflows designed
-              for advocates and firms across Pakistan. Start with a free trial
-              no credit card required.
+              Create an account and use the core Lawyer Diary workspace without a trial, subscription, or payment details.
             </p>
             <Link
               href="/sign-up"
               className="mt-8 inline-flex min-h-[48px] items-center whitespace-nowrap rounded-xl bg-[#f97316] px-8 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#ea580c] active:scale-[0.98]"
             >
-              Get started
+              Create free account
               <ChevronRight className="ml-2 h-4 w-4" />
             </Link>
 

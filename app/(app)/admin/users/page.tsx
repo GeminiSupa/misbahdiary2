@@ -50,7 +50,7 @@ export default async function AdminUsersPage() {
               <div className="min-w-0">
                 <h1 className="text-xl font-semibold text-foreground sm:text-2xl">All Users</h1>
                 <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
-                  View all users, firm owners, and subscription status.
+                  View all users, roles, and firm ownership.
                 </p>
               </div>
             </div>
@@ -97,8 +97,7 @@ export default async function AdminUsersPage() {
                   <th className="text-left py-3 px-4 font-medium">Email</th>
                   <th className="text-left py-3 px-4 font-medium">Role</th>
                   <th className="text-left py-3 px-4 font-medium">Firm</th>
-                  <th className="text-left py-3 px-4 font-medium">Subscription</th>
-                  <th className="text-left py-3 px-4 font-medium w-[1%] whitespace-nowrap">Actions</th>
+                  <th className="text-left py-3 px-4 font-medium">Access</th>
                 </tr>
               </thead>
               <tbody>

@@ -101,7 +101,7 @@ export function SignUpForm() {
       <div className="text-center sm:text-left">
         <h1 className="text-2xl font-bold text-white sm:text-3xl">Create account</h1>
         <p className="mt-2 text-sm text-white/70 sm:text-base">
-          Start managing cases, clients, and hearings in one place.
+          Start managing cases, clients, and hearings for free. No payment details required.
         </p>
       </div>
 
@@ -185,7 +185,7 @@ export function SignUpForm() {
                   <span>Creating account...</span>
                 </>
               ) : (
-                <span>Create account</span>
+                <span>Create free account</span>
               )}
             </Button>
           </div>
@@ -201,5 +201,4 @@ export function SignUpForm() {
     </div>
   );
 }
-
 

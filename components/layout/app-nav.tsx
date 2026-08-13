@@ -17,7 +17,6 @@ const navItems = [
   { href: "/messages", label: "Messages" },
   { href: "/activity", label: "Activity" },
   { href: "/zakat-calculator", label: "Zakat Calculator" },
-  { href: "/subscription", label: "Subscription" },
   { href: "/contact", label: "Contact" },
   { href: "/user-manual", label: "User Manual" },
   { href: "/settings", label: "Settings" },
@@ -93,4 +92,3 @@ export function AppNav() {
     </div>
   );
 }
-

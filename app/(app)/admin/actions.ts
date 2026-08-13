@@ -1,7 +1,6 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createFirmSchema, type CreateFirmSchema } from "@/lib/validation/admin";
 import { isSuperAdmin } from "@/lib/server/access-control";
@@ -86,20 +85,7 @@ export async function createFirmWithOwner(
       };
     }
 
-    // Calculate trial dates (30 days from now)
-    const trialStartedAt = new Date();
-    const trialEndsAt = new Date();
-    trialEndsAt.setDate(trialEndsAt.getDate() + 30);
-
-    // Get the default subscription plan (Professional Plan)
-    const { data: defaultPlan } = await supabase
-      .from("subscription_plans")
-      .select("id")
-      .eq("name", "Professional Plan")
-      .eq("is_active", true)
-      .maybeSingle();
-
-    // Create the firm with trial setup
+    // Create the firm with free access.
     const { data: firm, error: firmError } = await supabase
       .from("firms")
       .insert({
@@ -110,10 +96,6 @@ export async function createFirmWithOwner(
         owner_id: newUser.user.id,
         locale: "en-PK",
         timezone: "Asia/Karachi",
-        subscription_status: "trial",
-        subscription_plan_id: defaultPlan?.id || null,
-        trial_started_at: trialStartedAt.toISOString(),
-        trial_ends_at: trialEndsAt.toISOString(),
       })
       .select("id")
       .single();
@@ -151,24 +133,6 @@ export async function createFirmWithOwner(
           message: "Firm and user were created but profile setup failed. Please contact support.",
         };
       }
-    }
-
-    // Log trial start in subscription history
-    const { error: historyError } = await supabase
-      .from("subscription_history")
-      .insert({
-        firm_id: firm.id,
-        subscription_plan_id: defaultPlan?.id || null,
-        status: "trial_started",
-        event_data: {
-          trial_started_at: trialStartedAt.toISOString(),
-          trial_ends_at: trialEndsAt.toISOString(),
-        },
-      });
-    
-    if (historyError) {
-      console.error("Failed to log trial start in subscription history:", historyError);
-      // Don't fail the firm creation if history logging fails
     }
 
     return { success: true };
@@ -430,111 +394,4 @@ export async function getFirmDetails(
       client_count: clientCount.count ?? 0,
     },
   };
-}
-
-/**
- * Record a cash subscription payment and activate/extend a firm's subscription.
- * Super admin only. Use when a customer pays via cash and you need to update their subscription.
- */
-export async function recordCashSubscriptionPayment(
-  firmId: string,
-  billingInterval: "monthly" | "yearly" = "monthly",
-  amount?: number,
-  paymentReference?: string,
-): Promise<ActionState> {
-  const adminCheck = await verifySuperAdmin();
-  if (!("userId" in adminCheck)) {
-    return adminCheck as ActionState;
-  }
-  const { userId } = adminCheck;
-
-  const { supabaseAdminClient } = await import("@/lib/supabase/admin");
-
-  // Fetch firm with plan
-  const { data: firm, error: firmError } = await supabaseAdminClient
-    .from("firms")
-    .select("id, name, subscription_plan_id, subscription_status, subscription_started_at, subscription_ends_at, contact_email")
-    .eq("id", firmId)
-    .single();
-
-  if (firmError || !firm) {
-    return { message: "Firm not found." };
-  }
-
-  // Get plan for amount and history
-  let plan: { id: string; name?: string; price_monthly?: number | null; price_yearly?: number | null } | null = null;
-  if (firm.subscription_plan_id) {
-    const { data: planData } = await supabaseAdminClient
-      .from("subscription_plans")
-      .select("id, name, price_monthly, price_yearly")
-      .eq("id", firm.subscription_plan_id)
-      .maybeSingle();
-    plan = planData;
-  }
-  if (!plan) {
-    const { data: defaultPlan } = await supabaseAdminClient
-      .from("subscription_plans")
-      .select("id, name, price_monthly, price_yearly")
-      .eq("name", "Professional Plan")
-      .eq("is_active", true)
-      .maybeSingle();
-    plan = defaultPlan;
-  }
-
-  const daysToAdd = billingInterval === "yearly" ? 365 : 30;
-  const amountPaid =
-    amount ?? (billingInterval === "yearly" ? Number(plan?.price_yearly ?? plan?.price_monthly ?? 0) * 12 : Number(plan?.price_monthly ?? 0));
-
-  const now = new Date();
-  let subscriptionStartedAt: string;
-  let subscriptionEndsAt: Date;
-
-  // If already active and subscription_ends_at is in the future, extend from that date
-  const currentEndsAt = firm.subscription_ends_at ? new Date(firm.subscription_ends_at) : null;
-  if (
-    firm.subscription_status === "active" &&
-    currentEndsAt &&
-    currentEndsAt > now
-  ) {
-    subscriptionStartedAt = firm.subscription_started_at ?? now.toISOString();
-    subscriptionEndsAt = new Date(currentEndsAt);
-    subscriptionEndsAt.setDate(subscriptionEndsAt.getDate() + daysToAdd);
-  } else {
-    subscriptionStartedAt = now.toISOString();
-    subscriptionEndsAt = new Date(now);
-    subscriptionEndsAt.setDate(subscriptionEndsAt.getDate() + daysToAdd);
-  }
-
-  const { error: updateError } = await supabaseAdminClient
-    .from("firms")
-    .update({
-      subscription_status: "active",
-      subscription_started_at: subscriptionStartedAt,
-      subscription_ends_at: subscriptionEndsAt.toISOString(),
-    })
-    .eq("id", firmId);
-
-  if (updateError) {
-    return { message: `Failed to update subscription: ${updateError.message}` };
-  }
-
-  await supabaseAdminClient.from("subscription_history").insert({
-    firm_id: firmId,
-    subscription_plan_id: plan?.id ?? null,
-    status: "subscribed",
-    amount_paid: amountPaid,
-    currency: "PKR",
-    payment_method: "cash",
-    payment_reference: paymentReference || null,
-    event_data: {
-      billing_interval: billingInterval,
-      days_added: daysToAdd,
-      recorded_by: userId,
-      recorded_at: now.toISOString(),
-    },
-  });
-
-  revalidatePath("/admin");
-  revalidatePath("/admin/firms");
-  return { success: true };
 }

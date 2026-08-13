@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 type KpiRow = {
@@ -17,14 +16,6 @@ type DashboardKpiCardsProps = {
 };
 
 export function DashboardKpiCards({ kpis, tone = "light" }: DashboardKpiCardsProps) {
-  const router = useRouter();
-
-  const handleCardClick = (kpi: KpiRow) => {
-    if (kpi.href) {
-      router.push(kpi.href);
-    }
-  };
-
   const colorClasses = [
     "sap-kpi-tile-primary",
     "sap-kpi-tile-success",
@@ -78,10 +69,6 @@ export function DashboardKpiCards({ kpis, tone = "light" }: DashboardKpiCardsPro
                 colorClass,
                 "block cursor-pointer transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] overflow-hidden min-w-0 h-full"
               )}
-              onClick={(e) => {
-                // Ensure link works
-                e.stopPropagation();
-              }}
             >
               <CardContent />
             </Link>

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSuperAdmin } from "@/lib/server/access-control";
-import { Building2, Users, Briefcase, FileText, ArrowRight, CreditCard, Banknote } from "lucide-react";
+import { Building2, Users, Briefcase, FileText, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -112,7 +112,7 @@ export default async function AdminPage() {
         <Card>
           <CardHeader>
             <CardTitle>All Users</CardTitle>
-            <CardDescription>View all users, firm owners, and subscription status</CardDescription>
+            <CardDescription>View all users, roles, and firm ownership</CardDescription>
           </CardHeader>
           <CardContent>
             <Button asChild variant="outline" className="w-full min-h-[48px]">
@@ -155,26 +155,6 @@ export default async function AdminPage() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Banknote className="h-5 w-5" />
-              Manage Subscriptions
-            </CardTitle>
-            <CardDescription>
-              Record cash payments and activate or extend customer subscriptions
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild variant="outline" className="w-full min-h-[48px]">
-              <Link href="/admin/firms" className="flex items-center justify-center">
-                <CreditCard className="mr-2 h-4 w-4 shrink-0" />
-                Manage Subscriptions
-                <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );

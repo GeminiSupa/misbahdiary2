@@ -18,13 +18,18 @@ export function buildMonthlySeries(
   monthsBack = 6,
 ): MonthlyDatum[] {
   const now = new Date();
+  const pakistanNow = getPakistanDateParts(now);
   const buckets: Record<string, MonthlyDatum> = {};
 
   for (let i = monthsBack - 1; i >= 0; i -= 1) {
-    const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
-    const key = `${date.getFullYear()}-${date.getMonth()}`;
+    const date = new Date(Date.UTC(pakistanNow.year, pakistanNow.month - 1 - i, 1));
+    const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}`;
     buckets[key] = {
-      month: date.toLocaleDateString("en-PK", { month: "short", year: "numeric" }),
+      month: date.toLocaleDateString("en-PK", {
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      }),
       total: 0,
       paid: 0,
       outstanding: 0,
@@ -32,9 +37,9 @@ export function buildMonthlySeries(
   }
 
   invoices.forEach((invoice) => {
-    if (!invoice.issue_date) return;
-    const date = new Date(invoice.issue_date);
-    const key = `${date.getFullYear()}-${date.getMonth()}`;
+    if (!invoice.issue_date || invoice.status === "draft" || invoice.status === "void") return;
+    const [year, month] = invoice.issue_date.slice(0, 7).split("-").map(Number);
+    const key = `${year}-${month - 1}`;
     if (!buckets[key]) return;
 
     const total = Number(invoice.total_amount ?? 0) || 0;
@@ -103,3 +108,4 @@ export function buildAgingBuckets(
 
   return buckets;
 }
+import { getPakistanDateParts } from "@/lib/dashboard/date-ranges";

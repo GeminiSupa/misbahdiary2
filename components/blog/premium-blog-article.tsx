@@ -180,7 +180,7 @@ export function PremiumBlogArticle({
                   href="/sign-up"
                   className="inline-flex h-14 min-h-[56px] items-center justify-center rounded-2xl bg-teal-500 px-10 text-base font-black text-white shadow-xl shadow-teal-500/20 transition hover:scale-[1.02] active:scale-[0.98]"
                 >
-                  Start free trial
+                  Create free account
                 </Link>
               </div>
             </div>

@@ -1,6 +1,5 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { checkSubscriptionAccess } from "@/lib/server/subscription-check";
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({
@@ -17,7 +16,7 @@ export async function middleware(request: NextRequest) {
         get(name: string) {
           return request.cookies.get(name)?.value;
         },
-        set(name: string, value: string, options: any) {
+        set(name: string, value: string, options: CookieOptions) {
           request.cookies.set({
             name,
             value,
@@ -34,7 +33,7 @@ export async function middleware(request: NextRequest) {
             ...options,
           });
         },
-        remove(name: string, options: any) {
+        remove(name: string, options: CookieOptions) {
           request.cookies.set({
             name,
             value: "",
@@ -130,7 +129,7 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(signInUrl);
     }
 
-    // Valid portal session: skip subscription checks (portal users are not firm subscribers).
+    // Valid portal session.
     return response;
   }
 
@@ -145,64 +144,6 @@ export async function middleware(request: NextRequest) {
     const signInUrl = new URL("/sign-in", request.url);
     signInUrl.searchParams.set("redirect", pathname);
     return NextResponse.redirect(signInUrl);
-  }
-
-  // If authenticated, check subscription for ALL app routes (excluding public + API)
-  // Block access to everything except subscription, onboarding, and public routes when expired
-  if (user && !isPublicRoute && !pathname.startsWith("/api")) {
-    // Always allow access to subscription, onboarding, and user manual pages
-    if (
-      pathname.startsWith("/subscription") ||
-      pathname.startsWith("/onboarding") ||
-      pathname.startsWith("/user-manual")
-    ) {
-      return response;
-    }
-
-    // Check subscription for ALL authenticated routes (not just specific ones)
-    // This ensures complete blocking when trial/subscription expires
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("firm_id")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    // Always allow /admin - admin pages do their own super-admin check
-    if (pathname.startsWith("/admin")) {
-      return response;
-    }
-
-    // If user has a firm, check subscription access
-    if (profile?.firm_id) {
-      try {
-        // Super admins bypass subscription check (allow full access)
-        const { isSuperAdmin } = await import("@/lib/server/access-control");
-        if (await isSuperAdmin(user.id)) {
-          return response;
-        }
-
-        const subscriptionCheck = await checkSubscriptionAccess(profile.firm_id, user.id);
-
-        // STRICT BLOCKING: Completely block access if no active trial or subscription
-        // This blocks ALL app functionality until they subscribe
-        if (!subscriptionCheck.hasAccess) {
-          const subscriptionUrl = new URL("/subscription", request.url);
-          subscriptionUrl.searchParams.set("expired", "true");
-          if (subscriptionCheck.message) {
-            subscriptionUrl.searchParams.set("message", subscriptionCheck.message);
-          }
-          return NextResponse.redirect(subscriptionUrl);
-        }
-      } catch (error) {
-        // On error, be strict: block access and redirect to subscription
-        // This prevents users from accessing the app if there's a subscription check failure
-        console.error("Subscription check error - blocking access:", error);
-        const subscriptionUrl = new URL("/subscription", request.url);
-        subscriptionUrl.searchParams.set("error", "subscription_check_failed");
-        return NextResponse.redirect(subscriptionUrl);
-      }
-    }
-    // If user doesn't have a firm_id yet, allow access (they'll be redirected to onboarding by the page itself)
   }
 
   return response;

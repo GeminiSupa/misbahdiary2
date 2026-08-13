@@ -43,7 +43,7 @@ export default function LahoreLandingPage() {
             </p>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <Link className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground" href="/sign-up">
-                Start free trial
+                Create free account
               </Link>
               <Link className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-border bg-background px-5 text-sm font-bold text-foreground" href="/blog/digital-lawyer-diary-pakistan">
                 Read the digital diary guide
@@ -115,4 +115,3 @@ export default function LahoreLandingPage() {
     </div>
   );
 }
-

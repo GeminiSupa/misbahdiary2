@@ -2,12 +2,11 @@ import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSuperAdmin } from "@/lib/server/access-control";
 import { listAllFirms } from "@/app/(app)/admin/actions";
-import { Building2, ArrowLeft, Mail, User, Calendar, BadgeCheck, Clock, XCircle } from "lucide-react";
+import { Building2, ArrowLeft, Mail, User, Calendar, BadgeCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { format } from "date-fns";
-import { RecordCashPaymentSheet } from "@/components/admin/record-cash-payment-sheet";
 
 export default async function FirmsPage() {
   const supabase = await createSupabaseServerClient();
@@ -116,26 +115,8 @@ export default async function FirmsPage() {
                   </div>
                 )}
                 <div className="flex items-center gap-2 text-sm">
-                  {firm.subscription_status === "active" ? (
-                    <BadgeCheck className="h-4 w-4 text-green-600" />
-                  ) : firm.subscription_status === "trial" ? (
-                    <Clock className="h-4 w-4 text-amber-600" />
-                  ) : (
-                    <XCircle className="h-4 w-4 text-destructive" />
-                  )}
-                  <span className="text-muted-foreground">
-                    {firm.subscription_status === "active"
-                      ? firm.subscription_ends_at
-                        ? `Active until ${format(new Date(firm.subscription_ends_at), "MMM dd, yyyy")}`
-                        : "Active"
-                      : firm.subscription_status === "trial"
-                        ? firm.trial_ends_at
-                          ? `Trial until ${format(new Date(firm.trial_ends_at), "MMM dd, yyyy")}`
-                          : "Trial"
-                        : firm.subscription_status === "expired"
-                          ? "Expired"
-                          : firm.subscription_status ?? "Trial"}
-                  </span>
+                  <BadgeCheck className="h-4 w-4 text-green-600" />
+                  <span className="text-muted-foreground">Free access</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <Calendar className="h-4 w-4 text-muted-foreground shrink-0" />
@@ -143,15 +124,6 @@ export default async function FirmsPage() {
                     {format(new Date(firm.created_at), "MMM dd, yyyy 'at' hh:mm a")}
                   </span>
                 </div>
-                <RecordCashPaymentSheet
-                  firmId={firm.id}
-                  firmName={firm.name}
-                  trigger={
-                    <Button variant="outline" size="sm" className="w-full mt-2 min-h-[48px]">
-                      Record Cash Payment
-                    </Button>
-                  }
-                />
               </CardContent>
             </Card>
           ))}

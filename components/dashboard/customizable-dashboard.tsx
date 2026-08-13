@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   DndContext,
@@ -16,15 +16,14 @@ import {
   SortableContext,
   sortableKeyboardCoordinates,
   useSortable,
-  verticalListSortingStrategy,
+  rectSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical, Settings2, Eye, EyeOff } from "lucide-react";
+import { GripVertical, Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import type { DashboardWidget, WidgetType, WidgetSize } from "@/lib/types/dashboard";
+import type { DashboardWidget } from "@/lib/types/dashboard";
 import { DashboardKpiCards } from "./dashboard-kpi-cards";
 import { DashboardCustomizationPanel } from "./dashboard-customization-panel";
 import { TemplatesWidget } from "./templates-widget";
@@ -68,7 +67,6 @@ export function CustomizableDashboard({
   const [selectedWidget, setSelectedWidget] = useState<DashboardWidget | null>(null);
   const { toast } = useToast();
   const router = useRouter();
-  const pendingSaveRef = useRef<DashboardWidget[] | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -81,42 +79,37 @@ export function CustomizableDashboard({
     setWidgets(initialWidgets);
   }, [initialWidgets]);
 
-  // Save preferences after state update (avoids render error)
-  useEffect(() => {
-    if (pendingSaveRef.current) {
-      const widgetsToSave = pendingSaveRef.current;
-      pendingSaveRef.current = null;
-      
-      saveDashboardPreferences(widgetsToSave).then((result) => {
-        if (result.success) {
-          router.refresh();
-        }
-      });
-    }
-  }, [widgets, router]);
-
   const handleDragEnd = async (event: DragEndEvent) => {
     const { active, over } = event;
 
     if (over && active.id !== over.id) {
-      setWidgets((items) => {
-        const oldIndex = items.findIndex((item) => item.id === active.id);
-        const newIndex = items.findIndex((item) => item.id === over.id);
+      const previousWidgets = widgets;
+      const oldIndex = widgets.findIndex((item) => item.id === active.id);
+      const newIndex = widgets.findIndex((item) => item.id === over.id);
+      if (oldIndex < 0 || newIndex < 0) return;
 
-        const newWidgets = arrayMove(items, oldIndex, newIndex).map((widget, index) => ({
-          ...widget,
-          position: index,
-        }));
+      const newWidgets = arrayMove(widgets, oldIndex, newIndex).map((widget, index) => ({
+        ...widget,
+        position: index,
+      }));
 
-        // Queue save for after state update (avoids render error)
-        pendingSaveRef.current = newWidgets;
-
-        return newWidgets;
-      });
+      setWidgets(newWidgets);
+      const result = await saveDashboardPreferences(newWidgets);
+      if (result.success) {
+        router.refresh();
+      } else {
+        setWidgets(previousWidgets);
+        toast({
+          title: "Could not reorder widgets",
+          description: result.message || "Your previous layout has been restored.",
+          variant: "destructive",
+        });
+      }
     }
   };
 
   const handleWidgetUpdate = async (updatedWidget: DashboardWidget) => {
+    const previousWidgets = widgets;
     const newWidgets = widgets.map((w) => (w.id === updatedWidget.id ? updatedWidget : w));
     setWidgets(newWidgets);
 
@@ -128,6 +121,7 @@ export function CustomizableDashboard({
       });
       router.refresh();
     } else {
+      setWidgets(previousWidgets);
       toast({
         title: "Error",
         description: result.message || "Failed to save changes",
@@ -138,6 +132,7 @@ export function CustomizableDashboard({
   };
 
   const handleToggleVisibility = async (widgetId: string) => {
+    const previousWidgets = widgets;
     const newWidgets = widgets.map((w) =>
       w.id === widgetId ? { ...w, isVisible: !w.isVisible } : w
     );
@@ -146,6 +141,13 @@ export function CustomizableDashboard({
     const result = await saveDashboardPreferences(newWidgets);
     if (result.success) {
       router.refresh();
+    } else {
+      setWidgets(previousWidgets);
+      toast({
+        title: "Could not update widgets",
+        description: result.message || "Your previous layout has been restored.",
+        variant: "destructive",
+      });
     }
   };
 
@@ -192,7 +194,7 @@ export function CustomizableDashboard({
 
       {/* Widgets Grid - Mobile First */}
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-        <SortableContext items={visibleWidgets.map((w) => w.id)} strategy={verticalListSortingStrategy}>
+        <SortableContext items={visibleWidgets.map((w) => w.id)} strategy={rectSortingStrategy}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {visibleWidgets.map((widget) => (
               <SortableWidget
@@ -205,6 +207,14 @@ export function CustomizableDashboard({
                 revenueChartData={revenueChartData}
               />
             ))}
+            {visibleWidgets.length === 0 && (
+              <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center sm:col-span-2 lg:col-span-3">
+                <p className="font-medium text-foreground">No widgets are visible</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Use Customize above to turn a widget back on.
+                </p>
+              </div>
+            )}
           </div>
         </SortableContext>
       </DndContext>
@@ -239,10 +249,24 @@ function SortableWidget({
     opacity: isDragging ? 0.5 : 1,
   };
 
+  const sizeClasses = {
+    small: "sm:col-span-1",
+    medium: "sm:col-span-2",
+    large: "sm:col-span-2 lg:col-span-3",
+  };
+
   return (
-    <div ref={setNodeRef} style={style} className={cn("relative", isCustomizing && "ring-1 ring-primary/20 rounded-xl")}>
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={cn(
+        "relative min-w-0",
+        sizeClasses[widget.size],
+        isCustomizing && "rounded-xl ring-1 ring-primary/20",
+      )}
+    >
       {isCustomizing && (
-        <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-dashed border-primary/30 bg-primary/5 px-2 py-1.5 sm:absolute sm:-top-10 sm:left-0 sm:right-0 sm:mb-0">
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-dashed border-primary/30 bg-primary/5 px-2 py-1.5">
           <button
             type="button"
             {...attributes}
@@ -276,12 +300,6 @@ type WidgetRendererProps = {
 };
 
 function WidgetRenderer({ widget, kpis, hearingsToday, revenueChartData }: WidgetRendererProps) {
-  const sizeClasses = {
-    small: "sm:col-span-1",
-    medium: "sm:col-span-2",
-    large: "sm:col-span-2 lg:col-span-3",
-  };
-
   const style: React.CSSProperties = {
     ...(widget.colorScheme?.background && { backgroundColor: widget.colorScheme.background }),
     ...(widget.colorScheme?.foreground && { color: widget.colorScheme.foreground }),
@@ -294,37 +312,37 @@ function WidgetRenderer({ widget, kpis, hearingsToday, revenueChartData }: Widge
   switch (widget.type) {
     case "kpi":
       return (
-        <div className={sizeClasses[widget.size]} style={style}>
+        <div style={style}>
           <DashboardKpiCards kpis={kpis} />
         </div>
       );
     case "agenda":
       return (
-        <div className={sizeClasses[widget.size]} style={style}>
+        <div style={style}>
           <AgendaWidget hearings={hearingsToday} />
         </div>
       );
     case "chart":
       return (
-        <div className={sizeClasses[widget.size]} style={style}>
+        <div style={style}>
           <RevenueChartCard data={revenueChartData} />
         </div>
       );
     case "templates":
       return (
-        <div className={sizeClasses[widget.size]} style={style}>
+        <div style={style}>
           <TemplatesWidget />
         </div>
       );
     case "ai_assistant":
       return (
-        <div className={sizeClasses[widget.size]} style={style}>
+        <div style={style}>
           <AiAssistantWidget />
         </div>
       );
     default:
       return (
-        <Card className={sizeClasses[widget.size]} style={style}>
+        <Card style={style}>
           <CardContent className="p-4">
             <p className="text-sm text-muted-foreground">Widget: {widget.type}</p>
           </CardContent>
@@ -367,7 +385,12 @@ function AgendaWidget({ hearings }: { hearings: CustomizableDashboardProps["hear
                   </div>
                   <div className="shrink-0 text-right">
                     <p className="text-sm sm:text-base font-semibold text-foreground">
-                      {format(new Date(hearing.scheduled_at), "h:mm a")}
+                      {new Intl.DateTimeFormat("en-PK", {
+                        timeZone: "Asia/Karachi",
+                        hour: "numeric",
+                        minute: "2-digit",
+                        hour12: true,
+                      }).format(new Date(hearing.scheduled_at))}
                     </p>
                   </div>
                 </div>

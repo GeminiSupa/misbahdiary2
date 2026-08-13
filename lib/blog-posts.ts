@@ -401,7 +401,7 @@ Through Counsel
 <hr />
 <h2>Start using a digital lawyer diary</h2>
 <p><strong>Want to stop missing dates and chasing files?</strong> Start with a clean workspace today.</p>
-<p><a href=\"/sign-up\">Start free trial</a></p>
+<p><a href=\"/sign-up\">Create a free account</a></p>
 `,
   },
   {
@@ -794,7 +794,7 @@ Through Counsel
   <li>Assign tasks to juniors/staff so nothing is missed</li>
 </ol>
 
-<p><a href=\"/sign-up\">Start Free Trial</a> and keep every filing ready before you reach the court.</p>
+<p><a href=\"/sign-up\">Create a free account</a> and keep every filing ready before you reach the court.</p>
 <hr />
 <p><em>Note: Requirements vary by forum and can change via circulars. Always verify current rules for your court before filing.</em></p>
 `,
@@ -928,7 +928,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 
 <h2>Start your free Lawyer Diary trial</h2>
 <p>Streamline e‑filing, cause lists, billing, and client communication in one platform built for Pakistani advocates.</p>
-<p><a href="/sign-up">Start Free Trial</a></p>
+<p><a href="/sign-up">Create a free account</a></p>
 <p><em>Last updated March 6, 2026. E-filing rules evolve quickly - always check latest court circulars.</em></p>
 `,
   },
@@ -1020,7 +1020,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
   <li>Track hearing dates and reminders per case</li>
   <li>Maintain checklists for filings and compliance steps</li>
 </ul>
-<p><a href="/sign-up">Start Free Trial</a></p>
+<p><a href="/sign-up">Create a free account</a></p>
 
 <hr />
 <p><em>Note: This is general legal-process information, not legal advice. For case-specific guidance, consult counsel and review the latest orders/cause lists.</em></p>
@@ -1044,7 +1044,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <p>Manual diaries and scattered spreadsheets make it hard to track which cases are filed online, their status, and deadlines. Advocates often lose track of hearing dates or miss follow-ups when using paper-only systems.</p>
 
 <h2>Using Lawyer Diary for Online Case Management</h2>
-<p><a href="/">Lawyer Diary</a> helps you centralize case details, court information, and hearing schedules in one place. Whether you file online or in person, you can log case numbers, track status, and never miss a date. <a href="/sign-up">Start your free trial</a> to see how it works.</p>
+<p><a href="/">Lawyer Diary</a> helps you centralize case details, court information, and hearing schedules in one place. Whether you file online or in person, you can log case numbers, track status, and never miss a date. <a href="/sign-up">Create a free account</a> to see how it works.</p>
 
 <h2>Best Practices</h2>
 <ul>
@@ -1095,7 +1095,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <p>As your practice grows, manual systems break down. Adding associates or opening another chamber multiplies the chaos.</p>
 <p><strong>Solution:</strong> <a href="/">Lawyer Diary</a> scales from solo practitioners to larger firms. <a href="/sign-up">Try it free</a>.</p>
 
-<p>Ready to leave manual diaries behind? <a href="/sign-up">Start your free trial</a> today.</p>
+<p>Ready to leave manual diaries behind? <a href="/sign-up">Create a free account</a> today.</p>
 `,
   },
   {
@@ -1119,7 +1119,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <p>Many advocates bill by the hour or per matter. Without proper time tracking, you may underbill or lose track of billable work. A system that logs time and converts it to invoice lines saves hours each month.</p>
 
 <h2>How Lawyer Diary Helps</h2>
-<p><a href="/">Lawyer Diary</a> offers native PKR invoicing with GST support. Create invoices quickly, record payments, and maintain a clear audit trail. <a href="/sign-up">Start your free trial</a> to see billing features in action.</p>
+<p><a href="/">Lawyer Diary</a> offers native PKR invoicing with GST support. Create invoices quickly, record payments, and maintain a clear audit trail. <a href="/sign-up">Create a free account</a> to see billing features in action.</p>
 
 <h2>Best Practices</h2>
 <ul>
@@ -1158,10 +1158,10 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <ul>
   <li><strong>PKR native:</strong> Invoicing, GST, and financials in Pakistani Rupees.</li>
   <li><strong>Local courts:</strong> Works with how you actually practice—Lahore, Karachi, Islamabad, and beyond.</li>
-  <li><strong>No lock-in:</strong> Simple pricing, free trial, no hidden fees.</li>
+  <li><strong>No lock-in:</strong> Free access with no payment details required.</li>
   <li><strong>Support:</strong> Built by a team that understands Pakistani legal practice.</li>
 </ul>
-<p><a href="/sign-up">Start your free trial</a> and see the difference.</p>
+<p><a href="/sign-up">Create a free account</a> and see the difference.</p>
 
 <h2>Summary</h2>
 <p>Manual = cheap but risky. Indian apps = powerful but not localized. Lawyer Diary = purpose-built for Pakistan. <a href="/">Learn more</a> or <a href="/sign-up">try free</a>.</p>
@@ -1192,7 +1192,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <h2>Using Lawyer Diary</h2>
 <p><a href="/">Lawyer Diary</a> includes a built-in calendar and hearing scheduler. Log hearings by matter, court, and date. Get reminders and keep your team informed. <a href="/sign-up">Try it free</a>.</p>
 
-<p>Stop scrambling. <a href="/">See Lawyer Diary's calendar features</a> and <a href="/sign-up">start your free trial</a>.</p>
+<p>Stop scrambling. <a href="/">See Lawyer Diary's calendar features</a> and <a href="/sign-up">create a free account</a>.</p>
 `,
   },
   {
@@ -1241,7 +1241,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <h2>Making the Switch</h2>
 <p>Migrate gradually. Start with new matters, then backfill key existing cases. Train your team and keep a transition period where paper and digital coexist.</p>
 
-<p>Ready to transform your practice? <a href="/sign-up">Start your Lawyer Diary free trial</a>.</p>
+<p>Ready to transform your practice? <a href="/sign-up">Create your free Lawyer Diary account</a>.</p>
 `,
   },
   {
@@ -1264,7 +1264,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <h2>Peace of Mind</h2>
 <p>Never wonder if you missed a hearing or forgot to bill. Cloud backup means your data is safe even if your laptop fails.</p>
 
-<p><a href="/#for-solo">Lawyer Diary is built for solo practitioners</a>. <a href="/sign-up">Start your free trial</a>—no credit card needed.</p>
+<p><a href="/#for-solo">Lawyer Diary is built for solo practitioners</a>. <a href="/sign-up">Create a free account</a>—no payment details needed.</p>
 `,
   },
   {
@@ -1316,7 +1316,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <h2>5. You Worry About Data Loss</h2>
 <p>Paper burns. Laptops fail. Cloud backup in <a href="/">Lawyer Diary</a> protects your practice data.</p>
 
-<p>Recognize these signs? <a href="/sign-up">Start your free trial</a>.</p>
+<p>Recognize these signs? <a href="/sign-up">Create a free account</a>.</p>
 `,
   },
   {
@@ -1372,7 +1372,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <h2>Lawyer Diary Time & Billing</h2>
 <p><a href="/">Lawyer Diary</a> helps you record time by matter, then generate PKR invoices with GST. Less admin, more accuracy. <a href="/sign-up">Try free</a>.</p>
 
-<p>Stop leaving money on the table. <a href="/">See Lawyer Diary</a> and <a href="/sign-up">start your free trial</a>.</p>
+<p>Stop leaving money on the table. <a href="/">See Lawyer Diary</a> and <a href="/sign-up">create a free account</a>.</p>
 `,
   },
   {
@@ -1395,7 +1395,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <h2>Unified Billing</h2>
 <p>Firm-wide invoicing in PKR with GST, with the ability to filter by matter owner or client. <a href="/">Lawyer Diary</a> supports team billing out of the box.</p>
 
-<p><a href="/#for-firms">Lawyer Diary is built for law firms</a>. <a href="/sign-up">Start your free trial</a>.</p>
+<p><a href="/#for-firms">Lawyer Diary is built for law firms</a>. <a href="/sign-up">Create a free account</a>.</p>
 `,
   },
   {
@@ -1429,12 +1429,12 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     slug: "free-trial-to-paid-lawyer-diary",
     image: "/images/blog/online.svg",
     imageAlt: "Getting started and growth illustration",
-    title: "Free Trial to Paid: Getting the Most from Lawyer Diary",
+    title: "Your First Month with Lawyer Diary",
     description:
-      "How to evaluate Lawyer Diary during your free trial and transition to a paid plan.",
+      "A practical four-week setup plan for getting value from your free Lawyer Diary workspace.",
     publishedAt: "2026-02-16",
     content: `
-<p>You've signed up for <a href="/">Lawyer Diary</a>'s free trial. Here's how to get the most value and decide when to subscribe.</p>
+<p>You've created a free <a href="/">Lawyer Diary</a> account. Here is how to build a useful practice workspace during your first month.</p>
 
 <h2>Week 1: Add Core Data</h2>
 <p>Add your top 10–20 clients and active matters. Set up your calendar with upcoming hearings. Generate at least one invoice to test billing.</p>
@@ -1446,9 +1446,9 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <p>If you have staff, add them. Test collaboration, role assignments, and shared case visibility.</p>
 
 <h2>Week 4: Evaluate</h2>
-<p>Are you saving time? Missing fewer dates? Billing more accurately? If yes, <a href="/sign-up">subscribe</a> to keep the benefits. Plans are in PKR with no hidden fees.</p>
+<p>Review what is saving time, where records are still incomplete, and which daily habits your team should keep. <a href="/sign-up">Create a free account</a> if you have not started yet.</p>
 
-<p>Not sure yet? Your data stays safe. <a href="/">Learn more</a> or <a href="/sign-up">extend your trial</a>.</p>
+<p>Your workspace remains available without a trial countdown. <a href="/">Learn more</a> or <a href="/sign-up">get started for free</a>.</p>
 `,
   },
   {
@@ -1515,7 +1515,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 
 <p>A robust <strong>case management software for lawyers in Pakistan</strong> addresses these issues by providing a single workspace for cases, calendars, documents, billing, and tasks. Lawyers who switch to such systems often report saving 10–15 hours per week, reducing administrative stress, and improving client satisfaction.</p>
 
-<p>In today’s competitive legal landscape, having organized, accessible records is no longer optional—it’s a practical necessity for compliance, efficiency, and growth. You can <a href="https://vakeeldiary.com/sign-up">start a free trial</a> on <a href="https://vakeeldiary.com/">vakeeldiary.com</a> to see how a structured diary feels in real practice.</p>
+<p>In today’s competitive legal landscape, having organized, accessible records is no longer optional—it’s a practical necessity for compliance, efficiency, and growth. You can <a href="/sign-up">create a free Lawyer Diary account</a> to see how a structured diary feels in real practice.</p>
 
 <h2>Why Vakeel Diary is one of the best lawyer management systems for Pakistani advocates</h2>
 <p>When searching for a solution tailored to local needs, <strong>Vakeel Diary</strong> (available at <a href="https://vakeeldiary.com/">vakeeldiary.com</a>) stands out as a strong choice for Pakistani lawyers and law firms.</p>

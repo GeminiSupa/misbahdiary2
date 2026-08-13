@@ -61,17 +61,13 @@ export default function PrivacyPolicyPage() {
           browser information, and logs for security, operations, and product
           improvement.
         </li>
-        <li>
-          <strong>Payment data:</strong> Billing information processed via
-          Stripe. We do not store full payment card details on our servers.
-        </li>
       </ul>
 
       <h2 id="legal-basis">3. Legal basis and purpose</h2>
       <p>We process your data for the following purposes:</p>
       <ul>
         <li>Providing authentication, access, and core product features.</li>
-        <li>Firm onboarding, team management, and subscription administration.</li>
+        <li>Firm onboarding and team management.</li>
         <li>Preventing fraud, abuse, and unauthorized access (PECA compliance).</li>
         <li>Fulfilling legal obligations and responding to lawful requests.</li>
         <li>Improving our Service with aggregated, anonymized analytics.</li>
@@ -87,16 +83,12 @@ export default function PrivacyPolicyPage() {
 
       <h2 id="third-parties">5. Third-party services</h2>
       <p>
-        We use trusted third parties for hosting, authentication, and payments:
+        We use trusted third parties for hosting and authentication:
       </p>
       <ul>
         <li>
           <strong>Supabase</strong> — authentication and database (data may be
           stored in cloud infrastructure).
-        </li>
-        <li>
-          <strong>Stripe</strong> — payment processing. Stripe&apos;s privacy policy
-          governs their handling of payment data.
         </li>
       </ul>
       <p>

@@ -1,9 +1,6 @@
 "use client";
 
-import { format } from "date-fns";
-import { BadgeCheck, Clock, XCircle, Mail, Building2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { RecordCashPaymentSheet } from "@/components/admin/record-cash-payment-sheet";
+import { BadgeCheck, Mail, Building2 } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 type UserCardProps = {
@@ -24,12 +21,8 @@ export function UserCard(props: UserCardProps) {
     full_name,
     email,
     role,
-    firm_id,
     firm_name,
     is_firm_owner,
-    subscription_status,
-    subscription_ends_at,
-    trial_ends_at,
   } = props;
 
   return (
@@ -60,42 +53,9 @@ export function UserCard(props: UserCardProps) {
         <div className="text-sm capitalize text-muted-foreground">{role?.replace("_", " ") || "—"}</div>
         {is_firm_owner && (
           <div className="flex items-center gap-2 text-sm">
-            {subscription_status === "active" ? (
-              <>
-                <BadgeCheck className="h-4 w-4 text-green-600 shrink-0" />
-                <span>
-                  {subscription_ends_at
-                    ? `Active until ${format(new Date(subscription_ends_at), "MMM dd, yyyy")}`
-                    : "Active"}
-                </span>
-              </>
-            ) : subscription_status === "trial" ? (
-              <>
-                <Clock className="h-4 w-4 text-amber-600 shrink-0" />
-                <span>
-                  {trial_ends_at
-                    ? `Trial until ${format(new Date(trial_ends_at), "MMM dd, yyyy")}`
-                    : "Trial"}
-                </span>
-              </>
-            ) : (
-              <>
-                <XCircle className="h-4 w-4 text-destructive shrink-0" />
-                <span>{subscription_status || "Expired"}</span>
-              </>
-            )}
+            <BadgeCheck className="h-4 w-4 shrink-0 text-green-600" />
+            <span>Free access</span>
           </div>
-        )}
-        {is_firm_owner && firm_id && (
-          <RecordCashPaymentSheet
-            firmId={firm_id}
-            firmName={firm_name || "Firm"}
-            trigger={
-              <Button variant="outline" size="sm" className="w-full min-h-[48px]">
-                Record Cash Payment
-              </Button>
-            }
-          />
         )}
       </CardContent>
     </Card>

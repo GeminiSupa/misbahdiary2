@@ -4,7 +4,7 @@ import { LegalPageLayout } from "@/components/legal/legal-page-layout";
 export const metadata: Metadata = {
   title: "Terms of Service • Lawyer Diary",
   description:
-    "Terms of Service for Lawyer Diary — governing your use of our legal practice management platform in Pakistan, including trial, subscription, and acceptable use.",
+    "Terms of Service for Lawyer Diary — governing your use of our free legal practice management platform in Pakistan.",
 };
 
 const LAST_UPDATED = "2026-02-16";
@@ -13,7 +13,7 @@ const TOC = [
   { id: "acceptance", label: "Acceptance of terms" },
   { id: "description", label: "Description of service" },
   { id: "accounts", label: "Accounts and eligibility" },
-  { id: "trial-subscription", label: "Trial and subscription" },
+  { id: "free-access", label: "Free access" },
   { id: "acceptable-use", label: "Acceptable use" },
   { id: "data-ownership", label: "Data ownership and licence" },
   { id: "disclaimer", label: "Disclaimer" },
@@ -78,24 +78,20 @@ export default function TermsOfServicePage() {
         </li>
       </ul>
 
-      <h2 id="trial-subscription">4. Trial and subscription</h2>
+      <h2 id="free-access">4. Free access</h2>
       <ul>
         <li>
-          New accounts may receive a free trial period as specified at
-          registration. Trial terms may vary.
+          Lawyer Diary is currently offered free of charge. No payment method or
+          active subscription is required to use the core Service.
         </li>
         <li>
-          After the trial ends, continued access requires an active subscription.
-          Subscription plans, pricing (in PKR or other currencies), and billing
-          cycles are set out at the time of purchase.
+          We may change, add, or retire features as the Service evolves. If we
+          introduce paid features in future, we will provide reasonable notice
+          and will not charge you without your express agreement.
         </li>
         <li>
-          Payments are processed via Stripe. You agree to provide valid payment
-          details and authorise recurring charges where applicable.
-        </li>
-        <li>
-          Refunds, if any, are governed by our subscription and billing policies
-          and applicable consumer protection norms in Pakistan.
+          Invoices and payment records created inside the Service relate to your
+          own legal practice and clients; they are not charges from Lawyer Diary.
         </li>
       </ul>
 
@@ -158,8 +154,8 @@ export default function TermsOfServicePage() {
         for any indirect, incidental, special, consequential, or punitive
         damages, including loss of profits, data, or business opportunity,
         arising from or related to your use of the Service. Our aggregate
-        liability shall not exceed the amount you paid us in the twelve (12)
-        months preceding the claim. Some jurisdictions do not allow the
+        liability shall be limited to the fullest extent permitted by applicable
+        law. Some jurisdictions do not allow the
         exclusion of certain warranties or limitation of liability; in such
         cases, our liability shall be limited to the fullest extent permitted
         by law.
@@ -168,7 +164,7 @@ export default function TermsOfServicePage() {
       <h2 id="termination">9. Termination</h2>
       <p>
         You may close your account at any time. We may suspend or terminate
-        your access for violation of these Terms, non-payment, or for other
+        your access for violation of these Terms or for other
         reasons with reasonable notice where practicable. Upon termination,
         your right to use the Service ceases. We will retain or delete your
         data in accordance with our Privacy Policy and applicable law.
