@@ -50,6 +50,332 @@ export type BlogTopic =
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "when-uniform-becomes-authority-law-ordinary-pakistanis",
+    image: "/images/blog/uniform-authority-rule-of-law-pakistan.webp",
+    imageAlt:
+      "Scales of justice between a uniformed authority figure and university students in Pakistan",
+    title:
+      "When the Uniform Becomes the Authority: What Does the Law Mean for Ordinary Pakistanis?",
+    description:
+      "Omer Farooq examines the Sarhad University incident, police powers, constitutional rights, accountability, and what the rule of law means for ordinary Pakistanis.",
+    publishedAt: "2026-08-25",
+    author: "Omer Farooq",
+    badgeLabel: "Rule of Law",
+    content: `
+<h1>When the Uniform Becomes the Authority: What Does the Law Mean for Ordinary Pakistanis?</h1>
+
+<p><strong>Written by Omer Farooq</strong></p>
+
+<p>The recent incident at Sarhad University in Islamabad has raised a question that goes far beyond one university, one group of students, or one uniformed official:</p>
+
+<blockquote>
+  <p><strong>In Pakistan, who is actually accountable when the people enforcing authority appear to stand above the law?</strong></p>
+</blockquote>
+
+<p>Videos circulating from Sarhad University of Science and Information Technology's Chattha Bakhtawar campus show a uniformed man confronting students, striking a student with what appears to be a stick, becoming involved in a physical confrontation, drawing a pistol and subsequently discharging it into the air. Police officers can then be seen approaching and escorting him away. According to <a href="https://www.dawn.com/news/2024984" rel="noopener noreferrer" target="_blank">reporting by Dawn on August 24, 2026</a>, sources close to the investigation said the security official was taken into custody and could face disciplinary action under military law.</p>
+
+<p>There are still unanswered questions about what happened before the video began, what triggered the confrontation, and exactly what legal authority the individual was exercising. Those questions must be established through an impartial investigation.</p>
+
+<p>But the incident raises a much larger issue:</p>
+
+<p><strong>What happens when ordinary citizens encounter the state—or someone perceived to represent the state?</strong></p>
+
+<h2>The First Question: Who Has Authority?</h2>
+
+<p>This is where the discussion should begin.</p>
+
+<p>A person wearing a military uniform is not automatically transformed into a police officer.</p>
+
+<p>A military officer may have powers under specific laws and circumstances, but wearing a uniform is not itself a source of unlimited authority over civilians.</p>
+
+<p>The same principle applies to police officers.</p>
+
+<p>A police officer has statutory powers. Those powers come from the Constitution, legislation and applicable rules. They are not simply personal powers belonging to the individual wearing the uniform.</p>
+
+<p>This distinction matters enormously.</p>
+
+<p>Because if the principle becomes:</p>
+
+<blockquote>
+  <p>“I am wearing a uniform, therefore you must obey whatever I say,”</p>
+</blockquote>
+
+<p>then the uniform itself becomes the law.</p>
+
+<p>And that is fundamentally different from the rule of law.</p>
+
+<h2>What Does Pakistani Law Actually Say?</h2>
+
+<p>Pakistan's Constitution establishes important protections for individuals.</p>
+
+<p><a href="https://na.gov.pk/uploads/documents/6926e060076ed_467.pdf" rel="noopener noreferrer" target="_blank">The Constitution of the Islamic Republic of Pakistan</a> provides the right to be treated in accordance with law under Article 4. Article 9 protects life and liberty except in accordance with law. Article 10 provides safeguards concerning arrest and detention, while Article 10A guarantees fair trial and due process.</p>
+
+<p>These provisions are not theoretical decorations.</p>
+
+<p>They exist precisely because the relationship between an individual and the state is unequal.</p>
+
+<p>The state has police.</p>
+
+<p>The state has prisons.</p>
+
+<p>The state has weapons.</p>
+
+<p>The state has investigative institutions.</p>
+
+<p>The ordinary citizen generally has none of these things.</p>
+
+<p>That is why the law places restrictions on the exercise of state power.</p>
+
+<h2>“But Police Can Arrest Without a Warrant”</h2>
+
+<p>This is where many discussions about police powers become confused.</p>
+
+<p>Yes, Pakistani law does allow police to make certain arrests without obtaining a warrant first.</p>
+
+<p><a href="https://pakistancode.gov.pk/pdffiles/administrator7db1e56f0f1d39a6e67573ec6b0944e2.pdf" rel="noopener noreferrer" target="_blank">Section 54 of the Code of Criminal Procedure, 1898</a> provides circumstances in which police may arrest without a warrant. But the existence of a warrantless-arrest power does not mean that police can arrest anybody, at any time, for any reason.</p>
+
+<p>There are legal conditions attached to the power.</p>
+
+<p>And once somebody is arrested, further safeguards apply.</p>
+
+<p>Sections 60 and 61 of the CrPC deal with taking an arrested person before the appropriate authority and restricting detention without a Magistrate's special order beyond the prescribed period.</p>
+
+<blockquote>
+  <p><strong>No warrant does not mean no law.</strong></p>
+</blockquote>
+
+<p>It means the law itself provides certain circumstances in which a warrant is unnecessary.</p>
+
+<p>That is a very different proposition.</p>
+
+<h2>Stopping Someone Is Not the Same as Arresting Them</h2>
+
+<p>This distinction is also important when discussing students.</p>
+
+<p>There is a significant legal difference between:</p>
+
+<blockquote>
+  <p>“Stop for a moment and show me your identification.”</p>
+</blockquote>
+
+<p>and</p>
+
+<blockquote>
+  <p>“You are being detained and you cannot leave.”</p>
+</blockquote>
+
+<p>There is another difference between that and:</p>
+
+<blockquote>
+  <p>“You are under arrest.”</p>
+</blockquote>
+
+<p>And there is another question entirely when an officer searches someone's bag, vehicle or mobile phone.</p>
+
+<p>Every escalation in state power requires a corresponding legal basis.</p>
+
+<p>The fact that a person is a student does not remove their constitutional rights.</p>
+
+<p>And the fact that the other person is a police officer does not remove the officer's legal obligations.</p>
+
+<h2>The Sarhad University Question</h2>
+
+<p>This brings us back to what happened at Sarhad University.</p>
+
+<p>According to Dawn, students had been protesting over university-related issues when the confrontation occurred. The video shows the uniformed individual approaching the students, a physical confrontation developing, and the individual subsequently drawing and discharging a firearm into the air.</p>
+
+<p>There are competing accounts about what happened before the footage.</p>
+
+<p>Some reports say the official came to the university after a woman associated with the university was allegedly harassed by students. Other accounts primarily present the students' version of the confrontation. These claims require proper investigation rather than assumption.</p>
+
+<p>But even if the students were behaving unlawfully, another question remains:</p>
+
+<p><strong>What was the lawful response?</strong></p>
+
+<p>If students assaulted someone, they can potentially be held accountable.</p>
+
+<p>If students threatened someone, that can potentially have legal consequences.</p>
+
+<p>If students committed an offence, the proper authorities can investigate and prosecute them.</p>
+
+<p>But the existence of possible misconduct by students does not automatically give another person unlimited authority to use force.</p>
+
+<h2>The Firearm Changes the Question Completely</h2>
+
+<p>Once a firearm is introduced, this stops being merely a disagreement between students and university administration.</p>
+
+<p>It becomes a question of use of force and public safety.</p>
+
+<p>A firearm is not simply another means of settling an argument.</p>
+
+<p>The central questions for investigators should therefore include:</p>
+
+<ul>
+  <li>Who initiated the physical confrontation?</li>
+  <li>What threat was the official facing at the moment the firearm was drawn?</li>
+  <li>Was there an immediate threat to life or serious bodily harm?</li>
+  <li>Was firing the weapon necessary?</li>
+  <li>Where was the weapon pointed?</li>
+  <li>How many shots were discharged?</li>
+  <li>Who was potentially placed in danger?</li>
+  <li>Was the official acting under any official authority?</li>
+  <li>Why was an armed security official involved in a civilian university dispute in the first place?</li>
+</ul>
+
+<p>The available video cannot answer all of these questions.</p>
+
+<p>That is precisely why an investigation matters.</p>
+
+<h2>And What About the Police?</h2>
+
+<p>This may be the most uncomfortable part.</p>
+
+<p>Videos appear to show police arriving during the incident and subsequently escorting the uniformed individual away. Dawn reported that a senior Islamabad police official later told students that the individual would face strict and swift action under military disciplinary procedures.</p>
+
+<p>But citizens are entitled to ask:</p>
+
+<p><strong>What exactly was the police response?</strong></p>
+
+<p>If an ordinary civilian pulled out a firearm during a confrontation at a university, people would reasonably expect the police to investigate immediately.</p>
+
+<p>So the question should not be:</p>
+
+<blockquote>
+  <p>“What institution did he belong to?”</p>
+</blockquote>
+
+<p>The question should be:</p>
+
+<blockquote>
+  <p><strong>“What does the law require when anyone—civilian, police officer or military officer—uses a firearm in a confrontation involving civilians?”</strong></p>
+</blockquote>
+
+<p>That is the standard a functioning rule-of-law system should aspire to.</p>
+
+<h2>The Real Problem: Two Different Standards</h2>
+
+<p>This is where the Sarhad University incident becomes bigger than Sarhad University.</p>
+
+<p>Pakistan does not necessarily suffer from a complete absence of laws.</p>
+
+<p>The Constitution contains fundamental rights.</p>
+
+<p>The CrPC contains arrest and detention procedures.</p>
+
+<p>Courts exist.</p>
+
+<p>Police institutions exist.</p>
+
+<p>Military disciplinary mechanisms exist.</p>
+
+<p>The deeper problem can be unequal application of those rules.</p>
+
+<p>An ordinary citizen may think twice before challenging an officer.</p>
+
+<p>A student may be afraid to question a police officer.</p>
+
+<p>A family may hesitate to file a complaint.</p>
+
+<p>A witness may fear retaliation.</p>
+
+<p>And once people begin believing that the person in uniform receives one standard while the civilian receives another, public confidence in the law begins to disappear.</p>
+
+<h2>A Uniform Should Not Become a Shield</h2>
+
+<p>There is an important principle that should apply to everyone:</p>
+
+<blockquote>
+  <p><strong>Authority comes from law—not merely from a uniform.</strong></p>
+</blockquote>
+
+<p>A police uniform represents legal authority.</p>
+
+<p>A military uniform represents military service.</p>
+
+<p>Neither should become a personal shield against accountability.</p>
+
+<p>And this principle should apply equally in both directions.</p>
+
+<p>If a student assaults an officer, investigate it.</p>
+
+<p>If a student damages university property, investigate it.</p>
+
+<p>If a student threatens someone, investigate it.</p>
+
+<p>But if an officer assaults a student, that should also be investigated.</p>
+
+<p>If an officer unlawfully threatens civilians, that should be investigated.</p>
+
+<p>If an officer unlawfully uses a firearm, that should be investigated.</p>
+
+<p>The identity of the person should not determine the standard of justice.</p>
+
+<h2>Students Have Rights—But They Also Have Responsibilities</h2>
+
+<p>This discussion should not become an argument that students are automatically innocent.</p>
+
+<p>They are citizens, and citizens have responsibilities.</p>
+
+<p>A protest does not give anyone the right to assault another person.</p>
+
+<p>Freedom of expression does not mean freedom to commit violence.</p>
+
+<p>A disagreement with university management does not justify attacking staff.</p>
+
+<p>The rule of law must work both ways.</p>
+
+<p>But that is exactly why it must work both ways.</p>
+
+<p>If the principle is:</p>
+
+<blockquote>
+  <p>“You must obey the law because I have authority,”</p>
+</blockquote>
+
+<p>then the person exercising that authority must be held to the law as well.</p>
+
+<h2>The Bigger Question for Pakistan</h2>
+
+<p>The Sarhad University incident should therefore not simply become another viral video that disappears after a few days.</p>
+
+<p>It should lead to a more fundamental discussion:</p>
+
+<p><strong>What does the rule of law actually mean for an ordinary Pakistani?</strong></p>
+
+<p>Does it mean that citizens have rights only when confronting other citizens?</p>
+
+<p>Does it mean that constitutional protections become weaker when the person standing in front of you is wearing a uniform?</p>
+
+<p>Or does it mean that every exercise of state power must ultimately be capable of being justified by law?</p>
+
+<p>The answer should be obvious.</p>
+
+<h2>Justice Cannot Have Two Doors</h2>
+
+<p>Pakistan does not need a system where one set of rules applies to students and another to people with institutional power.</p>
+
+<p>It needs a system where the same fundamental principle applies to everyone:</p>
+
+<ul>
+  <li>If you have done nothing wrong, the law should protect you.</li>
+  <li>If you have committed an offence, the law should hold you accountable.</li>
+  <li>If you are given extraordinary powers because of your position, then the responsibility to exercise those powers lawfully should be greater—not smaller.</li>
+</ul>
+
+<p>The Sarhad University incident is therefore not merely about a confrontation between a uniformed security official and students.</p>
+
+<p>It is about something much bigger:</p>
+
+<blockquote>
+  <p><strong>Whether the uniform represents the law—or whether, in the eyes of ordinary citizens, the uniform has become bigger than the law.</strong></p>
+</blockquote>
+
+<p>And that is a question Pakistan cannot afford to ignore.</p>
+
+<p><em>Editorial note: This article is commentary based on publicly available reporting as of August 25, 2026. Allegations concerning the incident remain subject to investigation. The article provides general legal information and does not constitute legal advice.</em></p>
+`,
+  },
+  {
     slug: "vakeel-diary-free-legal-information-law-shariah-resources",
     image: "/images/blog/vakeel-diary-free-legal-resources.webp",
     imageAlt:
