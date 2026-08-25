@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/legal/legal-page-layout";
 
 export const metadata: Metadata = {
-  title: "Terms of Service • Lawyer Diary",
+  title: "Terms of Service",
   description:
     "Terms of Service for Lawyer Diary — governing your use of our free legal practice management platform in Pakistan.",
 };

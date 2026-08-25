@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BookOpen, FileText, Scale, ChevronRight, Gavel, Building2, Users } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Legal Guides & Resources | Lawyer Diary Pakistan",
+  title: "Legal Guides & Resources for Pakistan",
   description: "Explore comprehensive legal guides, procedure walk-throughs, and sample drafts for law practitioners and citizens in Pakistan.",
   alternates: { canonical: "/guides" },
 };

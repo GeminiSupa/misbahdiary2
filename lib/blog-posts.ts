@@ -3,6 +3,10 @@ export type BlogPost = {
   title: string;
   description: string;
   publishedAt: string;
+  /** Date of the last substantial editorial or legal update. */
+  updatedAt?: string;
+  /** Focused topics used in metadata and structured data, not visible keyword stuffing. */
+  keywords?: string[];
   /** Shown in the premium article hero; defaults to "Lawyer Diary" when omitted. */
   author?: string;
   /** Small pill in the hero (e.g. "Analysis 2026"); defaults to "Insights {year}". */
@@ -59,6 +63,13 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "Omer Farooq examines the Sarhad University incident, police powers, constitutional rights, accountability, and what the rule of law means for ordinary Pakistanis.",
     publishedAt: "2026-08-25",
+    keywords: [
+      "rule of law Pakistan",
+      "constitutional rights Pakistan",
+      "police powers Pakistan",
+      "student rights Pakistan",
+      "authority and accountability",
+    ],
     author: "Omer Farooq",
     badgeLabel: "Rule of Law",
     content: `
@@ -385,6 +396,15 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "Explore free, accessible information about Pakistani law, family law, Khula, Talaq, Shariah, property, inheritance, criminal law, civil law, and legal rights.",
     publishedAt: "2026-08-13",
+    keywords: [
+      "Vakeel Diary",
+      "Vakil Diary",
+      "Wakil Diary",
+      "Lawyer Diary",
+      "Lawer Diary",
+      "free legal information Pakistan",
+      "Pakistani law resources",
+    ],
     author: "Vakeel Diary",
     badgeLabel: "Free Legal Resources",
     content: `
@@ -803,6 +823,7 @@ Through Counsel
     description:
       "Omer Farooq کی رہنمائی: کیوں روایتی رجسٹر اور ڈائری کے بجائے ڈیجیٹل آن لائن لاء ڈائری، خاص طور پر Lawyer Diary، زیادہ محفوظ، تیز اور فائدہ مند ہے۔",
     publishedAt: "2026-03-12",
+    author: "Omer Farooq",
     content: `
 <div lang="ur" dir="rtl">
   <h1>کیوں پاکستانی وکلاء کو ڈیجیٹل آن لائن ڈائری استعمال کرنی چاہیئے؟</h1>
@@ -1128,6 +1149,7 @@ Through Counsel
     description:
       "Omer Farooq کی رہنمائی: اگر دکاندار سرکاری ریٹ لسٹ نہ لگائے یا من مانی قیمتیں وصول کرے تو اسلام آباد اور پنجاب کے شہری کیا عملی اور قانونی اقدامات کر سکتے ہیں۔",
     publishedAt: "2026-03-11",
+    author: "Omer Farooq",
     content: `
 <div lang="ur" dir="rtl">
   <h1>اسلام آباد اور پنجاب کے شہریوں کے لیے عملی گائیڈ</h1>
@@ -2320,6 +2342,14 @@ export function getBlogTopic(title: string): BlogTopic {
   const normalized = title.toLowerCase();
 
   if (normalized.includes("secp")) return "legal";
+  if (
+    normalized.includes("law") ||
+    normalized.includes("legal") ||
+    normalized.includes("قانون") ||
+    normalized.includes("حقوق")
+  ) {
+    return "legal";
+  }
   if (
     normalized.includes("company") ||
     normalized.includes("companies") ||

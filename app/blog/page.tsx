@@ -3,16 +3,23 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { LandingFooter } from "@/components/landing/landing-footer";
+import { BRAND_SEARCH_TERMS, getSiteUrl } from "@/lib/seo";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const baseUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "Blog – Guides for Pakistani Advocates | Lawyer Diary",
+  title: "Blog – Guides for Pakistani Advocates",
   description:
     "Practical guides on e-filing, invoicing, court management, and legal practice for law firms in Pakistan. From Lawyer Diary.",
   alternates: {
     canonical: `${baseUrl}/blog`,
   },
+  keywords: [
+    ...BRAND_SEARCH_TERMS,
+    "Pakistani law blog",
+    "legal guides Pakistan",
+    "advocate resources Pakistan",
+  ],
   openGraph: {
     title: "Blog – Guides for Pakistani Advocates | Lawyer Diary",
     description:
@@ -46,11 +53,11 @@ export default function BlogPage() {
 
         <ul className="space-y-6 sm:space-y-8">
           {BLOG_POSTS.map((post) => (
-            <li key={post.slug}>
-              <Link
-                href={`/blog/${post.slug}`}
-                className="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white transition hover:border-[#f97316]/30 hover:shadow-md sm:flex-row"
-              >
+            <li
+              key={post.slug}
+              className="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white transition hover:border-[#f97316]/30 hover:shadow-md sm:flex-row"
+            >
+              <Link href={`/blog/${post.slug}`} className="contents">
                 <div className="relative h-40 w-full shrink-0 sm:h-36 sm:w-48">
                   <Image
                     src={post.image}
@@ -67,16 +74,17 @@ export default function BlogPage() {
                   <p className="mt-1.5 line-clamp-2 text-sm text-slate-700 sm:text-base">
                     {post.description}
                   </p>
-                  <time
-                    dateTime={post.publishedAt}
-                    className="mt-2 block text-xs text-slate-600 sm:text-sm"
-                  >
-                    {new Date(post.publishedAt).toLocaleDateString("en-PK", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </time>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-slate-600 sm:text-sm">
+                    <time dateTime={post.publishedAt}>
+                      {new Date(post.publishedAt).toLocaleDateString("en-PK", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </time>
+                    {post.author && <span aria-hidden="true">•</span>}
+                    {post.author && <span>{post.author}</span>}
+                  </div>
                 </div>
               </Link>
             </li>

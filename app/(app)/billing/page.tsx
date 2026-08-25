@@ -10,7 +10,7 @@ import { Banknote } from "lucide-react";
 import { AppPageHero, AppPageSection, AppPageShell } from "@/components/layout/app-page-shell";
 
 export const metadata: Metadata = {
-  title: "Billing • Lawyer Diary",
+  title: "Billing",
 };
 
 export default async function BillingPage() {

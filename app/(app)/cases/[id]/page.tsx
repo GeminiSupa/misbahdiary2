@@ -29,7 +29,7 @@ import type { UpdateMatterFormValues } from "@/app/(app)/cases/[id]/actions";
 import { splitCourtForForm } from "@/lib/court-name";
 
 export const metadata: Metadata = {
-  title: "Matter details • Lawyer Diary",
+  title: "Matter details",
 };
 
 type TimelineEntry = {

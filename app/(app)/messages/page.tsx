@@ -6,7 +6,7 @@ import { MessageCircle } from "lucide-react";
 import { AppPageHero, AppPageSection, AppPageShell } from "@/components/layout/app-page-shell";
 
 export const metadata = {
-  title: "Messages • Lawyer Diary",
+  title: "Messages",
 };
 
 export default async function MessagesPage() {

@@ -1,12 +1,52 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const PUBLIC_ROUTES = [
+  "/blog",
+  "/guides",
+  "/zakat-calculator",
+  "/lawyers-in-islamabad",
+  "/lawyers-in-lahore",
+  "/lawyers-in-karachi",
+  "/lawyers-in-",
+  "/islamabad",
+  "/lahore",
+  "/karachi",
+  "/secp-company-registration-pakistan",
+  "/services/secp-registration",
+  "/sign-in",
+  "/sign-up",
+  "/confirm",
+  "/client-login",
+  "/auth/callback",
+  "/diagnostics",
+  "/privacy",
+  "/terms",
+  "/api/webhooks",
+] as const;
+
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({
     request: {
       headers: request.headers,
     },
   });
+
+  const pathname = request.nextUrl.pathname;
+  const lowerPath = pathname.toLowerCase();
+
+  // Verification and public content should not wait on an authentication call.
+  // Protected pages perform the session refresh and authorization work below.
+  if (
+    lowerPath === "/bingsiteauth.xml" ||
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml" ||
+    pathname === "/ads.txt" ||
+    lowerPath === "/" ||
+    PUBLIC_ROUTES.some((route) => lowerPath.startsWith(route.toLowerCase()))
+  ) {
+    return response;
+  }
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -58,50 +98,8 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
   const isClientRoute = pathname.startsWith("/client/");
   const isLawyerRoute = pathname.startsWith("/lawyer/");
-
-  // Search / DNS verification files in `public/` must be readable without a session.
-  // Otherwise middleware redirects unauthenticated requests to /sign-in and Bing/Google cannot verify.
-  const lowerPath = pathname.toLowerCase();
-  if (
-    lowerPath === "/bingsiteauth.xml" ||
-    pathname === "/robots.txt" ||
-    pathname === "/sitemap.xml" ||
-    pathname === "/ads.txt"
-  ) {
-    return response;
-  }
-
-  // Public routes that don't require authentication
-  const publicRoutes = [
-    "/blog",
-    "/guides",
-    "/zakat-calculator",
-    "/lawyers-in-islamabad",
-    "/lawyers-in-lahore",
-    "/lawyers-in-karachi",
-    "/lawyers-in-",
-    "/islamabad",
-    "/lahore",
-    "/karachi",
-    "/secp-company-registration-pakistan",
-    "/services/secp-registration",
-    "/sign-in",
-    "/sign-up",
-    "/confirm",
-    "/client-login",
-    "/auth/callback",
-    "/diagnostics",
-    "/privacy",
-    "/terms",
-    "/api/webhooks",
-  ];
-
-  const isPublicRoute =
-    lowerPath === "/" ||
-    publicRoutes.some((route) => lowerPath.startsWith(route.toLowerCase()));
 
   // Resolve client mapping once for client/lawyer specific routes.
   let clientForUser: { id: string } | null = null;
@@ -140,7 +138,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // If not authenticated and trying to access protected non-API route, redirect to sign-in
-  if (!user && !isPublicRoute && !pathname.startsWith("/api")) {
+  if (!user && !pathname.startsWith("/api")) {
     const signInUrl = new URL("/sign-in", request.url);
     signInUrl.searchParams.set("redirect", pathname);
     return NextResponse.redirect(signInUrl);

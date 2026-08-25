@@ -20,7 +20,7 @@ type ClientDetailPageProps = {
 };
 
 export const metadata: Metadata = {
-  title: "Client details • Lawyer Diary",
+  title: "Client details",
 };
 
 export default async function ClientDetailPage({ params }: ClientDetailPageProps) {
@@ -321,4 +321,3 @@ function DetailItem({
     </div>
   );
 }
-

@@ -4,17 +4,20 @@ import Link from "next/link";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getAllBlogs } from "@/lib/blog-posts";
 import { LandingPage } from "@/components/landing/landing-page";
+import { BRAND_SEARCH_TERMS, getSiteUrl } from "@/lib/seo";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const baseUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "Lawyer Diary – Legal Practice Management for Pakistani Law Firms",
+  title: {
+    absolute: "Lawyer Diary – Legal Practice Management for Pakistani Law Firms",
+  },
   description:
     "Case management, billing, calendar & hearings. Modern software for law firms and solo practitioners in Pakistan.",
   keywords: [
+    ...BRAND_SEARCH_TERMS,
     "law practice management",
-    "lawyer diary",
     "case management Pakistan",
     "legal billing software",
     "law firm software",

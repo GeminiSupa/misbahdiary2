@@ -5,7 +5,7 @@ import { Settings } from "lucide-react";
 import { SettingsTabs } from "@/components/settings/settings-tabs";
 
 export const metadata: Metadata = {
-  title: "Settings • Lawyer Diary",
+  title: "Settings",
 };
 
 export default async function SettingsPage() {

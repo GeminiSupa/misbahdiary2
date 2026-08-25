@@ -1,0 +1,31 @@
+export const SITE_NAME = "Lawyer Diary";
+export const SITE_PUBLISHER = "UX4U";
+
+/**
+ * Common English and Urdu-to-Latin spellings people use when searching for
+ * the product. Keep these as entity aliases and natural-language references;
+ * they should never be repeated as keyword-stuffed prose.
+ */
+export const BRAND_ALIASES = [
+  "Vakeel Diary",
+  "Vakil Diary",
+  "Wakil Diary",
+  "Lawer Diary",
+] as const;
+
+export const BRAND_SEARCH_TERMS = [
+  SITE_NAME,
+  ...BRAND_ALIASES,
+  "lawyer diary Pakistan",
+  "vakeel app Pakistan",
+  "vakil case management",
+  "wakil practice management",
+  "law firm software Pakistan",
+] as const;
+
+export function getSiteUrl(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(
+    /\/$/,
+    "",
+  );
+}

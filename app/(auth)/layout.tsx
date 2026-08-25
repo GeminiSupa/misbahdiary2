@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Sign In • Lawyer Diary",
+  title: "Sign In",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+  },
 };
 
 export default function AuthLayout({
@@ -103,5 +108,4 @@ export default function AuthLayout({
     </div>
   );
 }
-
 

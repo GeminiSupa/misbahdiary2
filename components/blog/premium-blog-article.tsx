@@ -10,6 +10,7 @@ type Props = {
   description: string;
   publishedAt: string;
   authorLabel: string;
+  authorHref?: string;
   badgeLabel: string;
   heroImageSrc: string;
   heroImageAlt: string;
@@ -17,13 +18,23 @@ type Props = {
   contentHtml: string;
   postUrl: string;
   dir?: "ltr" | "rtl";
+  lang?: "en-PK" | "ur-PK";
   children?: React.ReactNode;
 };
 
-function PremiumBlogProse({ contentHtml, dir = "ltr" }: { contentHtml: string; dir?: "ltr" | "rtl" }) {
+function PremiumBlogProse({
+  contentHtml,
+  dir = "ltr",
+  lang = "en-PK",
+}: {
+  contentHtml: string;
+  dir?: "ltr" | "rtl";
+  lang?: "en-PK" | "ur-PK";
+}) {
   return (
     <div
       dir={dir}
+      lang={lang}
       className={[
         "premium-blog-prose max-w-none",
         "[&_h1]:mt-2 [&_h1]:mb-5 [&_h1]:text-2xl [&_h1]:font-black [&_h1]:leading-tight [&_h1]:text-slate-950 sm:[&_h1]:text-3xl",
@@ -49,6 +60,7 @@ export function PremiumBlogArticle({
   description,
   publishedAt,
   authorLabel,
+  authorHref,
   badgeLabel,
   heroImageSrc,
   heroImageAlt,
@@ -56,6 +68,7 @@ export function PremiumBlogArticle({
   contentHtml,
   postUrl,
   dir = "ltr",
+  lang = "en-PK",
   children,
 }: Props) {
   const { first, accent } = splitBlogTitle(title);
@@ -66,7 +79,11 @@ export function PremiumBlogArticle({
   });
 
   return (
-    <div className="min-h-screen bg-[#f8fafb] font-sans text-[#020617] selection:bg-[#005959] selection:text-white">
+    <article
+      lang={lang}
+      dir={dir}
+      className="min-h-screen bg-[#f8fafb] font-sans text-[#020617] selection:bg-[#005959] selection:text-white"
+    >
       <section className="relative isolate overflow-hidden bg-slate-950 pt-32 pb-16 text-white sm:pt-40 sm:pb-20">
         <div className="absolute inset-0 -z-10">
           <Image
@@ -90,13 +107,30 @@ export function PremiumBlogArticle({
         </div>
 
         <div className="container mx-auto max-w-4xl px-6">
-          <Link
-            href="/blog"
-            className="mb-10 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm font-bold text-slate-100/90 shadow-[0_10px_30px_rgba(2,6,23,0.35)] backdrop-blur-md transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-10 flex min-h-[44px] flex-wrap items-center gap-2 text-sm font-bold text-slate-100/90"
           >
-            <ArrowLeft className="h-4 w-4 shrink-0 text-teal-400" />
-            Back to Blog
-          </Link>
+            <Link href="/" className="transition hover:text-white">
+              Home
+            </Link>
+            <span aria-hidden="true" className="text-slate-500">
+              /
+            </span>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1 transition hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4 shrink-0 text-teal-400" />
+              Blog
+            </Link>
+            <span aria-hidden="true" className="text-slate-500">
+              /
+            </span>
+            <span aria-current="page" className="text-teal-300">
+              Article
+            </span>
+          </nav>
 
           <div className="text-center" dir={dir}>
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-teal-500/20 bg-teal-500/5 px-4 py-2">
@@ -128,7 +162,13 @@ export function PremiumBlogArticle({
               <div className="hidden h-4 w-px bg-white/10 sm:block" />
               <div className="flex items-center gap-2 italic">
                 <User className="h-4 w-4 text-teal-400" />
-                <span>{authorLabel}</span>
+                {authorHref ? (
+                  <Link href={authorHref} className="underline-offset-4 hover:underline">
+                    {authorLabel}
+                  </Link>
+                ) : (
+                  <span>{authorLabel}</span>
+                )}
               </div>
             </div>
           </div>
@@ -161,11 +201,22 @@ export function PremiumBlogArticle({
           </aside>
 
           <div className="space-y-12 lg:col-span-3">
-            <div className="rounded-[3rem] border border-teal-500/10 bg-teal-500/5 p-8 shadow-2xl shadow-teal-500/5 sm:p-10">
-              <p className="text-base font-bold leading-[1.8] text-slate-900 sm:text-lg">{description}</p>
-            </div>
+            <section
+              aria-labelledby="quick-answer-heading"
+              className="rounded-[3rem] border border-teal-500/10 bg-teal-500/5 p-8 shadow-2xl shadow-teal-500/5 sm:p-10"
+            >
+              <h2
+                id="quick-answer-heading"
+                className="text-xs font-black uppercase tracking-[0.18em] text-teal-800"
+              >
+                {lang === "ur-PK" ? "مختصر جواب" : "Quick answer"}
+              </h2>
+              <p className="mt-3 text-base font-bold leading-[1.8] text-slate-900 sm:text-lg">
+                {description}
+              </p>
+            </section>
 
-            <PremiumBlogProse contentHtml={contentHtml} dir={dir} />
+            <PremiumBlogProse contentHtml={contentHtml} dir={dir} lang={lang} />
 
             {children}
 
@@ -194,6 +245,6 @@ export function PremiumBlogArticle({
           <BlogShareActions url={postUrl} title={title} />
         </div>
       </footer>
-    </div>
+    </article>
   );
 }

@@ -10,6 +10,7 @@ import {
   getLanguageRelatedBlogs,
   getCrossLanguageBlogs,
   inferBlogLanguage,
+  getBlogTopic,
   absoluteBlogImageUrl,
   type BlogListItem,
 } from "@/lib/blog-posts";
@@ -17,25 +18,48 @@ import { preparePremiumBlogHtml } from "@/lib/blog-content-utils";
 import { PremiumBlogArticle } from "@/components/blog/premium-blog-article";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { cn } from "@/lib/utils";
+import {
+  getBlogAuthorPath,
+  getBlogAuthorProfileByName,
+} from "@/lib/blog-authors";
+import { getSiteUrl } from "@/lib/seo";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const baseUrl = getSiteUrl();
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
 const INTERNAL_PHRASE_PATTERNS = [
-  { phrase: "case management system", routes: ["/cases"] },
-  { phrase: "client management system", routes: ["/clients"] },
-  { phrase: "legal document management", routes: ["/cases"] },
-  { phrase: "court hearings", routes: ["/calendar"] },
-  { phrase: "law firm software", routes: ["/blog"] },
+  {
+    phrase: "case management system",
+    routes: ["/blog/digital-lawyer-diary-pakistan"],
+  },
+  {
+    phrase: "client management system",
+    routes: ["/blog/client-management-pakistani-law-firms"],
+  },
+  {
+    phrase: "legal document management",
+    routes: ["/blog/data-security-backup-legal-practices"],
+  },
+  {
+    phrase: "court hearings",
+    routes: ["/blog/manage-court-hearings-calendar-pakistan"],
+  },
+  {
+    phrase: "law firm software",
+    routes: ["/blog/solo-practitioners-pakistan-legal-software"],
+  },
 ] as const;
 
 const AVAILABLE_ROUTES = getAvailableRoutes();
 
 function getAvailableRoutes(): Set<string> {
-  const routes = new Set<string>(["/"]);
+  const routes = new Set<string>([
+    "/",
+    ...getAllBlogSlugs().map((slug) => `/blog/${slug}`),
+  ]);
   const appDir = path.join(process.cwd(), "app");
 
   if (!fs.existsSync(appDir)) {
@@ -144,18 +168,32 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return { title: "Post Not Found" };
+  const language = inferBlogLanguage(post);
+  const authorProfile = getBlogAuthorProfileByName(post.author);
+  const authorUrl = authorProfile
+    ? `${baseUrl}${getBlogAuthorPath(authorProfile)}`
+    : undefined;
   return {
-    title: `${post.title} | Lawyer Diary Blog`,
+    title: post.title,
     description: post.description,
+    keywords: post.keywords,
+    authors: post.author
+      ? [{ name: post.author, ...(authorUrl ? { url: authorUrl } : {}) }]
+      : [{ name: "Lawyer Diary", url: baseUrl }],
     alternates: {
       canonical: `${baseUrl}/blog/${post.slug}`,
     },
+    robots: { index: true, follow: true },
     openGraph: {
       title: `${post.title} | Lawyer Diary Blog`,
       description: post.description,
       url: `${baseUrl}/blog/${post.slug}`,
       type: "article",
+      siteName: "Lawyer Diary",
+      locale: language === "ur" ? "ur_PK" : "en_PK",
       publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt ?? post.publishedAt,
+      authors: authorUrl ? [authorUrl] : post.author ? [post.author] : undefined,
       images: [
         {
           url: absoluteBlogImageUrl(post.image, baseUrl),
@@ -254,8 +292,15 @@ export default async function BlogPostPage({ params }: Props) {
   const badgeLabel =
     post.badgeLabel ?? `Insights ${new Date(post.publishedAt).getFullYear()}`;
   const authorLabel = post.author ?? "Lawyer Diary";
+  const authorProfile = getBlogAuthorProfileByName(post.author);
+  const authorPath = authorProfile
+    ? getBlogAuthorPath(authorProfile)
+    : undefined;
 
   const postUrl = `${baseUrl}/blog/${post.slug}`;
+  const authorUrl = authorPath ? `${baseUrl}${authorPath}` : undefined;
+  const isOrganizationAuthor =
+    !post.author || ["Lawyer Diary", "Vakeel Diary"].includes(post.author);
   const blogPostingLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -263,13 +308,21 @@ export default async function BlogPostPage({ params }: Props) {
     description: post.description,
     image: [absoluteBlogImageUrl(post.image, baseUrl)],
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
-    author: post.author
-      ? { "@type": "Person", name: post.author }
-      : {
+    dateModified: post.updatedAt ?? post.publishedAt,
+    isAccessibleForFree: true,
+    inLanguage: language === "ur" ? "ur-PK" : "en-PK",
+    articleSection: getBlogTopic(post.title),
+    ...(post.keywords?.length ? { keywords: post.keywords.join(", ") } : {}),
+    author: isOrganizationAuthor
+      ? {
           "@type": "Organization",
-          name: "UX4U",
+          name: post.author ?? "Lawyer Diary",
           url: baseUrl,
+        }
+      : {
+          "@type": "Person",
+          name: post.author,
+          ...(authorUrl ? { url: authorUrl } : {}),
         },
     publisher: {
       "@type": "Organization",
@@ -284,13 +337,34 @@ export default async function BlogPostPage({ params }: Props) {
       "@id": postUrl,
     },
   };
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${baseUrl}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: postUrl,
+      },
+    ],
+  };
 
   return (
     <>
       <Script
         id={`ld-blog-${post.slug}`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([blogPostingLd, breadcrumbLd]),
+        }}
       />
       <main>
         <PremiumBlogArticle
@@ -298,6 +372,7 @@ export default async function BlogPostPage({ params }: Props) {
           description={post.description}
           publishedAt={post.publishedAt}
           authorLabel={authorLabel}
+          authorHref={authorPath}
           badgeLabel={badgeLabel}
           heroImageSrc={post.image}
           heroImageAlt={post.imageAlt}
@@ -305,6 +380,7 @@ export default async function BlogPostPage({ params }: Props) {
           contentHtml={premiumHtml}
           postUrl={postUrl}
           dir={language === "ur" ? "rtl" : "ltr"}
+          lang={language === "ur" ? "ur-PK" : "en-PK"}
         >
           <SeoInternalLinks
             relatedBlogs={relatedBlogs}

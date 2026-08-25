@@ -4,8 +4,8 @@ import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/app/providers";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { MagicLinkHashRecovery } from "@/components/auth/magic-link-hash-recovery";
+import { BRAND_SEARCH_TERMS, getSiteUrl } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const baseUrl = getSiteUrl();
 const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "ca-pub-4731703376366094";
 const googleCmpEnabled = process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "false";
 const fundingChoicesSiteId = process.env.NEXT_PUBLIC_GOOGLE_FC_SITE_ID || "";
@@ -31,6 +31,7 @@ export const metadata: Metadata = {
   },
   description:
     "Case management, billing, calendar & hearings. Modern software for law firms and solo practitioners in Pakistan.",
+  keywords: [...BRAND_SEARCH_TERMS],
   verification: {
     google: "u517o2FOWT9NPw36PnH1CdDQcfXhjPetms-MjehW--E",
   },
@@ -47,32 +48,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  let lang = "en";
-  if (user) {
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("language_preference")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (profile?.language_preference) {
-      lang =
-        profile.language_preference === "ur" ? "ur" : "en";
-    }
-  }
-
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
@@ -114,10 +96,10 @@ export default async function RootLayout({
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
           crossOrigin="anonymous"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         {/* Meta Pixel (Facebook) */}
-        <Script id="fb-pixel" strategy="afterInteractive">
+        <Script id="fb-pixel" strategy="lazyOnload">
           {`!function(f,b,e,v,n,t,s)
           {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
           n.callMethod.apply(n,arguments):n.queue.push(arguments)};

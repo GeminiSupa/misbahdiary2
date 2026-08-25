@@ -6,7 +6,7 @@ import { UsersRound } from "lucide-react";
 import { NewClientSheet } from "@/components/clients/new-client-sheet";
 
 export const metadata: Metadata = {
-  title: "Clients • Lawyer Diary",
+  title: "Clients",
 };
 
 export default async function ClientsPage() {

@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ActivityFilters } from "@/components/activity/activity-filters";
 
 export const metadata: Metadata = {
-  title: "Activity Log • Lawyer Diary",
+  title: "Activity Log",
 };
 
 type AuditLog = {

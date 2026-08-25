@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
+import { getSiteUrl } from "@/lib/seo";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const baseUrl = getSiteUrl();
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/dashboard", "/dashboard/*", "/admin", "/admin/*", "/api", "/api/*"],
+      // Private HTML routes carry noindex metadata. APIs do not need crawling.
+      disallow: ["/api", "/api/*"],
     },
     sitemap: `${baseUrl}/sitemap.xml`,
   };

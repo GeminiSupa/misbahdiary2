@@ -7,7 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
-  title: "User Manual • Lawyer Diary",
+  title: "User Manual",
 };
 
 export default async function UserManualPage() {

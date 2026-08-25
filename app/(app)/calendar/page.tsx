@@ -7,7 +7,7 @@ import { Calendar as CalendarIcon } from "lucide-react";
 import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
 
 export const metadata: Metadata = {
-  title: "Calendar • Lawyer Diary",
+  title: "Calendar",
 };
 
 export default async function CalendarPage() {

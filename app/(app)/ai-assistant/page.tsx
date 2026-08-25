@@ -4,7 +4,7 @@ import { AppPageHero, AppPageSection, AppPageShell } from "@/components/layout/a
 import { AiAssistantChat } from "@/components/ai/ai-assistant-chat";
 
 export const metadata: Metadata = {
-  title: "AI Assistant • Lawyer Diary",
+  title: "AI Assistant",
 };
 
 export default function AiAssistantPage() {

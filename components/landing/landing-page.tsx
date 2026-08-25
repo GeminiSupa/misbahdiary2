@@ -17,6 +17,7 @@ import {
 import { useEffect, useState } from "react";
 import { Prata } from "next/font/google";
 import { LandingFooter } from "@/components/landing/landing-footer";
+import { BRAND_ALIASES } from "@/lib/seo";
 
 const prata = Prata({
   subsets: ["latin"],
@@ -25,6 +26,34 @@ const prata = Prata({
 });
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+const landingFaqs = [
+  {
+    question: "What is the best legal software for advocates in Pakistan?",
+    answer:
+      "The best legal software fits Pakistani workflows: matters, hearings, PKR billing, client updates, and role-based access. Lawyer Diary is built specifically for advocates and firms in Pakistan.",
+  },
+  {
+    question: "Are Vakeel Diary, Vakil Diary, Wakil Diary and Lawyer Diary the same?",
+    answer:
+      "Vakeel, vakil and wakil are common Latin spellings of the word used for a lawyer or advocate. Lawyer Diary is the product name, while Vakeel Diary, Vakil Diary and Wakil Diary are common ways people search for it; Lawer Diary is a frequent misspelling.",
+  },
+  {
+    question: "Can Lawyer Diary help manage court hearings and cause lists?",
+    answer:
+      "Yes. You can schedule hearings, track upcoming dates, and keep a searchable timeline so your team stays aligned and prepared for court.",
+  },
+  {
+    question: "Is Lawyer Diary suitable for solo lawyers and law firms?",
+    answer:
+      "Yes. Solo practitioners can run everything from one workspace, while firms can collaborate using roles, assignments, and shared matter history.",
+  },
+  {
+    question: "Does Lawyer Diary support billing and invoices in PKR?",
+    answer:
+      "Yes. Lawyer Diary supports PKR billing, invoices, payment tracking, and outstanding balances to help you manage revenue and collections.",
+  },
+];
 
 const structuredData = [
   {
@@ -49,12 +78,14 @@ const structuredData = [
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Lawyer Diary",
+    alternateName: [...BRAND_ALIASES],
     url: baseUrl,
   },
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Lawyer Diary",
+    alternateName: [...BRAND_ALIASES],
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url: baseUrl,
@@ -78,40 +109,14 @@ const structuredData = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What is the best legal software for advocates in Pakistan?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The best legal software is the one that fits Pakistani workflows: matters, hearings, PKR billing, client updates, and role-based access. Lawyer Diary is built specifically for advocates and firms in Pakistan.",
-        },
+    mainEntity: landingFaqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
       },
-      {
-        "@type": "Question",
-        name: "Can Lawyer Diary help manage court hearings and cause lists?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. You can schedule hearings, track upcoming dates, and keep a searchable timeline so your team stays aligned and prepared for court.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is Lawyer Diary suitable for solo lawyers and law firms?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Solo practitioners can run everything from one workspace, while firms can collaborate using roles, assignments, and shared matter history.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does Lawyer Diary support billing and invoices in PKR?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Lawyer Diary supports PKR billing, invoices, payment tracking, and outstanding balances to help you manage revenue and collections.",
-        },
-      },
-    ],
+    })),
   },
 ];
 
@@ -630,6 +635,41 @@ export function LandingPage() {
                   reporting. Scale from 2 to 10+ advocates.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="frequently-asked-questions"
+          className="border-b border-black/10 bg-slate-50/50 py-16 sm:py-20"
+          aria-labelledby="faq-heading"
+        >
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-700">
+                Quick answers
+              </p>
+              <h2
+                id="faq-heading"
+                className={`${prata.className} mt-3 text-2xl font-normal leading-tight text-black sm:text-3xl`}
+              >
+                Frequently Asked Questions
+              </h2>
+            </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {landingFaqs.map(({ question, answer }) => (
+                <article
+                  key={question}
+                  className="rounded-2xl border border-black/10 bg-white p-6 shadow-sm"
+                >
+                  <h3 className="text-base font-semibold leading-snug text-slate-950">
+                    {question}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    {answer}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>

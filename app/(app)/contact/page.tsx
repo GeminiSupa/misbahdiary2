@@ -2,7 +2,7 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { Mail, MessageCircle, MapPin } from "lucide-react";
 
 export const metadata = {
-  title: "Contact Us • Lawyer Diary",
+  title: "Contact Us",
 };
 
 export default function ContactPage() {

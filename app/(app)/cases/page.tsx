@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { canUserSeeAllCases } from "@/lib/server/access-control";
 
 export const metadata: Metadata = {
-  title: "Matters • Lawyer Diary",
+  title: "Matters",
 };
 
 export default async function CasesPage() {
