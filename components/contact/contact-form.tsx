@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -9,13 +9,14 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Send, Mail, MessageCircle } from "lucide-react";
+import { Loader2, Send, MessageCircle } from "lucide-react";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
   subject: z.string().min(3, "Subject must be at least 3 characters"),
   message: z.string().min(10, "Message must be at least 10 characters"),
+  website: z.literal("").optional(),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
@@ -30,6 +31,7 @@ export function ContactForm() {
       email: "",
       subject: "",
       message: "",
+      website: "",
     },
   });
 
@@ -73,6 +75,14 @@ export function ContactForm() {
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <input
+        type="text"
+        {...form.register("website")}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       <div className="space-y-2">
         <Label htmlFor="name">Name</Label>
         <Input

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileText, Scale, Gavel, ShieldAlert, Clock, BookOpen, AlertCircle, ChevronRight } from "lucide-react";
+import { FileText, Scale, ShieldAlert, AlertCircle, ChevronRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Criminal Bail Application Procedure in Pakistan – 2026 Legal Guide",
@@ -29,9 +29,9 @@ export default function BailGuidePage() {
       </div>
 
       <div className="sap-container py-12">
-        <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
           {/* Main Content */}
-          <article className="prose prose-slate max-w-none dark:prose-invert">
+          <article className="prose prose-slate min-w-0 max-w-none dark:prose-invert">
             <section className="sap-card p-6 sm:p-8 mb-12">
               <h2 className="text-xl font-bold mt-0">Overview</h2>
               <p>

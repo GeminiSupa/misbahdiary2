@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { renderToBuffer } from "@react-pdf/renderer";
-import { supabaseAdminClient } from "@/lib/supabase/admin";
+import { Document, renderToBuffer } from "@react-pdf/renderer";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { InvoicePdfDocument } from "@/lib/pdf/invoice-pdf";
-import { createElement } from "react";
+import { createElement, type ComponentProps, type ReactElement } from "react";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,8 +15,27 @@ export async function GET(
 ) {
   const { id } = await context.params;
   const invoiceId = id;
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
 
-  const { data: invoice } = await supabaseAdminClient
+  if (authError || !user) {
+    return NextResponse.json({ message: "Authentication required" }, { status: 401 });
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("firm_id")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!profile?.firm_id) {
+    return NextResponse.json({ message: "Firm access required" }, { status: 403 });
+  }
+
+  const { data: invoice } = await supabase
     .from("invoices")
     .select(
       `
@@ -38,6 +57,7 @@ export async function GET(
       `,
     )
     .eq("id", invoiceId)
+    .eq("firm_id", profile.firm_id)
     .maybeSingle();
 
   if (!invoice) {
@@ -47,10 +67,11 @@ export async function GET(
   // Add error handling for PDF generation
   try {
 
-  const { data: timeEntries } = await supabaseAdminClient
+  const { data: timeEntries } = await supabase
     .from("time_entries")
     .select("description, amount")
-    .eq("invoice_id", invoiceId);
+    .eq("invoice_id", invoiceId)
+    .eq("firm_id", profile.firm_id);
 
   const lineItems = (timeEntries ?? []).map((entry, index) => ({
     label: entry.description ?? `Time entry ${index + 1}`,
@@ -86,7 +107,9 @@ export async function GET(
     lineItems,
   });
 
-    const pdfBuffer = await renderToBuffer(pdfElement as any);
+    const pdfBuffer = await renderToBuffer(
+      pdfElement as unknown as ReactElement<ComponentProps<typeof Document>>,
+    );
 
     return new NextResponse(new Uint8Array(pdfBuffer), {
       headers: {
@@ -106,4 +129,3 @@ export async function GET(
     );
   }
 }
-

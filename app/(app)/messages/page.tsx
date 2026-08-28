@@ -81,7 +81,12 @@ export default async function MessagesPage() {
               </p>
             </div>
             <div className="flex min-h-0 flex-col overflow-hidden">
-              <MessagesList messages={messages || []} currentUserId={user.id} firmId={profile.firm_id} />
+              <MessagesList
+                key={(messages || []).map((message) => `${message.id}:${message.is_read}`).join("|")}
+                messages={messages || []}
+                currentUserId={user.id}
+                firmId={profile.firm_id}
+              />
             </div>
           </AppPageSection>
         </div>

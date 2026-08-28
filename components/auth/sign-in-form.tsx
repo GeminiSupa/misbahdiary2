@@ -21,27 +21,38 @@ import { useSupabase } from "@/components/providers/supabase-provider";
 import { Loader2 } from "lucide-react";
 
 const credentialsSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(6),
+  email: z.string().email("Please enter a valid email address."),
+  password: z.string().min(6, "Password must be at least 6 characters."),
 });
 
 const magicLinkSchema = z.object({
-  email: z.string().email(),
+  email: z.string().email("Please enter a valid email address."),
 });
 
 type CredentialsFormValues = z.infer<typeof credentialsSchema>;
 type MagicLinkFormValues = z.infer<typeof magicLinkSchema>;
 
 /** Google OAuth + email OTP redirect; must be listed in Supabase Auth → Redirect URLs. */
-function getAuthCallbackUrl(): string {
+function safeRedirectPath(value: string | null): string {
+  if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("..")) {
+    return "/dashboard";
+  }
+  return value;
+}
+
+function getAuthCallbackUrl(nextPath: string): string {
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL;
+  let baseUrl: string;
   if (fromEnv?.trim()) {
-    return `${fromEnv.replace(/\/$/, "")}/auth/callback`;
+    baseUrl = fromEnv.replace(/\/$/, "");
+  } else if (typeof window !== "undefined") {
+    baseUrl = window.location.origin;
+  } else {
+    baseUrl = "http://localhost:3000";
   }
-  if (typeof window !== "undefined") {
-    return `${window.location.origin}/auth/callback`;
-  }
-  return "http://localhost:3000/auth/callback";
+  const callbackUrl = new URL("/auth/callback", baseUrl);
+  callbackUrl.searchParams.set("next", safeRedirectPath(nextPath));
+  return callbackUrl.toString();
 }
 
 export function SignInForm() {
@@ -198,104 +209,31 @@ export function SignInForm() {
   };
 
   const handleGoogleSignIn = async () => {
-    console.log("🔵 Google Sign-In button clicked");
     setError(null);
     setInfo(null);
     setIsOAuthLoading(true);
 
-    // Check Supabase client first
     if (!supabase) {
-      console.error("❌ Supabase client is null!");
       setError("Authentication service is not ready. Please refresh the page and try again.");
       setIsOAuthLoading(false);
       return;
     }
 
-    console.log("✅ Supabase client is available");
-
-    // Suppress known Google OAuth accessibility warnings (these are from Google's UI, not our code)
-    // This warning appears in Google's account chooser and doesn't affect functionality
-    const originalWarn = console.warn;
-    const originalError = console.error;
-    const suppressGoogleOAuthWarnings = () => {
-      console.warn = (...args: unknown[]) => {
-        const message = typeof args[0] === "string" ? args[0] : String(args[0]);
-        // Suppress Google OAuth account chooser accessibility warnings
-        if (
-          message.includes("aria-hidden") &&
-          (message.includes("accountchooser") || message.includes("apps.google"))
-        ) {
-          // Silently ignore - this is a known Google OAuth UI issue
-          return;
-        }
-        originalWarn.apply(console, args);
-      };
-      
-      console.error = (...args: unknown[]) => {
-        const message = typeof args[0] === "string" ? args[0] : String(args[0]);
-        // Suppress Google OAuth account chooser accessibility warnings
-        if (
-          message.includes("aria-hidden") &&
-          (message.includes("accountchooser") || message.includes("apps.google"))
-        ) {
-          // Silently ignore - this is a known Google OAuth UI issue
-          return;
-        }
-        originalError.apply(console, args);
-      };
-    };
-
-    // Restore original console methods after redirect (cleanup)
-    const restoreConsole = () => {
-      console.warn = originalWarn;
-      console.error = originalError;
-    };
-
-    // Suppress warnings before redirect
-    suppressGoogleOAuthWarnings();
-
-    const redirectUrl = getAuthCallbackUrl();
-
-    console.log("🔗 Redirect URL:", redirectUrl);
-    console.log("🔗 Site URL env:", process.env.NEXT_PUBLIC_SITE_URL);
+    const requestedPath = safeRedirectPath(params.get("redirect"));
     try {
-      console.log("🔄 Initiating client-side OAuth (required for PKCE cookie storage):", redirectUrl);
-
-      // Use client-side OAuth - createBrowserClient from @supabase/ssr automatically
-      // stores the PKCE code verifier in cookies with the correct attributes (SameSite, Secure)
-      // Let Supabase handle the redirect automatically - this ensures cookies are set correctly
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: redirectUrl,
-          // Let Supabase handle the redirect automatically
-          // This ensures the PKCE code verifier cookie is set with correct attributes
-          // (SameSite=None, Secure=true) for cross-origin redirects
+          redirectTo: getAuthCallbackUrl(requestedPath),
         },
       });
 
       if (oauthError) {
-        restoreConsole(); // Restore console before showing error
-        console.error("❌ OAuth initiation failed:", oauthError);
-        console.error("❌ Full error details:", JSON.stringify(oauthError, null, 2));
         setError(oauthError.message || "Failed to sign in with Google. Please try again.");
         setIsOAuthLoading(false);
-        return;
       }
-      
-      // If we get here, Supabase will automatically redirect the browser
-      // The PKCE code verifier cookie will be set with correct attributes
-      console.log("✅ OAuth initiated, Supabase will redirect to Google automatically...");
-      console.log("🔐 PKCE code verifier cookie will be set automatically by @supabase/ssr");
-      
-      // Supabase will handle the redirect automatically
-      // No need to manually redirect - this ensures cookies are set correctly
     } catch (err) {
-      restoreConsole(); // Restore console before showing error
-      console.error("❌ Exception in Google OAuth:", err);
-      console.error("❌ Error stack:", err instanceof Error ? err.stack : "No stack trace");
-      const errorMessage = err instanceof Error ? err.message : "Failed to connect to the server. Please check your internet connection and try again.";
-      setError(errorMessage);
+      setError(err instanceof Error ? err.message : "Unable to start Google sign in.");
       setIsOAuthLoading(false);
     }
   };
@@ -306,7 +244,7 @@ export function SignInForm() {
       return;
     }
 
-    const callbackUrl = getAuthCallbackUrl();
+    const callbackUrl = getAuthCallbackUrl(safeRedirectPath(params.get("redirect")));
 
     setError(null);
     setInfo(null);
@@ -465,6 +403,15 @@ export function SignInForm() {
             )}
           />
 
+          <div className="text-right">
+            <Link
+              href="/forgot-password"
+              className="text-sm text-blue-300 underline underline-offset-4 hover:text-blue-200"
+            >
+              Forgot password?
+            </Link>
+          </div>
+
           <div className="flex justify-center w-full">
             <Button
               type="submit"
@@ -561,5 +508,3 @@ export function SignInForm() {
     </div>
   );
 }
-
-

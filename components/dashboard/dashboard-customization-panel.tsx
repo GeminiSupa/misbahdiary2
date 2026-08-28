@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { X, Palette, Type, Maximize2, Minimize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,37 +25,19 @@ export function DashboardCustomizationPanel({
   onUpdateWidget,
   onToggleVisibility,
 }: DashboardCustomizationPanelProps) {
-  const [colorScheme, setColorScheme] = useState({
+  const colorScheme = {
     background: selectedWidget?.colorScheme?.background || "",
     foreground: selectedWidget?.colorScheme?.foreground || "",
     primary: selectedWidget?.colorScheme?.primary || "",
     accent: selectedWidget?.colorScheme?.accent || "",
-  });
+  };
 
-  const [typography, setTypography] = useState({
+  const typography = {
     fontSize: selectedWidget?.typography?.fontSize || "default",
     fontWeight: selectedWidget?.typography?.fontWeight || "default",
     fontFamily: selectedWidget?.typography?.fontFamily || "default",
     lineHeight: selectedWidget?.typography?.lineHeight || "default",
-  });
-
-  // Sync state when selectedWidget changes
-  useEffect(() => {
-    if (selectedWidget) {
-      setColorScheme({
-        background: selectedWidget.colorScheme?.background || "",
-        foreground: selectedWidget.colorScheme?.foreground || "",
-        primary: selectedWidget.colorScheme?.primary || "",
-        accent: selectedWidget.colorScheme?.accent || "",
-      });
-      setTypography({
-        fontSize: selectedWidget.typography?.fontSize || "default",
-        fontWeight: selectedWidget.typography?.fontWeight || "default",
-        fontFamily: selectedWidget.typography?.fontFamily || "default",
-        lineHeight: selectedWidget.typography?.lineHeight || "default",
-      });
-    }
-  }, [selectedWidget]);
+  };
 
   const handleSizeChange = (size: WidgetSize) => {
     if (selectedWidget) {
@@ -65,7 +46,6 @@ export function DashboardCustomizationPanel({
   };
 
   const handleColorChange = (key: string, value: string) => {
-    setColorScheme((prev) => ({ ...prev, [key]: value }));
     if (selectedWidget) {
       onUpdateWidget({
         ...selectedWidget,
@@ -76,7 +56,6 @@ export function DashboardCustomizationPanel({
 
   const handleTypographyChange = (key: string, value: string) => {
     const actualValue = value === "default" ? "" : value;
-    setTypography((prev) => ({ ...prev, [key]: actualValue }));
     if (selectedWidget) {
       const newTypography = { ...selectedWidget.typography };
       if (actualValue === "") {
@@ -98,8 +77,6 @@ export function DashboardCustomizationPanel({
         colorScheme: undefined,
         typography: undefined,
       });
-      setColorScheme({ background: "", foreground: "", primary: "", accent: "" });
-      setTypography({ fontSize: "default", fontWeight: "default", fontFamily: "default", lineHeight: "default" });
     }
   };
 

@@ -29,7 +29,7 @@ export function AiAssistantChat({ matterId, className }: AiAssistantChatProps) {
       id: "welcome",
       role: "assistant",
       content:
-        "I'm your full-screen practice assistant. I use live dashboard metrics, your document library (when indexed), and can help with legal strategy. What would you like to know?",
+        "I can help summarize practice metrics and search indexed documents. Verify every answer before relying on it.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -121,6 +121,10 @@ export function AiAssistantChat({ matterId, className }: AiAssistantChatProps) {
         <Badge variant={aiReady ? "secondary" : "destructive"}>
           {aiReady === null ? "Checking…" : aiReady ? "Ready" : "Not configured"}
         </Badge>
+      </div>
+
+      <div className="border-b border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-800 dark:text-amber-200">
+        AI responses may be inaccurate and are not legal advice. Prompts and relevant document excerpts may be processed by the configured external AI provider. Do not submit information you are not authorised to share, and review all output before use.
       </div>
 
       <ScrollArea className="flex-1 p-4">

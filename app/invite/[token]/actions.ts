@@ -3,6 +3,7 @@
 import { acceptInviteSchema } from "@/lib/validation/invite";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
+import { findAuthUserByEmail, normalizeEmail } from "@/lib/server/client-portal-auth";
 
 type ActionResult = {
   success?: boolean;
@@ -55,13 +56,23 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
     return { message: "This invitation has expired. Please request a new one." };
   }
 
-  const existingUserResponse = await (supabaseAdminClient.auth.admin as any).getUserByEmail(
-    invitation.email,
-  );
-  const existingUser = existingUserResponse.data?.user ?? null;
+  const existingUser = await findAuthUserByEmail(normalizeEmail(invitation.email));
 
   if (existingUser) {
-    // Check if user is already in another firm (SECURITY FIX)
+    const supabase = await createSupabaseServerClient();
+    const {
+      data: { user: signedInUser },
+    } = await supabase.auth.getUser();
+
+    if (!signedInUser || signedInUser.id !== existingUser.id) {
+      return {
+        success: true,
+        requiresLogin: true,
+        message: "Sign in to your existing account before accepting this invitation.",
+        redirectTo: `/sign-in?email=${encodeURIComponent(invitation.email)}&redirect=${encodeURIComponent(`/invite/${token}`)}`,
+      };
+    }
+
     const { data: existingProfile } = await supabaseAdminClient
       .from("profiles")
       .select("firm_id, full_name")
@@ -76,7 +87,7 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
     }
 
     // User exists but not in a firm, or is in the same firm (updating role)
-    await supabaseAdminClient
+    const { error: profileError } = await supabaseAdminClient
       .from("profiles")
       .update({
         firm_id: invitation.firm_id,
@@ -87,17 +98,22 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
       })
       .eq("id", existingUser.id);
 
-    await supabaseAdminClient
+    if (profileError) {
+      return { message: `Unable to join the firm: ${profileError.message}` };
+    }
+
+    const { error: acceptError } = await supabaseAdminClient
       .from("firm_invitations")
       .update({ status: "accepted", accepted_at: new Date().toISOString() })
       .eq("id", invitation.id);
 
+    if (acceptError) {
+      return { message: `Unable to complete the invitation: ${acceptError.message}` };
+    }
+
     return {
       success: true,
-      requiresLogin: true,
-      message:
-        "You already have an account. Sign in to access the workspace.",
-      redirectTo: `/sign-in?email=${encodeURIComponent(invitation.email)}`,
+      redirectTo: "/dashboard",
     };
   }
 
@@ -118,7 +134,7 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
 
   const newUser = createUserResponse.data.user;
 
-  await supabaseAdminClient
+  const { error: profileError } = await supabaseAdminClient
     .from("profiles")
     .update({
       firm_id: invitation.firm_id,
@@ -129,10 +145,20 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
     })
     .eq("id", newUser.id);
 
-  await supabaseAdminClient
+  if (profileError) {
+    await supabaseAdminClient.auth.admin.deleteUser(newUser.id);
+    return { message: `Unable to set up your profile: ${profileError.message}` };
+  }
+
+  const { error: acceptError } = await supabaseAdminClient
     .from("firm_invitations")
     .update({ status: "accepted", accepted_at: new Date().toISOString() })
     .eq("id", invitation.id);
+
+  if (acceptError) {
+    await supabaseAdminClient.auth.admin.deleteUser(newUser.id);
+    return { message: `Unable to complete the invitation: ${acceptError.message}` };
+  }
 
   const supabase = await createSupabaseServerClient();
   const { error: signInError } = await supabase.auth.signInWithPassword({
@@ -154,4 +180,3 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
     redirectTo: "/dashboard",
   };
 }
-

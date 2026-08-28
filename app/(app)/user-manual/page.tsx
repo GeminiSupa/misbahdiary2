@@ -67,7 +67,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Sign Up / Sign In</h3>
                     <p className="text-sm text-muted-foreground">
-                      Create your free account or sign in to access all Lawyer Diary features. No payment details are required.
+                      Create your free account or sign in to access Lawyer Diary.
                     </p>
                   </div>
                 </div>

@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/search", label: "Search" },
   { href: "/clients", label: "Clients" },
   { href: "/cases", label: "Cases" },
   { href: "/calendar", label: "Calendar" },
@@ -37,24 +38,9 @@ export function AppNav() {
 
   return (
     <div className="flex items-center gap-2">
-      {/* Desktop horizontal nav - hidden on mobile */}
-      <nav className="sap-pill-nav hidden md:flex">
-        {navItems.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={cn("sap-pill-nav-link", isActive(item.href) && "sap-pill-active")}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-
-      {/* Mobile hamburger menu - only visible on mobile */}
       <Button
         variant="ghost"
         size="icon-sm"
-        className="md:hidden"
         onClick={() => setMobileOpen((prev) => !prev)}
         aria-label="Toggle navigation"
       >
@@ -62,7 +48,7 @@ export function AppNav() {
       </Button>
 
       {mobileOpen ? (
-        <div className="fixed inset-x-0 top-[60px] z-50 max-h-[calc(100vh-60px)] overflow-y-auto border-b border-border/80 bg-card/98 backdrop-blur-sm px-4 py-4 shadow-xl md:hidden">
+        <div className="fixed inset-x-0 top-[60px] z-50 max-h-[calc(100vh-60px)] overflow-y-auto border-b border-border/80 bg-card/98 backdrop-blur-sm px-4 py-4 shadow-xl">
           <nav className="space-y-1.5">
             {navItems.map((item) => (
               <Link

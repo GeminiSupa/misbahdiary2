@@ -83,7 +83,7 @@ type SettingsTabsProps = {
   staffRows: StaffRowDisplay[];
   teamMembers: TeamMemberDisplay[];
   canManageStaff: boolean;
-  canCreateUsers: boolean;
+  canInvite: boolean;
   currentUserRole: string | null;
   currentUserId: string;
   firmOwnerId: string | null;
@@ -109,7 +109,7 @@ export function SettingsTabs({
   staffRows,
   teamMembers,
   canManageStaff,
-  canCreateUsers,
+  canInvite,
   currentUserRole,
   currentUserId,
   firmOwnerId,
@@ -166,7 +166,7 @@ export function SettingsTabs({
             invitations={inviteRows}
             staffMembers={staffRows}
             canManageTeam={canManageStaff}
-            canCreateUsers={canCreateUsers}
+            canInvite={canInvite}
             currentUserRole={currentUserRole}
             currentUserId={currentUserId}
             firmOwnerId={firmOwnerId}
@@ -232,5 +232,4 @@ export function SettingsTabs({
     </div>
   );
 }
-
 

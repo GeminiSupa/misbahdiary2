@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { validateLegalDocument } from "@/lib/server/file-upload";
 import { logClientCreated, logClientDeleted } from "@/lib/audit/logger";
 import {
   clientTypeOptions,
@@ -251,18 +252,12 @@ export async function uploadClientDocument(formData: FormData) {
     return { success: false, message: "Client reference missing." };
   }
 
-  if (!(file instanceof File) || file.size === 0) {
+  if (!(file instanceof File)) {
     return { success: false, message: "Please select a file to upload. The file must not be empty." };
   }
 
-  // Validate file size (max 10MB)
-  const maxSize = 10 * 1024 * 1024; // 10MB
-  if (file.size > maxSize) {
-    return { 
-      success: false, 
-      message: `File size exceeds 10MB limit. Your file is ${(file.size / 1024 / 1024).toFixed(2)}MB. Please compress or use a smaller file.` 
-    };
-  }
+  const validationError = validateLegalDocument(file);
+  if (validationError) return { success: false, message: validationError };
 
   const supabase = await createSupabaseServerClient();
   const {
@@ -282,6 +277,16 @@ export async function uploadClientDocument(formData: FormData) {
 
   if (!profile?.firm_id) {
     return { success: false, message: "Join or create a firm before uploading documents." };
+  }
+
+  const { data: client } = await supabase
+    .from("clients")
+    .select("id")
+    .eq("id", clientId)
+    .eq("firm_id", profile.firm_id)
+    .maybeSingle();
+  if (!client) {
+    return { success: false, message: "Client not found or you do not have access." };
   }
 
   const safeName = file.name.replace(/[^A-Za-z0-9._-]/g, "_");
@@ -510,5 +515,4 @@ export async function deleteClient(clientId: string): Promise<{ success: boolean
 
   return { success: true };
 }
-
 

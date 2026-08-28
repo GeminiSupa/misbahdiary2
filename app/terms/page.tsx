@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "Terms of Service for Lawyer Diary — governing your use of our free legal practice management platform in Pakistan.",
 };
 
-const LAST_UPDATED = "2026-02-16";
+const LAST_UPDATED = "2026-08-28";
 
 const TOC = [
   { id: "acceptance", label: "Acceptance of terms" },
@@ -81,13 +81,11 @@ export default function TermsOfServicePage() {
       <h2 id="free-access">4. Free access</h2>
       <ul>
         <li>
-          Lawyer Diary is currently offered free of charge. No payment method or
-          active subscription is required to use the core Service.
+          Lawyer Diary is offered free of charge.
         </li>
         <li>
-          We may change, add, or retire features as the Service evolves. If we
-          introduce paid features in future, we will provide reasonable notice
-          and will not charge you without your express agreement.
+          We may change, add, or retire features as the Service evolves and will
+          provide reasonable notice of material changes.
         </li>
         <li>
           Invoices and payment records created inside the Service relate to your
@@ -163,7 +161,7 @@ export default function TermsOfServicePage() {
 
       <h2 id="termination">9. Termination</h2>
       <p>
-        You may close your account at any time. We may suspend or terminate
+        You may request account closure at any time by contacting us. We may suspend or terminate
         your access for violation of these Terms or for other
         reasons with reasonable notice where practicable. Upon termination,
         your right to use the Service ceases. We will retain or delete your
@@ -192,8 +190,8 @@ export default function TermsOfServicePage() {
         For questions about these Terms of Service:
       </p>
       <ul>
-        <li>Use the contact form in the Lawyer Diary app (when logged in).</li>
-        <li>Email: support at the domain of this Service.</li>
+        <li>Use the contact form in the Lawyer Diary app.</li>
+        <li>Email: <a href="mailto:info@ux4u.online">info@ux4u.online</a>.</li>
       </ul>
     </LegalPageLayout>
   );

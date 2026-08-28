@@ -1,7 +1,5 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import {
   Users,
   UserPlus,
@@ -9,27 +7,19 @@ import {
   Eye,
   EyeOff,
   Mail,
-  Calendar,
-  CheckCircle2,
-  XCircle,
-  Loader2,
   Crown,
   Briefcase,
   UserCheck,
   Pencil,
-  Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { InviteManager } from "./invite-manager";
 import { StaffManager } from "./staff-manager";
-import { CreateUserForm } from "./create-user-form";
 import { EditTeamMemberSheet } from "./edit-team-member-sheet";
 import { DeleteTeamMemberButton } from "./delete-team-member-button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type TeamMember = {
   id: string;
@@ -63,7 +53,7 @@ type TeamManagementProps = {
   invitations: Invitation[];
   staffMembers: StaffMember[];
   canManageTeam: boolean;
-  canCreateUsers: boolean;
+  canInvite: boolean;
   currentUserRole: string | null;
   currentUserId: string;
   firmOwnerId: string | null;
@@ -137,13 +127,11 @@ export function TeamManagement({
   invitations,
   staffMembers,
   canManageTeam,
-  canCreateUsers,
+  canInvite,
   currentUserRole,
   currentUserId,
   firmOwnerId,
 }: TeamManagementProps) {
-  const router = useRouter();
-
   const getRoleInfo = (role: string | null) => {
     if (!role) return ROLE_INFO.staff;
     return ROLE_INFO[role as keyof typeof ROLE_INFO] || ROLE_INFO.staff;
@@ -279,7 +267,7 @@ export function TeamManagement({
               <Users className="mx-auto h-6 w-6 sm:h-8 sm:w-8 text-muted-foreground/40 mb-2" />
               <p className="text-xs sm:text-sm font-medium text-foreground">No team members yet</p>
               <p className="text-xs text-muted-foreground mt-1">
-                {canCreateUsers ? "Create accounts or send invitations to get started" : "Contact the Firm Owner to add team members"}
+                {canInvite ? "Send a secure invitation to add a team member" : "Contact a Firm Owner or Principal Partner to add team members"}
               </p>
             </div>
           )}
@@ -287,7 +275,7 @@ export function TeamManagement({
       </Card>
 
       {/* Add Team Members Section */}
-      {canCreateUsers && (
+      {canInvite && (
         <Card>
           <CardHeader className="pb-4">
             <div className="flex items-center gap-3">
@@ -297,29 +285,13 @@ export function TeamManagement({
               <div>
                 <CardTitle className="text-base">Add Team Members</CardTitle>
                 <CardDescription className="text-xs">
-                  As Firm Owner, you can create accounts directly or send email invitations. Users will be assigned to your firm with role-based access.
+                  Send a secure email invitation. Each user verifies access and chooses their own password.
                 </CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="create" className="w-full">
-              <TabsList className="grid w-full grid-cols-2 h-10">
-                <TabsTrigger value="create" className="text-sm">Create Account</TabsTrigger>
-                <TabsTrigger value="invite" className="text-sm">Send Invitation</TabsTrigger>
-              </TabsList>
-              <TabsContent value="create" className="mt-4">
-                <CreateUserForm />
-              </TabsContent>
-              <TabsContent value="invite" className="mt-4">
-                <div className="rounded-lg border border-border/60 bg-muted/20 p-3 mb-4">
-                  <p className="text-xs text-muted-foreground">
-                    <strong className="text-foreground">Recommended:</strong> Send an email invitation. Users will set their own password when accepting, which is more secure.
-                  </p>
-                </div>
-                <InviteManager invitations={invitations} canInvite={canCreateUsers} />
-              </TabsContent>
-            </Tabs>
+            <InviteManager invitations={invitations} canInvite={canInvite} />
           </CardContent>
         </Card>
       )}
@@ -350,19 +322,16 @@ export function TeamManagement({
         </Card>
       )}
 
-      {!canCreateUsers && (
+      {!canInvite && (
         <Alert className="border-amber-200 bg-amber-50 dark:bg-amber-950/20">
           <Shield className="h-4 w-4 text-amber-600" />
           <AlertTitle className="text-amber-800 dark:text-amber-400">Restricted Access</AlertTitle>
           <AlertDescription className="text-amber-700 dark:text-amber-300 text-sm">
-            Only <strong>Firm Owners</strong> can create user accounts directly. Principal Partners can send invitations to add team members.
-            {canManageTeam
-              ? " You can manage staff assignments, but cannot create new user accounts."
-              : " Contact the Firm Owner to add new team members."}
+            Only <strong>Firm Owners and Principal Partners</strong> can invite new team members.
+            {canManageTeam ? " You can still manage existing staff assignments." : " Contact a workspace administrator to add new team members."}
           </AlertDescription>
         </Alert>
       )}
     </div>
   );
 }
-

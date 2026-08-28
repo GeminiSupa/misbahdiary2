@@ -10,6 +10,9 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { markMessageAsRead } from "@/app/(app)/messages/actions";
+import type { Database } from "@/lib/supabase/database.types";
+
+type MessageRow = Database["public"]["Tables"]["messages"]["Row"];
 
 type Message = {
   id: string;
@@ -39,17 +42,11 @@ type MessagesListProps = {
 export function MessagesList({ messages: initialMessages, currentUserId, firmId }: MessagesListProps) {
   const [messages, setMessages] = useState(initialMessages);
   const [activeTab, setActiveTab] = useState("all");
-  const [isLoading, setIsLoading] = useState(false);
   const [markedReadIds, setMarkedReadIds] = useState<Set<string>>(new Set());
   const scrollRef = useRef<HTMLDivElement>(null);
   const supabase = getBrowserClient();
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
-
-  // Update messages when initialMessages changes
-  useEffect(() => {
-    setMessages(initialMessages);
-  }, [initialMessages]);
+  const [, startTransition] = useTransition();
 
   useEffect(() => {
     // Scroll to bottom on mount
@@ -71,7 +68,7 @@ export function MessagesList({ messages: initialMessages, currentUserId, firmId 
           filter: `firm_id=eq.${firmId}`,
         },
         async (payload) => {
-          const newMessage = payload.new as any;
+          const newMessage = payload.new as MessageRow;
           
           // Only add message if it's relevant to current user
           const isRelevant = 
@@ -119,7 +116,7 @@ export function MessagesList({ messages: initialMessages, currentUserId, firmId 
           filter: `firm_id=eq.${firmId}`,
         },
         async (payload) => {
-          const updatedMessage = payload.new as any;
+          const updatedMessage = payload.new as MessageRow;
           setMessages((prev) =>
             prev.map((msg) =>
               msg.id === updatedMessage.id
@@ -166,8 +163,11 @@ export function MessagesList({ messages: initialMessages, currentUserId, firmId 
 
   // Mark received messages as read when viewing them
   useEffect(() => {
-    const unreadReceivedMessages = messages.filter(
-      (m) => isReceivedMessage(m) && !m.is_read && !markedReadIds.has(m.id)
+    const unreadReceivedMessages = messages.filter((message) =>
+      message.sender_id !== currentUserId &&
+      message.recipient_id !== null &&
+      !message.is_read &&
+      !markedReadIds.has(message.id)
     );
 
     if (unreadReceivedMessages.length > 0) {
@@ -199,7 +199,7 @@ export function MessagesList({ messages: initialMessages, currentUserId, firmId 
         timeoutIds.forEach((id) => clearTimeout(id));
       };
     }
-  }, [messages, markedReadIds, router]);
+  }, [currentUserId, messages, markedReadIds, router, startTransition]);
 
   return (
     <div className="flex flex-col h-full">

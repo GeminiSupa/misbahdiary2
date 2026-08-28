@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileText, Scale, CheckCircle2, AlertCircle, Clock, BookOpen, UserCheck, ShieldCheck, ChevronRight } from "lucide-react";
+import { FileText, Scale, CheckCircle2, AlertCircle, BookOpen, ShieldCheck, ChevronRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "How to File Divorce in Pakistan – Complete Legal Procedure (2026 Guide)",
@@ -32,9 +32,9 @@ export default function DivorceGuidePage() {
       </div>
 
       <div className="sap-container py-12 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
           {/* Main Content */}
-          <article className="prose prose-slate max-w-none dark:prose-invert">
+          <article className="prose prose-slate min-w-0 max-w-none dark:prose-invert">
             <section className="sap-card bg-card p-6 sm:p-8 space-y-6 mb-12">
               <p className="text-lg leading-relaxed text-muted-foreground">
                 Divorce in Pakistan is governed primarily by the **Muslim Family Laws Ordinance 1961** and related family laws. Whether initiated by the husband through Talaq or by the wife through Khula, the process involves legal notices, reconciliation proceedings, and court procedures.

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { renderToBuffer } from "@react-pdf/renderer";
-import { supabaseAdminClient } from "@/lib/supabase/admin";
+import { Document, renderToBuffer } from "@react-pdf/renderer";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { ClientPdfDocument } from "@/lib/pdf/client-pdf";
-import { createElement } from "react";
+import { createElement, type ComponentProps, type ReactElement } from "react";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,16 +19,36 @@ export async function GET(
   try {
     const { id } = await context.params;
     const clientId = id;
+    const supabase = await createSupabaseServerClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      return NextResponse.json({ message: "Authentication required" }, { status: 401 });
+    }
+
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("firm_id")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (!profile?.firm_id) {
+      return NextResponse.json({ message: "Firm access required" }, { status: 403 });
+    }
 
     if (!clientId) {
       return NextResponse.json({ message: "Client ID is required" }, { status: 400 });
     }
 
     // Fetch client data
-    const { data: client, error: clientError } = await supabaseAdminClient
+    const { data: client, error: clientError } = await supabase
       .from("clients")
       .select("id, firm_id, type, name, full_name, father_name, representation, representative_details, organization_name, email, phone, address, city, province, country, cnic, notes")
       .eq("id", clientId)
+      .eq("firm_id", profile.firm_id)
       .maybeSingle();
 
     if (clientError) {
@@ -61,25 +81,34 @@ export async function GET(
       country?: string | null;
       cnic?: string | null;
       representation?: string | null;
-      representative_details?: any;
+      representative_details?: unknown;
       notes?: string | null;
     };
 
     // Fetch firm data
-    const { data: firm } = await supabaseAdminClient
+    const { data: firm } = await supabase
       .from("firms")
       .select("name, address")
       .eq("id", clientData.firm_id)
       .maybeSingle();
 
     // Fetch related matters separately
-    const { data: matters } = await supabaseAdminClient
+    const { data: matters } = await supabase
       .from("matters")
       .select("id, serial_number, matter_status, matter_type, case_number, court_name, district")
       .eq("client_id", clientId)
+      .eq("firm_id", profile.firm_id)
       .order("created_at", { ascending: false });
 
     const generatedAt = dateFormatter.format(new Date());
+
+    const representativeDetails =
+      clientData.representative_details && typeof clientData.representative_details === "object"
+        ? (clientData.representative_details as {
+            to_whom?: string | null;
+            capacity?: string | null;
+          })
+        : undefined;
 
     const pdfElement = createElement(ClientPdfDocument, {
       firmName: firm?.name ?? "Lawyer Diary",
@@ -96,7 +125,7 @@ export async function GET(
       country: clientData.country ?? undefined,
       cnic: clientData.cnic ?? undefined,
       representation: clientData.representation ?? undefined,
-      representativeDetails: clientData.representative_details ?? undefined,
+      representativeDetails,
       notes: clientData.notes ?? undefined,
       matters: (matters ?? []).map((matter) => ({
         serial_number: matter.serial_number,
@@ -109,7 +138,9 @@ export async function GET(
       generatedAt,
     });
 
-    const pdfBuffer = await renderToBuffer(pdfElement as any);
+    const pdfBuffer = await renderToBuffer(
+      pdfElement as unknown as ReactElement<ComponentProps<typeof Document>>,
+    );
 
     const clientNameSlug = (clientData.full_name ?? clientData.name ?? "client")
       .toLowerCase()
@@ -137,4 +168,3 @@ export async function GET(
     );
   }
 }
-

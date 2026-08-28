@@ -156,9 +156,6 @@ export async function listAllFirms(): Promise<
         owner_id: string | null;
         created_at: string;
         owner_name: string | null;
-        subscription_status: string;
-        subscription_ends_at: string | null;
-        trial_ends_at: string | null;
       }>;
     }
   | ActionState
@@ -173,7 +170,7 @@ export async function listAllFirms(): Promise<
   // Use admin client to bypass RLS - super admins need to see ALL firms
   const { data: firms, error } = await supabaseAdminClient
     .from("firms")
-    .select("id, name, contact_email, owner_id, created_at, subscription_status, subscription_ends_at, trial_ends_at")
+    .select("id, name, contact_email, owner_id, created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -202,15 +199,12 @@ export async function listAllFirms(): Promise<
         owner_id: firm.owner_id,
         created_at: firm.created_at,
         owner_name: firm.owner_id ? ownerNames[firm.owner_id] ?? null : null,
-        subscription_status: firm.subscription_status ?? "trial",
-        subscription_ends_at: firm.subscription_ends_at ?? null,
-        trial_ends_at: firm.trial_ends_at ?? null,
       })) ?? [],
   };
 }
 
 /**
- * List all users (profiles) with firm and subscription info (super admin only)
+ * List all users (profiles) with firm info (super admin only)
  */
 export async function listAllUsers(): Promise<
   | {
@@ -222,9 +216,6 @@ export async function listAllUsers(): Promise<
         firm_id: string | null;
         firm_name: string | null;
         is_firm_owner: boolean;
-        subscription_status: string | null;
-        subscription_ends_at: string | null;
-        trial_ends_at: string | null;
         created_at: string;
       }>;
     }
@@ -249,21 +240,18 @@ export async function listAllUsers(): Promise<
   const firmIds = [...new Set((profiles ?? []).map((p) => p.firm_id).filter(Boolean) as string[])];
   const firmsData: Record<
     string,
-    { name: string; owner_id: string | null; subscription_status: string | null; subscription_ends_at: string | null; trial_ends_at: string | null }
+    { name: string; owner_id: string | null }
   > = {};
 
   if (firmIds.length > 0) {
     const { data: firms } = await supabaseAdminClient
       .from("firms")
-      .select("id, name, owner_id, subscription_status, subscription_ends_at, trial_ends_at")
+      .select("id, name, owner_id")
       .in("id", firmIds);
     for (const f of firms ?? []) {
       firmsData[f.id] = {
         name: f.name,
         owner_id: f.owner_id,
-        subscription_status: f.subscription_status ?? null,
-        subscription_ends_at: f.subscription_ends_at ?? null,
-        trial_ends_at: f.trial_ends_at ?? null,
       };
     }
   }
@@ -294,9 +282,6 @@ export async function listAllUsers(): Promise<
           firm_id: p.firm_id ?? null,
           firm_name: firm?.name ?? null,
           is_firm_owner: isFirmOwner,
-          subscription_status: isFirmOwner ? firm?.subscription_status ?? null : null,
-          subscription_ends_at: isFirmOwner ? firm?.subscription_ends_at ?? null : null,
-          trial_ends_at: isFirmOwner ? firm?.trial_ends_at ?? null : null,
           created_at: p.created_at,
         };
       }) ?? [],

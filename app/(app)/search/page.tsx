@@ -21,8 +21,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             <div>
               <h1 className="text-2xl font-semibold text-foreground">Search</h1>
               <p className="text-sm text-muted-foreground">
-                Type a case number, client name, or invoice number into the search bar in the
-                header to find records.
+                Type a matter reference, case number, court, client, CNIC, email, or invoice number.
               </p>
             </div>
           </div>
@@ -41,14 +40,17 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     return null;
   }
 
-  const likeQuery = `%${query}%`;
+  const safeQuery = query.replace(/[,%()]/g, " ").trim();
+  const likeQuery = `%${safeQuery}%`;
 
   const [mattersRes, clientsRes, invoicesRes] = await Promise.all([
     supabase
       .from("matters")
-      .select("id, serial_number, case_number, court_name")
+      .select("id, serial_number, case_number, court_name, district")
       .eq("firm_id", profile.firm_id)
-      .ilike("serial_number", likeQuery)
+      .or(
+        `serial_number.ilike.${likeQuery},case_number.ilike.${likeQuery},court_name.ilike.${likeQuery},district.ilike.${likeQuery}`,
+      )
       .order("created_at", { ascending: false })
       .limit(10),
     supabase
@@ -174,5 +176,4 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     </div>
   );
 }
-
 

@@ -416,7 +416,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Is Vakeel Diary Free?</h2>
 <p><strong>Yes. Vakeel Diary is free for everyone.</strong></p>
-<p>You can access our legal articles, educational resources, explanations, and general legal information without having to purchase a subscription.</p>
+<p>You can access our legal articles, educational resources, explanations, and general legal information free of charge.</p>
 <p>Our mission is to reduce the barriers people face when trying to understand the law. Legal knowledge should not be difficult to find simply because someone does not have a legal background.</p>
 
 <h2>What Is Vakeel Diary?</h2>
@@ -1486,7 +1486,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
   <li>Case category confirmed</li>
 </ul>
 
-<h2>Start your free Lawyer Diary trial</h2>
+<h2>Start using Lawyer Diary for free</h2>
 <p>Streamline e‑filing, cause lists, billing, and client communication in one platform built for Pakistani advocates.</p>
 <p><a href="/sign-up">Create a free account</a></p>
 <p><em>Last updated March 6, 2026. E-filing rules evolve quickly - always check latest court circulars.</em></p>
@@ -1718,7 +1718,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <ul>
   <li><strong>PKR native:</strong> Invoicing, GST, and financials in Pakistani Rupees.</li>
   <li><strong>Local courts:</strong> Works with how you actually practice—Lahore, Karachi, Islamabad, and beyond.</li>
-  <li><strong>No lock-in:</strong> Free access with no payment details required.</li>
+  <li><strong>No lock-in:</strong> Lawyer Diary is free to use.</li>
   <li><strong>Support:</strong> Built by a team that understands Pakistani legal practice.</li>
 </ul>
 <p><a href="/sign-up">Create a free account</a> and see the difference.</p>
@@ -1824,7 +1824,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <h2>Peace of Mind</h2>
 <p>Never wonder if you missed a hearing or forgot to bill. Cloud backup means your data is safe even if your laptop fails.</p>
 
-<p><a href="/#for-solo">Lawyer Diary is built for solo practitioners</a>. <a href="/sign-up">Create a free account</a>—no payment details needed.</p>
+<p><a href="/#for-solo">Lawyer Diary is built for solo practitioners</a>. <a href="/sign-up">Create a free account</a>.</p>
 `,
   },
   {
@@ -1986,7 +1986,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 `,
   },
   {
-    slug: "free-trial-to-paid-lawyer-diary",
+    slug: "first-month-with-lawyer-diary",
     image: "/images/blog/online.svg",
     imageAlt: "Getting started and growth illustration",
     title: "Your First Month with Lawyer Diary",
@@ -2008,7 +2008,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <h2>Week 4: Evaluate</h2>
 <p>Review what is saving time, where records are still incomplete, and which daily habits your team should keep. <a href="/sign-up">Create a free account</a> if you have not started yet.</p>
 
-<p>Your workspace remains available without a trial countdown. <a href="/">Learn more</a> or <a href="/sign-up">get started for free</a>.</p>
+<p>Your workspace remains available free of charge. <a href="/">Learn more</a> or <a href="/sign-up">get started for free</a>.</p>
 `,
   },
   {

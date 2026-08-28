@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import { CITY_DATA, COMMON_FAQS } from "@/lib/city-data";
@@ -17,7 +16,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: `Best Lawyers in ${data.city}`,
+    name: `Featured Lawyers in ${data.city}`,
     description: data.intro,
     mainEntity: {
       "@type": "ItemList",
@@ -47,7 +46,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
             City Directory • {data.city}
           </p>
           <h1 className="text-4xl font-normal tracking-tight sm:text-5xl md:text-6xl text-black">
-            Top Rated Lawyers in <span className="text-[#f97316]">{data.city}</span>
+            Featured Lawyers in <span className="text-[#f97316]">{data.city}</span>
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-black/60 sm:text-xl">
             {data.intro}
@@ -174,7 +173,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                   </div>
-                  <span>support@lawyerdiary.pk</span>
+                  <a href="mailto:info@ux4u.online" className="hover:underline">info@ux4u.online</a>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-black/70">
                   <div className="rounded-lg bg-black/5 p-2 text-black">

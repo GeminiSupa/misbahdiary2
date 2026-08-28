@@ -684,7 +684,7 @@ export function LandingPage() {
               Full Practice Management, Free to Use
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base text-black/70">
-              Create an account and use the core Lawyer Diary workspace without a trial, subscription, or payment details.
+              Create an account and use the Lawyer Diary workspace free of charge.
             </p>
             <Link
               href="/sign-up"

@@ -37,6 +37,7 @@ export function SignUpForm() {
   const router = useRouter();
   const { supabase } = useSupabase();
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<SignUpValues>({
@@ -55,43 +56,38 @@ export function SignUpForm() {
     }
 
     setError(null);
+    setNotice(null);
     setIsSubmitting(true);
 
     try {
-      // Step 1: Create user account via server action (with email_confirm: true)
-      const { signUpWithImmediateAccess } = await import("@/app/(auth)/sign-up/actions");
-      
-      const result = await signUpWithImmediateAccess({
-        email: values.email,
+      const callbackUrl = new URL("/auth/callback", window.location.origin);
+      callbackUrl.searchParams.set("next", "/onboarding");
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email: values.email.trim().toLowerCase(),
         password: values.password,
-        fullName: values.fullName,
+        options: {
+          data: { full_name: values.fullName.trim() },
+          emailRedirectTo: callbackUrl.toString(),
+        },
       });
 
-      if (result.error) {
-        setError(result.error);
-        setIsSubmitting(false);
+      if (signUpError) {
+        setError(signUpError.message || "Unable to create your account. Please try again.");
         return;
       }
 
-      // Step 2: Sign in the user on the client side (user is already confirmed)
-      const { error: signInError } = await supabase.auth.signInWithPassword({
-        email: values.email.trim(),
-        password: values.password,
-      });
-
-      if (signInError) {
-        setError(signInError.message || "Account created but unable to sign in. Please try signing in manually.");
-        setIsSubmitting(false);
+      if (!data.session) {
+        setNotice("Check your inbox and confirm your email address to finish creating your account.");
+        form.reset({ email: values.email, password: "", fullName: values.fullName });
         return;
       }
 
-      // Success - user is signed in, redirect to home page
-      // The home page will check if user has a firm and redirect to onboarding if needed
-      router.replace("/");
+      router.replace("/onboarding");
       router.refresh();
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : "An unexpected error occurred. Please try again.";
       setError(errorMessage);
+    } finally {
       setIsSubmitting(false);
     }
   };
@@ -101,7 +97,7 @@ export function SignUpForm() {
       <div className="text-center sm:text-left">
         <h1 className="text-2xl font-bold text-white sm:text-3xl">Create account</h1>
         <p className="mt-2 text-sm text-white/70 sm:text-base">
-          Start managing cases, clients, and hearings for free. No payment details required.
+          Start managing cases, clients, and hearings. Lawyer Diary is free to use.
         </p>
       </div>
 
@@ -109,6 +105,13 @@ export function SignUpForm() {
         <Alert variant="destructive" className="border-red-500/50 bg-red-500/10 backdrop-blur-sm">
           <AlertTitle className="text-red-200">Unable to sign up</AlertTitle>
           <AlertDescription className="text-red-300/90">{error}</AlertDescription>
+        </Alert>
+      ) : null}
+
+      {notice ? (
+        <Alert className="border-emerald-500/50 bg-emerald-500/10 text-emerald-100">
+          <AlertTitle>Confirm your email</AlertTitle>
+          <AlertDescription>{notice}</AlertDescription>
         </Alert>
       ) : null}
 
@@ -201,4 +204,3 @@ export function SignUpForm() {
     </div>
   );
 }
-

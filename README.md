@@ -52,7 +52,7 @@ The project includes helper scripts for keeping the database schema and generate
 | Command | Description |
 |---------|-------------|
 | `npm run supabase:types` | Uses the Supabase CLI to regenerate `lib/supabase/database.types.ts`. Requires a Supabase personal access token (`SUPABASE_ACCESS_TOKEN`) with access to the project. |
-| `npm run supabase:apply` | Applies `../supabase/schema.sql` directly to the cloud database. Requires `SUPABASE_DB_URL` (the Postgres connection string from Supabase Project Settings → Database). |
+| `npm run supabase:apply` | Applies `supabase/schema.sql` and the role-based matter policies to the cloud database. Requires `SUPABASE_DB_URL` (the Postgres connection string from Supabase Project Settings → Database). |
 | `npm run supabase:seed` | Inserts sample clients, cases, and hearings for a given firm. Requires `SUPABASE_DB_URL`, `SUPABASE_FIRM_ID`, and `SUPABASE_USER_ID` (lead counsel) environment variables. |
 
 ### Scheduled reminders (Edge Function)

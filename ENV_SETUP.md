@@ -42,15 +42,14 @@ SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here
 SUPABASE_PROJECT_ID=xsdqwbcpvdreawkyvpnk
 ```
 
-## MailerSend (optional – welcome & subscription emails)
+## Resend (optional – welcome, invitation, and notification emails)
 
-To send **welcome emails** after onboarding and **subscription success emails** after payment, add:
+To send account and workspace emails, add:
 
-- **MAILERSEND_API_KEY** – Your MailerSend API key from [MailerSend](https://www.mailersend.com/) → API Tokens.
-- **MAILERSEND_FROM_EMAIL** – Sender email (must use a [verified domain](https://www.mailersend.com/help/domains) in MailerSend). Default: `noreply@lawerdiary.com`.
-- **MAILERSEND_FROM_NAME** – Sender display name. Default: `Lawyer Diary`.
+- **RESEND_API_KEY** – Your Resend API key.
+- **RESEND_FROM_EMAIL** – Sender email on a verified Resend domain.
 
-If these are not set, onboarding and subscription still work; only the notification emails are skipped.
+If these are not set, account creation still works, but email-dependent invitation and portal-link flows report that delivery is unavailable.
 
 ## Important Notes
 
@@ -67,4 +66,3 @@ If these are not set, onboarding and subscription still work; only the notificat
    npm run dev
    ```
 3. The warnings should disappear and sign-in should work!
-

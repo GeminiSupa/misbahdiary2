@@ -82,18 +82,22 @@ function formatMoney(amount: number, currency: SupportedCurrency): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency,
+    minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(amount);
 }
 
 async function fetchFxRates(): Promise<RatesState> {
-  const symbols = SUPPORTED_CURRENCIES.join(",");
-  const res = await fetch(`https://api.frankfurter.app/latest?from=USD&to=${symbols}`, { cache: "no-store" });
+  const res = await fetch("/api/exchange-rates");
   if (!res.ok) {
     throw new Error(`FX fetch failed: ${res.status}`);
   }
 
-  const data = (await res.json()) as { rates?: Record<string, number> };
+  const data = (await res.json()) as {
+    rates?: Record<string, number>;
+    fetchedAt?: number;
+    source?: string;
+  };
   const rates = {} as Record<SupportedCurrency, number>;
   rates.USD = 1;
 
@@ -109,39 +113,9 @@ async function fetchFxRates(): Promise<RatesState> {
   return {
     base: "USD",
     rates,
-    fetchedAt: Date.now(),
-    source: "Frankfurter (ECB reference rates)",
+    fetchedAt: data.fetchedAt ?? Date.now(),
+    source: data.source ?? "ExchangeRate-API Open Access",
   };
-}
-
-/**
- * Optional bonus helper: tries to auto-load metals prices in USD/gram.
- * Uses exchangerate.host with XAU/XAG symbols if available.
- */
-async function fetchMetalsUsdPerGram(): Promise<{ goldUsdPerGram: number; silverUsdPerGram: number } | null> {
-  try {
-    const res = await fetch("https://api.exchangerate.host/latest?base=USD&symbols=XAU,XAG", {
-      cache: "no-store",
-    });
-    if (!res.ok) return null;
-
-    const data = (await res.json()) as { rates?: { XAU?: number; XAG?: number } };
-    const xau = data.rates?.XAU;
-    const xag = data.rates?.XAG;
-    if (!xau || !xag || xau <= 0 || xag <= 0) return null;
-
-    // API returns amount of metal per 1 USD. Invert to get USD per troy ounce.
-    const usdPerOunceGold = 1 / xau;
-    const usdPerOunceSilver = 1 / xag;
-    const gramsPerTroyOunce = 31.1034768;
-
-    return {
-      goldUsdPerGram: usdPerOunceGold / gramsPerTroyOunce,
-      silverUsdPerGram: usdPerOunceSilver / gramsPerTroyOunce,
-    };
-  } catch {
-    return null;
-  }
 }
 
 export default function ZakatCalculator() {
@@ -153,29 +127,18 @@ export default function ZakatCalculator() {
   const [goldPricePerGram, setGoldPricePerGram] = useState<string>("0");
   const [silverPricePerGram, setSilverPricePerGram] = useState<string>("0");
 
-  const [autoMetalsEnabled, setAutoMetalsEnabled] = useState(false);
-  const [autoMetalsLoading, setAutoMetalsLoading] = useState(false);
-  const [autoMetalsError, setAutoMetalsError] = useState<string | null>(null);
-
   const [ratesState, setRatesState] = useState<RatesState>({
     base: "USD",
     rates: { USD: 1, EUR: 0, GBP: 0, PKR: 0, SAR: 0, AED: 0, INR: 0 },
     fetchedAt: null,
     source: "Not loaded",
   });
-  const [ratesLoading, setRatesLoading] = useState(false);
+  const [ratesLoading, setRatesLoading] = useState(true);
   const [ratesError, setRatesError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
-    const selected = FIQH_OPTIONS.find((x) => x.value === fiqh);
-    if (selected) setNisabMethod(selected.nisabDefault);
-  }, [fiqh]);
-
-  useEffect(() => {
     let cancelled = false;
-    setRatesLoading(true);
-    setRatesError(null);
 
     fetchFxRates()
       .then((data) => {
@@ -200,37 +163,7 @@ export default function ZakatCalculator() {
     return () => {
       cancelled = true;
     };
-  }, [currency, refreshKey]);
-
-  useEffect(() => {
-    if (!autoMetalsEnabled) return;
-    let cancelled = false;
-
-    setAutoMetalsLoading(true);
-    setAutoMetalsError(null);
-    fetchMetalsUsdPerGram()
-      .then((metals) => {
-        if (cancelled) return;
-        if (!metals) {
-          setAutoMetalsError("Auto metals price unavailable. You can enter prices manually.");
-          return;
-        }
-        const goldInSelectedCurrency = convertUsdToCurrency(metals.goldUsdPerGram, currency, ratesState.rates);
-        const silverInSelectedCurrency = convertUsdToCurrency(metals.silverUsdPerGram, currency, ratesState.rates);
-        setGoldPricePerGram(goldInSelectedCurrency > 0 ? goldInSelectedCurrency.toFixed(2) : "0");
-        setSilverPricePerGram(silverInSelectedCurrency > 0 ? silverInSelectedCurrency.toFixed(2) : "0");
-      })
-      .catch(() => {
-        if (!cancelled) setAutoMetalsError("Auto metals price unavailable. You can enter prices manually.");
-      })
-      .finally(() => {
-        if (!cancelled) setAutoMetalsLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [autoMetalsEnabled, currency, ratesState.rates]);
+  }, [refreshKey]);
 
   const canConvertSelectedCurrency = currency === "USD" || ratesState.rates[currency] > 0;
 
@@ -264,7 +197,9 @@ export default function ZakatCalculator() {
     const nisabUsd =
       nisabMethod === "gold" ? GOLD_NISAB_GRAMS * goldUnitUsd : SILVER_NISAB_GRAMS * silverUnitUsd;
 
-    const zakatUsd = totalWealthUsd >= nisabUsd && totalWealthUsd > 0 ? totalWealthUsd * ZAKAT_RATE : 0;
+    const hasNisabPrice = nisabUsd > 0;
+    const qualifies = hasNisabPrice && totalWealthUsd >= nisabUsd && totalWealthUsd > 0;
+    const zakatUsd = qualifies ? totalWealthUsd * ZAKAT_RATE : 0;
 
     // Step 3: convert results back to selected currency.
     const totalWealthSelected = convertUsdToCurrency(totalWealthUsd, currency, ratesState.rates);
@@ -278,7 +213,8 @@ export default function ZakatCalculator() {
       totalWealthSelected,
       nisabSelected,
       zakatSelected,
-      qualifies: totalWealthUsd >= nisabUsd && totalWealthUsd > 0,
+      qualifies,
+      hasNisabPrice,
     };
   }, [inputs, goldPricePerGram, silverPricePerGram, currency, nisabMethod, ratesState.rates]);
 
@@ -290,8 +226,18 @@ export default function ZakatCalculator() {
     setInputs(EMPTY_INPUTS);
     setGoldPricePerGram("0");
     setSilverPricePerGram("0");
-    setAutoMetalsEnabled(false);
-    setAutoMetalsError(null);
+  }
+
+  function changeFiqh(value: FiqhView) {
+    setFiqh(value);
+    const selected = FIQH_OPTIONS.find((option) => option.value === value);
+    if (selected) setNisabMethod(selected.nisabDefault);
+  }
+
+  function refreshRates() {
+    setRatesLoading(true);
+    setRatesError(null);
+    setRefreshKey((value) => value + 1);
   }
 
   return (
@@ -333,7 +279,7 @@ export default function ZakatCalculator() {
           <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Fiqh view</span>
           <select
             value={fiqh}
-            onChange={(e) => setFiqh(e.target.value as FiqhView)}
+            onChange={(e) => changeFiqh(e.target.value as FiqhView)}
             className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-primary/30"
           >
             {FIQH_OPTIONS.map((view) => (
@@ -365,7 +311,7 @@ export default function ZakatCalculator() {
             <p className="text-destructive">{ratesError}</p>
             <button
               type="button"
-              onClick={() => setRefreshKey((x) => x + 1)}
+              onClick={refreshRates}
               className="rounded-md border border-border bg-background px-3 py-1.5 font-semibold text-foreground transition hover:bg-muted"
             >
               Retry rates
@@ -374,7 +320,15 @@ export default function ZakatCalculator() {
         ) : (
           <div className="flex flex-col gap-1 text-muted-foreground">
             <p>
-              Live FX source: <span className="font-semibold text-foreground">{ratesState.source}</span>
+              Live FX source:{" "}
+              <a
+                href="https://www.exchangerate-api.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-foreground underline underline-offset-2"
+              >
+                {ratesState.source}
+              </a>
             </p>
             <p>
               1 USD = {ratesState.rates[currency]?.toFixed(4) || "N/A"} {currency}
@@ -421,36 +375,24 @@ export default function ZakatCalculator() {
         </div>
 
         <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Nisab prices</h3>
-            <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-              <input
-                type="checkbox"
-                checked={autoMetalsEnabled}
-                onChange={(e) => setAutoMetalsEnabled(e.target.checked)}
-                className="h-4 w-4 rounded border-border"
-              />
-              Auto metals price (bonus)
-            </label>
-          </div>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Nisab prices</h3>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <Field
               label={`Gold price / gram (${currency})`}
               value={goldPricePerGram}
               onChange={setGoldPricePerGram}
-              disabled={autoMetalsEnabled}
             />
             <Field
               label={`Silver price / gram (${currency})`}
               value={silverPricePerGram}
               onChange={setSilverPricePerGram}
-              disabled={autoMetalsEnabled}
             />
           </div>
 
-          {autoMetalsLoading && <p className="text-xs text-muted-foreground">Loading live gold/silver prices...</p>}
-          {autoMetalsError && <p className="text-xs text-destructive">{autoMetalsError}</p>}
+          <p className="text-xs text-muted-foreground">
+            Enter today&apos;s local gold or silver price per gram. The calculator will not assume a Nisab value when the price is zero.
+          </p>
 
           <div className="mt-2 rounded-xl border border-border/60 bg-background p-4">
             <h4 className="mb-3 text-sm font-semibold text-foreground">Result</h4>
@@ -473,7 +415,16 @@ export default function ZakatCalculator() {
                 label="Exchange rate used"
                 value={`1 USD = ${ratesState.rates[currency]?.toFixed(4) || "N/A"} ${currency}`}
               />
-              <ResultRow label="Status" value={calculation.qualifies ? "Nisab reached" : "Below nisab"} />
+              <ResultRow
+                label="Status"
+                value={
+                  !calculation.hasNisabPrice
+                    ? "Enter the selected metal price"
+                    : calculation.qualifies
+                      ? "Nisab reached"
+                      : "Below nisab"
+                }
+              />
             </dl>
           </div>
         </div>
@@ -482,7 +433,7 @@ export default function ZakatCalculator() {
       <div className="mt-6 flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => setRefreshKey((x) => x + 1)}
+          onClick={refreshRates}
           className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
         >
           Refresh exchange rates
@@ -537,4 +488,3 @@ function ResultRow({ label, value, strong = false }: { label: string; value: str
     </div>
   );
 }
-

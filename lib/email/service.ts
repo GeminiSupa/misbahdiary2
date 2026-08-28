@@ -51,7 +51,12 @@ export async function sendEmail({ to, subject, text, html }: EmailOptions): Prom
   }
 }
 
-export async function sendInvitationEmail(email: string, role: string, token: string, inviterName?: string): Promise<void> {
+export async function sendInvitationEmail(
+  email: string,
+  role: string,
+  token: string,
+  inviterName?: string,
+): Promise<{ success: boolean; error?: string }> {
   const invitationLink = `${getSiteUrl()}/invite/${token}`;
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString();
 
@@ -68,26 +73,7 @@ This invitation will expire on ${expiresAt}.
 
 If you did not expect this invitation, you can safely ignore this email.`;
 
-  await sendEmail({ to: email, subject, text });
-}
-
-export async function sendUserCreatedEmail(email: string, password: string, fullName: string, firmName: string): Promise<void> {
-  const subject = `Welcome to ${firmName} - Your account has been created`;
-  const text = `Hello ${fullName},
-
-Your account has been created for ${firmName}.
-
-Email: ${email}
-Temporary Password: ${password}
-
-Please sign in and change your password immediately:
-${getSiteUrl()}/sign-in
-
-For security reasons, we recommend changing your password on first login.
-
-If you have any questions, please contact your administrator.`;
-
-  await sendEmail({ to: email, subject, text });
+  return sendEmail({ to: email, subject, text });
 }
 
 export async function sendClientPortalProxyLoginEmail(

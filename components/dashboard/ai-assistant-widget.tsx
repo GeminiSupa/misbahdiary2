@@ -112,6 +112,9 @@ export function AiAssistantWidget() {
           </Badge>
         )}
       </div>
+      <p className="border-b border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-800 dark:text-amber-200">
+        AI can be wrong. External processing may apply; verify answers before use.
+      </p>
 
       <ScrollArea className="flex-1 p-3 sm:p-4">
         <div className="space-y-4 pb-4">

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { logPasswordChanged, logUserCreated, logUserUpdated, logUserDeleted } from "@/lib/audit/logger";
+import { logPasswordChanged, logUserUpdated, logUserDeleted } from "@/lib/audit/logger";
 import { billingSettingsSchema } from "@/lib/validation/settings";
 
 const profileSchema = z.object({
@@ -374,10 +374,26 @@ export async function createInvitation(values: z.infer<typeof invitationSchema>)
 
   const inviterName = inviterProfile?.full_name || undefined;
   
-  await sendInvitationEmail(parsed.data.email, parsed.data.role, token, inviterName).catch((error) => {
-    console.error("Failed to send invitation email:", error);
-    // Don't fail the operation if email fails
-  });
+  const emailResult = await sendInvitationEmail(
+    parsed.data.email,
+    parsed.data.role,
+    token,
+    inviterName,
+  );
+
+  if (!emailResult.success) {
+    await supabase
+      .from("firm_invitations")
+      .delete()
+      .eq("firm_id", profile.firm_id)
+      .eq("token", token);
+    return {
+      message:
+        emailResult.error === "Email service not configured"
+          ? "Email delivery is not configured. Ask an administrator to configure Resend before sending invitations."
+          : "The invitation email could not be sent. Please try again.",
+    };
+  }
 
   revalidatePath("/settings");
 
@@ -544,276 +560,6 @@ export async function removeStaffMember(staffUserId: string): Promise<ActionStat
   revalidatePath("/cases");
 
   return { success: true };
-}
-
-const createUserSchema = z.object({
-  email: z.string().email("Enter a valid email address"),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters")
-    .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
-    .regex(/[a-z]/, "Password must contain at least one lowercase letter")
-    .regex(/[0-9]/, "Password must contain at least one number"),
-  fullName: z.string().min(2, "Full name is required"),
-  role: z.enum([
-    "principal_partner",
-    "associate",
-    "paralegal",
-    "of_counsel",
-    "client",
-    "staff",
-  ]),
-});
-
-export async function createUser(
-  values: z.infer<typeof createUserSchema>,
-): Promise<ActionState> {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) {
-    redirect("/sign-in");
-  }
-
-  const parsed = createUserSchema.safeParse(values);
-  if (!parsed.success) {
-    return {
-      message: "Please review the highlighted fields.",
-      fieldErrors: parsed.error.flatten().fieldErrors,
-    };
-  }
-
-  // Check if user can create accounts
-  const { data: actorProfile } = await supabase
-    .from("profiles")
-    .select("firm_id, role")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (!actorProfile?.firm_id) {
-    return { message: "Join or create a firm before creating user accounts." };
-  }
-
-  const { data: firm } = await supabase
-    .from("firms")
-    .select("owner_id")
-    .eq("id", actorProfile.firm_id)
-    .maybeSingle();
-
-  const isOwner = firm?.owner_id === user.id;
-  // Only Firm Owners can create users directly
-  const canCreateUsers = isOwner;
-
-  if (!canCreateUsers) {
-    return {
-      message: "Only Firm Owners can create user accounts. Principal Partners can send invitations instead.",
-    };
-  }
-
-  // Use Supabase Admin client to create user
-  const { supabaseAdminClient } = await import("@/lib/supabase/admin");
-
-  // Check if user with this email already exists (using admin client to check auth.users)
-  const { data: existingUsers } = await supabaseAdminClient.auth.admin.listUsers();
-  const existingUser = existingUsers?.users?.find(
-    (u) => u.email?.toLowerCase() === parsed.data.email.toLowerCase()
-  );
-
-  if (existingUser) {
-    // Check if the existing user is already in another firm
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: existingProfile } = await (supabaseAdminClient as any)
-      .from("profiles")
-      .select("firm_id, full_name")
-      .eq("id", existingUser.id)
-      .maybeSingle();
-
-    if (existingProfile?.firm_id) {
-      return {
-        message: `A user with this email already exists and is part of another firm. They cannot be added to your firm.`,
-      };
-    }
-    // If user exists but has no firm, we can still create them (they might be orphaned)
-  }
-
-  try {
-    // Create user via Supabase Admin API
-    const { data: newUser, error: createError } = await supabaseAdminClient.auth.admin.createUser({
-      email: parsed.data.email,
-      password: parsed.data.password,
-      email_confirm: true, // Auto-confirm email
-      user_metadata: {
-        role: parsed.data.role,
-        full_name: parsed.data.fullName,
-      },
-    });
-
-    if (createError || !newUser.user) {
-      return {
-        message: createError?.message || "Failed to create user account",
-      };
-    }
-
-    // Wait briefly for trigger to complete (100ms)
-    await new Promise((resolve) => setTimeout(resolve, 100));
-
-    // Use admin client to update profile (bypasses RLS and ensures it works)
-    // Use upsert to handle both cases atomically
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error: profileUpsertError } = await (supabaseAdminClient as any)
-      .from("profiles")
-      .upsert(
-        {
-          id: newUser.user.id,
-          firm_id: actorProfile.firm_id,
-          role: parsed.data.role,
-          full_name: parsed.data.fullName,
-          created_by: user.id, // Track who created this user
-        },
-        {
-          onConflict: "id",
-        },
-      );
-
-    if (profileUpsertError) {
-      console.error("Failed to upsert profile after user creation:", profileUpsertError);
-      // Try to delete the user account if profile creation fails
-      await supabaseAdminClient.auth.admin.deleteUser(newUser.user.id).catch(() => {
-        // Ignore errors during cleanup
-      });
-      return {
-        message:
-          "User account was created but profile setup failed. The account has been removed. Please try again.",
-      };
-    }
-
-    // Verify profile was created correctly
-    const { data: verifyProfile, error: verifyError } = await supabaseAdminClient
-      .from("profiles")
-      .select("id, firm_id, role, full_name")
-      .eq("id", newUser.user.id)
-      .single();
-
-    if (verifyError || !verifyProfile) {
-      console.error("Failed to verify profile after creation:", verifyError);
-      // Try to delete the user account if verification fails
-      await supabaseAdminClient.auth.admin.deleteUser(newUser.user.id).catch(() => {
-        // Ignore errors during cleanup
-      });
-      return {
-        message:
-          "User account was created but profile verification failed. The account has been removed. Please try again.",
-      };
-    }
-
-    // Type assertion for verifyProfile
-    const verifiedProfile = verifyProfile as {
-      id: string;
-      firm_id: string | null;
-      role: string | null;
-      full_name: string | null;
-    };
-
-    // Verify all fields are set correctly
-    if (verifiedProfile.firm_id !== actorProfile.firm_id) {
-      console.error("Profile firm_id mismatch:", {
-        expected: actorProfile.firm_id,
-        actual: verifiedProfile.firm_id,
-      });
-      return {
-        message: "User was created but firm assignment failed. Please contact support.",
-      };
-    }
-
-    if (verifiedProfile.role !== parsed.data.role) {
-      console.error("Profile role mismatch:", {
-        expected: parsed.data.role,
-        actual: verifiedProfile.role,
-      });
-      // Try to fix the role
-      const { error: fixRoleError } = await supabaseAdminClient
-        .from("profiles")
-        .update({ role: parsed.data.role })
-        .eq("id", newUser.user.id);
-
-      if (fixRoleError) {
-        return {
-          message: `User was created but role assignment failed. Expected ${parsed.data.role} but got ${verifiedProfile.role}. Please contact support.`,
-        };
-      }
-    }
-
-    // Final verification: Ensure the team member is properly set up
-    const { data: finalCheck } = await supabaseAdminClient
-      .from("profiles")
-      .select("id, firm_id, role, full_name")
-      .eq("id", newUser.user.id)
-      .single();
-
-    const finalProfile = finalCheck as {
-      id: string;
-      firm_id: string | null;
-      role: string | null;
-      full_name: string | null;
-    } | null;
-
-    if (!finalProfile || finalProfile.firm_id !== actorProfile.firm_id || finalProfile.role !== parsed.data.role) {
-      console.error("Final verification failed:", {
-        profile: finalProfile,
-        expected: {
-          firm_id: actorProfile.firm_id,
-          role: parsed.data.role,
-        },
-      });
-      return {
-        message: `Team member was created but verification failed. Please refresh the page and check the team list. If the issue persists, contact support.`,
-      };
-    }
-
-    // Send welcome email
-    const { sendUserCreatedEmail } = await import("@/lib/email/service");
-    const { data: firmData } = await supabase
-      .from("firms")
-      .select("name")
-      .eq("id", actorProfile.firm_id)
-      .maybeSingle();
-
-    const firmName = firmData?.name || "the firm";
-    
-    await sendUserCreatedEmail(
-      parsed.data.email,
-      parsed.data.password,
-      parsed.data.fullName,
-      firmName
-    ).catch((error) => {
-      console.error("Failed to send user creation email:", error);
-      // Don't fail the operation if email fails
-    });
-
-    // Log audit event
-    await logUserCreated(newUser.user.id, parsed.data.email, parsed.data.role).catch((error) => {
-      console.error("Failed to log audit event:", error);
-      // Don't fail the operation if audit logging fails
-    });
-
-    // Force revalidation of all relevant paths
-    revalidatePath("/settings");
-    revalidatePath("/dashboard");
-    revalidatePath("/cases");
-
-    return { 
-      success: true,
-      message: `Team member "${parsed.data.fullName}" has been successfully added to your firm with the role "${parsed.data.role}". They can now sign in and will have access based on their role.`,
-    };
-  } catch (error) {
-    console.error("Error creating user:", error);
-    return {
-      message: error instanceof Error ? error.message : "Failed to create user account",
-    };
-  }
 }
 
 export async function updateBillingSettings(

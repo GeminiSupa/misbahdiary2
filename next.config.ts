@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/subscription",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/blog/free-trial-to-paid-lawyer-diary",
+        destination: "/blog/first-month-with-lawyer-diary",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },

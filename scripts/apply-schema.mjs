@@ -12,8 +12,12 @@ async function main() {
     process.exit(1);
   }
 
-  const schemaPath = resolve(process.cwd(), "../supabase/schema.sql");
-  const sql = await readFile(schemaPath, "utf8");
+  const schemaPath = resolve(process.cwd(), "supabase/schema.sql");
+  const mattersPoliciesPath = resolve(process.cwd(), "supabase/rls-policies-matters.sql");
+  const [schemaSql, mattersPoliciesSql] = await Promise.all([
+    readFile(schemaPath, "utf8"),
+    readFile(mattersPoliciesPath, "utf8"),
+  ]);
 
   const client = new Client({
     connectionString,
@@ -23,9 +27,10 @@ async function main() {
   try {
     await client.connect();
     await client.query("begin;");
-    await client.query(sql);
+    await client.query(schemaSql);
+    await client.query(mattersPoliciesSql);
     await client.query("commit;");
-    console.log("✅ schema.sql applied successfully");
+    console.log("Schema and role-based matter policies applied successfully");
   } catch (error) {
     await client.query("rollback;");
     console.error("❌ Failed to apply schema.sql");
@@ -37,5 +42,4 @@ async function main() {
 }
 
 main();
-
 

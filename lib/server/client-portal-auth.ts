@@ -25,7 +25,7 @@ export function validatePortalEmail(email: string): boolean {
   return emailSchema.safeParse(email).success;
 }
 
-async function findAuthUserByEmail(normalizedEmail: string) {
+export async function findAuthUserByEmail(normalizedEmail: string) {
   for (let page = 1; page <= MAX_USER_SCAN_PAGES; page += 1) {
     const { data, error } = await supabaseAdminClient.auth.admin.listUsers({
       page,
@@ -255,9 +255,11 @@ If you did not expect this email, please ignore it.`;
 <p style="color:#64748b;font-size:14px;">If you did not expect this email, please ignore it.</p>`;
 
     if (!isResendConfigured()) {
-      console.info("[client-portal] RESEND_API_KEY / RESEND_FROM_EMAIL not set; proxy URL (use for testing):", clientLoginUrlString);
-      portalLinkRateLimit.set(key, now);
-      return { ok: true as const };
+      await supabaseAdminClient.from("client_portal_magic_link_tokens").delete().eq("id", inserted.id);
+      return {
+        ok: false as const,
+        message: "Email delivery is not configured. Ask an administrator to configure Resend.",
+      };
     }
 
     const emailResult = await sendEmail({

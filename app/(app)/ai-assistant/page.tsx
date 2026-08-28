@@ -13,7 +13,7 @@ export default function AiAssistantPage() {
       <AppPageHero
         icon={<Sparkles className="h-5 w-5" />}
         title="AI Assistant"
-        description="Full-screen chat with practice metrics, document search, and legal guidance."
+        description="AI-assisted practice insights and document search."
       />
       <AppPageSection>
         <AiAssistantChat />

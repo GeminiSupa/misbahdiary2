@@ -10,9 +10,6 @@ type UserTableRowProps = {
   firm_id: string | null;
   firm_name: string | null;
   is_firm_owner: boolean;
-  subscription_status: string | null;
-  subscription_ends_at: string | null;
-  trial_ends_at: string | null;
 };
 
 export function UserTableRow({

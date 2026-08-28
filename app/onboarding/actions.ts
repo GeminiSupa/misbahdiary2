@@ -38,6 +38,15 @@ export async function completeOnboarding(
 
   const { firmName, contactEmail, contactPhone, fullName } = parsed.data;
 
+  const { data: existingProfile } = await supabase
+    .from("profiles")
+    .select("firm_id")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (existingProfile?.firm_id) {
+    return { message: "Your account already belongs to a firm." };
+  }
+
   const { data: firm, error: firmError } = await supabase
     .from("firms")
     .insert({
@@ -73,11 +82,20 @@ export async function completeOnboarding(
     );
 
   if (profileError) {
-    return { message: `Profile update failed: ${profileError.message}` };
+    const { error: rollbackError } = await supabase
+      .from("firms")
+      .delete()
+      .eq("id", firm.id)
+      .eq("owner_id", user.id);
+    return {
+      message: rollbackError
+        ? "Profile setup failed and the incomplete firm could not be removed. Please contact support."
+        : `Profile update failed: ${profileError.message}`,
+    };
   }
 
-  // Send welcome email via MailerSend (non-blocking; do not fail onboarding if email fails)
-  const { sendWelcomeEmail } = await import("@/lib/email/mailersend");
+  // Send welcome email (non-blocking; do not fail onboarding if email fails)
+  const { sendWelcomeEmail } = await import("@/lib/email/welcome");
   sendWelcomeEmail(contactEmail, fullName).then((result) => {
     if (!result.success && process.env.NODE_ENV === "development") {
       console.warn("Welcome email not sent:", result.error);

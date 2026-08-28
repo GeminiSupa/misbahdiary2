@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Sign In",
   robots: {
     index: false,
     follow: false,
@@ -52,16 +51,10 @@ export default function AuthLayout({
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 blur-xl" />
               <div className="relative rounded-2xl bg-gradient-to-br from-slate-800/90 to-slate-900/90 p-6 shadow-2xl backdrop-blur-sm border border-white/10">
                 <div className="flex items-center gap-3">
-                  {/* UX4U Logo - Stylized */}
                   <div className="relative">
                     <div className="text-4xl font-black tracking-tight">
-                      <span className="text-white">U</span>
-                      <span className="relative inline-block">
-                        <span className="absolute inset-0 bg-gradient-to-r from-orange-500 to-orange-400 blur-sm opacity-75" />
-                        <span className="relative text-orange-500">X</span>
-                      </span>
-                      <span className="text-white">4</span>
-                      <span className="text-white">U</span>
+                      <span className="text-white">L</span>
+                      <span className="text-orange-500">D</span>
                     </div>
                   </div>
                 </div>
@@ -72,7 +65,7 @@ export default function AuthLayout({
           {/* Tagline */}
           <div className="text-center">
             <p className="text-lg font-semibold text-white/90 sm:text-xl">
-              Its 4 You
+              Lawyer Diary
             </p>
             <p className="mt-1 text-sm text-white/60 sm:text-base">
               Professional Legal Practice Management
@@ -108,4 +101,3 @@ export default function AuthLayout({
     </div>
   );
 }
-

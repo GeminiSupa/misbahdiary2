@@ -142,9 +142,8 @@ export default async function SettingsPage() {
     .maybeSingle();
 
   const canManageStaff = firm?.owner_id === user.id || profile.role === "principal_partner";
-  // Only Firm Owners can create users directly; Principal Partners can send invitations
   const isOwner = firm?.owner_id === user.id;
-  const canCreateUsers = isOwner; // Only firm owners can create users
+  const canInvite = isOwner || profile.role === "principal_partner";
   const canEditBilling = isOwner || profile.role === "principal_partner";
 
   return (
@@ -213,7 +212,7 @@ export default async function SettingsPage() {
         staffRows={staffRows}
         teamMembers={teamMembers}
         canManageStaff={canManageStaff}
-        canCreateUsers={canCreateUsers}
+        canInvite={canInvite}
         currentUserRole={profile.role}
         currentUserId={user.id}
         firmOwnerId={firm?.owner_id ?? null}

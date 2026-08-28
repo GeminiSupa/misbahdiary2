@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "Privacy Policy for Lawyer Diary — how we collect, use, and protect your data in accordance with applicable laws including PECA 2016 and Pakistani data protection norms.",
 };
 
-const LAST_UPDATED = "2026-02-16";
+const LAST_UPDATED = "2026-08-28";
 
 const TOC = [
   { id: "scope", label: "Scope and applicability" },
@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
         <li>Firm onboarding and team management.</li>
         <li>Preventing fraud, abuse, and unauthorized access (PECA compliance).</li>
         <li>Fulfilling legal obligations and responding to lawful requests.</li>
-        <li>Improving our Service with aggregated, anonymized analytics.</li>
+        <li>Operating, securing, and improving the Service.</li>
       </ul>
 
       <h2 id="retention">4. Data retention</h2>
@@ -83,17 +83,30 @@ export default function PrivacyPolicyPage() {
 
       <h2 id="third-parties">5. Third-party services</h2>
       <p>
-        We use trusted third parties for hosting and authentication:
+        We use service providers only where needed to operate requested features:
       </p>
       <ul>
         <li>
           <strong>Supabase</strong> — authentication and database (data may be
           stored in cloud infrastructure).
         </li>
+        <li>
+          <strong>Vercel</strong> — website and application hosting.
+        </li>
+        <li>
+          <strong>Google Gemini, OpenAI, or Groq</strong> — artificial intelligence
+          processing when an authorised user actively uses an AI feature. Questions,
+          prompts, and relevant document excerpts may be sent to the configured provider.
+        </li>
+        <li>
+          <strong>Resend</strong> — transactional account, invitation,
+          notification, and client-portal email delivery when configured.
+        </li>
       </ul>
       <p>
-        These providers are bound by data processing agreements and applicable
-        law. We do not sell your personal data to third parties.
+        We do not sell personal data or use advertising trackers inside the
+        Lawyer Diary application. Providers may process data outside Pakistan
+        under their own data processing terms.
       </p>
 
       <h2 id="security">6. Security measures</h2>
@@ -131,8 +144,8 @@ export default function PrivacyPolicyPage() {
         For questions about this Privacy Policy or to exercise your rights:
       </p>
       <ul>
-        <li>Use the contact form in the Lawyer Diary app (when logged in).</li>
-        <li>Email: support at the domain of this Service.</li>
+        <li>Use the contact form in the Lawyer Diary app.</li>
+        <li>Email: <a href="mailto:info@ux4u.online">info@ux4u.online</a>.</li>
       </ul>
       <p>
         We will respond to your request within a reasonable time as required by
