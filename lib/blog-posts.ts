@@ -54,6 +54,280 @@ export type BlogTopic =
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "property-damage-rain-pakistan-who-to-contact-claim-cda-society-plaza",
+    image: "/images/blog/documents.svg",
+    imageAlt:
+      "Property damage claim documents after rain and flooding in Pakistan",
+    title:
+      "Property Damaged by Rain or Flooding? Who to Contact and Where to Claim in Pakistan",
+    description:
+      "A practical guide to rain and storm damage claims in Pakistan — CDA areas, housing societies, plaza shops, landlord–tenant rules, insurance, and the legal forums where you can seek relief.",
+    publishedAt: "2026-09-02",
+    keywords: [
+      "property damage rain Pakistan",
+      "CDA complaint flooding",
+      "housing society damage claim",
+      "plaza shop rain damage",
+      "landlord tenant Pakistan rain damage",
+      "property law Pakistan",
+      "consumer protection Pakistan",
+    ],
+    badgeLabel: "Property Guide",
+    content: `
+<h1>Property Damaged by Rain or Flooding? Who to Contact and Where to Claim in Pakistan</h1>
+
+<p>Heavy monsoon rain, urban flooding, roof leakage, blocked drains, and seepage can damage homes, shops, vehicles, and belongings within hours. After the water recedes, the same question comes up everywhere — from Islamabad's CDA sectors to private housing societies and commercial plazas:</p>
+
+<blockquote>
+  <p><strong>Who is responsible, whom do I complain to, and where can I legally claim compensation?</strong></p>
+</blockquote>
+
+<p>This guide explains what Pakistani law generally provides, who to contact first depending on where your property is located, and the forums where a formal claim can be pursued.</p>
+
+<h2>What Does Pakistani Law Say?</h2>
+
+<p>Pakistan does not have one single "rain damage act." Claims usually fall under a combination of:</p>
+
+<ul>
+  <li><strong>Contract law</strong> — lease agreements, sale agreements, builder warranties, and society bylaws determine who must maintain roofs, drains, and common areas.</li>
+  <li><strong>Tort / negligence</strong> — if someone's failure to maintain drainage, construction, or infrastructure caused foreseeable damage, they may be liable in a civil suit for compensation.</li>
+  <li><strong>Specific Relief Act, 1877</strong> — for injunctions or orders to stop ongoing leakage, illegal construction affecting drainage, or obstruction of natural water flow.</li>
+  <li><strong>Transfer of Property Act, 1882</strong> — relevant where ownership, easements, or maintenance obligations between co-owners or neighbours are disputed.</li>
+  <li><strong>Provincial building control and development authority regulations</strong> — CDA in Islamabad, LDA in Lahore, KDA in Karachi, and similar bodies regulate approved construction, drainage plans, and unauthorized building.</li>
+  <li><strong>Cooperative Societies / housing society laws</strong> — societies registered under provincial cooperative or housing society legislation must maintain common infrastructure under their bylaws.</li>
+  <li><strong>Consumer protection laws</strong> — where a builder, developer, or service provider sold defective construction or failed to deliver what was promised, provincial consumer protection commissions may offer a faster remedy.</li>
+  <li><strong>Insurance contracts</strong> — if you hold fire, property, or comprehensive insurance covering flood or rain damage, the insurer's policy terms govern the first claim.</li>
+</ul>
+
+<p><strong>Important:</strong> rain itself is usually treated as a natural event. You generally cannot sue the government simply because it rained heavily. Liability arises when a specific person, builder, landlord, society, plaza management, or authority failed in a legal duty — poor drainage design, blocked nullah, defective roof, illegal construction, or neglected maintenance — and that failure caused or worsened your loss.</p>
+
+<h2>First Steps (Do This Before Filing Any Case)</h2>
+
+<p>These steps strengthen every type of claim — CDA complaint, society grievance, or court case:</p>
+
+<ol>
+  <li><strong>Document the damage immediately</strong> — photos, videos, date and time stamps, water level marks, damaged items list.</li>
+  <li><strong>Preserve evidence</strong> — do not discard damaged goods until photographed and valued; keep receipts where possible.</li>
+  <li><strong>Send a written notice</strong> — by WhatsApp (with read receipt), registered post, or email to the party you believe is responsible (landlord, builder, society office, plaza management, neighbour). State what happened, what was damaged, and what relief you want within a reasonable deadline (often 7–15 days).</li>
+  <li><strong>Check your insurance policy</strong> — many home and shop policies exclude "flood" but cover "rainwater ingress" or "storm damage." Read exclusions carefully and notify the insurer within the time limit stated in the policy.</li>
+  <li><strong>Get a surveyor's or engineer's report</strong> — for serious structural damage, a licensed engineer's report on cause (blocked drain, defective waterproofing, illegal basement, etc.) is valuable in court and before authorities.</li>
+  <li><strong>Keep a complaint diary</strong> — note every call, visit, and response from CDA, society, or management.</li>
+</ol>
+
+<h2>If Your Property Is in a CDA Area (Islamabad)</h2>
+
+<p>For properties in Islamabad Capital Territory under the <strong>Capital Development Authority (CDA)</strong>, the correct forum depends on <em>what</em> caused the damage:</p>
+
+<h3>Damage from public roads, drains, or nullahs</h3>
+<p>If flooding came from a blocked CDA drain, overflowing nullah, broken roadside drain, or failure to desilt infrastructure before monsoon, lodge a complaint with:</p>
+<ul>
+  <li><strong>CDA Environment / Engineering Directorate</strong> — drainage and infrastructure complaints</li>
+  <li><strong>CDA Directorate of Municipal Administration (DMA)</strong> — sanitation and local municipal issues</li>
+  <li><strong>CDA online complaint portal or helpline</strong> — keep the complaint reference number</li>
+</ul>
+<p>For serious recurring flooding affecting multiple residents, affected persons can also approach the <strong>Islamabad Ombudsman</strong> or file a <strong>public-interest petition</strong> before the Islamabad High Court if official inaction persists after repeated notices.</p>
+
+<h3>Damage inside your house or plot (private property)</h3>
+<p>CDA generally does <strong>not</strong> pay for damage inside a private house unless its own infrastructure failure directly caused it. Inside the boundary wall, responsibility usually lies with:</p>
+<ul>
+  <li><strong>The owner</strong> — for maintenance of the structure</li>
+  <li><strong>The builder/developer</strong> — if latent construction defects or false promises are proven within warranty or agreement period</li>
+  <li><strong>The landlord</strong> — if you are a tenant and the lease makes the landlord responsible for structural repairs</li>
+  <li><strong>A neighbour</strong> — if illegal construction, raised plinth, or blocked natural flow caused water to enter your property (civil suit + CDA building control complaint for unauthorized construction)</li>
+</ul>
+
+<h3>CDA housing schemes (e.g. sector housing, approved sub-divisions)</h3>
+<p>Check whether your scheme has a <strong>Residents Welfare Association (RWA)</strong> or management body. They often handle internal streets and local drainage. CDA handles master drainage and main infrastructure. Complaints may need to go to <strong>both</strong> if the cause is unclear.</p>
+
+<h2>If Your Property Is in a Private Housing Society</h2>
+
+<p>Housing societies — whether in Lahore, Karachi, Rawalpindi, or elsewhere — operate under their <strong>registered bylaws</strong> and provincial cooperative or housing society law. The society management committee is usually responsible for:</p>
+<ul>
+  <li>Main internal roads and drainage within the society</li>
+  <li>Common parks, boundary walls, and shared utilities</li>
+  <li>Maintenance of infrastructure promised at the time of plot/house sale</li>
+</ul>
+
+<h3>Whom to contact</h3>
+<ol>
+  <li><strong>Society management office / secretary</strong> — written complaint first</li>
+  <li><strong>Housing society general body meeting</strong> — escalate if management ignores the complaint</li>
+  <li><strong>Provincial Registrar of Cooperative Societies</strong> — if management is negligent or misusing funds meant for maintenance</li>
+  <li><strong>Development authority</strong> (LDA, RDA, KDA, etc.) — for illegal construction or master-plan drainage issues affecting the society</li>
+  <li><strong>Builder/developer</strong> — if the society is still under developer control or a defect liability period applies</li>
+</ol>
+
+<h3>Can you claim compensation from the society?</h3>
+<p>Yes, if bylaws or negligence impose a duty and the society breached it — for example, failing to clean storm drains despite collecting maintenance charges. Remedies include:</p>
+<ul>
+  <li>Internal society arbitration or general body resolution (if bylaws allow)</li>
+  <li><strong>Civil suit for damages</strong> against the society through its office-bearers</li>
+  <li><strong>Consumer protection complaint</strong> against the developer if you purchased from a builder who guaranteed infrastructure that was never properly delivered</li>
+</ul>
+
+<h2>If You Run a Shop in a Plaza or Commercial Building</h2>
+
+<p>Commercial tenants face a different set of rules. Your first document is the <strong>lease agreement</strong>.</p>
+
+<h3>Read the lease — who maintains the roof and drains?</h3>
+<p>Most plaza leases place:</p>
+<ul>
+  <li><strong>Structural repairs, roof, external walls, main drainage</strong> — on the <strong>building owner / plaza management</strong></li>
+  <li><strong>Interior fit-out, shop front, internal wiring below the slab</strong> — on the <strong>tenant</strong></li>
+</ul>
+<p>If rainwater entered because the <strong>roof or common drain</strong> was neglected, the landlord or plaza management is typically responsible — not the shop tenant.</p>
+
+<h3>Whom to contact in a plaza</h3>
+<ol>
+  <li><strong>Plaza management / owners' association</strong> — immediate written complaint</li>
+  <li><strong>Building owner (if different from management)</strong> — copy of notice</li>
+  <li><strong>Shop insurance provider</strong> — stock and equipment may be covered even if structure is the landlord's duty</li>
+  <li><strong>Local building control authority</strong> — if illegal encroachments or blocked emergency exits and drains contributed to damage</li>
+  <li><strong>Rent Controller / civil court</strong> — if landlord refuses repairs or deducts damage from security deposit unfairly</li>
+</ol>
+
+<h3>Stock and business loss</h3>
+<p>Tenants can often claim:</p>
+<ul>
+  <li><strong>Repair of landlord's property</strong> — against landlord/management</li>
+  <li><strong>Destroyed inventory and equipment</strong> — through business insurance; alternatively against the negligent party if uninsured</li>
+  <li><strong>Loss of business income</strong> — harder to prove; requires evidence of direct causation and duration of closure</li>
+</ul>
+
+<h2>Landlord vs Tenant: Who Pays for Rain Damage?</h2>
+
+<p>This is one of the most common disputes. General principles under Pakistani lease practice (subject to your written agreement):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Issue</th>
+      <th>Usually responsible</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Roof leakage, structural cracks, main walls</td>
+      <td>Landlord / owner</td>
+      <td>Unless tenant caused damage</td>
+    </tr>
+    <tr>
+      <td>Blocked society or plaza common drain</td>
+      <td>Society / plaza management</td>
+      <td>Not the individual tenant alone</td>
+    </tr>
+    <tr>
+      <td>Tenant's furniture, stock, appliances</td>
+      <td>Tenant (or tenant's insurer)</td>
+      <td>Unless landlord's negligence caused loss</td>
+    </tr>
+    <tr>
+      <td>Defective construction by builder</td>
+      <td>Builder / developer</td>
+      <td>During agreed defect liability period</td>
+    </tr>
+    <tr>
+      <td>Neighbour's illegal construction diverting water</td>
+      <td>Neighbour</td>
+      <td>Civil suit + authority complaint</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Always check your written lease first.</strong> A valid clause allocating responsibility will generally be enforced unless it is clearly unfair or contrary to mandatory law.</p>
+
+<h2>Where to File a Legal Claim</h2>
+
+<p>If complaints and notices fail, these are the usual forums:</p>
+
+<h3>1. Civil court (suit for damages)</h3>
+<p>File before the <strong>District Court</strong> (or Civil Judge court with pecuniary jurisdiction) against the person or entity whose negligence caused loss. You can claim:</p>
+<ul>
+  <li>Cost of repairs</li>
+  <li>Value of destroyed goods</li>
+  <li>Temporary alternative accommodation (in some cases)</li>
+  <li>Injunction to stop ongoing seepage or illegal construction</li>
+</ul>
+<p>Limitation: generally <strong>three years</strong> from when the cause of action arose under the Limitation Act, 1908 — but act quickly while evidence is fresh.</p>
+
+<h3>2. Consumer protection commission</h3>
+<p>Against a <strong>builder, developer, or service provider</strong> who sold defective construction or failed to provide promised amenities (drainage, waterproofing, parking, etc.). Provincial commissions (e.g., Islamabad, Punjab, Sindh) offer a relatively faster process for qualifying complaints.</p>
+
+<h3>3. Rent Controller</h3>
+<p>For landlord–tenant disputes about repairs, withholding of deposit, or refusal to maintain the premises during tenancy.</p>
+
+<h3>4. Development authority / CDA / building control</h3>
+<p>Not a compensation court, but essential for:</p>
+<ul>
+  <li>Demolition or sealing of illegal construction affecting drainage</li>
+  <li>Orders to desilt drains and nullahs</li>
+  <li>Enforcement of approved building plans</li>
+</ul>
+<p>Use authority orders as evidence in a later civil claim.</p>
+
+<h3>5. Insurance claim</h3>
+<p>If covered, this is often the fastest route for stock, equipment, and household goods. Failure to notify the insurer within the policy deadline can bar the claim entirely.</p>
+
+<h2>Evidence That Wins Cases</h2>
+
+<ul>
+  <li>Timestamped photos and videos of flooding and damage</li>
+  <li>Written complaint and reply (or proof of no reply)</li>
+  <li>Engineer's report linking damage to specific cause — not just "it rained"</li>
+  <li>Maintenance receipts showing society/plaza collected charges for drainage upkeep</li>
+  <li>Lease, allotment letter, or sale agreement showing who bore maintenance duty</li>
+  <li>Witness statements from neighbours affected similarly — strengthens negligence claims against authorities or management</li>
+  <li>Weather reports for the date (Met Office data) to confirm exceptional rainfall if disputed</li>
+</ul>
+
+<h2>Practical Summary: Where You Are Determines Whom You Call</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Your situation</th>
+      <th>Contact first</th>
+      <th>Legal forum if ignored</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CDA sector — blocked main drain / nullah</td>
+      <td>CDA Engineering / DMA + written complaint</td>
+      <td>Ombudsman, IHC public-interest litigation, civil suit if direct loss proven</td>
+    </tr>
+    <tr>
+      <td>Housing society — internal flooding</td>
+      <td>Society management + general body escalation</td>
+      <td>Civil suit against society; Registrar Cooperative Societies; consumer forum vs developer</td>
+    </tr>
+    <tr>
+      <td>Plaza shop — roof leak destroyed stock</td>
+      <td>Plaza management + landlord + insurer</td>
+      <td>Civil suit against owner/management; Rent Controller for lease disputes</td>
+    </tr>
+    <tr>
+      <td>Rented house — structural leakage</td>
+      <td>Landlord in writing</td>
+      <td>Rent Controller; civil suit for damages if landlord refuses</td>
+    </tr>
+    <tr>
+      <td>New house — construction defect</td>
+      <td>Builder in writing</td>
+      <td>Consumer protection commission; civil suit for defect and compensation</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Final Advice</h2>
+
+<p>Rain damage claims in Pakistan are rarely solved by a single phone call. The law looks at <strong>duties and causation</strong>: who was responsible for the roof, drain, or nullah; did they neglect that duty; and did that neglect cause your loss. Document everything, put complaints in writing, and match your forum to the responsible party — CDA for public infrastructure, society management for internal scheme drains, plaza owner for commercial roofs, landlord for structural repairs, and civil or consumer courts when negotiation fails.</p>
+
+<p><em>Editorial note: This article is general legal information for awareness and does not constitute legal advice for any specific case. Laws, bylaws, lease terms, and forum procedures vary by province and property type. Consult a qualified advocate with your documents before filing a claim.</em></p>
+`,
+  },
+  {
     slug: "when-uniform-becomes-authority-law-ordinary-pakistanis",
     image: "/images/blog/uniform-authority-rule-of-law-pakistan.webp",
     imageAlt:
