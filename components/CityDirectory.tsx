@@ -13,24 +13,47 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
     return <div>City not found</div>;
   }
 
+  const allFaqs = [...data.faqs, ...COMMON_FAQS];
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: `Featured Lawyers in ${data.city}`,
-    description: data.intro,
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: data.lawyers.map((l, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "LawBusiness",
-          name: l.name,
-          description: l.description,
-          url: l.website || undefined,
-        },
-      })),
-    },
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: `Featured Lawyers in ${data.city}`,
+        description: data.intro,
+      },
+      {
+        "@type": "ItemList",
+        itemListElement: data.lawyers.map((l, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "LegalService",
+            name: l.name,
+            description: l.description,
+            url: l.website || undefined,
+            telephone: l.contact || undefined,
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: data.city,
+              addressCountry: "PK"
+            }
+          },
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: allFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      }
+    ]
   };
 
   return (
@@ -122,7 +145,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
                 <p className="text-sm text-black/50">Everything you need to know about legal help in {data.city}</p>
               </div>
               <div className="grid gap-6">
-                {[...data.faqs, ...COMMON_FAQS].map((faq, i) => (
+                {allFaqs.map((faq, i) => (
                   <div key={i} className="rounded-xl border border-black/5 bg-slate-50/50 p-6">
                     <h4 className="font-bold text-black">{faq.question}</h4>
                     <p className="mt-2 text-sm text-black/60">{faq.answer}</p>
