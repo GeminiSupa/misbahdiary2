@@ -1,7 +1,7 @@
 "use server";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "noreply@lawerdiary.com";
+const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL;
 
 function getSiteUrl(): string {
   return process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL 

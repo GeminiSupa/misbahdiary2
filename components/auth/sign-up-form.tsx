@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,7 +16,6 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useSupabase } from "@/components/providers/supabase-provider";
 import { Loader2 } from "lucide-react";
 
 const signUpSchema = z
@@ -34,8 +32,6 @@ const signUpSchema = z
 type SignUpValues = z.infer<typeof signUpSchema>;
 
 export function SignUpForm() {
-  const router = useRouter();
-  const { supabase } = useSupabase();
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -50,40 +46,29 @@ export function SignUpForm() {
   });
 
   const handleSignUp = async (values: SignUpValues) => {
-    if (!supabase) {
-      setError("Authentication service is not ready. Please try again.");
-      return;
-    }
-
     setError(null);
     setNotice(null);
     setIsSubmitting(true);
 
     try {
-      const callbackUrl = new URL("/auth/callback", window.location.origin);
-      callbackUrl.searchParams.set("next", "/onboarding");
-      const { data, error: signUpError } = await supabase.auth.signUp({
-        email: values.email.trim().toLowerCase(),
-        password: values.password,
-        options: {
-          data: { full_name: values.fullName.trim() },
-          emailRedirectTo: callbackUrl.toString(),
-        },
+      const response = await fetch("/api/auth/sign-up", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: values.email.trim().toLowerCase(),
+          password: values.password,
+          fullName: values.fullName.trim(),
+        }),
       });
+      const result = (await response.json().catch(() => null)) as { error?: string } | null;
 
-      if (signUpError) {
-        setError(signUpError.message || "Unable to create your account. Please try again.");
+      if (!response.ok) {
+        setError(result?.error || "Unable to create your account. Please try again.");
         return;
       }
 
-      if (!data.session) {
-        setNotice("Check your inbox and confirm your email address to finish creating your account.");
-        form.reset({ email: values.email, password: "", fullName: values.fullName });
-        return;
-      }
-
-      router.replace("/onboarding");
-      router.refresh();
+      setNotice(`We sent a confirmation link to ${values.email.trim().toLowerCase()}. Check your inbox and spam folder.`);
+      form.reset({ email: values.email, password: "", fullName: values.fullName });
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : "An unexpected error occurred. Please try again.";
       setError(errorMessage);

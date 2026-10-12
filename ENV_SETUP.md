@@ -42,14 +42,16 @@ SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here
 SUPABASE_PROJECT_ID=xsdqwbcpvdreawkyvpnk
 ```
 
-## Resend (optional – welcome, invitation, and notification emails)
+## Resend (required for signup and account emails)
 
 To send account and workspace emails, add:
 
 - **RESEND_API_KEY** – Your Resend API key.
 - **RESEND_FROM_EMAIL** – Sender email on a verified Resend domain.
 
-If these are not set, account creation still works, but email-dependent invitation and portal-link flows report that delivery is unavailable.
+Both variables are required in production. Signup creates and sends its confirmation link through Resend so it does not depend on Supabase's restricted built-in SMTP service. `RESEND_FROM_EMAIL` must use a sender/domain verified in Resend (for example `Lawyer Diary <accounts@vakeeldiary.com>`).
+
+Also set `NEXT_PUBLIC_SITE_URL=https://www.vakeeldiary.com` so confirmation links always return to the production site.
 
 ## Important Notes
 
