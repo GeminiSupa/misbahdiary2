@@ -15,15 +15,10 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Prata } from "next/font/google";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { BRAND_ALIASES } from "@/lib/seo";
 
-const prata = Prata({
-  subsets: ["latin"],
-  weight: "400",
-  fallback: ["Georgia", "serif"],
-});
+const prata = { className: "font-serif" };
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
