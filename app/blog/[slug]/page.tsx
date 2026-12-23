@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Script from "next/script";
+import { JsonLd } from "@/components/seo/json-ld";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -173,8 +173,14 @@ export async function generateMetadata({ params }: Props) {
   const authorUrl = authorProfile
     ? `${baseUrl}${getBlogAuthorPath(authorProfile)}`
     : undefined;
+  // WhatsApp, Facebook and LinkedIn do not show SVG pictures.
+  const shareImage = absoluteBlogImageUrl(
+    post.image.endsWith(".svg") ? "/og-image.png" : post.image,
+    baseUrl,
+  );
   return {
-    title: post.title,
+    // Google cuts titles at about 60 characters, so long ones go without the site name.
+    title: post.title.length > 45 ? { absolute: post.title } : post.title,
     description: post.description,
     keywords: post.keywords,
     authors: post.author
@@ -196,7 +202,7 @@ export async function generateMetadata({ params }: Props) {
       authors: authorUrl ? [authorUrl] : post.author ? [post.author] : undefined,
       images: [
         {
-          url: absoluteBlogImageUrl(post.image, baseUrl),
+          url: shareImage,
           width: 1200,
           height: 630,
           alt: post.imageAlt,
@@ -207,7 +213,7 @@ export async function generateMetadata({ params }: Props) {
       card: "summary_large_image",
       title: `${post.title} | Lawyer Diary Blog`,
       description: post.description,
-      images: [absoluteBlogImageUrl(post.image, baseUrl)],
+      images: [shareImage],
     },
   };
 }
@@ -359,13 +365,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <Script
-        id={`ld-blog-${post.slug}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([blogPostingLd, breadcrumbLd]),
-        }}
-      />
+      <JsonLd id={`ld-blog-${post.slug}`} data={[blogPostingLd, breadcrumbLd]} />
       <main>
         <PremiumBlogArticle
           title={post.title}

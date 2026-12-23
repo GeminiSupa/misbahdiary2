@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
+import { JsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "Lawyer Diary in Lahore (LHC) — Case & Hearing Management",
+  title: { absolute: "Lawyer Diary in Lahore (LHC) — Case & Hearing Management" },
   description:
     "Case management for advocates in Lahore. Track matters, Lahore High Court (LHC) hearings, client updates, and PKR billing in one workspace.",
   alternates: { canonical: "/lahore" },
@@ -25,9 +25,7 @@ const jsonLd = {
 export default function LahoreLandingPage() {
   return (
     <div className="sap-shell">
-      <Script id="lahore-jsonld" type="application/ld+json">
-        {JSON.stringify(jsonLd)}
-      </Script>
+      <JsonLd id="lahore-jsonld" data={jsonLd} />
 
       <div className="sap-container py-10 sm:py-12">
         <div className="mx-auto max-w-3xl space-y-8">

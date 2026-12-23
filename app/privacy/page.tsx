@@ -4,7 +4,8 @@ import { LegalPageLayout } from "@/components/legal/legal-page-layout";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy Policy for Lawyer Diary — how we collect, use, and protect your data in accordance with applicable laws including PECA 2016 and Pakistani data protection norms.",
+    "How Lawyer Diary collects, uses and protects your data, in line with PECA 2016 and Pakistani data protection norms.",
+  alternates: { canonical: "/privacy" },
 };
 
 const LAST_UPDATED = "2026-08-28";
@@ -145,7 +146,7 @@ export default function PrivacyPolicyPage() {
       </p>
       <ul>
         <li>Use the contact form in the Lawyer Diary app.</li>
-        <li>Email: <a href="mailto:info@ux4u.online">info@ux4u.online</a>.</li>
+        <li>Email: <a href="mailto:info@ux4u.site">info@ux4u.site</a>.</li>
       </ul>
       <p>
         We will respond to your request within a reasonable time as required by

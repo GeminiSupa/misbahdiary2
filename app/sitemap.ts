@@ -36,6 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: latestBlogUpdate,
     },
     {
+      url: `${baseUrl}/contact`,
+    },
+    {
       url: `${baseUrl}/privacy`,
     },
     {

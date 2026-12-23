@@ -55,7 +55,7 @@ If you’d like, we can also provide a short 150–200 word summary tailored for
 
 JazakAllah,
 Team UX4U
-info@ux4u.online
+info@ux4u.site
 WhatsApp: +92 349 0554719
 
 ### Template B — Bar association / resources page
@@ -72,7 +72,7 @@ If your bar association maintains a resources/tools page, would you consider lin
 
 Regards,
 Team UX4U
-info@ux4u.online
+info@ux4u.site
 WhatsApp: +92 349 0554719
 
 ### Template C — City-specific outreach (local bar / university)

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
+import { JsonLd } from "@/components/seo/json-ld";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { StartRegistrationButton } from "./cta-button";
 
@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     description: "Step-by-step guide to SECP company registration in Pakistan.",
     type: "article",
     url: pageUrl,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Lawyer Diary" }],
   },
 };
 
@@ -91,16 +92,8 @@ const faqLd = {
 export default function SecpCompanyRegistrationPakistanPage() {
   return (
     <>
-      <Script
-        id="ld-article-secp"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
-      />
-      <Script
-        id="ld-faq-secp"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
-      />
+      <JsonLd id="ld-article-secp" data={articleLd} />
+      <JsonLd id="ld-faq-secp" data={faqLd} />
 
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-6 text-base text-slate-800 sm:px-6 sm:pt-8 lg:px-8">
         <Link

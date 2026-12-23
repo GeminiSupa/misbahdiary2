@@ -1,16 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/json-ld";
+import { SITE_NAME, SITE_PUBLISHER, getSiteUrl } from "@/lib/seo";
 import { FileText, Scale, CheckCircle2, AlertCircle, BookOpen, ShieldCheck, ChevronRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "How to File Divorce in Pakistan – Complete Legal Procedure (2026 Guide)",
+  title: "How to File Divorce in Pakistan (2026 Guide)",
   description: "A comprehensive guide on divorce laws in Pakistan, including Talaq and Khula procedures, required documents, court process, and sample drafts.",
   alternates: { canonical: "/guides/how-to-file-divorce-pakistan" },
+};
+
+const pageUrl = `${getSiteUrl()}/guides/how-to-file-divorce-pakistan`;
+
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: metadata.title,
+  description: metadata.description,
+  image: `${getSiteUrl()}/og-image.png`,
+  mainEntityOfPage: pageUrl,
+  inLanguage: "en-PK",
+  author: { "@type": "Organization", name: SITE_NAME, url: getSiteUrl() },
+  publisher: { "@type": "Organization", name: SITE_PUBLISHER },
 };
 
 export default function DivorceGuidePage() {
   return (
     <div className="sap-shell min-h-screen bg-slate-50 dark:bg-[#070B12]">
+      <JsonLd data={articleLd} />
       {/* Hero Section */}
       <div className="relative overflow-hidden bg-slate-900 py-16 sm:py-24">
         <div className="absolute inset-0 opacity-10">

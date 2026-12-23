@@ -1,76 +1,142 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { getAllBlogs } from "@/lib/blog-posts";
+import type { Metadata, Viewport } from "next";
 import { LandingPage } from "@/components/landing/landing-page";
-import { BRAND_SEARCH_TERMS, getSiteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { BLOG_POSTS, inferBlogLanguage } from "@/lib/blog-posts";
+import { BRAND_COLORS } from "@/lib/brand-mark";
+import { BRAND_ALIASES, BRAND_SEARCH_TERMS, SITE_NAME, SITE_PUBLISHER, getSiteUrl } from "@/lib/seo";
 
 const baseUrl = getSiteUrl();
+const title = "Lawyer Diary: Free Case Management Software in Pakistan";
+const description =
+  "Free lawyer diary for advocates and law firms in Pakistan. Manage cases, court hearings, clients and PKR invoices on your phone or desktop.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
-  title: {
-    absolute: "Lawyer Diary – Legal Practice Management for Pakistani Law Firms",
-  },
-  description:
-    "Case management, billing, calendar & hearings. Modern software for law firms and solo practitioners in Pakistan.",
+  title: { absolute: title },
+  description,
   keywords: [
     ...BRAND_SEARCH_TERMS,
-    "law practice management",
-    "case management Pakistan",
-    "legal billing software",
-    "law firm software",
-    "advocate management",
+    "case management software Pakistan",
+    "court hearing diary",
+    "legal billing PKR",
   ],
+  alternates: { canonical: baseUrl },
   openGraph: {
-    title: "Lawyer Diary – Legal Practice Management for Pakistani Law Firms",
-    description:
-      "Case management, billing, calendar & hearings. Modern software for law firms and solo practitioners in Pakistan.",
+    title,
+    description,
     type: "website",
+    locale: "en_PK",
     url: baseUrl,
-    siteName: "Lawyer Diary by UX4U",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Lawyer Diary",
-      },
-    ],
+    siteName: SITE_NAME,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Lawyer Diary logo" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Lawyer Diary – Legal Practice Management for Pakistani Law Firms",
-    description:
-      "Case management, billing, calendar & hearings. Modern software for law firms and solo practitioners in Pakistan.",
-    images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.png"] },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+};
+
+export const viewport: Viewport = { themeColor: BRAND_COLORS.navy };
+
+const faqs = [
+  {
+    question: "Is Lawyer Diary free?",
+    answer:
+      "Yes. Create an account and use cases, hearings, clients, documents and invoicing free of charge.",
   },
-  alternates: {
-    canonical: baseUrl,
+  {
+    question: "Does it work on my phone?",
+    answer:
+      "Yes. Every screen is made for the phone first and also works on a desktop. Open it in your browser and add it to your home screen to use it like an app.",
   },
-  robots: {
-    index: true,
-    follow: true,
+  {
+    question: "Can I keep my court hearings and cause list dates in it?",
+    answer:
+      "Yes. Save each hearing with its date, time, court and notes. You see today’s and upcoming dates in order, record what happened, and add a hearing to your phone’s calendar.",
   },
-  other: {
-    "theme-color": "#ffffff",
+  {
+    question: "Can I send invoices in Pakistani rupees?",
+    answer:
+      "Yes. Invoices are in PKR. You can download them as PDF, record part payments, and see what is outstanding or overdue.",
   },
+  {
+    question: "Is it for solo lawyers or for law firms?",
+    answer:
+      "Both. A solo advocate can run everything from one account. A firm can add partners, associates and staff who share matters, messages and hearing dates.",
+  },
+  {
+    question: "Is Lawyer Diary the same as Vakeel Diary or Wakil Diary?",
+    answer:
+      "Yes. The product is called Lawyer Diary. People also search for it as Vakeel Diary, Vakil Diary or Wakil Diary, because vakeel is the Urdu word for a lawyer.",
+  },
+];
+
+const organization = {
+  "@type": "Organization",
+  "@id": `${baseUrl}/#organization`,
+  name: SITE_PUBLISHER,
+  url: baseUrl,
+  logo: `${baseUrl}/ux4u-logo.png`,
+  email: "info@ux4u.site",
+  telephone: "+923490554719",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "I 16/3 Service Road East",
+    addressLocality: "Islamabad",
+    addressCountry: "PK",
+  },
+  sameAs: ["https://www.facebook.com/ux4u.erpsolutions", "https://www.linkedin.com/company/ux4u-erp/"],
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organization,
+    {
+      "@type": "WebSite",
+      "@id": `${baseUrl}/#website`,
+      name: SITE_NAME,
+      alternateName: [...BRAND_ALIASES],
+      url: baseUrl,
+      inLanguage: "en-PK",
+      publisher: { "@id": organization["@id"] },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: SITE_NAME,
+      alternateName: [...BRAND_ALIASES],
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, Android, iOS",
+      url: baseUrl,
+      description,
+      image: `${baseUrl}/icons/icon-512.png`,
+      screenshot: `${baseUrl}/screenshots/app/dashboard-desktop.webp`,
+      publisher: { "@id": organization["@id"] },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ],
 };
 
 export default function Home() {
-  const blogs = getAllBlogs();
+  const articles = BLOG_POSTS.filter((post) => inferBlogLanguage(post) !== "ur")
+    .slice(0, 3)
+    .map(({ slug, title: articleTitle, description: summary, image, imageAlt }) => ({
+      slug,
+      title: articleTitle,
+      description: summary,
+      image,
+      imageAlt,
+    }));
+
   return (
     <>
-      <LandingPage />
-      <section className="sr-only" aria-label="Latest Articles">
-        <h2>Latest Articles</h2>
-        <ul>
-          {blogs.slice(0, 6).map((blog) => (
-            <li key={blog.slug}>
-              <Link href={`/blog/${blog.slug}`}>{blog.title}</Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <JsonLd data={structuredData} />
+      <LandingPage faqs={faqs} articles={articles} />
     </>
   );
 }

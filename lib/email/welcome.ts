@@ -12,7 +12,7 @@ Your account and firm are set up. Sign in at ${loginUrl}.
 
 Lawyer Diary is free to use.
 
-If you did not create this account, please contact info@ux4u.online.`;
+If you did not create this account, please contact info@ux4u.site.`;
 
   return sendEmail({ to: toEmail, subject, text });
 }

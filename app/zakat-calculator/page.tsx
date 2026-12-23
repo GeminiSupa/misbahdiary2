@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/seo";
-import Script from "next/script";
+import { JsonLd } from "@/components/seo/json-ld";
 import ZakatCalculator from "@/components/ZakatCalculator";
 import { LandingFooter } from "@/components/landing/landing-footer";
 
@@ -9,7 +9,7 @@ const baseUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: "Zakat Calculator Pakistan 2026 | Multi-Currency",
   description:
-    "Free Zakat calculator for Pakistan with multi-currency conversion, fiqh views, and gold/silver nisab comparison. Calculate Zakat in USD, PKR, SAR, AED, INR, EUR, and GBP.",
+    "Free Zakat calculator for Pakistan with gold and silver nisab, fiqh views and currency conversion for PKR, USD, SAR, AED, INR, EUR and GBP.",
   alternates: {
     canonical: `${baseUrl}/zakat-calculator`,
   },
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     description:
       "Advanced multi-currency Zakat calculator with fiqh selector and gold/silver nisab logic.",
     url: `${baseUrl}/zakat-calculator`,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Lawyer Diary" }],
     type: "website",
   },
   robots: {
@@ -60,9 +61,7 @@ const faqSchema = {
 export default function ZakatCalculatorPage() {
   return (
     <div className="sap-shell min-h-screen">
-      <Script id="zakat-faq-schema" type="application/ld+json">
-        {JSON.stringify(faqSchema)}
-      </Script>
+      <JsonLd id="zakat-faq-schema" data={faqSchema} />
 
       <div className="sap-container py-8 sm:py-10">
         <header className="mx-auto mb-6 max-w-5xl space-y-2">
@@ -80,7 +79,7 @@ export default function ZakatCalculatorPage() {
         <ZakatCalculator />
       </div>
 
-      <LandingFooter variant="legal" />
+      <LandingFooter />
     </div>
   );
 }

@@ -95,7 +95,7 @@ This message was sent from the Lawyer Diary contact form.`;
     `;
 
     const result = await sendEmail({
-      to: "info@ux4u.online",
+      to: "info@ux4u.site",
       subject: emailSubject,
       text: emailText,
       html: emailHtml,
@@ -103,7 +103,7 @@ This message was sent from the Lawyer Diary contact form.`;
 
     if (!result.success) {
       return NextResponse.json(
-        { success: false, message: result.error || "Failed to send message. Please try again later or email us directly at info@ux4u.online" },
+        { success: false, message: result.error || "Failed to send message. Please try again later or email us directly at info@ux4u.site" },
         { status: 500 }
       );
     }
@@ -150,7 +150,7 @@ Lawyer Diary Support Team`,
       console.error("Contact form error:", error);
     }
     return NextResponse.json(
-      { success: false, message: "An unexpected error occurred. Please try again later or email us directly at info@ux4u.online" },
+      { success: false, message: "An unexpected error occurred. Please try again later or email us directly at info@ux4u.site" },
       { status: 500 }
     );
   }

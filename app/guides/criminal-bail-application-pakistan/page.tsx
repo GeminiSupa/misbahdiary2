@@ -1,16 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/json-ld";
+import { SITE_NAME, SITE_PUBLISHER, getSiteUrl } from "@/lib/seo";
 import { FileText, Scale, ShieldAlert, AlertCircle, ChevronRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Criminal Bail Application Procedure in Pakistan – 2026 Legal Guide",
+  title: "Bail Application Procedure in Pakistan (2026)",
   description: "A comprehensive guide on filing pre-arrest and post-arrest bail applications in Pakistan, including sample drafts and legal requirements under CrPC.",
   alternates: { canonical: "/guides/criminal-bail-application-pakistan" },
+};
+
+const pageUrl = `${getSiteUrl()}/guides/criminal-bail-application-pakistan`;
+
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: metadata.title,
+  description: metadata.description,
+  image: `${getSiteUrl()}/og-image.png`,
+  mainEntityOfPage: pageUrl,
+  inLanguage: "en-PK",
+  author: { "@type": "Organization", name: SITE_NAME, url: getSiteUrl() },
+  publisher: { "@type": "Organization", name: SITE_PUBLISHER },
 };
 
 export default function BailGuidePage() {
   return (
     <div className="sap-shell min-h-screen bg-slate-50 dark:bg-[#070B12]">
+      <JsonLd data={articleLd} />
       {/* Hero Section */}
       <div className="relative overflow-hidden bg-slate-900 py-16 sm:py-24 text-white">
         <div className="sap-container relative">

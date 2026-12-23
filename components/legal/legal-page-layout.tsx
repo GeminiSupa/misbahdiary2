@@ -77,7 +77,7 @@ export function LegalPageLayout({
         </div>
       </div>
 
-      <LandingFooter variant="legal" />
+      <LandingFooter />
     </div>
   );
 }

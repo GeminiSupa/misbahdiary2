@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "Terms of Service for Lawyer Diary — governing your use of our free legal practice management platform in Pakistan.",
+  alternates: { canonical: "/terms" },
 };
 
 const LAST_UPDATED = "2026-08-28";
@@ -191,7 +192,7 @@ export default function TermsOfServicePage() {
       </p>
       <ul>
         <li>Use the contact form in the Lawyer Diary app.</li>
-        <li>Email: <a href="mailto:info@ux4u.online">info@ux4u.online</a>.</li>
+        <li>Email: <a href="mailto:info@ux4u.site">info@ux4u.site</a>.</li>
       </ul>
     </LegalPageLayout>
   );

@@ -62,7 +62,7 @@ export function ContactForm() {
         } else {
           toast({
             title: "Error",
-            description: data.message || "Failed to send message. Please try again or email us directly at info@ux4u.online",
+            description: data.message || "Failed to send message. Please try again or email us directly at info@ux4u.site",
             variant: "destructive",
           });
         }
@@ -70,7 +70,7 @@ export function ContactForm() {
         console.error("Contact form submission error:", error);
         toast({
           title: "Error",
-          description: "Failed to send message. Please try again later or email us directly at info@ux4u.online",
+          description: "Failed to send message. Please try again later or email us directly at info@ux4u.site",
           variant: "destructive",
         });
       } finally {
@@ -188,8 +188,8 @@ export function ContactForm() {
 
       <p className="text-xs text-muted-foreground text-center">
         Or contact us directly:{" "}
-        <a href="mailto:info@ux4u.online" className="text-primary hover:underline">
-          info@ux4u.online
+        <a href="mailto:info@ux4u.site" className="text-primary hover:underline">
+          info@ux4u.site
         </a>{" "}
         |{" "}
         <a

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Script from "next/script";
+import { JsonLd } from "@/components/seo/json-ld";
 import { CITY_DATA, COMMON_FAQS } from "@/lib/city-data";
 
 interface CityDirectoryProps {
@@ -58,9 +58,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
 
   return (
     <div className="sap-shell">
-      <Script id={`city-jsonld-${cityKey}`} type="application/ld+json">
-        {JSON.stringify(jsonLd)}
-      </Script>
+      <JsonLd id={`city-jsonld-${cityKey}`} data={jsonLd} />
 
       {/* Hero Section */}
       <div className="bg-gradient-to-b from-slate-50 to-white border-b border-black/5">
@@ -196,7 +194,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                   </div>
-                  <a href="mailto:info@ux4u.online" className="hover:underline">info@ux4u.online</a>
+                  <a href="mailto:info@ux4u.site" className="hover:underline">info@ux4u.site</a>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-black/70">
                   <div className="rounded-lg bg-black/5 p-2 text-black">

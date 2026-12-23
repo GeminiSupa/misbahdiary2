@@ -366,7 +366,7 @@
    - Submit to support
 
 2. **Support Links**
-   - Email: info@ux4u.online
+   - Email: info@ux4u.site
    - Contact page link
    - Help documentation
 

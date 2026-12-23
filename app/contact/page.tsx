@@ -4,6 +4,9 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Contact Us",
+  description:
+    "Contact the Lawyer Diary team in Islamabad by form, email or WhatsApp for help with your account, cases, hearings or billing.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
@@ -49,10 +52,10 @@ export default function ContactPage() {
               <div>
                 <p className="font-medium">Email</p>
                 <a
-                  href="mailto:info@ux4u.online"
+                  href="mailto:info@ux4u.site"
                   className="text-primary hover:underline"
                 >
-                  info@ux4u.online
+                  info@ux4u.site
                 </a>
               </div>
             </div>

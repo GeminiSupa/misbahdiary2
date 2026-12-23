@@ -28,7 +28,9 @@ export const BRAND_SEARCH_TERMS = [
  * wins; otherwise the address Netlify (URL) or Vercel gives the deployment.
  */
 export function getSiteUrl(): string {
-  const vercel = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined;
+  // The production address first: VERCEL_URL changes with every deployment.
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  const vercel = vercelHost ? `https://${vercelHost}` : undefined;
   return (
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
     process.env.URL ||

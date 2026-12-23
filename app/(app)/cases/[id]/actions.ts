@@ -339,7 +339,7 @@ export async function uploadMatterDocument(formData: FormData) {
     if (uploadError.message?.includes("Bucket not found") || uploadError.message?.includes("not found")) {
       return {
         success: false,
-        message: `Storage bucket "${DOCUMENT_BUCKET}" not found. Please contact support at /contact or email info@ux4u.online for assistance.`,
+        message: `Storage bucket "${DOCUMENT_BUCKET}" not found. Please contact support at /contact or email info@ux4u.site for assistance.`,
       };
     }
     // Provide user-friendly error message
