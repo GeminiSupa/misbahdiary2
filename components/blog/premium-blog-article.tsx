@@ -49,9 +49,25 @@ function PremiumBlogProse({
         "[&_blockquote]:my-8 [&_blockquote]:rounded-4xl [&_blockquote]:border [&_blockquote]:border-teal-500/15 [&_blockquote]:bg-teal-500/5 [&_blockquote]:p-6 sm:[&_blockquote]:p-8",
         "[&_blockquote_p]:mb-0 [&_blockquote_p]:text-slate-800",
         "[&_hr]:my-10 [&_hr]:border-slate-200",
+        "[&_table]:my-6 [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:leading-relaxed sm:[&_table]:text-base",
+        "[&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-100 [&_th]:p-2 [&_th]:text-start [&_th]:align-bottom [&_th]:font-bold [&_th]:text-slate-900 sm:[&_th]:p-3",
+        "[&_td]:border [&_td]:border-slate-200 [&_td]:bg-white [&_td]:p-2 [&_td]:align-top [&_td]:text-slate-700 [&_td]:break-words sm:[&_td]:p-3",
       ].join(" ")}
       dangerouslySetInnerHTML={{ __html: contentHtml }}
     />
+  );
+}
+
+/** Keep sector codes such as "E-12" on one line without changing the text. */
+function keepCodesTogether(text: string) {
+  return text.split(/(\b[A-Z]-\d+\b)/).map((part, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
   );
 }
 
@@ -143,7 +159,7 @@ export function PremiumBlogArticle({
             <h1 className="mb-8 text-4xl font-black leading-[1.1] tracking-tighter md:text-6xl lg:text-7xl">
               {accent ? (
                 <>
-                  <span className="text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">{first}</span>
+                  <span className="text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">{keepCodesTogether(first)}</span>
                   <br />
                   <span className="text-teal-300 italic [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
                     {accent}

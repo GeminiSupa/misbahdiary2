@@ -54,6 +54,217 @@ export type BlogTopic =
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "cda-demolition-rights-e-12-f-12-g-12-islamabad",
+    image: "/images/blog/cda-demolition-rights-islamabad.webp",
+    imageAlt: "Illustration of houses beside an excavator with the Margalla Hills behind",
+    title: "CDA Demolition Notice in E-12, F-12 or G-12: Know Your Rights",
+    description:
+      "What CDA must do before demolishing a building in Islamabad, who gets compensation in E-12, F-12 and G-12, and the steps to take when a notice or bulldozer arrives.",
+    publishedAt: "2026-12-23",
+    keywords: [
+      "CDA demolition rights",
+      "CDA notice Islamabad",
+      "E-12 affectees compensation",
+      "F-12 G-12 FGEHA award",
+      "built-up property award",
+      "CDA Ordinance section 49-C",
+      "Islamabad High Court stay order demolition",
+    ],
+    badgeLabel: "Property Rights",
+    content: `
+<h1>CDA Demolition Notice in E-12, F-12 or G-12: Know Your Rights</h1>
+
+<p>CDA has been demolishing structures across Islamabad this year, from Noorpur Shahan in April to G-7 and the F sectors in December. If you own, rent or live on land in <strong>E-12, F-12 or G-12</strong>, this guide explains what the law lets you do.</p>
+
+<p><strong>The short answer:</strong> CDA has wide powers, but the law requires written orders, time to comply and a hearing. If your land or house was acquired, you may also be owed compensation, even decades later. What you can claim depends on how you hold the property.</p>
+
+<p><em>As of 23 December 2026, we found no reliable news report of a new CDA demolition drive in E-12, F-12 or G-12 this month. Check any forwarded message with CDA or a lawyer before acting on it.</em></p>
+
+<h2>If a Notice or Bulldozer Arrives Today</h2>
+
+<ol>
+  <li><strong>Ask for the written order.</strong> Photograph every page. Note the section of law, the date, the deadline and who signed it.</li>
+  <li><strong>Record the property.</strong> Film every room, the boundary walls and the meters, with the date visible. Keep copies away from the house.</li>
+  <li><strong>Reply in writing before the deadline.</strong> State your title or possession, attach copies and ask for a personal hearing. Get a stamped receiving copy.</li>
+  <li><strong>Call a lawyer the same day.</strong> A stay order is far more useful before demolition than after it.</li>
+  <li><strong>Move people, papers and valuables to safety.</strong></li>
+  <li><strong>Do not block or fight the officials.</strong> After the Noorpur Shahan clashes in April 2026, police registered a case against about 350 people, including under the Anti-Terrorism Act.</li>
+</ol>
+
+<h2>First Check Who Controls Your Sector</h2>
+
+<table>
+  <thead>
+    <tr><th>Sector</th><th>Background</th><th>Write to</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>E-12</strong></td>
+      <td>CDA allotted plots here in 1988 and 1989, but development stalled for decades because landowners had not been compensated.</td>
+      <td>CDA: Land and Rehabilitation Directorate, and Deputy Commissioner CDA</td>
+    </tr>
+    <tr>
+      <td><strong>F-12 and G-12</strong></td>
+      <td>CDA announced the land awards on 28 April 1985. The government later handed both sectors to the Federal Government Employees Housing Authority (FGEHA). In 2021 a cabinet committee decided to set the old award aside so that FGEHA could issue a fresh one.</td>
+      <td>Both FGEHA and CDA. Ask each in writing which award covers your khasra number.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>FGEHA has also carried out demolitions in G-12 itself, including in March 2024. So check whose name is on your notice. FGEHA works under its own 2020 Act, so an FGEHA notice may rely on different sections from the CDA ones below.</p>
+
+<h2>What CDA Must Do Before Demolishing</h2>
+
+<p>The section number on the notice matters, because each one carries different safeguards. These come from the <strong>CDA Ordinance, 1960</strong>.</p>
+
+<table>
+  <thead>
+    <tr><th>Section</th><th>When it is used</th><th>Your safeguard</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>49-C</strong></td>
+      <td>Building or land use that breaks CDA rules</td>
+      <td>A written order with a time limit. If you do not comply, you must still get a chance to be heard before CDA demolishes. CDA can then recover its costs from the person responsible.</td>
+    </tr>
+    <tr>
+      <td><strong>49-B</strong></td>
+      <td>Unauthorised occupation of land that belongs to CDA</td>
+      <td>Fifteen days' notice before eviction</td>
+    </tr>
+    <tr>
+      <td><strong>27 and 28</strong></td>
+      <td>Acquiring private land</td>
+      <td>Public notice, plus notice to the occupier. At least ten days to appear and make your claim, then an inquiry and an award.</td>
+    </tr>
+    <tr>
+      <td><strong>33</strong></td>
+      <td>Urgent acquisition</td>
+      <td>At least 24 hours' notice before taking a building, or longer if you reasonably need it to move your belongings</td>
+    </tr>
+    <tr>
+      <td><strong>20</strong></td>
+      <td>Removing buildings to carry out a CDA scheme</td>
+      <td>A hearing, and your objections must be considered. This does not apply inside the "Capital Site", so ask your lawyer whether your land falls within it.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Section 49-C does not fix a number of days. In one June 2025 notice to a housing scheme, CDA gave fifteen. If your deadline is too short to respond, say so in your written reply.</p>
+
+<h2>Compensation: What the Courts Have Said</h2>
+
+<p>The Constitution protects property under <strong>Articles 23 and 24</strong>. The State can take private property only for a public purpose, under a law that provides for compensation. Two rulings matter most here.</p>
+
+<h3>Islamabad High Court, 14 June 2021 (W.P. 244 of 2018)</h3>
+
+<p>This judgment decided a group of petitions, including one from E-12 plot allottees. The court held that:</p>
+
+<ul>
+  <li>people whose claims CDA has already accepted have a constitutional right to compensation without further delay;</li>
+  <li>market values in awards announced before 2010 are out of date and must be reassessed;</li>
+  <li>CDA should deal with affected people directly, not through agents or power of attorney holders;</li>
+  <li>the rights of the E-12 allottees who paid for plots and never got possession were also violated.</li>
+</ul>
+
+<h3>Federal Constitutional Court, 12 November 2026</h3>
+
+<p>According to Dawn, the court ordered CDA to decide the compensation and rehabilitation claims of <strong>all outstanding claimants within six months</strong>, after hearing them. It said delay, lack of funds or internal procedure is no excuse for not paying compensation that has been lawfully determined. It also said a plot can be claimed only where the law actually gives you that right.</p>
+
+<p>Counted from the date of the ruling, six months ends around <strong>12 May 2027</strong>. If you have an old claim, put it in writing now. The report names E-12 but not F-12 or G-12, so people in those two sectors should ask a lawyer how the order applies to them.</p>
+
+<h2>Which Situation Is Yours?</h2>
+
+<table>
+  <thead>
+    <tr><th>Your position</th><th>What you may be able to claim</th><th>Key papers</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Original landowner or legal heir</td>
+      <td>Unpaid or reassessed compensation, and rehabilitation benefits if you qualify</td>
+      <td>Fard, mutation, award copy, succession papers, CNIC</td>
+    </tr>
+    <tr>
+      <td>Owner of a house on acquired land</td>
+      <td>A built-up property (BuP) award, which is separate from the land award</td>
+      <td>BuP survey entry, old utility bills, dated photos, satellite images</td>
+    </tr>
+    <tr>
+      <td>Plot allottee</td>
+      <td>Possession and development of the plot</td>
+      <td>Allotment letter, payment receipts</td>
+    </tr>
+    <tr>
+      <td>Bought on stamp paper or a token</td>
+      <td>Often a claim against the seller only. Once an award is made, the land belongs to CDA, so a later sale may give you no title.</td>
+      <td>Agreement, payment proof, seller's CNIC</td>
+    </tr>
+    <tr>
+      <td>Tenant</td>
+      <td>Notice and time to move. Refund of advance rent and security is a matter between you and the landlord.</td>
+      <td>Rent agreement, receipts</td>
+    </tr>
+    <tr>
+      <td>Living there with no title</td>
+      <td>Notice and lawful procedure. This does not make you the owner, and compensation is not automatic.</td>
+      <td>CNIC address, utility bills, any survey record</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Having a gas or electricity meter helps prove how long you have lived there. It does not prove ownership or an approved building plan.</p>
+
+<h2>Where to Take Your Case</h2>
+
+<ol>
+  <li><strong>The office that issued the notice.</strong> File your reply and ask for a hearing.</li>
+  <li><strong>Appeal against an award.</strong> Under section 36, an appeal goes to the Commissioner within <strong>fifteen days</strong> of the award or order. If you are late, ask a lawyer about a review, but note that a review generally cannot increase the compensation.</li>
+  <li><strong>Islamabad High Court.</strong> A writ petition under Article 199 can challenge action taken without lawful authority, notice or a hearing. Your lawyer can ask for an urgent stay in the same petition.</li>
+  <li><strong>Civil court.</strong> This suits disputes over title or against a seller. Section 49-E limits cases against CDA, though courts have stepped in where officials acted outside the law.</li>
+</ol>
+
+<p>A stay is not guaranteed. The court will look at your papers, how quickly you came and whether you told it everything, including earlier payments or plots your family received.</p>
+
+<h2>Mistakes That Damage a Good Case</h2>
+
+<ul>
+  <li>Ignoring a notice because "nothing ever happens".</li>
+  <li>Handing original documents to an agent. Give copies only.</li>
+  <li>Signing a blank paper, or a power of attorney you have not read.</li>
+  <li>Building more rooms after a notice, or to increase a claim.</li>
+  <li>Buying a "file" or house in an acquired sector without checking the award and title with CDA or FGEHA.</li>
+  <li>Hiding that a parent or grandparent was already compensated.</li>
+</ul>
+
+<h2>Questions People Ask</h2>
+
+<h3>Can CDA demolish my house without any notice?</h3>
+<p>The sections above all require notice or a hearing in some form. If you received neither, that is a strong point to raise in the High Court. If CDA says a notice was served or published earlier, ask for proof.</p>
+
+<h3>My house is already demolished. Is it too late?</h3>
+<p>Not always. You may still claim compensation that was due, or challenge the way it was done. Gather photos, witness names and your notice, and see a lawyer quickly.</p>
+
+<h3>We were paid in the 1980s. Can we claim again?</h3>
+<p>It depends on what was paid and what the award promised. In December 2026, CDA told the Islamabad High Court that some claimants were not eligible because their ancestors had already been paid. The court gave CDA two weeks to comply with its earlier directions. Get your award and payment record before you file.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li><a href="https://www.cda.gov.pk/Assets/pdf/cdaordinance1960.pdf" target="_blank" rel="noopener noreferrer">CDA Ordinance, 1960 (CDA website)</a></li>
+  <li><a href="https://mis.ihc.gov.pk/attachments/judgements/84476/1/w.p._no._244-2018._final._637598862108727049.pdf" target="_blank" rel="noopener noreferrer">Islamabad High Court, W.P. 244 of 2018</a></li>
+  <li><a href="https://www.dawn.com/news/2044100" target="_blank" rel="noopener noreferrer">Dawn, 13 November 2026: Federal Constitutional Court ruling</a></li>
+  <li><a href="https://www.dawn.com/news/2051703" target="_blank" rel="noopener noreferrer">Dawn, 17 December 2026: High Court hearing on rehabilitation benefits</a></li>
+  <li><a href="https://www.dawn.com/news/1992097" target="_blank" rel="noopener noreferrer">Dawn, 16 April 2026: Noorpur Shahan operation</a></li>
+  <li><a href="https://www.dawn.com/news/2053110" target="_blank" rel="noopener noreferrer">Dawn, 23 December 2026: G-7 and F sector operations</a></li>
+  <li><a href="https://www.zameen.com/news/fgeha-issue-fresh-award.html" target="_blank" rel="noopener noreferrer">Zameen News, January 2022: fresh award for F-12 and G-12</a></li>
+  <li><a href="https://www.nation.com.pk/25-Mar-2024/fgeha-launches-operations-against-illegal-construction-in-g-12" target="_blank" rel="noopener noreferrer">The Nation, 25 March 2024: FGEHA operation in G-12</a></li>
+</ul>
+
+<p><em>This article is general information, not legal advice. Laws, policies and court orders change, and we relied on news reports for the Federal Constitutional Court ruling. Show your own notice and papers to a qualified advocate before you act.</em></p>
+`,
+  },
+  {
     slug: "property-damage-rain-pakistan-who-to-contact-claim-cda-society-plaza",
     image: "/images/blog/documents.svg",
     imageAlt:
