@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { AppShell } from "@/components/layout/app-shell";
+import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
 
 export const metadata: Metadata = {
   robots: {
@@ -36,6 +37,10 @@ export default async function AppLayout({
 
   // Super admins skip onboarding (can access app without a firm)
   if (!profile?.firm_id && !isSuperAdmin) {
+    // Client-portal users belong in their portal, not in firm onboarding.
+    if (await getLinkedPortalClientId(supabase)) {
+      redirect("/client/dashboard");
+    }
     redirect("/onboarding");
   }
 

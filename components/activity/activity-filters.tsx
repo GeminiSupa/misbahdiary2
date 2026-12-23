@@ -34,34 +34,34 @@ export function ActivityFilters({ actions, entityTypes }: ActivityFiltersProps) 
   const hasFilters = currentAction !== "all" || currentEntityType !== "all";
 
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end">
-      <div className="flex-1">
-        <label className="mb-2 block text-sm font-medium">Filter by Action</label>
+    <div className="grid grid-cols-2 gap-3 sm:flex sm:items-end">
+      <div className="min-w-0 flex-1">
+        <label className="mb-2 block text-sm font-medium">Action</label>
         <Select value={currentAction} onValueChange={(value) => handleFilterChange("action", value)}>
           <SelectTrigger>
-            <SelectValue placeholder="All Actions" />
+            <SelectValue placeholder="All actions" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Actions</SelectItem>
+            <SelectItem value="all">All actions</SelectItem>
             {actions.map((action) => (
               <SelectItem key={action} value={action}>
-                {action.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
+                {action.charAt(0).toUpperCase() + action.slice(1).replace(/_/g, " ")}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
       </div>
-      <div className="flex-1">
-        <label className="mb-2 block text-sm font-medium">Filter by Type</label>
+      <div className="min-w-0 flex-1">
+        <label className="mb-2 block text-sm font-medium">Type</label>
         <Select
           value={currentEntityType}
           onValueChange={(value) => handleFilterChange("entity_type", value)}
         >
           <SelectTrigger>
-            <SelectValue placeholder="All Types" />
+            <SelectValue placeholder="All types" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Types</SelectItem>
+            <SelectItem value="all">All types</SelectItem>
             {entityTypes.map((type) => (
               <SelectItem key={type} value={type}>
                 {type.charAt(0).toUpperCase() + type.slice(1)}
@@ -71,10 +71,10 @@ export function ActivityFilters({ actions, entityTypes }: ActivityFiltersProps) 
         </Select>
       </div>
       {hasFilters && (
-        <div className="sm:flex-none">
+        <div className="col-span-2">
           <Button variant="outline" onClick={clearFilters} className="w-full sm:w-auto">
-            <X className="mr-2 h-4 w-4 shrink-0" />
-            <span>Clear Filters</span>
+            <X className="h-4 w-4 shrink-0" />
+            <span>Clear filters</span>
           </Button>
         </div>
       )}

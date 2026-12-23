@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { validateLegalDocument } from "@/lib/server/file-upload";
 import { z } from "zod";
@@ -15,6 +16,8 @@ import {
 import { COURT_NAME_OTHER_VALUE } from "@/lib/constants/geo";
 import { resolveCourtNameForDb } from "@/lib/court-name";
 import { sendClientEmail, sendFirmEmailByPreference } from "@/lib/server/notification-email";
+import { publicError } from "@/lib/server/public-error";
+import { pakistanDate } from "@/lib/time";
 
 const DOCUMENT_BUCKET = "case_files";
 
@@ -173,7 +176,7 @@ export async function updateMatter(values: UpdateMatterFormValues): Promise<Acti
       court_name: courtResolved,
       district: payload.district,
       case_file_date: filingDate,
-      case_type: payload.caseType ?? null,
+      case_type: payload.caseType || null,
       case_type_other: payload.caseType === "other" && payload.caseTypeOther ? payload.caseTypeOther.trim() : null,
       client_brief: payload.clientBrief ?? null,
       against_parties: payload.againstParties
@@ -188,7 +191,8 @@ export async function updateMatter(values: UpdateMatterFormValues): Promise<Acti
       assigned_attorneys: assignedAttorneys,
       updated_by: user.id,
     } as any)
-    .eq("id", payload.id);
+    .eq("id", payload.id)
+    .eq("firm_id", profile.firm_id);
 
   if (updateError) {
     if (process.env.NODE_ENV === "development") {
@@ -196,7 +200,7 @@ export async function updateMatter(values: UpdateMatterFormValues): Promise<Acti
     }
     return {
       success: false,
-      message: `Unable to update matter: ${updateError.message}`,
+      message: publicError("Unable to update matter", updateError),
     };
   }
 
@@ -347,7 +351,7 @@ export async function uploadMatterDocument(formData: FormData) {
     }
     return { 
       success: false, 
-      message: `Unable to upload file. ${uploadError.message}. Please try again or contact support at /contact if the issue persists.` 
+      message: publicError("Unable to upload the file", uploadError) 
     };
   }
 
@@ -371,7 +375,7 @@ export async function uploadMatterDocument(formData: FormData) {
 
   if (insertError) {
     await supabase.storage.from(DOCUMENT_BUCKET).remove([path]);
-    return { success: false, message: `Unable to save document metadata: ${insertError.message}` };
+    return { success: false, message: publicError("Unable to save document metadata", insertError) };
   }
 
   revalidatePath(`/cases/${matterId}`);
@@ -430,32 +434,13 @@ export async function deleteMatter(matterId: string): Promise<ActionState> {
   // Invoices, time_entries, documents use ON DELETE SET NULL for matter_id - they will be auto-unlinked.
   // No need to block; the database handles this.
 
-  // Check for associated hearings
-  const { data: hearings, error: hearingsError } = await supabase
-    .from("hearings")
-    .select("id")
-    .eq("matter_id", matterId)
-    .limit(1);
-
-  if (hearingsError) {
-    return { success: false, message: `Error checking associated hearings: ${hearingsError.message}` };
-  }
-
-  // Delete associated documents from storage
+  // Deleting the matter only unlinks its documents, so note them first.
   const { data: documents } = await supabase
     .from("documents")
-    .select("storage_path")
+    .select("id, storage_path")
     .eq("firm_id", profile.firm_id)
     .eq("matter_id", matterId);
 
-  if (documents && documents.length > 0) {
-    const paths = documents.map((doc) => doc.storage_path).filter(Boolean);
-    if (paths.length > 0) {
-      await supabase.storage.from(DOCUMENT_BUCKET).remove(paths);
-    }
-  }
-
-  // Delete matter (cascade will handle hearings and documents)
   const { error: deleteError } = await supabase
     .from("matters")
     .delete()
@@ -463,7 +448,27 @@ export async function deleteMatter(matterId: string): Promise<ActionState> {
     .eq("firm_id", profile.firm_id);
 
   if (deleteError) {
-    return { success: false, message: `Could not delete matter: ${deleteError.message}` };
+    return { success: false, message: publicError("Could not delete matter", deleteError) };
+  }
+
+  after(() => logMatterDeleted(matterId, matter.serial_number ?? ""));
+
+  // Files go last: if deleting the matter had failed, they would still be there.
+  if (documents && documents.length > 0) {
+    const paths = documents.map((doc) => doc.storage_path).filter(Boolean);
+    const { error: storageError } = await supabase.storage.from(DOCUMENT_BUCKET).remove(paths);
+    if (storageError) {
+      console.error("[Could not remove files of deleted matter]", storageError.message);
+    } else {
+      await supabase
+        .from("documents")
+        .delete()
+        .eq("firm_id", profile.firm_id)
+        .in(
+          "id",
+          documents.map((doc) => doc.id),
+        );
+    }
   }
 
   revalidatePath("/cases");
@@ -500,7 +505,7 @@ export async function getSignedMatterDocumentUrl(documentId: string) {
 
   const { data: document } = await supabase
     .from("documents")
-    .select("id, storage_path, firm_id, matter_id")
+    .select("id, file_name, storage_path, firm_id, matter_id")
     .eq("id", documentId)
     .maybeSingle();
 
@@ -510,10 +515,10 @@ export async function getSignedMatterDocumentUrl(documentId: string) {
 
   const { data: signed, error: signedError } = await supabase.storage
     .from(DOCUMENT_BUCKET)
-    .createSignedUrl(document.storage_path, 60);
+    .createSignedUrl(document.storage_path, 60, { download: document.file_name || true });
 
   if (signedError || !signed) {
-    return { success: false, message: signedError?.message ?? "Unable to generate signed URL." };
+    return { success: false, message: publicError("Unable to open the document", signedError) };
   }
 
   return { success: true, url: signed.signedUrl };
@@ -617,7 +622,7 @@ export async function recordPayment(formData: FormData): Promise<ActionState> {
       if (process.env.NODE_ENV === "development") {
         console.error("Error updating finance:", updateError);
       }
-      return { success: false, message: `Unable to record payment: ${updateError.message}` };
+      return { success: false, message: publicError("Unable to record payment", updateError) };
     }
   } else {
     // Create new finance record
@@ -633,7 +638,7 @@ export async function recordPayment(formData: FormData): Promise<ActionState> {
       if (process.env.NODE_ENV === "development") {
         console.error("Error creating finance:", insertError);
       }
-      return { success: false, message: `Unable to record payment: ${insertError.message}` };
+      return { success: false, message: publicError("Unable to record payment", insertError) };
     }
   }
 
@@ -712,7 +717,7 @@ export async function updateFeeTotal(formData: FormData): Promise<ActionState> {
       if (process.env.NODE_ENV === "development") {
         console.error("Error updating fee total:", updateError);
       }
-      return { success: false, message: `Unable to update fee total: ${updateError.message}` };
+      return { success: false, message: publicError("Unable to update fee total", updateError) };
     }
   } else {
     // Create new finance record
@@ -728,7 +733,7 @@ export async function updateFeeTotal(formData: FormData): Promise<ActionState> {
       if (process.env.NODE_ENV === "development") {
         console.error("Error creating finance:", insertError);
       }
-      return { success: false, message: `Unable to set fee total: ${insertError.message}` };
+      return { success: false, message: publicError("Unable to set fee total", insertError) };
     }
   }
 
@@ -809,24 +814,29 @@ export async function addCaseHistoryEntry(formData: FormData): Promise<ActionSta
     if (process.env.NODE_ENV === "development") {
       console.error("Error inserting case history:", insertError);
     }
-    return { success: false, message: `Unable to add timeline entry: ${insertError.message}` };
+    return { success: false, message: publicError("Unable to add timeline entry", insertError) };
   }
 
   // Notify firm members (announcement_updates) + client portal.
-  void sendFirmEmailByPreference({
-    firmId: profile.firm_id,
-    preference: "announcement_updates",
-    subject: `Case update: ${matter.serial_number ?? matter.case_number ?? "Matter"}`,
-    text: `A new timeline entry was added.\n\n${details.toString().trim()}`,
-    linkPath: `/cases/${matterId}`,
-  });
+  const firmId = profile.firm_id;
+  after(() =>
+    sendFirmEmailByPreference({
+      firmId,
+      preference: "announcement_updates",
+      subject: `Case update: ${matter.serial_number ?? matter.case_number ?? "Matter"}`,
+      text: `A new timeline entry was added.\n\n${details.toString().trim()}`,
+      linkPath: `/cases/${matterId}`,
+    }),
+  );
   if (matter.client_id) {
-    void sendClientEmail({
-      clientId: String(matter.client_id),
-      subject: "Update on your case",
-      text: `Your lawyer posted an update:\n\n${details.toString().trim()}`,
-      linkPath: "/client/dashboard",
-    });
+    after(() =>
+      sendClientEmail({
+        clientId: String(matter.client_id),
+        subject: "Update on your case",
+        text: `Your lawyer posted an update:\n\n${details.toString().trim()}`,
+        linkPath: "/client/dashboard",
+      }),
+    );
   }
 
   revalidatePath(`/cases/${matterId}`);
@@ -878,7 +888,7 @@ export async function saveAiDraftToTimeline(options: {
     return { success: false, message: "Matter not found or access denied." };
   }
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = pakistanDate();
   const details = `AI Draft (${templateType})\n\n${draft}`;
 
   const { error: insertError } = await supabase.from("case_histories").insert({
@@ -891,7 +901,7 @@ export async function saveAiDraftToTimeline(options: {
   });
 
   if (insertError) {
-    return { success: false, message: `Unable to save draft: ${insertError.message}` };
+    return { success: false, message: publicError("Unable to save draft", insertError) };
   }
 
   revalidatePath(`/cases/${matterId}`);

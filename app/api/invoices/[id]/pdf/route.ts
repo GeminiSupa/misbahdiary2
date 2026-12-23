@@ -7,7 +7,7 @@ import { createElement, type ComponentProps, type ReactElement } from "react";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const dateFormatter = new Intl.DateTimeFormat("en-PK", { dateStyle: "medium" });
+const dateFormatter = new Intl.DateTimeFormat("en-PK", { dateStyle: "medium", timeZone: "Asia/Karachi" });
 
 export async function GET(
   _request: NextRequest,

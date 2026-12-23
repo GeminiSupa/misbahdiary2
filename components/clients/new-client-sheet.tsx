@@ -6,14 +6,14 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Button } from "@/components/ui/button";
 import { ClientForm } from "@/components/clients/client-form";
 
-export function NewClientSheet() {
+export function NewClientSheet({ canSetPortalPassword = false }: { canSetPortalPassword?: boolean }) {
   const [open, setOpen] = useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="default" className="w-full sm:w-auto" size="sm">
-          <Plus className="mr-2 h-4 w-4 shrink-0" />
+        <Button variant="default" className="w-full sm:w-auto">
+          <Plus className="h-4 w-4 shrink-0" />
           <span>New client</span>
         </Button>
       </SheetTrigger>
@@ -21,8 +21,9 @@ export function NewClientSheet() {
         <SheetHeader>
           <SheetTitle>New client</SheetTitle>
         </SheetHeader>
-        <div className="mt-2 h-full overflow-y-auto">
+        <div className="mt-4">
           <ClientForm
+            canSetPortalPassword={canSetPortalPassword}
             onSuccess={() => {
               setOpen(false);
             }}

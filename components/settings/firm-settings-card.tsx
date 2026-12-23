@@ -91,13 +91,13 @@ export function FirmSettingsCard({ initialValues, canEdit }: FirmSettingsCardPro
       <div className="sap-card-body space-y-4 sm:space-y-6">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <h2 className="text-base sm:text-lg font-semibold text-foreground">Firm Information</h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+            <h2 className="text-base sm:text-lg font-semibold text-foreground">Firm details</h2>
+            <p className="text-sm text-muted-foreground mt-0.5">
               Firm details appear on invoices and communications
             </p>
           </div>
           {!canEdit && (
-            <div className="flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 dark:bg-amber-950/20 px-2.5 py-1.5 text-[10px] sm:text-xs font-medium text-amber-700 dark:text-amber-400 shrink-0">
+            <div className="flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning-soft px-2.5 py-1.5 text-[11px] sm:text-xs font-medium text-warning shrink-0">
               <ShieldQuestion className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               <span className="hidden sm:inline">Owner only</span>
               <span className="sm:hidden">Owner</span>
@@ -106,10 +106,9 @@ export function FirmSettingsCard({ initialValues, canEdit }: FirmSettingsCardPro
         </div>
 
         {formSuccess && (
-          <Alert className="border-emerald-500/50 bg-emerald-50 dark:bg-emerald-950/20">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-            <AlertTitle className="text-emerald-700 dark:text-emerald-400">Success</AlertTitle>
-            <AlertDescription className="text-emerald-600 dark:text-emerald-300">
+          <Alert className="border-success/40 bg-success-soft">
+            <CheckCircle2 className="h-4 w-4 text-success" />
+            <AlertDescription className="text-success">
               {formSuccess}
             </AlertDescription>
           </Alert>
@@ -189,31 +188,17 @@ export function FirmSettingsCard({ initialValues, canEdit }: FirmSettingsCardPro
 
           {canEdit && (
             <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-border/60">
-              <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px]">
+              <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                    <span>Saving...</span>
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                    <span>Saving…</span>
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
-                    <span>Save Changes</span>
+                    <span>Save changes</span>
                   </>
                 )}
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => {
-                  form.reset();
-                  setFormError(null);
-                  setFormSuccess(null);
-                }}
-                disabled={isSubmitting}
-                className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px]"
-              >
-                Reset
               </Button>
             </div>
           )}

@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
+import { AuthShell } from "@/components/auth/auth-shell";
 import { OnboardingForm } from "@/components/onboarding/onboarding-form";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
+
 export default async function OnboardingPage() {
   const supabase = await createSupabaseServerClient();
   const {
@@ -12,12 +15,12 @@ export default async function OnboardingPage() {
     redirect("/sign-in");
   }
 
-  const { data: portalOnlyClient } = await supabase
-    .from("clients")
-    .select("id")
-    .eq("auth_user_id", user.id)
-    .eq("portal_enabled", true)
-    .maybeSingle();
+  // New email signups choose their password only after confirming the email.
+  if ((user.user_metadata as { password_set?: boolean } | undefined)?.password_set === false) {
+    redirect("/set-password");
+  }
+
+  const portalOnlyClient = await getLinkedPortalClientId(supabase);
 
   if (portalOnlyClient) {
     redirect("/client/dashboard");
@@ -40,21 +43,14 @@ export default async function OnboardingPage() {
   }
 
   return (
-    <div className="sap-shell flex min-h-screen items-center justify-center">
-      <div className="w-full max-w-2xl px-4 py-10">
-        <div className="sap-card">
-          <div className="sap-card-body">
-            <OnboardingForm
-              defaultValues={{
-                contactEmail: user.email ?? "",
-                fullName: profile?.full_name ?? "",
-                contactPhone: profile?.phone ?? "",
-              }}
-            />
-          </div>
-        </div>
-      </div>
-    </div>
+    <AuthShell wide>
+      <OnboardingForm
+        defaultValues={{
+          contactEmail: user.email ?? "",
+          fullName: profile?.full_name ?? "",
+          contactPhone: profile?.phone ?? "",
+        }}
+      />
+    </AuthShell>
   );
 }
-

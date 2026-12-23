@@ -47,7 +47,7 @@ export function ClientPortalAccessSheet({
     if (!sendMagicLink) {
       if (!p || !c || p !== c) {
         setError(
-          "Enter a matching portal password (min. 8 characters), or enable “Also email login link”.",
+          "Enter a matching portal password (min. 8 characters), or enable “Email a sign-in link as well”.",
         );
         return;
       }
@@ -93,8 +93,8 @@ export function ClientPortalAccessSheet({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button type="button" variant="secondary" size="sm" className="w-full sm:w-auto">
-          <KeyRound className="mr-2 h-4 w-4 shrink-0" />
+        <Button type="button" variant="outline" size="sm" className="w-full sm:w-auto">
+          <KeyRound className="h-4 w-4 shrink-0" />
           <span>Portal access</span>
         </Button>
       </SheetTrigger>
@@ -108,12 +108,12 @@ export function ClientPortalAccessSheet({
         </SheetHeader>
         <div className="mt-6 space-y-4">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-muted-foreground">Login email</p>
-            <p className="text-sm font-medium">{emailOk ? clientEmail : "— add email in Edit client —"}</p>
+            <p className="text-sm text-muted-foreground">Login email</p>
+            <p className="text-sm font-medium">{emailOk ? clientEmail : "No email yet. Add one with Edit first."}</p>
           </div>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1">
-              <label className="text-xs text-muted-foreground" htmlFor="portal-sheet-pw">
+              <label className="text-sm text-muted-foreground" htmlFor="portal-sheet-pw">
                 Portal password
               </label>
               <Input
@@ -123,11 +123,10 @@ export function ClientPortalAccessSheet({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Min. 8 characters"
-                className="h-9"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs text-muted-foreground" htmlFor="portal-sheet-pw2">
+              <label className="text-sm text-muted-foreground" htmlFor="portal-sheet-pw2">
                 Confirm
               </label>
               <Input
@@ -137,22 +136,21 @@ export function ClientPortalAccessSheet({
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
                 placeholder="Repeat"
-                className="h-9"
               />
             </div>
           </div>
           <div className="flex items-center gap-2">
             <Checkbox id="portal-sheet-ml" checked={sendMagicLink} onCheckedChange={(v) => setSendMagicLink(v === true)} />
-            <label htmlFor="portal-sheet-ml" className="text-xs text-muted-foreground cursor-pointer">
-              Also email login link (instead of password-only)
+            <label htmlFor="portal-sheet-ml" className="text-sm text-muted-foreground cursor-pointer">
+              Email a sign-in link as well
             </label>
           </div>
           {error ? <p className="text-sm text-destructive">{error}</p> : null}
-          {message ? <p className="text-sm text-emerald-600">{message}</p> : null}
+          {message ? <p className="text-sm text-success">{message}</p> : null}
           <Button type="button" className="w-full" disabled={loading || !emailOk} onClick={() => void handleEnable()}>
             {loading ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
                 Enabling…
               </>
             ) : (

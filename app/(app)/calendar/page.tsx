@@ -10,7 +10,10 @@ export const metadata: Metadata = {
   title: "Calendar",
 };
 
-export default async function CalendarPage() {
+type CalendarPageProps = { searchParams: Promise<{ hearing?: string }> };
+
+export default async function CalendarPage({ searchParams }: CalendarPageProps) {
+  const { hearing: highlightId } = await searchParams;
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },
@@ -53,6 +56,16 @@ export default async function CalendarPage() {
     .eq("firm_id", profile.firm_id)
     .order("scheduled_at", { ascending: true });
 
+  // Orders uploaded against a hearing are documents tagged with that hearing's id.
+  const { data: orders } = await supabase
+    .from("documents")
+    .select("metadata")
+    .eq("firm_id", profile.firm_id)
+    .contains("metadata", { kind: "hearing_order" });
+  const hearingsWithOrder = new Set(
+    orders?.map((order) => (order.metadata as { hearingId?: string } | null)?.hearingId),
+  );
+
   const { data: matters } = await supabase
     .from("matters")
     .select("id, serial_number, case_number, court_name, client:clients ( full_name )")
@@ -77,17 +90,22 @@ export default async function CalendarPage() {
       durationMinutes: hearing.duration_minutes,
       location: hearing.location,
       notes: hearing.notes,
+      hasOrder: hearingsWithOrder.has(hearing.id),
     })) ?? [];
 
   return (
     <AppPageShell>
       <AppPageHero
         icon={<CalendarIcon className="h-5 w-5" />}
-        title="Calendar & Hearings"
-        description="Compact docket view built for mobile and fast scanning."
+        title="Hearings"
         actions={<NewHearingSheet matters={matterOptions} />}
       />
-      <HearingTimeline hearings={timelineHearings} matters={matterOptions} />
+      <HearingTimeline
+        key={highlightId}
+        hearings={timelineHearings}
+        matters={matterOptions}
+        highlightId={highlightId}
+      />
     </AppPageShell>
   );
 }

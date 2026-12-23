@@ -34,12 +34,12 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="w-[95vw] max-w-md sm:max-w-lg">
+      <AlertDialogContent className="max-w-md">
         <AlertDialogHeader className="space-y-3">
           <AlertDialogTitle className="text-lg">{title}</AlertDialogTitle>
           <AlertDialogDescription className="text-sm leading-relaxed">{description}</AlertDialogDescription>
         </AlertDialogHeader>
-        <AlertDialogFooter className="flex-col sm:flex-row gap-3 sm:gap-2 mt-4">
+        <AlertDialogFooter className="flex-col sm:flex-row">
           <AlertDialogCancel className="w-full sm:w-auto order-2 sm:order-1">{cancelText}</AlertDialogCancel>
           <AlertDialogAction
             type="button"

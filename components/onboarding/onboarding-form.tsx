@@ -15,10 +15,9 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import type { OnboardingPayload } from "@/app/onboarding/actions";
 import { completeOnboarding } from "@/app/onboarding/actions";
-import { Loader2, Building2, Mail, Phone, User, Briefcase, CheckCircle2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { onboardingSchema } from "@/lib/validation/onboarding";
 
 type OnboardingFormProps = {
@@ -29,6 +28,17 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [practiceType, setPracticeType] = useState<"firm" | "solo">("firm");
+  const isSolo = practiceType === "solo";
+
+  // Solo advocates don't need to invent a firm name: derive it from their name.
+  const submitForm = (event: React.FormEvent<HTMLFormElement>) => {
+    if (isSolo) {
+      const name = form.getValues("fullName").trim();
+      form.setValue("firmName", name ? `${name} (Advocate)` : "", { shouldValidate: false });
+    }
+    return form.handleSubmit(handleSubmit)(event);
+  };
 
   const form = useForm<OnboardingPayload>({
     resolver: zodResolver(onboardingSchema),
@@ -73,17 +83,9 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-3 text-center">
-        <p className="text-sm font-medium uppercase tracking-wide text-primary">
-          Welcome to Lawyer Diary
-        </p>
-        <h1 className="text-2xl font-semibold text-foreground">
-          Tell us about your practice
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          We use these details to personalize your workspace and enforce
-          multi-tenant access controls.
-        </p>
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">Set up your practice</h1>
+        <p className="mt-1.5 text-muted-foreground">You can change all of this later in Settings.</p>
       </div>
 
       {formError && (
@@ -94,29 +96,53 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
       )}
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
+        <form onSubmit={submitForm} className="space-y-6">
           {/* Firm Information */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-              <Building2 className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Firm Information</h3>
+
+            <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="How do you practise?">
+              {(
+                [
+                  { value: "firm", label: "Law firm / chambers" },
+                  { value: "solo", label: "Solo advocate" },
+                ] as const
+              ).map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={practiceType === option.value}
+                  onClick={() => setPracticeType(option.value)}
+                  className={`min-h-12 rounded-lg border px-3 text-sm font-medium transition-colors ${
+                    practiceType === option.value
+                      ? "border-primary bg-primary/10 text-foreground"
+                      : "border-border text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
             </div>
+
+            {isSolo ? (
+              <p className="text-xs text-muted-foreground">
+                We&apos;ll use your name as your practice name. You can change it later in Settings.
+              </p>
+            ) : null}
 
             <FormField
               control={form.control}
               name="firmName"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="flex items-center gap-2">
-                    <Building2 className="h-3.5 w-3.5" />
-                    Firm or Practice Name
+                <FormItem className={isSolo ? "hidden" : undefined}>
+                  <FormLabel>
+                    Firm name
                   </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       placeholder="Khan & Associates"
                       autoComplete="organization"
-                      className="h-10"
                     />
                   </FormControl>
                   <FormMessage />
@@ -130,9 +156,8 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
                 name="contactEmail"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Mail className="h-3.5 w-3.5" />
-                      Contact Email
+                    <FormLabel>
+                      Contact email
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -140,7 +165,6 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
                         type="email"
                         placeholder="contact@lawfirm.pk"
                         autoComplete="email"
-                        className="h-10"
                       />
                     </FormControl>
                     <FormMessage />
@@ -153,9 +177,8 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
                 name="contactPhone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Phone className="h-3.5 w-3.5" />
-                      Contact Number
+                    <FormLabel>
+                      Contact number
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -163,7 +186,6 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
                         type="tel"
                         placeholder="+92 300 1234567"
                         autoComplete="tel"
-                        className="h-10"
                       />
                     </FormControl>
                     <FormMessage />
@@ -173,30 +195,23 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
             </div>
           </div>
 
-          <Separator />
 
           {/* Personal Information */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-              <User className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Your Information</h3>
-            </div>
 
             <FormField
               control={form.control}
               name="fullName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="flex items-center gap-2">
-                    <User className="h-3.5 w-3.5" />
-                    Your Full Name
+                  <FormLabel>
+                    Your full name
                   </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       placeholder="Adv. Ayesha Khan"
                       autoComplete="name"
-                      className="h-10"
                     />
                   </FormControl>
                   <FormMessage />
@@ -204,33 +219,22 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
               )}
             />
 
-            <div className="rounded-xl border-2 border-primary/30 bg-primary/5 p-4">
-              <div className="flex items-start gap-3">
-                <Briefcase className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                <div className="min-w-0 space-y-1">
-                  <p className="text-sm font-semibold text-foreground">Principal / Partner</p>
-                  <p className="text-xs text-muted-foreground">
-                    Firm owner or managing partner. New accounts are created with this role; you can add team
-                    members with other roles from Settings after setup.
-                  </p>
-                </div>
-              </div>
-            </div>
+            <p className="text-sm text-muted-foreground">
+              You will be the firm&apos;s owner. Invite your team from Settings when you are ready.
+            </p>
           </div>
 
-          <Separator />
 
           <div className="flex justify-end gap-3 pt-2">
-            <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
+            <Button type="submit" disabled={isSubmitting} className="w-full">
               {isSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                   <span>Setting up...</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
-                  <span>Finish Setup</span>
+                  <span>Open my diary</span>
                 </>
               )}
             </Button>

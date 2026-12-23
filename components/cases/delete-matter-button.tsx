@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { deleteMatter } from "@/app/(app)/cases/[id]/actions";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
 type DeleteMatterButtonProps = {
@@ -20,7 +21,7 @@ type DeleteMatterButtonProps = {
 export function DeleteMatterButton({
   matterId,
   matterSerial,
-  variant = "destructive",
+  variant = "outline",
   size = "sm",
   className,
 }: DeleteMatterButtonProps) {
@@ -42,8 +43,8 @@ export function DeleteMatterButton({
             description: `Matter ${matterSerial} has been successfully deleted.`,
             variant: "success",
           });
-          router.refresh();
           router.push("/cases");
+          router.refresh();
         } else {
           const errorMsg = result.message || "Failed to delete matter";
           setError(errorMsg);
@@ -72,22 +73,22 @@ export function DeleteMatterButton({
         size={size}
         onClick={() => setOpen(true)}
         disabled={isPending}
-        className={`w-full sm:w-auto ${className || ""}`}
+        className={cn(variant === "outline" && "text-destructive hover:text-destructive", className)}
       >
         {isPending ? (
           <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
         ) : (
           <Trash2 className="h-4 w-4 shrink-0" />
         )}
-        <span className="whitespace-nowrap hidden sm:inline">Delete</span>
+        <span className="whitespace-nowrap">Delete</span>
       </Button>
 
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
         onConfirm={handleDelete}
-        title="Delete Matter"
-        description={`Are you sure you want to delete matter "${matterSerial}"? This will permanently delete the matter and all associated hearings. Invoices linked to this matter will be unlinked (they will remain in Billing). Documents will be removed from storage. This action cannot be undone.`}
+        title="Delete this matter?"
+        description={`Matter ${matterSerial}, its hearings and its documents will be deleted for good. Its invoices stay in Billing.`}
         confirmText="Delete"
         cancelText="Cancel"
         variant="destructive"

@@ -18,9 +18,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Loader2, User, Phone, Globe, CheckCircle2, Lock, Eye, EyeOff } from "lucide-react";
+import { Loader2, Phone, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { profileFormSchema, changePasswordSchema, type ProfileFormSchema } from "@/lib/validation/settings";
-import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import type { z } from "zod";
 
@@ -152,12 +151,7 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
     <div className="sap-card">
       <div className="sap-card-body space-y-4 sm:space-y-6">
         <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <h2 className="text-base sm:text-lg font-semibold text-foreground">Personal Profile</h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Update your information and preferences
-            </p>
-          </div>
+          <h2 className="font-semibold">Your profile</h2>
         </div>
 
         {formError && (
@@ -168,10 +162,9 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
         )}
 
         {formSuccess && (
-          <Alert className="border-emerald-500/50 bg-emerald-50 dark:bg-emerald-950/20">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-            <AlertTitle className="text-emerald-700 dark:text-emerald-400">Success</AlertTitle>
-            <AlertDescription className="text-emerald-600 dark:text-emerald-300">
+          <Alert className="border-success/40 bg-success-soft">
+            <CheckCircle2 className="h-4 w-4 text-success" />
+            <AlertDescription className="text-success">
               {formSuccess}
             </AlertDescription>
           </Alert>
@@ -179,24 +172,20 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
-            {/* Personal Information - Compact SAP Fiori style */}
+            {/* Your details - Compact SAP Fiori style */}
             <div className="space-y-3 sm:space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-                <User className="h-4 w-4 text-primary shrink-0" />
-                <h3 className="text-sm font-semibold text-foreground">Personal Information</h3>
-              </div>
+              <h3 className="font-semibold">Personal Information</h3>
 
               <FormField
                 control={form.control}
                 name="fullName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <User className="h-3.5 w-3.5" />
-                      Full Name
+                    <FormLabel>
+                      Full name
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} className="h-10" />
+                      <Input {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -208,60 +197,12 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Phone className="h-3.5 w-3.5" />
+                    <FormLabel>
                       Phone
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="+92 300 1234567" className="h-10" />
+                      <Input {...field} placeholder="+92 300 1234567" />
                     </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-
-            <Separator className="my-4" />
-
-            {/* Language Preference - Compact */}
-            <div className="space-y-3 sm:space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-                <Globe className="h-4 w-4 text-primary shrink-0" />
-                <h3 className="text-sm font-semibold text-foreground">Language Preference</h3>
-              </div>
-
-              <FormField
-                control={form.control}
-                name="languagePreference"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Preferred Language</FormLabel>
-                    <FormControl>
-                      <div className="flex gap-2">
-                        {[
-                          { value: "en", label: "English" },
-                          { value: "ur", label: "اردو" },
-                        ].map((option) => (
-                          <button
-                            key={option.value}
-                            type="button"
-                            onClick={() => field.onChange(option.value)}
-                            className={cn(
-                              "flex-1 rounded-lg border-2 px-4 py-3 text-sm font-medium transition-all",
-                              "hover:scale-[1.02] active:scale-[0.98]",
-                              field.value === option.value
-                                ? "border-primary bg-primary text-primary-foreground shadow-md"
-                                : "border-border bg-background hover:border-primary/50",
-                            )}
-                          >
-                            {option.label}
-                          </button>
-                        ))}
-                      </div>
-                    </FormControl>
-                    <FormDescription className="text-xs">
-                      Choose your preferred language for the interface
-                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -270,31 +211,17 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
 
             {/* SAP Fiori-style action bar - Mobile optimized */}
             <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-border/60">
-              <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px]">
+              <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                    <span>Saving...</span>
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                    <span>Saving…</span>
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
-                    <span>Save Changes</span>
+                    <span>Save changes</span>
                   </>
                 )}
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => {
-                  form.reset();
-                  setFormError(null);
-                  setFormSuccess(null);
-                }}
-                disabled={isSubmitting}
-                className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px]"
-              >
-                Reset
               </Button>
             </div>
           </form>
@@ -304,10 +231,7 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
 
         {/* Password Change Section - Compact */}
         <div className="space-y-3 sm:space-y-4">
-          <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-            <Lock className="h-4 w-4 text-primary shrink-0" />
-            <h3 className="text-sm font-semibold text-foreground">Change Password</h3>
-          </div>
+          <h3 className="font-semibold">Change password</h3>
 
           {passwordError && (
             <Alert variant="destructive">
@@ -323,22 +247,22 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                     name="currentPassword"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="flex items-center gap-2">
-                          <Lock className="h-3.5 w-3.5" />
-                          Current Password
+                        <FormLabel>
+                          Current password
                         </FormLabel>
                         <FormControl>
                           <div className="relative">
                             <Input
                               type={showCurrentPassword ? "text" : "password"}
                               {...field}
-                              className="h-10 pr-10"
+                              className="pr-12"
                             />
                             <Button
                               type="button"
                               variant="ghost"
-                              size="icon-sm"
-                              className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
+                              size="icon"
+                              aria-label="Show or hide password"
+                              className="absolute right-0 top-1/2 -translate-y-1/2"
                               onClick={() => setShowCurrentPassword(!showCurrentPassword)}
                             >
                               {showCurrentPassword ? (
@@ -360,22 +284,22 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                       name="newPassword"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="flex items-center gap-2">
-                            <Lock className="h-3.5 w-3.5" />
-                            New Password
+                          <FormLabel>
+                            New password
                           </FormLabel>
                           <FormControl>
                             <div className="relative">
                               <Input
                                 type={showNewPassword ? "text" : "password"}
                                 {...field}
-                                className="h-10 pr-10"
+                                className="pr-12"
                               />
                               <Button
                                 type="button"
                                 variant="ghost"
-                                size="icon-sm"
-                                className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
+                                size="icon"
+                                aria-label="Show or hide password"
+                                className="absolute right-0 top-1/2 -translate-y-1/2"
                                 onClick={() => setShowNewPassword(!showNewPassword)}
                               >
                                 {showNewPassword ? (
@@ -386,7 +310,7 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                               </Button>
                             </div>
                           </FormControl>
-                          <FormDescription className="text-xs">
+                          <FormDescription className="text-sm">
                             Must be at least 8 characters with uppercase, lowercase, and number.
                           </FormDescription>
                           <FormMessage />
@@ -399,22 +323,22 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                       name="confirmPassword"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="flex items-center gap-2">
-                            <Lock className="h-3.5 w-3.5" />
-                            Confirm New Password
+                          <FormLabel>
+                            Repeat new password
                           </FormLabel>
                           <FormControl>
                             <div className="relative">
                               <Input
                                 type={showConfirmPassword ? "text" : "password"}
                                 {...field}
-                                className="h-10 pr-10"
+                                className="pr-12"
                               />
                               <Button
                                 type="button"
                                 variant="ghost"
-                                size="icon-sm"
-                                className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
+                                size="icon"
+                                aria-label="Show or hide password"
+                                className="absolute right-0 top-1/2 -translate-y-1/2"
                                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                               >
                                 {showConfirmPassword ? (
@@ -436,17 +360,16 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                       type="submit"
                       disabled={isChangingPassword}
                       variant="outline"
-                      className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px]"
+                      className="w-full sm:w-auto"
                     >
                       {isChangingPassword ? (
                         <>
-                          <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                          <span>Changing...</span>
+                          <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                          <span>Changing…</span>
                         </>
                       ) : (
                         <>
-                          <Lock className="mr-2 h-4 w-4 shrink-0" />
-                          <span>Change Password</span>
+                          <span>Change password</span>
                         </>
                       )}
                     </Button>

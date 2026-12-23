@@ -30,10 +30,10 @@ export const metadata: Metadata = {
     siteName: "Lawyer Diary by UX4U",
     images: [
       {
-        url: "/ux4u-logo.png",
-        width: 400,
-        height: 400,
-        alt: "UX4U Logo - Legal Practice Management",
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Lawyer Diary",
       },
     ],
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "Lawyer Diary – Legal Practice Management for Pakistani Law Firms",
     description:
       "Case management, billing, calendar & hearings. Modern software for law firms and solo practitioners in Pakistan.",
-    images: ["/ux4u-logo.png"],
+    images: ["/og-image.png"],
   },
   alternates: {
     canonical: baseUrl,

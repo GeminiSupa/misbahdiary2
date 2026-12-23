@@ -16,48 +16,42 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
+import { Loader2, MailCheck } from "lucide-react";
+import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/security/turnstile-widget";
 
-const signUpSchema = z
-  .object({
-    email: z.string().email("Please enter a valid email address"),
-    password: z.string().min(8, "Password must be at least 8 characters long"),
-    fullName: z.string().min(2, "Enter your full name"),
-  })
-  .refine(
-    (value) => value.password.trim().length >= 8,
-    "Password must be at least 8 characters long",
-  );
+const signUpSchema = z.object({
+  email: z.string().trim().email("Please enter a valid email address"),
+  fullName: z.string().trim().min(2, "Enter your full name").max(120, "Name is too long"),
+});
 
 type SignUpValues = z.infer<typeof signUpSchema>;
 
 export function SignUpForm() {
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [sentTo, setSentTo] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
+  const captchaRequired = Boolean(TURNSTILE_SITE_KEY);
 
   const form = useForm<SignUpValues>({
     resolver: zodResolver(signUpSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-      fullName: "",
-    },
+    defaultValues: { email: "", fullName: "" },
   });
 
   const handleSignUp = async (values: SignUpValues) => {
     setError(null);
-    setNotice(null);
     setIsSubmitting(true);
+    const email = values.email.trim().toLowerCase();
 
     try {
       const response = await fetch("/api/auth/sign-up", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: values.email.trim().toLowerCase(),
-          password: values.password,
+          email,
           fullName: values.fullName.trim(),
+          turnstileToken: captchaToken ?? undefined,
         }),
       });
       const result = (await response.json().catch(() => null)) as { error?: string } | null;
@@ -67,36 +61,62 @@ export function SignUpForm() {
         return;
       }
 
-      setNotice(`We sent a confirmation link to ${values.email.trim().toLowerCase()}. Check your inbox and spam folder.`);
-      form.reset({ email: values.email, password: "", fullName: values.fullName });
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "An unexpected error occurred. Please try again.";
-      setError(errorMessage);
+      setSentTo(email);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      setError("Couldn't reach the server. Check your internet connection and try again.");
     } finally {
       setIsSubmitting(false);
+      // Security-check tokens are single-use; fetch a fresh one for any retry.
+      if (captchaRequired) setCaptchaResetKey((key) => key + 1);
     }
   };
 
+  if (sentTo) {
+    return (
+      <div className="space-y-6">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success-soft sm:mx-0">
+          <MailCheck className="h-7 w-7 text-success" />
+        </div>
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Check your email</h1>
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+            We sent a link to <span className="font-semibold text-foreground">{sentTo}</span>. Open it to confirm your
+            email and choose your password.
+          </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Not there after a few minutes? Check your spam folder, or submit the form again with the same email to
+            get a fresh link.
+          </p>
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          onClick={() => {
+            setSentTo(null);
+            setError(null);
+          }}
+        >
+          Use a different email
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
-      <div className="text-center sm:text-left">
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">Create account</h1>
-        <p className="mt-2 text-sm text-white/70 sm:text-base">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">Create account</h1>
+        <p className="mt-2 text-sm text-muted-foreground sm:text-base">
           Start managing cases, clients, and hearings. Lawyer Diary is free to use.
         </p>
       </div>
 
       {error ? (
-        <Alert variant="destructive" className="border-red-500/50 bg-red-500/10 backdrop-blur-sm">
-          <AlertTitle className="text-red-200">Unable to sign up</AlertTitle>
-          <AlertDescription className="text-red-300/90">{error}</AlertDescription>
-        </Alert>
-      ) : null}
-
-      {notice ? (
-        <Alert className="border-emerald-500/50 bg-emerald-500/10 text-emerald-100">
-          <AlertTitle>Confirm your email</AlertTitle>
-          <AlertDescription>{notice}</AlertDescription>
+        <Alert variant="destructive">
+          <AlertTitle>Unable to sign up</AlertTitle>
+          <AlertDescription>{error}</AlertDescription>
         </Alert>
       ) : null}
 
@@ -107,16 +127,11 @@ export function SignUpForm() {
             name="fullName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-white/90">Full name</FormLabel>
+                <FormLabel>Full name</FormLabel>
                 <FormControl>
-                  <Input
-                    {...field}
-                    placeholder="Adv. Ayesha Khan"
-                    autoComplete="name"
-                    className="h-12 bg-slate-700/50 border-slate-600/50 text-white placeholder:text-white/40 focus:border-blue-500/50 focus:ring-blue-500/20 backdrop-blur-sm transition-all duration-200"
-                  />
+                  <Input {...field} placeholder="Adv. Ayesha Khan" autoComplete="name" />
                 </FormControl>
-                <FormMessage className="text-red-400" />
+                <FormMessage />
               </FormItem>
             )}
           />
@@ -126,63 +141,60 @@ export function SignUpForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-white/90">Email</FormLabel>
+                <FormLabel>Email</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     type="email"
+                    inputMode="email"
                     placeholder="you@lawfirm.pk"
                     autoComplete="email"
-                    className="h-12 bg-slate-700/50 border-slate-600/50 text-white placeholder:text-white/40 focus:border-blue-500/50 focus:ring-blue-500/20 backdrop-blur-sm transition-all duration-200"
+                   
                   />
                 </FormControl>
-                <FormMessage className="text-red-400" />
+                <FormMessage />
               </FormItem>
             )}
           />
 
-          <FormField
-            control={form.control}
-            name="password"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-white/90">Password</FormLabel>
-                <FormControl>
-                  <Input
-                    {...field}
-                    type="password"
-                    placeholder="••••••••"
-                    autoComplete="new-password"
-                    className="h-12 bg-slate-700/50 border-slate-600/50 text-white placeholder:text-white/40 focus:border-blue-500/50 focus:ring-blue-500/20 backdrop-blur-sm transition-all duration-200"
-                  />
-                </FormControl>
-                <FormMessage className="text-red-400" />
-              </FormItem>
-            )}
-          />
+          <p className="text-sm text-muted-foreground">
+            You&apos;ll choose your password after confirming your email.
+          </p>
 
-          <div className="flex justify-center w-full">
-            <Button
-              type="submit"
-              className="w-full sm:w-auto h-12 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all duration-200 border-0 min-h-[44px] sm:min-h-[48px]"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                  <span>Creating account...</span>
-                </>
-              ) : (
-                <span>Create free account</span>
-              )}
-            </Button>
-          </div>
+          <TurnstileWidget onToken={setCaptchaToken} resetKey={captchaResetKey} className="min-h-[65px] w-full" />
+
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={isSubmitting || (captchaRequired && !captchaToken)}
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                <span>Sending link...</span>
+              </>
+            ) : (
+              <span>Create free account</span>
+            )}
+          </Button>
+
+          <p className="text-center text-xs leading-relaxed text-muted-foreground">
+            By creating an account you agree to our{" "}
+            <Link href="/terms" className="inline-block py-1 text-muted-foreground underline underline-offset-4">
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" className="inline-block py-1 text-muted-foreground underline underline-offset-4">
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </form>
       </Form>
 
-      <div className="pt-2 text-center text-sm text-white/70">
+      <div className="text-center text-sm text-muted-foreground">
         Already have an account?{" "}
-        <Link href="/sign-in" className="text-white underline underline-offset-4 hover:text-white/90">
+        <Link href="/sign-in" className="inline-block px-1 py-3 text-foreground underline underline-offset-4">
           Sign in
         </Link>
       </div>

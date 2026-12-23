@@ -15,19 +15,12 @@ import {
   FormDescription,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import {
-  Loader2,
-  CreditCard,
-  Receipt,
-  Percent,
-  Building2,
-  CheckCircle2,
-  ShieldQuestion,
-} from "lucide-react";
+import { Loader2, CheckCircle2, ShieldQuestion } from "lucide-react";
 import { billingSettingsSchema, type BillingSettingsSchema } from "@/lib/validation/settings";
 import { useToast } from "@/hooks/use-toast";
 
@@ -169,13 +162,13 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
       <div className="sap-card-body space-y-4 sm:space-y-6">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <h2 className="text-base sm:text-lg font-semibold text-foreground">Billing Settings</h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Configure invoice defaults and billing preferences for Pakistan.
+            <h2 className="text-base sm:text-lg font-semibold text-foreground">Invoices and bank details</h2>
+            <p className="text-sm text-muted-foreground mt-0.5">
+              Used on every new invoice.
             </p>
           </div>
           {!canEdit && (
-            <div className="flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 dark:bg-amber-950/20 px-2.5 py-1.5 text-[10px] sm:text-xs font-medium text-amber-700 dark:text-amber-400 shrink-0">
+            <div className="flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning-soft px-2.5 py-1.5 text-[11px] sm:text-xs font-medium text-warning shrink-0">
               <ShieldQuestion className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               <span className="hidden sm:inline">Owner/Partner only</span>
               <span className="sm:hidden">Owner</span>
@@ -184,10 +177,9 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
         </div>
 
         {formSuccess && (
-          <Alert className="border-emerald-500/50 bg-emerald-50 dark:bg-emerald-950/20">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-            <AlertTitle className="text-emerald-700 dark:text-emerald-400">Success</AlertTitle>
-            <AlertDescription className="text-emerald-600 dark:text-emerald-300">
+          <Alert className="border-success/40 bg-success-soft">
+            <CheckCircle2 className="h-4 w-4 text-success" />
+            <AlertDescription className="text-success">
               {formSuccess}
             </AlertDescription>
           </Alert>
@@ -204,10 +196,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
             {/* Invoice Numbering */}
             <div className="space-y-3 sm:space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-                <Receipt className="h-4 w-4 text-primary shrink-0" />
-                <h3 className="text-sm font-semibold text-foreground">Invoice Numbering</h3>
-              </div>
+              <h3 className="font-semibold">Invoice Numbering</h3>
 
               <div className="grid gap-4 md:grid-cols-3">
                 <FormField
@@ -217,9 +206,9 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>Invoice Prefix</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} placeholder="INV" className="h-10" />
+                        <Input {...field} disabled={!canEdit} placeholder="INV" />
                       </FormControl>
-                      <FormDescription className="text-xs">Prefix for invoice numbers (e.g., INV)</FormDescription>
+                      <FormDescription className="text-sm">Prefix for invoice numbers (e.g., INV)</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -232,18 +221,17 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>Number Format</FormLabel>
                       <FormControl>
-                        <select
+                        <NativeSelect
                           {...field}
                           disabled={!canEdit}
-                          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        >
+                          >
                           <option value="YYYY-####">YYYY-#### (2025-0001)</option>
                           <option value="####">#### (0001)</option>
                           <option value="INV-YYYY-####">INV-YYYY-#### (INV-2025-0001)</option>
                           <option value="INV-####">INV-#### (INV-0001)</option>
-                        </select>
+                        </NativeSelect>
                       </FormControl>
-                      <FormDescription className="text-xs">Format for invoice numbers</FormDescription>
+                      <FormDescription className="text-sm">Format for invoice numbers</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -260,11 +248,11 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                           {...field}
                           type="number"
                           disabled={!canEdit}
-                          className="h-10"
+                         
                           onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
                         />
                       </FormControl>
-                      <FormDescription className="text-xs">Starting number for new invoices</FormDescription>
+                      <FormDescription className="text-sm">Starting number for new invoices</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -278,7 +266,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                   <FormItem className="flex flex-row items-center justify-between rounded-lg border border-border/60 p-4">
                     <div className="space-y-0.5">
                       <FormLabel className="text-base">Auto-generate Invoice Numbers</FormLabel>
-                      <FormDescription className="text-xs">
+                      <FormDescription className="text-sm">
                         Automatically generate invoice numbers when creating new invoices
                       </FormDescription>
                     </div>
@@ -288,7 +276,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                         checked={field.value}
                         onChange={field.onChange}
                         disabled={!canEdit}
-                        className="h-4 w-4 rounded border-gray-300"
+                        className="h-5 w-5 accent-primary"
                       />
                     </FormControl>
                   </FormItem>
@@ -300,10 +288,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
 
             {/* Payment Terms */}
             <div className="space-y-3 sm:space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-                <CreditCard className="h-4 w-4 text-primary shrink-0" />
-                <h3 className="text-sm font-semibold text-foreground">Payment Terms</h3>
-              </div>
+              <h3 className="font-semibold">Payment Terms</h3>
 
               <div className="grid gap-4 md:grid-cols-2">
                 <FormField
@@ -317,11 +302,11 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                           {...field}
                           type="number"
                           disabled={!canEdit}
-                          className="h-10"
+                         
                           onChange={(e) => field.onChange(parseInt(e.target.value) || 30)}
                         />
                       </FormControl>
-                      <FormDescription className="text-xs">Default number of days for payment (e.g., 30 for Net 30)</FormDescription>
+                      <FormDescription className="text-sm">Default number of days for payment (e.g., 30 for Net 30)</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -334,9 +319,9 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>Default Currency</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} className="h-10" />
+                        <Input {...field} disabled={!canEdit} />
                       </FormControl>
-                      <FormDescription className="text-xs">Default currency for invoices (PKR)</FormDescription>
+                      <FormDescription className="text-sm">Default currency for invoices (PKR)</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -348,10 +333,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
 
             {/* Tax Settings - Pakistan Specific */}
             <div className="space-y-3 sm:space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-                <Percent className="h-4 w-4 text-primary shrink-0" />
-                <h3 className="text-sm font-semibold text-foreground">Tax Settings (Pakistan)</h3>
-              </div>
+              <h3 className="font-semibold">Tax Settings (Pakistan)</h3>
 
               <div className="grid gap-4 md:grid-cols-2">
                 <FormField
@@ -366,11 +348,11 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                           type="number"
                           step="0.01"
                           disabled={!canEdit}
-                          className="h-10"
+                         
                           onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
                         />
                       </FormControl>
-                      <FormDescription className="text-xs">GST rate (typically 18% in Pakistan)</FormDescription>
+                      <FormDescription className="text-sm">GST rate (typically 18% in Pakistan)</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -383,9 +365,9 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>Tax Label</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} placeholder="GST" className="h-10" />
+                        <Input {...field} disabled={!canEdit} placeholder="GST" />
                       </FormControl>
-                      <FormDescription className="text-xs">Label for tax on invoices (e.g., GST, Sales Tax)</FormDescription>
+                      <FormDescription className="text-sm">Label for tax on invoices (e.g., GST, Sales Tax)</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -400,9 +382,9 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>NTN (National Tax Number)</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} placeholder="1234567-8" className="h-10" />
+                        <Input {...field} disabled={!canEdit} placeholder="1234567-8" />
                       </FormControl>
-                      <FormDescription className="text-xs">Your firm's National Tax Number</FormDescription>
+                      <FormDescription className="text-sm">Your firm's National Tax Number</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -415,9 +397,9 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>STRN (Sales Tax Registration Number)</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} placeholder="1234567890123" className="h-10" />
+                        <Input {...field} disabled={!canEdit} placeholder="1234567890123" />
                       </FormControl>
-                      <FormDescription className="text-xs">Your firm's Sales Tax Registration Number</FormDescription>
+                      <FormDescription className="text-sm">Your firm's Sales Tax Registration Number</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -429,10 +411,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
 
             {/* Payment Methods */}
             <div className="space-y-3 sm:space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-                <CreditCard className="h-4 w-4 text-primary shrink-0" />
-                <h3 className="text-sm font-semibold text-foreground">Payment Methods</h3>
-              </div>
+              <h3 className="font-semibold">Payment Methods</h3>
 
               <FormField
                 control={form.control}
@@ -464,7 +443,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                                         field.onChange(current.filter((v) => v !== method));
                                       }
                                     }}
-                                    className="h-4 w-4 rounded border-gray-300 mt-0.5"
+                                    className="h-4 w-4 rounded border-input mt-0.5"
                                   />
                                 </FormControl>
                                 <FormLabel className="text-sm font-normal cursor-pointer">{method}</FormLabel>
@@ -474,7 +453,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                         />
                       ))}
                     </div>
-                    <FormDescription className="text-xs">Select payment methods available for your clients</FormDescription>
+                    <FormDescription className="text-sm">Select payment methods available for your clients</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -485,10 +464,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
 
             {/* Bank Account Details */}
             <div className="space-y-3 sm:space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-                <Building2 className="h-4 w-4 text-primary shrink-0" />
-                <h3 className="text-sm font-semibold text-foreground">Bank Account Details</h3>
-              </div>
+              <h3 className="font-semibold">Bank Account Details</h3>
 
               <div className="grid gap-4 md:grid-cols-2">
                 <FormField
@@ -498,7 +474,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>Bank Name</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} placeholder="Bank Name" className="h-10" />
+                        <Input {...field} disabled={!canEdit} placeholder="Bank Name" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -512,7 +488,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>Account Title</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} placeholder="Account Holder Name" className="h-10" />
+                        <Input {...field} disabled={!canEdit} placeholder="Account Holder Name" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -528,7 +504,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>Account Number</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} placeholder="Account Number" className="h-10" />
+                        <Input {...field} disabled={!canEdit} placeholder="Account Number" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -542,9 +518,9 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>IBAN</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} placeholder="PK00XXXX0000000000000000" className="h-10" />
+                        <Input {...field} disabled={!canEdit} placeholder="PK00XXXX0000000000000000" />
                       </FormControl>
-                      <FormDescription className="text-xs">International Bank Account Number</FormDescription>
+                      <FormDescription className="text-sm">International Bank Account Number</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -559,7 +535,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>SWIFT Code</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} placeholder="SWIFT Code" className="h-10" />
+                        <Input {...field} disabled={!canEdit} placeholder="SWIFT Code" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -573,7 +549,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                     <FormItem>
                       <FormLabel>Branch Code</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled={!canEdit} placeholder="Branch Code" className="h-10" />
+                        <Input {...field} disabled={!canEdit} placeholder="Branch Code" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -600,10 +576,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
 
             {/* Invoice Template */}
             <div className="space-y-3 sm:space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-                <Receipt className="h-4 w-4 text-primary shrink-0" />
-                <h3 className="text-sm font-semibold text-foreground">Invoice Template</h3>
-              </div>
+              <h3 className="font-semibold">Invoice Template</h3>
 
               <FormField
                 control={form.control}
@@ -619,7 +592,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                         placeholder="Payment should be made within the specified due date."
                       />
                     </FormControl>
-                    <FormDescription className="text-xs">Default notes to appear on invoices</FormDescription>
+                    <FormDescription className="text-sm">Default notes to appear on invoices</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -639,7 +612,7 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
                         placeholder="Thank you for your business!"
                       />
                     </FormControl>
-                    <FormDescription className="text-xs">Footer text to appear at the bottom of invoices</FormDescription>
+                    <FormDescription className="text-sm">Footer text to appear at the bottom of invoices</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -649,31 +622,17 @@ export function BillingSettingsForm({ initialValues, canEdit }: BillingSettingsF
             {/* Action Buttons */}
             {canEdit && (
               <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-border/60">
-                <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px]">
+                <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                      <span>Saving...</span>
+                      <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                      <span>Saving…</span>
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
-                      <span>Save Changes</span>
+                      <span>Save changes</span>
                     </>
                   )}
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => {
-                    form.reset();
-                    setFormError(null);
-                    setFormSuccess(null);
-                  }}
-                  disabled={isSubmitting}
-                  className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px]"
-                >
-                  Reset
                 </Button>
               </div>
             )}

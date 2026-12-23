@@ -25,17 +25,17 @@ export function NewPaymentSheet({
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         {trigger || (
-          <Button variant="outline" size="sm" className="w-full sm:w-auto">
-            <Plus className="mr-2 h-4 w-4 shrink-0" />
-            <span>Record Payment</span>
+          <Button variant="default" size="sm" className="flex-1 sm:flex-none">
+            <Plus className="h-4 w-4 shrink-0" />
+            <span>Record payment</span>
           </Button>
         )}
       </SheetTrigger>
-      <SheetContent side="right" className="w-full sm:max-w-2xl overflow-y-auto">
+      <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>Record Payment</SheetTitle>
+          <SheetTitle>Record payment</SheetTitle>
         </SheetHeader>
-        <div className="mt-6">
+        <div>
           <PaymentForm
             matterId={matterId}
             currentTotal={currentTotal}

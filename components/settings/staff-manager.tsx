@@ -3,10 +3,11 @@
 import { useMemo, useState, useTransition, type ChangeEvent } from "react";
 import { upsertStaffMember, removeStaffMember } from "@/app/(app)/settings/actions";
 import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, UsersRound, Trash2 } from "lucide-react";
+import { Loader2, Trash2 } from "lucide-react";
 
 type StaffMember = {
   userId: string;
@@ -56,7 +57,7 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
   const [isPending, startTransition] = useTransition();
 
   const availableMembers = useMemo(() => {
-    return teamMembers.sort((a, b) => a.name.localeCompare(b.name));
+    return [...teamMembers].sort((a, b) => a.name.localeCompare(b.name));
   }, [teamMembers]);
   const handleSelectChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const nextId = event.target.value;
@@ -127,12 +128,11 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
       <div className="sap-card-body space-y-4">
         <div className="sap-card-header">
           <div>
-            <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <UsersRound className="h-4 w-4 text-primary" />
-              Staff assignments
+            <h2 className="font-semibold">
+              Court coverage
             </h2>
             <p className="text-sm text-muted-foreground">
-              Map juniors, support staff, and counsel to the courts and districts they cover.
+              Note which courts and districts each person covers.
             </p>
           </div>
         </div>
@@ -182,7 +182,7 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
         ) : (
           <div className="sap-subtle">
             <p className="text-sm text-muted-foreground">
-              No staff assignments yet. Use the form below to add your first teammate.
+              Nobody assigned yet.
             </p>
           </div>
         )}
@@ -195,38 +195,36 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
               <div className="grid gap-3 md:grid-cols-2">
                 <label className="flex flex-col gap-1 text-sm text-muted-foreground">
                   Teammate
-                  <select
+                  <NativeSelect
                     value={selectedUserId}
                     onChange={handleSelectChange}
-                    className="rounded-xl border border-border bg-background px-3 py-2 text-sm shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
+                    >
                     <option value="">Select teammate</option>
                     {availableMembers.map((member) => (
                       <option key={member.id} value={member.id}>
                         {member.name} {member.email ? `(${member.email})` : ""}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </label>
 
                 <label className="flex flex-col gap-1 text-sm text-muted-foreground">
                   Role
-                  <select
+                  <NativeSelect
                     value={role}
                     onChange={(event) => setRole(event.target.value)}
-                    className="rounded-xl border border-border bg-background px-3 py-2 text-sm shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
+                    >
                     {STAFF_ROLE_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
                         {option.label}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </label>
               </div>
 
               <label className="flex flex-col gap-1 text-sm text-muted-foreground">
-                Assigned courts (comma or newline separated)
+                Assigned courts (separate with commas)
                 <Textarea
                   value={courtsInput}
                   onChange={(event) => setCourtsInput(event.target.value)}
@@ -236,7 +234,7 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
               </label>
 
               <label className="flex flex-col gap-1 text-sm text-muted-foreground">
-                Assigned districts (comma or newline separated)
+                Assigned districts (separate with commas)
                 <Textarea
                   value={districtsInput}
                   onChange={(event) => setDistrictsInput(event.target.value)}
@@ -251,7 +249,7 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
 
               <div className="flex gap-2">
                 <Button onClick={handleSubmit} disabled={isPending}>
-                  {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   Save assignment
                 </Button>
                 <Button

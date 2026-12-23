@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { deleteClient } from "@/app/(app)/clients/actions";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
 type DeleteClientButtonProps = {
@@ -20,7 +21,7 @@ type DeleteClientButtonProps = {
 export function DeleteClientButton({
   clientId,
   clientName,
-  variant = "destructive",
+  variant = "outline",
   size = "sm",
   className,
 }: DeleteClientButtonProps) {
@@ -39,7 +40,7 @@ export function DeleteClientButton({
           setOpen(false);
           toast({
             title: "Client deleted",
-            description: `${clientName} has been successfully deleted.`,
+            description: `${clientName} was deleted.`,
             variant: "success",
           });
           router.refresh();
@@ -72,23 +73,23 @@ export function DeleteClientButton({
         size={size}
         onClick={() => setOpen(true)}
         disabled={isPending}
-        className={`w-full sm:w-auto ${className || ""}`}
+        className={cn("text-destructive hover:bg-destructive-soft hover:text-destructive", className)}
       >
         {isPending ? (
           <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
         ) : (
           <Trash2 className="h-4 w-4 shrink-0" />
         )}
-        <span className="whitespace-nowrap hidden sm:inline">Delete</span>
+        Delete
       </Button>
 
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
         onConfirm={handleDelete}
-        title="Delete Client"
-        description={`Are you sure you want to delete "${clientName}"? This action cannot be undone. If this client has associated matters or invoices, you will need to remove or reassign them first.`}
-        confirmText="Delete"
+        title={`Delete ${clientName}?`}
+        description={"This cannot be undone. A client with matters or invoices cannot be deleted until those are removed."}
+        confirmText="Delete client"
         cancelText="Cancel"
         variant="destructive"
       />

@@ -1,9 +1,12 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
+import { publicError } from "@/lib/server/public-error";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { supabaseAdminClient } from "@/lib/supabase/admin";
 import { canSetClientPortalCredentials } from "@/lib/server/access-control";
 import {
   getOrCreateAuthUserWithOptionalPassword,
   normalizeEmail,
+  PortalAccountConflictError,
   portalPasswordSchema,
   sendClientPortalMagicLink,
   validatePortalEmail,
@@ -92,7 +95,7 @@ export async function POST(
 
     if (clientError) {
       return NextResponse.json(
-        { message: `Failed to load client: ${clientError.message}` },
+        { message: publicError("Failed to load client", clientError) },
         { status: 500 },
       );
     }
@@ -118,7 +121,7 @@ export async function POST(
 
     if (duplicateError) {
       return NextResponse.json(
-        { message: `Failed to validate duplicate emails: ${duplicateError.message}` },
+        { message: publicError("Failed to validate duplicate emails", duplicateError) },
         { status: 500 },
       );
     }
@@ -139,9 +142,12 @@ export async function POST(
     const portalAuthUser = await getOrCreateAuthUserWithOptionalPassword(
       normalizedEmail,
       wantsPassword ? passwordTrimmed : null,
+      profile.firm_id,
     );
 
-    const { error: updateError } = await supabase
+    // Portal linkage columns are protected in the database; only trusted server
+    // code (service role) may set them, scoped to the requester's firm.
+    const { error: updateError } = await supabaseAdminClient
       .from("clients")
       .update({
         auth_user_id: portalAuthUser.id,
@@ -153,7 +159,7 @@ export async function POST(
 
     if (updateError) {
       return NextResponse.json(
-        { message: `Failed to enable client portal: ${updateError.message}` },
+        { message: publicError("Failed to enable client portal", updateError) },
         { status: 500 },
       );
     }
@@ -183,34 +189,33 @@ export async function POST(
     });
 
     if (sendMagicLink) {
-      void sendClientPortalMagicLink({
-        normalizedEmail,
-        requestOrigin: request.nextUrl.origin,
-        scopeKey: client.id,
-      })
-        .then((linkResult) => {
+      // after() keeps the serverless function alive until the email is out.
+      after(async () => {
+        try {
+          const linkResult = await sendClientPortalMagicLink({
+            normalizedEmail,
+            requestOrigin: request.nextUrl.origin,
+            scopeKey: client.id,
+          });
           if (!linkResult.ok) {
             console.error("[client-portal] email send failed:", linkResult.message);
-            return;
           }
-          console.info("[client-portal] login-link-sent", {
-            clientId: client.id,
-            authUserId: portalAuthUser.id,
-            sentBy: user.id,
-          });
-        })
-        .catch((err) => {
+        } catch (err) {
           console.error("[client-portal] email send failed", err);
-        });
+        }
+      });
     }
 
     return response;
   } catch (error) {
+    if (error instanceof PortalAccountConflictError) {
+      return NextResponse.json({ message: error.message }, { status: error.status });
+    }
     if (error instanceof Error && error.message.startsWith("Unable to")) {
-      return NextResponse.json({ message: error.message }, { status: 500 });
+      return NextResponse.json({ message: publicError("Unable to enable the client portal", error) }, { status: 500 });
     }
     return NextResponse.json(
-      { message: error instanceof Error ? error.message : "Internal server error." },
+      { message: publicError("Something went wrong", error) },
       { status: 500 },
     );
   }

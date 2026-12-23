@@ -2,13 +2,16 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
-import { AppPageHero, AppPageSection, AppPageShell } from "@/components/layout/app-page-shell";
+import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
 import { buildMonthlySeries } from "@/lib/dashboard/metrics";
 import { getPakistanDashboardDates } from "@/lib/dashboard/date-ranges";
 import { getDashboardPreferences } from "@/app/(app)/dashboard/actions";
 import { CustomizableDashboard } from "@/components/dashboard/customizable-dashboard";
 import type { DashboardWidget } from "@/lib/types/dashboard";
 import { LayoutDashboard } from "lucide-react";
+import { invoiceDisplayStatus } from "@/lib/constants/invoices";
+import { formatDay, pakistanDate } from "@/lib/time";
+import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
 
 type KpiRow = {
   label: string;
@@ -16,6 +19,8 @@ type KpiRow = {
   hint: string;
   href?: string;
 };
+
+export const metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const supabase = await createSupabaseServerClient();
@@ -28,12 +33,7 @@ export default async function DashboardPage() {
     return redirect("/sign-in");
   }
 
-  const { data: portalOnlyClient } = await supabase
-    .from("clients")
-    .select("id")
-    .eq("auth_user_id", user.id)
-    .eq("portal_enabled", true)
-    .maybeSingle();
+  const portalOnlyClient = await getLinkedPortalClientId(supabase);
 
   if (portalOnlyClient) {
     return redirect("/client/dashboard");
@@ -119,7 +119,8 @@ export default async function DashboardPage() {
           id,
           serial_number,
           case_number,
-          court_name
+          court_name,
+          client:clients ( full_name )
         )
       `,
       )
@@ -144,8 +145,9 @@ export default async function DashboardPage() {
       return sum;
     }, 0) ?? 0;
 
+  const today = pakistanDate();
   const overdueCount = issuedInvoices.filter(
-    (invoice) => invoice.status === "overdue",
+    (invoice) => invoiceDisplayStatus(invoice.status, invoice.due_date, today) === "overdue",
   ).length;
 
   // Revenue this month (invoices issued this month)
@@ -181,13 +183,13 @@ export default async function DashboardPage() {
     {
       label: "Active matters",
       value: activeMattersCount ?? 0,
-      hint: "Open litigation and advisory work",
+      hint: "Not yet decided",
       href: "/cases",
     },
     {
       label: "Total clients",
       value: totalClientsCount ?? 0,
-      hint: "All registered clients",
+      hint: "In your firm",
       href: "/clients",
     },
     {
@@ -211,7 +213,7 @@ export default async function DashboardPage() {
     {
       label: "Collection rate",
       value: `${collectionRate}%`,
-      hint: `Paid: ${currency.format(totalPaid)} / Invoiced: ${currency.format(totalInvoiced)}`,
+      hint: `${currency.format(totalPaid)} received`,
       href: "/billing",
     },
   ];
@@ -225,6 +227,7 @@ export default async function DashboardPage() {
           serial_number: hearing.matter.serial_number,
           case_number: hearing.matter.case_number ?? undefined,
           court_name: hearing.matter.court_name ?? undefined,
+          client_name: hearing.matter.client?.full_name ?? undefined,
         }
       : null,
   }));
@@ -239,17 +242,17 @@ export default async function DashboardPage() {
   if (widgets.length === 0) {
     widgets = [
       {
-        id: "kpi-widget",
-        type: "kpi",
+        id: "agenda-widget",
+        type: "agenda",
         position: 0,
         size: "large",
         isVisible: true,
       },
       {
-        id: "agenda-widget",
-        type: "agenda",
+        id: "kpi-widget",
+        type: "kpi",
         position: 1,
-        size: "medium",
+        size: "large",
         isVisible: true,
       },
       {
@@ -269,29 +272,39 @@ export default async function DashboardPage() {
     ];
   }
 
+  const isNewFirm = totalClientsCount === 0 && activeMattersCount === 0;
+
   return (
     <AppPageShell>
       <AppPageHero
         icon={<LayoutDashboard className="h-5 w-5" />}
-        title="Dashboard"
-        description={`Welcome back, ${displayName}. Here is your practice at a glance.`}
+        title={`Assalam o alaikum, ${displayName}`}
+        description={formatDay(new Date())}
         actions={
-          <>
-            <Button asChild variant="default" className="w-full sm:w-auto" size="sm">
-              <Link href="/cases" className="flex items-center whitespace-nowrap">
-                <span>View cases</span>
-              </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <Button asChild>
+              <Link href="/calendar">Hearings</Link>
             </Button>
-            <Button asChild variant="outline" className="w-full sm:w-auto" size="sm">
-              <Link href="/calendar" className="flex items-center whitespace-nowrap">
-                <span>Open calendar</span>
-              </Link>
+            <Button asChild variant="outline">
+              <Link href="/cases">Matters</Link>
             </Button>
-          </>
+          </div>
         }
       />
 
-      <AppPageSection variant="muted">
+      {isNewFirm ? (
+        <section className="sap-card">
+          <div className="sap-card-body md:p-5">
+            <h2 className="text-lg font-semibold">Start with your first client</h2>
+            <p className="text-muted-foreground">
+              Then open a matter for them, and its hearings and invoices will show up here.
+            </p>
+            <Button asChild className="w-full sm:w-fit">
+              <Link href="/clients">Add a client</Link>
+            </Button>
+          </div>
+        </section>
+      ) : (
         <CustomizableDashboard
           initialWidgets={widgets}
           kpis={kpis}
@@ -299,7 +312,7 @@ export default async function DashboardPage() {
           revenueChartData={revenueChartData}
           showHeader={true}
         />
-      </AppPageSection>
+      )}
     </AppPageShell>
   );
 }

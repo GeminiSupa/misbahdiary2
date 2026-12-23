@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { getSiteUrl } from "@/lib/seo";
 import Script from "next/script";
 import ZakatCalculator from "@/components/ZakatCalculator";
 import { LandingFooter } from "@/components/landing/landing-footer";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const baseUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   title: "Zakat Calculator Pakistan 2026 | Multi-Currency",

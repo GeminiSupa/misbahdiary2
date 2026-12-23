@@ -1,11 +1,5 @@
+import { getSiteUrl } from "@/lib/seo";
 import { sendEmail } from "@/lib/email/service";
-
-function getSiteUrl(): string {
-  return (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")
-  ).replace(/\/$/, "");
-}
 
 export async function sendWelcomeEmail(toEmail: string, recipientName: string) {
   const loginUrl = `${getSiteUrl()}/sign-in`;

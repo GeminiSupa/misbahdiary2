@@ -24,7 +24,7 @@ export function AiAssistantWidget() {
       id: "welcome",
       role: "assistant",
       content:
-        "Hello! I can answer questions about your practice metrics and today's schedule using live dashboard data. Ask about matters, clients, revenue, or hearings.",
+        "Ask me about your matters, clients, billing or today's hearings.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -38,7 +38,9 @@ export function AiAssistantWidget() {
   }, []);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    // Scroll the message list only. scrollIntoView would also move the whole page.
+    const list = bottomRef.current?.closest("[data-radix-scroll-area-viewport]");
+    if (messages.length > 1) list?.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
   }, [messages, isLoading]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
@@ -48,7 +50,7 @@ export function AiAssistantWidget() {
     if (geminiReady === false) {
       toast({
         title: "AI not configured",
-        description: "GEMINI_API_KEY is not set. Contact your administrator.",
+        description: "Ask your administrator to turn on the AI assistant.",
         variant: "destructive",
       });
       return;
@@ -92,7 +94,7 @@ export function AiAssistantWidget() {
   };
 
   return (
-    <Card className="flex h-full max-h-[500px] flex-col overflow-hidden bg-card shadow-md sm:min-h-[400px]">
+    <Card className="flex h-[26rem] flex-col gap-0 overflow-hidden py-0">
       <div className="flex items-center justify-between border-b bg-muted/40 p-3 sm:p-4">
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-primary" />
@@ -112,7 +114,7 @@ export function AiAssistantWidget() {
           </Badge>
         )}
       </div>
-      <p className="border-b border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-800 dark:text-amber-200">
+      <p className="border-b border-border bg-warning-soft px-3 py-2 text-xs text-warning">
         AI can be wrong. External processing may apply; verify answers before use.
       </p>
 
@@ -130,8 +132,8 @@ export function AiAssistantWidget() {
             >
               <div className="mb-1 flex items-center gap-1.5 opacity-70">
                 {msg.role === "user" ? <User className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />}
-                <span className="text-[10px] font-semibold uppercase">
-                  {msg.role === "user" ? "You" : "Gemini"}
+                <span className="text-[11px] font-semibold uppercase">
+                  {msg.role === "user" ? "You" : "Assistant"}
                 </span>
               </div>
               <div className="whitespace-pre-wrap">{msg.content}</div>
@@ -154,11 +156,12 @@ export function AiAssistantWidget() {
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about your matters, revenue, or today's hearings…"
+            placeholder="Ask a question"
+            aria-label="Ask the assistant"
             disabled={isLoading || geminiReady === false}
             className="flex-1 bg-background"
           />
-          <Button type="submit" size="icon" disabled={isLoading || !input.trim() || geminiReady === false}>
+          <Button type="submit" size="icon" aria-label="Send" disabled={isLoading || !input.trim() || geminiReady === false}>
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           </Button>
         </form>

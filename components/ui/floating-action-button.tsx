@@ -22,10 +22,10 @@ export function FloatingActionButton({
 }: FloatingActionButtonProps) {
   const button = (
     <Button
-      variant="fab"
+      variant="brand"
       size="icon-lg"
       onClick={onClick}
-      className={cn("lg:hidden", className)}
+      className={cn("fixed bottom-24 right-4 z-40 rounded-full shadow-lg lg:hidden", className)}
       aria-label={label}
     >
       {icon}

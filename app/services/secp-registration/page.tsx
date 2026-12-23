@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { getSiteUrl } from "@/lib/seo";
 import Link from "next/link";
 import { LandingFooter } from "@/components/landing/landing-footer";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const baseUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   title: "SECP Registration Help",

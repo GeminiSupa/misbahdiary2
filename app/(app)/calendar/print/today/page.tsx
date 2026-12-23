@@ -2,6 +2,7 @@ import { format, startOfDay, endOfDay } from "date-fns";
 import { redirect } from "next/navigation";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { formatTime } from "@/lib/time";
 
 export default async function PrintTodayDocketPage() {
   const supabase = await createSupabaseServerClient();
@@ -128,9 +129,9 @@ export default async function PrintTodayDocketPage() {
               {docketItems.map((item) => (
                 <tr key={item.id} className="align-top">
                   <td className="border border-black/40 px-2 py-1">
-                    <div>{format(new Date(item.time), "p")}</div>
+                    <div>{formatTime(item.time)}</div>
                     {item.durationMinutes ? (
-                      <div className="mt-0.5 text-[10px] text-gray-600">
+                      <div className="mt-0.5 text-[11px] text-gray-600">
                         {item.durationMinutes} min
                       </div>
                     ) : null}
@@ -138,7 +139,7 @@ export default async function PrintTodayDocketPage() {
                   <td className="border border-black/40 px-2 py-1">
                     <div className="font-medium">{item.serial}</div>
                     {item.caseNumber ? (
-                      <div className="mt-0.5 text-[10px] text-gray-600">
+                      <div className="mt-0.5 text-[11px] text-gray-600">
                         Case: {item.caseNumber}
                       </div>
                     ) : null}
@@ -152,7 +153,7 @@ export default async function PrintTodayDocketPage() {
                   <td className="border border-black/40 px-2 py-1">
                     <div>{item.district ?? "-"}</div>
                     {item.location ? (
-                      <div className="mt-0.5 text-[10px] text-gray-600">{item.location}</div>
+                      <div className="mt-0.5 text-[11px] text-gray-600">{item.location}</div>
                     ) : null}
                   </td>
                   <td className="border border-black/40 px-2 py-1">
@@ -169,7 +170,7 @@ export default async function PrintTodayDocketPage() {
         )}
 
         {/* Footer note */}
-        <footer className="mt-8 text-[10px] text-gray-600 print:mt-4">
+        <footer className="mt-8 text-[11px] text-gray-600 print:mt-4">
           <p>
             This docket is generated automatically for advocate use only. Verify timings and court
             rosters with the official cause list where required.

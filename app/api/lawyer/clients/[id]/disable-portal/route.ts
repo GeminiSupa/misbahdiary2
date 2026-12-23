@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { publicError } from "@/lib/server/public-error";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { supabaseAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(
   _request: Request,
@@ -44,7 +46,7 @@ export async function POST(
 
     if (clientError) {
       return NextResponse.json(
-        { message: `Failed to load client: ${clientError.message}` },
+        { message: publicError("Failed to load client", clientError) },
         { status: 500 },
       );
     }
@@ -54,7 +56,8 @@ export async function POST(
     }
 
     // Idempotent: disabling an already-disabled client remains successful.
-    const { error: updateError } = await supabase
+    // Service role: portal columns are protected from direct user writes.
+    const { error: updateError } = await supabaseAdminClient
       .from("clients")
       .update({
         portal_enabled: false,
@@ -65,7 +68,7 @@ export async function POST(
 
     if (updateError) {
       return NextResponse.json(
-        { message: `Failed to disable client portal: ${updateError.message}` },
+        { message: publicError("Failed to disable client portal", updateError) },
         { status: 500 },
       );
     }
@@ -78,7 +81,7 @@ export async function POST(
     });
   } catch (error) {
     return NextResponse.json(
-      { message: error instanceof Error ? error.message : "Internal server error." },
+      { message: publicError("Something went wrong", error) },
       { status: 500 },
     );
   }

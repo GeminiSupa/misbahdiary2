@@ -24,7 +24,7 @@ export function NewInvoiceSheet({
   matters,
   unbilledTimeEntries,
   trigger,
-  variant = "secondary",
+  variant = "default",
   size = "default",
 }: NewInvoiceSheetProps) {
   const [open, setOpen] = useState(false);
@@ -34,7 +34,7 @@ export function NewInvoiceSheet({
       <SheetTrigger asChild>
         {trigger || (
           <Button variant={variant} size={size} className="w-full sm:w-auto">
-            <Plus className="mr-2 h-4 w-4 shrink-0" />
+            <Plus className="h-4 w-4 shrink-0" />
           <span>New invoice</span>
           </Button>
         )}
@@ -43,7 +43,7 @@ export function NewInvoiceSheet({
         <SheetHeader>
           <SheetTitle>New invoice</SheetTitle>
         </SheetHeader>
-        <div className="mt-2 h-full overflow-y-auto">
+        <div>
           <InvoiceForm
             clients={clients}
             matters={matters}

@@ -7,6 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "icons": "node ./scripts/generate-icons.mjs",
     "supabase:types": "supabase gen types typescript --project-id xsdqwbcpvdreawkyvpnk --schema public --out lib/supabase/database.types.ts",
     "supabase:apply": "node ./scripts/apply-schema.mjs",
     "supabase:apply-ai-columns": "node ./scripts/apply-ai-columns.mjs",

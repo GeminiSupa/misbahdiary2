@@ -1,11 +1,13 @@
 "use server";
 import { randomBytes } from "node:crypto";
+import { publicError } from "@/lib/server/public-error";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { logPasswordChanged, logUserUpdated, logUserDeleted } from "@/lib/audit/logger";
 import { billingSettingsSchema } from "@/lib/validation/settings";
+import { formatDateTime } from "@/lib/time";
 
 const profileSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
@@ -90,7 +92,7 @@ export async function updateProfileSettings(values: z.infer<typeof profileSchema
     .eq("id", user.id);
 
   if (updateError) {
-    return { message: `Could not update profile: ${updateError.message}` };
+    return { message: publicError("Could not update profile", updateError) };
   }
 
   revalidatePath("/settings");
@@ -171,7 +173,7 @@ export async function changePassword(
 
   if (updateError) {
     return {
-      message: `Failed to update password: ${updateError.message}`,
+      message: publicError("Failed to update password", updateError),
     };
   }
 
@@ -184,7 +186,7 @@ export async function changePassword(
     .maybeSingle();
 
   const userName = profile?.full_name || user.email || "User";
-  const timestamp = new Date().toLocaleString("en-US", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const timestamp = formatDateTime(new Date());
   
   await sendPasswordChangeNotification(user.email!, userName, timestamp).catch((error) => {
     console.error("Failed to send password change notification email:", error);
@@ -256,7 +258,7 @@ export async function updateFirmSettings(values: z.infer<typeof firmSchema>): Pr
     .eq("id", profile.firm_id);
 
   if (updateError) {
-    return { message: `Could not update firm: ${updateError.message}` };
+    return { message: publicError("Could not update firm", updateError) };
   }
 
   revalidatePath("/settings");
@@ -295,7 +297,7 @@ export async function updateNotificationPreferences(
   });
 
   if (upsertError) {
-    return { message: `Could not update notifications: ${upsertError.message}` };
+    return { message: publicError("Could not update notifications", upsertError) };
   }
 
   revalidatePath("/settings");
@@ -361,7 +363,7 @@ export async function createInvitation(values: z.infer<typeof invitationSchema>)
   });
 
   if (insertError) {
-    return { message: `Could not create invitation: ${insertError.message}` };
+    return { message: publicError("Could not create invitation", insertError) };
   }
 
   // Send invitation email
@@ -428,7 +430,7 @@ export async function revokeInvitation(invitationId: string): Promise<ActionStat
     .eq("firm_id", profile.firm_id);
 
   if (updateError) {
-    return { message: `Could not revoke invitation: ${updateError.message}` };
+    return { message: publicError("Could not revoke invitation", updateError) };
   }
 
   revalidatePath("/settings");
@@ -503,7 +505,7 @@ export async function upsertStaffMember(
   });
 
   if (upsertError) {
-    return { message: `Unable to save staff member: ${upsertError.message}` };
+    return { message: publicError("Unable to save staff member", upsertError) };
   }
 
   revalidatePath("/settings");
@@ -553,7 +555,7 @@ export async function removeStaffMember(staffUserId: string): Promise<ActionStat
     .eq("firm_id", actorProfile.firm_id);
 
   if (deleteError) {
-    return { message: `Unable to remove staff member: ${deleteError.message}` };
+    return { message: publicError("Unable to remove staff member", deleteError) };
   }
 
   revalidatePath("/settings");
@@ -642,7 +644,7 @@ export async function updateBillingSettings(
     );
 
   if (upsertError) {
-    return { message: `Could not update billing settings: ${upsertError.message}` };
+    return { message: publicError("Could not update billing settings", upsertError) };
   }
 
   revalidatePath("/settings");
@@ -734,22 +736,25 @@ export async function updateTeamMember(
     };
   }
 
-  // Update profile
-  const { error: updateError } = await supabase
+  // Role changes are privileged writes: the actor was verified as owner or
+  // principal partner above, and the update is scoped to their firm.
+  const { supabaseAdminClient } = await import("@/lib/supabase/admin");
+  const { data: updatedMember, error: updateError } = await supabaseAdminClient
     .from("profiles")
     .update({
       full_name: parsed.data.fullName,
       role: parsed.data.role,
     })
     .eq("id", parsed.data.teamMemberId)
-    .eq("firm_id", actorProfile.firm_id);
+    .eq("firm_id", actorProfile.firm_id)
+    .select("id")
+    .maybeSingle();
 
-  if (updateError) {
-    return { message: `Could not update team member: ${updateError.message}` };
+  if (updateError || !updatedMember) {
+    return { message: "Could not update team member. Please try again." };
   }
 
   // Update auth.users metadata for role consistency
-  const { supabaseAdminClient } = await import("@/lib/supabase/admin");
   const { error: authUpdateError } = await supabaseAdminClient.auth.admin.updateUserById(
     parsed.data.teamMemberId,
     {
@@ -858,7 +863,7 @@ export async function deleteTeamMember(teamMemberId: string): Promise<ActionStat
     const { error: deleteError } = await supabaseAdminClient.auth.admin.deleteUser(teamMemberId);
 
     if (deleteError) {
-      return { message: `Failed to delete team member: ${deleteError.message}` };
+      return { message: publicError("Failed to delete team member", deleteError) };
     }
 
     await logUserDeleted(teamMemberId, teamMemberEmail).catch((error) => {
@@ -876,4 +881,64 @@ export async function deleteTeamMember(teamMemberId: string): Promise<ActionStat
       message: error instanceof Error ? error.message : "Failed to delete team member",
     };
   }
+}
+
+/**
+ * Leave the current firm. Firm owners cannot leave (ownership must be
+ * transferred first). The profile is detached from the firm and reset to a
+ * plain account, so the user can join another firm or create their own.
+ */
+export async function leaveFirm(): Promise<{ success?: boolean; message?: string }> {
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    redirect("/sign-in");
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("firm_id, full_name")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!profile?.firm_id) {
+    return { message: "You are not a member of a firm." };
+  }
+
+  const { data: firm } = await supabase
+    .from("firms")
+    .select("owner_id")
+    .eq("id", profile.firm_id)
+    .maybeSingle();
+
+  if (firm?.owner_id === user.id) {
+    return {
+      message:
+        "You own this firm, so you can't leave it. Contact support to transfer ownership to another partner first.",
+    };
+  }
+
+  // Privileged write (firm_id/role are protected): service role, scoped to this user.
+  const { supabaseAdminClient } = await import("@/lib/supabase/admin");
+  const { error: updateError } = await supabaseAdminClient
+    .from("profiles")
+    .update({ firm_id: null, role: "client" })
+    .eq("id", user.id)
+    .eq("firm_id", profile.firm_id);
+
+  if (updateError) {
+    console.error("leaveFirm failed:", updateError.message);
+    return { message: "Could not leave the firm. Please try again." };
+  }
+
+  await logUserUpdated(user.id, profile.full_name ?? "", "left_firm").catch((logError) =>
+    console.error("Failed to log leave-firm event:", logError),
+  );
+
+  revalidatePath("/", "layout");
+  return { success: true };
 }

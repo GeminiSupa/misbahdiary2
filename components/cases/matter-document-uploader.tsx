@@ -30,7 +30,7 @@ export function MatterDocumentUploader({ matterId, hearingId }: MatterDocumentUp
   return (
     <form
       ref={formRef}
-      className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-background/80 p-4"
+      className="flex flex-col gap-3 rounded-lg bg-muted/60 p-3"
       onSubmit={(event) => {
         event.preventDefault();
         setError(null);
@@ -55,7 +55,7 @@ export function MatterDocumentUploader({ matterId, hearingId }: MatterDocumentUp
           try {
             const result = await uploadMatterDocument(formData);
             if (!result.success) {
-              setError(result.message ?? "Unable to upload document. Please try again or contact support at /contact if the issue persists.");
+              setError(result.message ?? "Unable to upload document. Please try again.");
               return;
             }
             formRef.current?.reset();
@@ -67,17 +67,17 @@ export function MatterDocumentUploader({ matterId, hearingId }: MatterDocumentUp
         });
       }}
     >
-      <Input name="file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.xls,.xlsx" />
+      <Input name="file" aria-label="Choose a file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.xls,.xlsx" />
       <div className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <span className="min-w-0 wrap-break-word">
-          PDF, Office, or image files. Max size limited by bucket policy.
+          PDF, Word, Excel or photo, up to 10 MB
         </span>
-        <Button type="submit" size="sm" disabled={isPending} className="w-full sm:w-auto">
-          {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+        <Button type="submit" size="sm" disabled={isPending} className="w-full sm:w-auto" variant="secondary">
+          {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           Upload
         </Button>
       </div>
-      {error ? <p className="text-xs text-destructive">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
     </form>
   );
 }
@@ -97,10 +97,11 @@ export function DocumentDownloadButton({ documentId }: DocumentDownloadButtonPro
             try {
               const result = await getSignedMatterDocumentUrl(documentId);
               if (!result.success || !result.url) {
-                setError(result.message ?? "Unable to generate download link. Please try again or contact support at /contact if the issue persists.");
+                setError(result.message ?? "Unable to generate download link. Please try again.");
                 return;
               }
-              window.open(result.url, "_blank", "noopener,noreferrer");
+              // Same tab: phones block a window opened after waiting for the server, and the file downloads anyway.
+              window.location.assign(result.url);
             } catch (err) {
               setError(err instanceof Error ? err.message : "Unable to generate download link. Please try again.");
             }
@@ -108,10 +109,10 @@ export function DocumentDownloadButton({ documentId }: DocumentDownloadButtonPro
         }}
         disabled={isPending}
       >
-        {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />} 
-        Download
+        {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} 
+        <span className="sr-only sm:not-sr-only">Download</span>
       </Button>
-      {error ? <p className="text-[10px] text-destructive">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
     </div>
   );
 }

@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { publicError } from "@/lib/server/public-error";
 import { requireClientPortalAccess } from "@/lib/server/client-portal";
 
 const MAX_LEN = 8000;
 
 export async function GET(request: NextRequest) {
   try {
-    const { supabase, client, user } = await requireClientPortalAccess();
+    const { db: supabase, client, user } = await requireClientPortalAccess();
 
     const lawyerProfileId = request.nextUrl.searchParams.get("lawyerProfileId");
 
@@ -22,7 +23,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query;
 
     if (error) {
-      return NextResponse.json({ message: `Failed to load messages: ${error.message}` }, { status: 500 });
+      return NextResponse.json({ message: publicError("Failed to load messages", error) }, { status: 500 });
     }
 
     return NextResponse.json({
@@ -35,7 +36,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ message: status === 401 ? "Unauthorized." : "Forbidden." }, { status });
     }
     return NextResponse.json(
-      { message: error instanceof Error ? error.message : "Internal server error." },
+      { message: publicError("Something went wrong", error) },
       { status: 500 },
     );
   }
@@ -43,7 +44,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const { supabase, client, user } = await requireClientPortalAccess();
+    const { db: supabase, client, user } = await requireClientPortalAccess();
 
     const body = (await request.json().catch(() => ({}))) as {
       lawyerProfileId?: unknown;
@@ -87,7 +88,7 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (insertError) {
-      return NextResponse.json({ message: `Failed to send: ${insertError.message}` }, { status: 500 });
+      return NextResponse.json({ message: publicError("Failed to send", insertError) }, { status: 500 });
     }
 
     return NextResponse.json({ data: row });
@@ -97,7 +98,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ message: status === 401 ? "Unauthorized." : "Forbidden." }, { status });
     }
     return NextResponse.json(
-      { message: error instanceof Error ? error.message : "Internal server error." },
+      { message: publicError("Something went wrong", error) },
       { status: 500 },
     );
   }

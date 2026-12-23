@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { publicError } from "@/lib/server/public-error";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createFirmSchema, type CreateFirmSchema } from "@/lib/validation/admin";
 import { isSuperAdmin } from "@/lib/server/access-control";
@@ -54,14 +55,11 @@ export async function createFirmWithOwner(
     };
   }
 
-  const supabase = await createSupabaseServerClient();
   const { supabaseAdminClient } = await import("@/lib/supabase/admin");
+  const { findAuthUserByEmail, normalizeEmail } = await import("@/lib/server/client-portal-auth");
 
-  // Check if firm owner email already exists
-  const { data: existingUsers } = await supabaseAdminClient.auth.admin.listUsers();
-  const existingUser = existingUsers?.users?.find(
-    (u) => u.email?.toLowerCase() === parsed.data.ownerEmail.toLowerCase(),
-  );
+  // Check if firm owner email already exists (scans all pages, not just the first 50 users)
+  const existingUser = await findAuthUserByEmail(normalizeEmail(parsed.data.ownerEmail));
 
   if (existingUser) {
     return { message: "A user with this email already exists." };
@@ -85,8 +83,8 @@ export async function createFirmWithOwner(
       };
     }
 
-    // Create the firm with free access.
-    const { data: firm, error: firmError } = await supabase
+    // Create the firm with free access (service role: the owner is another user).
+    const { data: firm, error: firmError } = await supabaseAdminClient
       .from("firms")
       .insert({
         name: parsed.data.firmName,
@@ -109,7 +107,7 @@ export async function createFirmWithOwner(
     }
 
     // Update profile with firm_id and role
-    const { error: profileError } = await supabase
+    const { error: profileError } = await supabaseAdminClient
       .from("profiles")
       .update({
         firm_id: firm.id,
@@ -120,7 +118,7 @@ export async function createFirmWithOwner(
 
     if (profileError) {
       // Try inserting if update fails
-      const { error: insertError } = await supabase.from("profiles").insert({
+      const { error: insertError } = await supabaseAdminClient.from("profiles").insert({
         id: newUser.user.id,
         firm_id: firm.id,
         role: "principal_partner",
@@ -174,7 +172,7 @@ export async function listAllFirms(): Promise<
     .order("created_at", { ascending: false });
 
   if (error) {
-    return { message: `Failed to fetch firms: ${error.message}` };
+    return { message: publicError("Failed to fetch firms", error) };
   }
 
   const ownerIds = [...new Set((firms ?? []).map((f) => f.owner_id).filter(Boolean) as string[])];
@@ -234,7 +232,7 @@ export async function listAllUsers(): Promise<
     .order("created_at", { ascending: false });
 
   if (error) {
-    return { message: `Failed to fetch users: ${error.message}` };
+    return { message: publicError("Failed to fetch users", error) };
   }
 
   const firmIds = [...new Set((profiles ?? []).map((p) => p.firm_id).filter(Boolean) as string[])];

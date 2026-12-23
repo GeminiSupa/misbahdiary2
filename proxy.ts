@@ -24,6 +24,7 @@ const PUBLIC_ROUTES = [
   "/invite",
   "/auth/callback",
   "/api/auth/magic-redirect",
+  "/api/client/request-link",
   "/api/contact",
   "/api/exchange-rates",
   "/privacy",
@@ -67,6 +68,7 @@ export async function proxy(request: NextRequest) {
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
     pathname === "/ads.txt" ||
+    pathname === "/manifest.webmanifest" ||
     lowerPath === "/" ||
     PUBLIC_ROUTES.some((route) => matchesRoute(lowerPath, route.toLowerCase()))
   ) {
@@ -123,44 +125,26 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const isClientRoute = pathname.startsWith("/client/");
-  const isLawyerRoute = pathname.startsWith("/lawyer/");
+  const isClientRoute = lowerPath === "/client" || lowerPath.startsWith("/client/");
 
-  // Resolve client mapping once for client/lawyer specific routes.
-  let clientForUser: { id: string } | null = null;
-  if (user && (isClientRoute || isLawyerRoute)) {
-    const { data: client } = await supabase
-      .from("clients")
-      .select("id")
-      .eq("auth_user_id", user.id)
-      .eq("portal_enabled", true)
-      .maybeSingle();
-    clientForUser = client ?? null;
-  }
-
-  // Client routes: require authenticated, mapped client portal user.
+  // Client portal pages: require a signed-in user linked to an enabled client record.
   if (isClientRoute) {
     if (!user) {
-      const signInUrl = new URL("/sign-in", request.url);
-      signInUrl.searchParams.set("redirect", pathname);
-      return NextResponse.redirect(signInUrl);
+      return NextResponse.redirect(new URL("/client-login", request.url));
     }
 
-    if (!clientForUser) {
-      const signInUrl = new URL("/sign-in", request.url);
-      signInUrl.searchParams.set("redirect", pathname);
-      return NextResponse.redirect(signInUrl);
+    // Security-definer lookup: portal clients cannot read the clients table directly.
+    const { data: linkedClientId } = await supabase.rpc("portal_linked_client_id");
+    if (typeof linkedClientId !== "string") {
+      // Signed in, but not a portal client (e.g. a lawyer): send them to their app.
+      return NextResponse.redirect(new URL("/dashboard", request.url));
     }
 
-    // Valid portal session.
     return response;
   }
 
-  // Lawyer routes: block client users and send them to client dashboard.
-  if (isLawyerRoute && user && clientForUser) {
-    const clientDashboardUrl = new URL("/client/dashboard", request.url);
-    return NextResponse.redirect(clientDashboardUrl);
-  }
+  // Portal clients reaching lawyer pages are redirected by the app layout,
+  // which already loads the profile (no extra lookup needed here).
 
   const isProtectedRoute = PROTECTED_ROUTES.some((route) =>
     matchesRoute(lowerPath, route),

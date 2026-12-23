@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Send, MessageCircle } from "lucide-react";
+import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/security/turnstile-widget";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -24,6 +25,9 @@ type ContactFormValues = z.infer<typeof contactSchema>;
 export function ContactForm() {
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
+  const captchaRequired = Boolean(TURNSTILE_SITE_KEY);
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
@@ -43,7 +47,7 @@ export function ContactForm() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(values),
+          body: JSON.stringify({ ...values, turnstileToken: captchaToken ?? undefined }),
         });
 
         const data = await response.json();
@@ -69,6 +73,9 @@ export function ContactForm() {
           description: "Failed to send message. Please try again later or email us directly at info@ux4u.online",
           variant: "destructive",
         });
+      } finally {
+        // Security-check tokens are single-use.
+        if (captchaRequired) setCaptchaResetKey((key) => key + 1);
       }
     });
   };
@@ -145,16 +152,22 @@ export function ContactForm() {
         )}
       </div>
 
+      <TurnstileWidget onToken={setCaptchaToken} resetKey={captchaResetKey} className="min-h-[65px] w-full" />
+
       <div className="flex flex-col sm:flex-row gap-3">
-        <Button type="submit" disabled={isPending} className="w-full sm:w-auto flex-1">
+        <Button
+          type="submit"
+          disabled={isPending || (captchaRequired && !captchaToken)}
+          className="w-full sm:w-auto flex-1"
+        >
           {isPending ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+              <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
               <span>Sending...</span>
             </>
           ) : (
             <>
-              <Send className="mr-2 h-4 w-4" />
+              <Send className="h-4 w-4" />
               Send via Email
             </>
           )}
@@ -168,7 +181,7 @@ export function ContactForm() {
           }}
           className="flex-1"
         >
-          <MessageCircle className="mr-2 h-4 w-4" />
+          <MessageCircle className="h-4 w-4" />
           WhatsApp
         </Button>
       </div>

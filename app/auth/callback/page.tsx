@@ -2,13 +2,13 @@
 
 import { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { LogoTile } from "@/components/brand/logo";
 import { getBrowserClient } from "@/lib/supabase/client";
+import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
+import { safeInternalPath } from "@/lib/auth/safe-redirect";
 
 function safeNextPath(next: string | null): string {
-  if (!next || !next.startsWith("/") || next.startsWith("//")) {
-    return "/dashboard";
-  }
-  return next;
+  return safeInternalPath(next, "/dashboard");
 }
 
 const SESSION_RETRIES = [0, 50, 150, 300, 500];
@@ -63,9 +63,9 @@ function AuthCallbackHandler() {
         if (isClientPortalDest) {
           router.replace("/client-login?error=link-expired");
         } else {
-          router.replace(
-            `/sign-in?error=${encodeURIComponent(oauthErrorDesc || oauthError || "Authentication failed.")}`,
-          );
+          // Pass a fixed code, never the provider's text, to the sign-in page.
+          console.warn("Auth callback error:", oauthErrorDesc || oauthError);
+          router.replace("/sign-in?error=oauth-failed");
         }
         return;
       }
@@ -96,12 +96,7 @@ function AuthCallbackHandler() {
         } = await supabase.auth.getUser();
         let destination = next;
         if (sessionUser) {
-          const { data: portalClient } = await supabase
-            .from("clients")
-            .select("id")
-            .eq("auth_user_id", sessionUser.id)
-            .eq("portal_enabled", true)
-            .maybeSingle();
+          const portalClient = await getLinkedPortalClientId(supabase);
           if (portalClient && !next.startsWith("/client")) {
             destination = "/client/dashboard";
           }
@@ -122,10 +117,14 @@ function AuthCallbackHandler() {
     };
   }, [router, queryKey]);
 
+  return <SigningIn />;
+}
+
+function SigningIn() {
   return (
-    <div className="space-y-4 px-4 text-center">
-      <h1 className="text-2xl font-semibold text-foreground">Completing sign in</h1>
-      <p className="text-sm text-muted-foreground">Please wait while we securely sign you in.</p>
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-brand-navy px-4 text-white" role="status">
+      <LogoTile className="h-14 w-14" />
+      <p className="text-lg font-semibold">Signing you in…</p>
     </div>
   );
 }
@@ -134,10 +133,7 @@ export default function AuthCallbackPage() {
   return (
     <Suspense
       fallback={
-        <div className="space-y-4 px-4 text-center">
-          <h1 className="text-2xl font-semibold text-foreground">Completing sign in</h1>
-          <p className="text-sm text-muted-foreground">Loading…</p>
-        </div>
+        <SigningIn />
       }
     >
       <AuthCallbackHandler />

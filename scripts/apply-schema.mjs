@@ -14,9 +14,14 @@ async function main() {
 
   const schemaPath = resolve(process.cwd(), "supabase/schema.sql");
   const mattersPoliciesPath = resolve(process.cwd(), "supabase/rls-policies-matters.sql");
-  const [schemaSql, mattersPoliciesSql] = await Promise.all([
+  // Must run last: re-applying schema.sql recreates older, looser policies.
+  const hardeningPath = resolve(process.cwd(), "supabase/migrations/20261202_security_hardening.sql");
+  const lookupPath = resolve(process.cwd(), "supabase/migrations/20261203_auth_user_lookup.sql");
+  const [schemaSql, mattersPoliciesSql, hardeningSql, lookupSql] = await Promise.all([
     readFile(schemaPath, "utf8"),
     readFile(mattersPoliciesPath, "utf8"),
+    readFile(hardeningPath, "utf8"),
+    readFile(lookupPath, "utf8"),
   ]);
 
   const client = new Client({
@@ -29,8 +34,10 @@ async function main() {
     await client.query("begin;");
     await client.query(schemaSql);
     await client.query(mattersPoliciesSql);
+    await client.query(hardeningSql);
+    await client.query(lookupSql);
     await client.query("commit;");
-    console.log("Schema and role-based matter policies applied successfully");
+    console.log("Schema, role-based matter policies and security hardening applied successfully");
   } catch (error) {
     await client.query("rollback;");
     console.error("❌ Failed to apply schema.sql");

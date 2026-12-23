@@ -2,12 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { invoiceStatusOptions } from "@/lib/constants/invoices";
 import { createNotificationsForRecipients } from "@/lib/server/notifications";
 import { getRecipientIdsForPreference } from "@/lib/server/preferences";
 import { sendClientEmail, sendFirmEmailByPreference } from "@/lib/server/notification-email";
+import { publicError } from "@/lib/server/public-error";
 
 const invoiceSchema = z.object({
   invoiceNumber: z.string().min(1, "Invoice number is required"),
@@ -31,6 +33,71 @@ type ActionState = {
   success?: boolean;
   message?: string;
   fieldErrors?: Record<string, string[]>;
+};
+
+/** Totals are worked out here, never trusted from the browser. */
+async function computeTotals(
+  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
+  firmId: string,
+  payload: z.output<typeof invoiceSchema>,
+) {
+  let timeEntriesTotal = 0;
+  if (payload.timeEntryIds?.length) {
+    const { data: entries } = await supabase
+      .from("time_entries")
+      .select("amount")
+      .eq("firm_id", firmId)
+      .in("id", payload.timeEntryIds);
+    timeEntriesTotal = entries?.reduce((sum, entry) => sum + Number(entry.amount ?? 0), 0) ?? 0;
+  }
+  const subtotal = payload.subtotal + timeEntriesTotal;
+  const total = subtotal + payload.taxAmount - payload.discountAmount;
+  return { subtotal, total };
+}
+
+async function announceInvoice(
+  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
+  firmId: string,
+  invoiceId: string,
+  payload: { invoiceNumber: string; clientId: string },
+) {
+  const recipients = await getRecipientIdsForPreference(supabase, firmId, "invoice_reminders");
+  await createNotificationsForRecipients(
+    {
+      firmId,
+      title: "Invoice issued",
+      message: `Invoice ${payload.invoiceNumber} has been issued.`,
+      type: "billing",
+      link: "/billing",
+      relatedEntity: "invoice",
+      relatedId: invoiceId,
+    },
+    recipients,
+  );
+
+  // after() keeps the serverless function alive until the emails are out.
+  after(() =>
+    Promise.all([
+      sendFirmEmailByPreference({
+        firmId,
+        preference: "invoice_reminders",
+        subject: `Invoice issued (${payload.invoiceNumber})`,
+        text: `Invoice ${payload.invoiceNumber} was issued.`,
+        linkPath: "/billing",
+      }),
+      sendClientEmail({
+        clientId: payload.clientId,
+        subject: `Invoice ${payload.invoiceNumber} issued`,
+        text: `A new invoice (${payload.invoiceNumber}) has been issued for you. Please check your client portal for details.`,
+        linkPath: "/client/dashboard",
+      }),
+    ]),
+  );
+}
+
+const DISCOUNT_TOO_LARGE: ActionState = {
+  message: "Please review the highlighted fields.",
+  fieldErrors: { discountAmount: ["The discount is larger than the invoice amount."] },
 };
 
 export async function createInvoice(values: InvoiceFormValues): Promise<ActionState> {
@@ -65,21 +132,8 @@ export async function createInvoice(values: InvoiceFormValues): Promise<ActionSt
     return { message: "You must belong to a firm before creating invoices." };
   }
 
-  let timeEntriesTotal = 0;
-
-  if (payload.timeEntryIds && payload.timeEntryIds.length > 0) {
-    const { data: entries } = await supabase
-      .from("time_entries")
-      .select("amount")
-      .in("id", payload.timeEntryIds);
-
-    timeEntriesTotal =
-      entries?.reduce((sum, entry) => sum + Number(entry.amount ?? 0), 0) ?? 0;
-  }
-
-  const subtotal = payload.subtotal + timeEntriesTotal;
-  const total =
-    subtotal + (payload.taxAmount ?? 0) - (payload.discountAmount ?? 0);
+  const { subtotal, total } = await computeTotals(supabase, profile.firm_id, payload);
+  if (total < 0) return DISCOUNT_TOO_LARGE;
 
   const { data: invoice, error: insertError } = await supabase
     .from("invoices")
@@ -96,6 +150,7 @@ export async function createInvoice(values: InvoiceFormValues): Promise<ActionSt
       tax_amount: payload.taxAmount ?? 0,
       discount_amount: payload.discountAmount ?? 0,
       total_amount: total,
+      ...(payload.status === "paid" ? { amount_paid: total, paid_at: new Date().toISOString() } : {}),
       notes: payload.notes || null,
       created_by: user.id,
     } as any)
@@ -106,7 +161,7 @@ export async function createInvoice(values: InvoiceFormValues): Promise<ActionSt
     if (insertError.code === "23505") {
       return { message: "Invoice number already exists for this firm." };
     }
-    return { message: `Could not create invoice: ${insertError.message}` };
+    return { message: publicError("Could not create invoice", insertError) };
   }
 
   if (payload.timeEntryIds && payload.timeEntryIds.length > 0) {
@@ -117,38 +172,14 @@ export async function createInvoice(values: InvoiceFormValues): Promise<ActionSt
     await supabase
       .from("time_entries")
       .update(updateData)
+      .eq("firm_id", profile.firm_id)
       .in("id", payload.timeEntryIds);
   }
 
-  const recipients = await getRecipientIdsForPreference(
-    supabase,
-    profile.firm_id,
-    "invoice_reminders",
-  );
-
-  await createNotificationsForRecipients({
-    firmId: profile.firm_id,
-    title: "Invoice created",
-    message: `Invoice ${payload.invoiceNumber} has been issued.`,
-    type: "billing",
-    link: "/billing",
-    relatedEntity: "invoice",
-    relatedId: invoice.id,
-  }, recipients);
-
-  void sendFirmEmailByPreference({
-    firmId: profile.firm_id,
-    preference: "invoice_reminders",
-    subject: `Invoice created (${payload.invoiceNumber})`,
-    text: `Invoice ${payload.invoiceNumber} was created.`,
-    linkPath: "/billing",
-  });
-  void sendClientEmail({
-    clientId: payload.clientId,
-    subject: `Invoice ${payload.invoiceNumber} issued`,
-    text: `A new invoice (${payload.invoiceNumber}) has been issued for you. Please check your client portal for details.`,
-    linkPath: "/client/dashboard",
-  });
+  // A draft is internal: nobody is told about it until it is sent.
+  if (payload.status !== "draft" && payload.status !== "void") {
+    await announceInvoice(supabase, profile.firm_id, invoice.id, payload);
+  }
 
   revalidatePath("/billing");
   revalidatePath("/cases");
@@ -182,7 +213,7 @@ export async function recordInvoicePayment(
 
   const { data: invoice } = await supabase
     .from("invoices")
-    .select("id, total_amount, invoice_number")
+    .select("id, client_id, status, total_amount, amount_paid, invoice_number")
     .eq("id", invoiceId)
     .eq("firm_id", profile.firm_id)
     .maybeSingle();
@@ -191,20 +222,49 @@ export async function recordInvoicePayment(
     return { message: "Invoice not found." };
   }
 
-  const amountPaid = amount ?? Number(invoice.total_amount ?? 0);
+  if (invoice.status === "paid" || invoice.status === "void") {
+    return { message: `This invoice is already ${invoice.status === "void" ? "void" : "paid"}.` };
+  }
 
-  const { error: updateError } = await supabase
+  const total = Number(invoice.total_amount ?? 0);
+  const alreadyPaid = Number(invoice.amount_paid ?? 0);
+  const outstanding = Math.max(total - alreadyPaid, 0);
+  const received = amount ?? outstanding;
+  if (!Number.isFinite(received) || received < 0 || (received === 0 && outstanding > 0)) {
+    return { message: "Enter an amount greater than zero." };
+  }
+  if (received > outstanding) {
+    return { message: `Only PKR ${outstanding.toLocaleString("en-PK")} is outstanding on this invoice.` };
+  }
+
+  const amountPaid = alreadyPaid + received;
+  const settled = amountPaid >= total;
+  const receivedLabel = `PKR ${received.toLocaleString("en-PK")}`;
+  const summary = settled
+    ? `Invoice ${invoice.invoice_number} is now fully paid.`
+    : `${receivedLabel} received for invoice ${invoice.invoice_number}. PKR ${(total - amountPaid).toLocaleString("en-PK")} is still outstanding.`;
+
+  let update = supabase
     .from("invoices")
     .update({
-      status: "paid",
+      // A part payment on a draft means it has been issued.
+      status: settled ? "paid" : invoice.status === "draft" ? "sent" : invoice.status,
       amount_paid: amountPaid,
-      paid_at: new Date().toISOString(),
+      paid_at: settled ? new Date().toISOString() : null,
     })
     .eq("id", invoiceId)
     .eq("firm_id", profile.firm_id);
 
+  // Two people saving at once must not overwrite each other's payment.
+  update = invoice.amount_paid === null ? update.is("amount_paid", null) : update.eq("amount_paid", invoice.amount_paid);
+  const { data: updated, error: updateError } = await update.select("id");
+
   if (updateError) {
-    return { message: `Unable to record payment: ${updateError.message}` };
+    return { message: publicError("Unable to record payment", updateError) };
+  }
+
+  if (!updated?.length) {
+    return { message: "This invoice changed while you were saving. Reload the page and try again." };
   }
 
   const recipients = await getRecipientIdsForPreference(
@@ -215,36 +275,31 @@ export async function recordInvoicePayment(
 
   await createNotificationsForRecipients({
     firmId: profile.firm_id,
-    title: "Invoice paid",
-    message: `Invoice ${invoice.invoice_number ?? ""} marked as paid.`,
+    title: settled ? "Invoice paid" : "Part payment received",
+    message: summary,
     type: "billing",
     link: "/billing",
     relatedEntity: "invoice",
     relatedId: invoiceId,
   }, recipients);
 
-  void sendFirmEmailByPreference({
-    firmId: profile.firm_id,
-    preference: "invoice_reminders",
-    subject: `Invoice paid (${invoice.invoice_number ?? ""})`,
-    text: `Invoice ${invoice.invoice_number ?? ""} was marked as paid.`,
-    linkPath: "/billing",
-  });
-
-  // Email client if invoice is linked to a client (always true here).
-  const { data: invoiceClient } = await supabase
-    .from("invoices")
-    .select("client_id")
-    .eq("id", invoiceId)
-    .maybeSingle();
-  if (invoiceClient?.client_id) {
-    void sendClientEmail({
-      clientId: String(invoiceClient.client_id),
-      subject: `Payment received for invoice ${invoice.invoice_number ?? ""}`,
-      text: `Payment was recorded for invoice ${invoice.invoice_number ?? ""}.`,
-      linkPath: "/client/dashboard",
-    });
-  }
+  after(() =>
+    Promise.all([
+      sendFirmEmailByPreference({
+        firmId: profile.firm_id as string,
+        preference: "invoice_reminders",
+        subject: `${settled ? "Invoice paid" : "Part payment received"} (${invoice.invoice_number})`,
+        text: summary,
+        linkPath: "/billing",
+      }),
+      sendClientEmail({
+        clientId: invoice.client_id,
+        subject: `Payment received for invoice ${invoice.invoice_number}`,
+        text: summary,
+        linkPath: "/client/dashboard",
+      }),
+    ]),
+  );
 
   revalidatePath("/billing");
   revalidatePath("/dashboard");
@@ -302,7 +357,7 @@ export async function updateInvoice(
 
   const { data: existingInvoice } = await supabase
     .from("invoices")
-    .select("id, firm_id, invoice_number")
+    .select("id, firm_id, invoice_number, status")
     .eq("id", invoiceId)
     .eq("firm_id", profile.firm_id)
     .maybeSingle();
@@ -325,21 +380,8 @@ export async function updateInvoice(
     }
   }
 
-  let timeEntriesTotal = 0;
-
-  if (payload.timeEntryIds && payload.timeEntryIds.length > 0) {
-    const { data: entries } = await supabase
-      .from("time_entries")
-      .select("amount")
-      .in("id", payload.timeEntryIds);
-
-    timeEntriesTotal =
-      entries?.reduce((sum, entry) => sum + Number(entry.amount ?? 0), 0) ?? 0;
-  }
-
-  const subtotal = payload.subtotal + timeEntriesTotal;
-  const total =
-    subtotal + (payload.taxAmount ?? 0) - (payload.discountAmount ?? 0);
+  const { subtotal, total } = await computeTotals(supabase, profile.firm_id, payload);
+  if (total < 0) return DISCOUNT_TOO_LARGE;
 
   const { error: updateError } = await supabase
     .from("invoices")
@@ -354,13 +396,16 @@ export async function updateInvoice(
       tax_amount: payload.taxAmount ?? 0,
       discount_amount: payload.discountAmount ?? 0,
       total_amount: total,
+      ...(payload.status === "paid" && existingInvoice.status !== "paid"
+        ? { amount_paid: total, paid_at: new Date().toISOString() }
+        : {}),
       notes: payload.notes || null,
     } as any)
     .eq("id", invoiceId)
     .eq("firm_id", profile.firm_id);
 
   if (updateError) {
-    return { message: `Could not update invoice: ${updateError.message}` };
+    return { message: publicError("Could not update invoice", updateError) };
   }
 
   const newTimeEntryIds = new Set(payload.timeEntryIds ?? []);
@@ -382,7 +427,12 @@ export async function updateInvoice(
     await supabase
       .from("time_entries")
       .update({ invoice_id: invoiceId } as any)
-      .in("id", Array.from(newTimeEntryIds));
+      .in("id", Array.from(newTimeEntryIds))
+      .eq("firm_id", profile.firm_id);
+  }
+
+  if (existingInvoice.status === "draft" && payload.status !== "draft" && payload.status !== "void") {
+    await announceInvoice(supabase, profile.firm_id, invoiceId, payload);
   }
 
   revalidatePath("/billing");
@@ -458,7 +508,7 @@ export async function deleteInvoice(invoiceId: string): Promise<ActionState> {
     .eq("firm_id", profile.firm_id);
 
   if (deleteError) {
-    return { message: `Could not delete invoice: ${deleteError.message}` };
+    return { message: publicError("Could not delete invoice", deleteError) };
   }
 
   revalidatePath("/billing");
@@ -527,137 +577,11 @@ export async function voidInvoice(invoiceId: string): Promise<ActionState> {
     .eq("firm_id", profile.firm_id);
 
   if (updateError) {
-    return { message: `Could not void invoice: ${updateError.message}` };
+    return { message: publicError("Could not void invoice", updateError) };
   }
 
   revalidatePath("/billing");
   revalidatePath("/dashboard");
-
-  return { success: true };
-}
-
-export async function deletePayment(paymentId: string, invoiceId: string): Promise<ActionState> {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) {
-    redirect("/sign-in");
-  }
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("firm_id, role")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (!profile?.firm_id) {
-    return { message: "Join or create a firm before managing payments." };
-  }
-
-  // Check permissions - only Firm Owners and Principal Partners can delete payments
-  const { data: firm } = await supabase
-    .from("firms")
-    .select("owner_id")
-    .eq("id", profile.firm_id)
-    .maybeSingle();
-
-  const isOwner = firm?.owner_id === user.id;
-  const canDelete = isOwner || profile.role === "principal_partner";
-
-  if (!canDelete) {
-    return { message: "Only Firm Owners and Principal Partners can delete payments." };
-  }
-
-  // Verify invoice belongs to firm
-  const { data: invoice } = await supabase
-    .from("invoices")
-    .select("id, firm_id, amount_paid, total_amount")
-    .eq("id", invoiceId)
-    .eq("firm_id", profile.firm_id)
-    .maybeSingle();
-
-  if (!invoice) {
-    return { message: "Invoice not found or you do not have access." };
-  }
-
-  // Note: Payments are stored in finances table, not a separate payments table
-  // Check if payment exists in finances table
-  const { data: paymentData } = await supabase
-    .from("finances")
-    .select("id, firm_id, matter_id, amount, type")
-    .eq("id", paymentId)
-    .eq("firm_id", profile.firm_id)
-    .maybeSingle();
-
-  if (!paymentData) {
-    return { message: "Payment not found or you do not have access." };
-  }
-  
-  // Type assertion to handle schema mismatch - cast through unknown first
-  const payment = paymentData as unknown as { id: string; firm_id: string; matter_id?: string | null; amount?: number | null; type: string };
-
-  // Get payment amount before deletion for recalculation
-  const paymentAmount = Number(payment.amount ?? 0);
-  const currentAmountPaid = Number(invoice.amount_paid ?? 0);
-
-  // Delete payment record
-  const { error: deleteError } = await supabase
-    .from("finances")
-    .delete()
-    .eq("id", paymentId)
-    .eq("firm_id", profile.firm_id);
-
-  if (deleteError) {
-    return { message: `Could not delete payment: ${deleteError.message}` };
-  }
-
-  // Recalculate invoice amount_paid by subtracting the deleted payment amount
-  const newAmountPaid = Math.max(0, currentAmountPaid - paymentAmount);
-  const totalAmount = Number(invoice.total_amount ?? 0);
-
-  // Determine new status based on payment amount
-  let newStatus: string;
-  if (newAmountPaid >= totalAmount) {
-    newStatus = "paid";
-  } else if (newAmountPaid > 0) {
-    newStatus = "sent";
-  } else {
-    // If no payment, check if invoice was already sent or keep as draft
-    // Get current invoice status to determine if it should be "sent" or "draft"
-    const { data: currentInvoice } = await supabase
-      .from("invoices")
-      .select("status")
-      .eq("id", invoiceId)
-      .single();
-    
-    // If invoice was already sent/paid, keep it as "sent", otherwise "draft"
-    newStatus = currentInvoice?.status === "draft" ? "draft" : "sent";
-  }
-
-  // Update invoice amount_paid and status
-  const { error: updateError } = await supabase
-    .from("invoices")
-    .update({
-      amount_paid: newAmountPaid,
-      status: newStatus as any,
-      paid_at: newAmountPaid > 0 ? new Date().toISOString() : null,
-    })
-    .eq("id", invoiceId)
-    .eq("firm_id", profile.firm_id);
-
-  if (updateError) {
-    console.error("Error updating invoice after payment deletion:", updateError);
-    return { message: `Payment deleted but failed to update invoice: ${updateError.message}` };
-  }
-
-  revalidatePath("/billing");
-  revalidatePath("/cases");
-  if (payment && payment.matter_id) {
-    revalidatePath(`/cases/${String(payment.matter_id)}`);
-  }
 
   return { success: true };
 }

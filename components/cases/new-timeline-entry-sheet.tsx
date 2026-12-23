@@ -18,17 +18,17 @@ export function NewTimelineEntrySheet({ matterId, trigger }: NewTimelineEntryShe
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         {trigger || (
-          <Button variant="outline" size="sm" className="w-full sm:w-auto">
-            <Plus className="mr-2 h-4 w-4 shrink-0" />
-            <span>Add Entry</span>
+          <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
+            <Plus className="h-4 w-4 shrink-0" />
+            <span>Add update</span>
           </Button>
         )}
       </SheetTrigger>
-      <SheetContent side="right" className="w-full sm:max-w-2xl overflow-y-auto">
+      <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>Add Timeline Entry</SheetTitle>
+          <SheetTitle>Add update</SheetTitle>
         </SheetHeader>
-        <div className="mt-6">
+        <div>
           <TimelineEntryForm
             matterId={matterId}
             onSuccess={() => setOpen(false)}

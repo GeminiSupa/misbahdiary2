@@ -44,7 +44,7 @@ export default async function AdminUsersPage() {
         <div className="sap-card-body">
           <div className="sap-card-header">
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white shadow-sm shrink-0 sm:h-14 sm:w-14">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm shrink-0 sm:h-14 sm:w-14">
                 <Users className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
               <div className="min-w-0">
@@ -57,13 +57,13 @@ export default async function AdminUsersPage() {
             <div className="flex flex-wrap items-center gap-2">
               <Button asChild variant="outline" className="min-h-[48px] min-w-fit">
                 <Link href="/admin" className="flex items-center">
-                  <ArrowLeft className="mr-2 h-4 w-4 shrink-0" />
+                  <ArrowLeft className="h-4 w-4 shrink-0" />
                   Back to Dashboard
                 </Link>
               </Button>
               <Button asChild className="min-h-[48px] min-w-fit">
                 <Link href="/admin/firms" className="flex items-center">
-                  <Building2 className="mr-2 h-4 w-4 shrink-0" />
+                  <Building2 className="h-4 w-4 shrink-0" />
                   View Firms
                 </Link>
               </Button>

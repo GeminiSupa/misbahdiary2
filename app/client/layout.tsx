@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { LogoTile } from "@/components/brand/logo";
+import { ClientPortalNav } from "@/components/client/client-portal-nav";
 
 export const metadata: Metadata = {
   robots: {
@@ -12,23 +12,14 @@ export const metadata: Metadata = {
 
 export default function ClientPortalLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-10 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <span className="text-sm font-semibold">Client portal</span>
-          <nav className="flex flex-wrap items-center gap-4 text-sm">
-            <Link href="/client/dashboard" className="text-muted-foreground hover:text-foreground">
-              Dashboard
-            </Link>
-            <Link href="/client/messages" className="text-muted-foreground hover:text-foreground">
-              Messages
-            </Link>
-            <SignOutButton
-              variant="ghost"
-              size="sm"
-              className="h-auto px-2 py-1 text-muted-foreground hover:text-foreground"
-            />
-          </nav>
+    <div className="min-h-dvh bg-background text-foreground">
+      <header className="sticky top-0 z-10 border-b border-border bg-card">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-1">
+          <span className="flex min-w-0 items-center gap-2 text-sm font-semibold">
+            <LogoTile className="h-8 w-8" />
+            <span className="hidden sm:inline">Client portal</span>
+          </span>
+          <ClientPortalNav />
         </div>
       </header>
       <main>{children}</main>

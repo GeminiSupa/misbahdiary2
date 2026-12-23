@@ -18,27 +18,14 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-  FormDescription,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import {
-  Loader2,
-  RefreshCcw,
-  User,
-  Building2,
-  Mail,
-  Phone,
-  CreditCard,
-  MapPin,
-  FileText,
-  CheckCircle2,
-  Users,
-} from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { clientSchemaForForm, type ClientSchemaForForm } from "@/lib/validation/clients";
 
@@ -171,7 +158,7 @@ export function ClientForm({
           if (!portalSendMagicLink) {
             if (!p || !c || p !== c) {
               portalChainError =
-                'Set a matching portal password (min. 8 characters), or enable "Also email login link".';
+                'Set a matching portal password (min. 8 characters), or enable "Email a sign-in link as well".';
             }
           }
           if (!portalChainError) {
@@ -282,7 +269,7 @@ export function ClientForm({
       if (!portalSendMagicLink) {
         if (!p || !c || p !== c) {
           setPortalError(
-            "Set a matching portal password (min. 8 characters), or enable \"Also email login link\" to use email sign-in instead.",
+            "Set a matching portal password (min. 8 characters), or enable \"Email a sign-in link as well\" to use email sign-in instead.",
           );
           return;
         }
@@ -383,11 +370,7 @@ export function ClientForm({
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
           {/* Client Type */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
-            <div className="flex items-center gap-2 py-2">
-              <Users className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">Client type</h3>
-            </div>
+          <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
 
             <FormField
               control={form.control}
@@ -403,11 +386,10 @@ export function ClientForm({
                           key={option.value}
                           onClick={() => field.onChange(option.value)}
                           className={cn(
-                            "rounded-lg border px-3 py-2.5 min-h-[44px] text-base font-medium transition-all sm:px-4 sm:text-sm sm:min-h-[40px]",
-                            "active:scale-[0.98]",
+                            "min-h-11 flex-1 rounded-lg border px-4 text-sm font-medium transition-colors",
                             field.value === option.value
-                              ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                              : "border-border hover:border-primary/50 hover:bg-muted/50",
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-input hover:bg-muted",
                           )}
                         >
                           {option.label}
@@ -421,26 +403,20 @@ export function ClientForm({
             />
           </div>
 
-          <Separator />
-
           {/* Basic Information */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
-            <div className="flex items-center gap-2 py-2">
-              <User className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">Basic information</h3>
-            </div>
+          <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
+            <h3 className="font-semibold">Basic information</h3>
 
             <FormField
               control={form.control}
               name="fullName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="flex items-center gap-2">
-                    <User className="h-3.5 w-3.5" />
-                    Full Name
+                  <FormLabel>
+                    Full name
                   </FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="Adv. Zara Ahmed" />
+                    <Input {...field} placeholder="Zara Ahmed" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -453,9 +429,9 @@ export function ClientForm({
                 name="fatherName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Father / Guardian Name</FormLabel>
+                    <FormLabel>Father / guardian name</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Daughter of Malik Riaz" />
+                      <Input {...field} placeholder="Malik Riaz" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -469,9 +445,8 @@ export function ClientForm({
                 name="organizationName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Building2 className="h-3.5 w-3.5" />
-                      Organization Name
+                    <FormLabel>
+                      Organization name
                     </FormLabel>
                     <FormControl>
                       <Input {...field} placeholder="Khan & Co. Pvt Ltd" />
@@ -483,14 +458,9 @@ export function ClientForm({
             )}
           </div>
 
-          <Separator />
-
           {/* Contact Information */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
-            <div className="flex items-center gap-2 py-2">
-              <Mail className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">Contact information</h3>
-            </div>
+          <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
+                <h3 className="font-semibold">Contact</h3>
 
             <div className="grid gap-4 md:grid-cols-2">
               <FormField
@@ -498,12 +468,11 @@ export function ClientForm({
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Mail className="h-3.5 w-3.5" />
+                    <FormLabel>
                       Email
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} type="email" placeholder="client@law.com" />
+                      <Input {...field} type="email" inputMode="email" placeholder="client@example.com" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -515,12 +484,11 @@ export function ClientForm({
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Phone className="h-3.5 w-3.5" />
+                    <FormLabel>
                       Phone
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="+92 300 1234567" />
+                      <Input {...field} type="tel" inputMode="tel" placeholder="+92 300 1234567" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -529,14 +497,9 @@ export function ClientForm({
             </div>
           </div>
 
-          <Separator />
-
           {/* Representation */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
-            <div className="flex items-center gap-2 py-2">
-              <Users className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">Representation</h3>
-            </div>
+          <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
+            <h3 className="font-semibold">Representation</h3>
 
             <FormField
               control={form.control}
@@ -552,11 +515,10 @@ export function ClientForm({
                           type="button"
                           onClick={() => field.onChange(option.value)}
                           className={cn(
-                            "rounded-lg border px-3 py-2.5 min-h-[44px] text-base font-medium transition-all sm:px-4 sm:text-sm sm:min-h-[40px]",
-                            "active:scale-[0.98]",
+                            "min-h-11 flex-1 rounded-lg border px-4 text-sm font-medium transition-colors",
                             field.value === option.value
-                              ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                              : "border-border hover:border-primary/50 hover:bg-muted/50",
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-input hover:bg-muted",
                           )}
                         >
                           {option.label}
@@ -592,21 +554,14 @@ export function ClientForm({
                     <FormItem>
                       <FormLabel>Capacity</FormLabel>
                       <FormControl>
-                        <select
-                          {...field}
-                          className={cn(
-                            "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background",
-                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                            "disabled:cursor-not-allowed disabled:opacity-50",
-                          )}
-                        >
+                        <NativeSelect {...field}>
                           <option value="">Select capacity</option>
                           {representativeCapacityOptions.map((option) => (
                             <option key={option.value} value={option.value}>
                               {option.label}
                             </option>
                           ))}
-                        </select>
+                        </NativeSelect>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -616,14 +571,9 @@ export function ClientForm({
             )}
           </div>
 
-          <Separator />
-
           {/* Identification & Location */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
-            <div className="flex items-center gap-2 py-2">
-              <MapPin className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">Identification & location</h3>
-            </div>
+          <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
+            <h3 className="font-semibold">Identification & location</h3>
 
             <div className="grid gap-4 md:grid-cols-3">
               <FormField
@@ -631,12 +581,11 @@ export function ClientForm({
                 name="cnic"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <CreditCard className="h-3.5 w-3.5" />
+                    <FormLabel>
                       CNIC / ID
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="3520212345678" maxLength={13} />
+                      <Input {...field} inputMode="numeric" placeholder="3520212345678" maxLength={13} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -706,14 +655,9 @@ export function ClientForm({
             />
           </div>
 
-          <Separator />
-
           {/* Additional Notes */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
-            <div className="flex items-center gap-2 py-2">
-              <FileText className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">Additional information</h3>
-            </div>
+          <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
+            <h3 className="font-semibold">Additional information</h3>
 
             <FormField
               control={form.control}
@@ -729,20 +673,15 @@ export function ClientForm({
                       className="resize-none"
                     />
                   </FormControl>
-                  <FormDescription className="text-xs">
-                    Add any important notes or reminders about this client
-                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
             />
           </div>
 
-          <Separator />
-
           {!isEditing && canSetPortalPassword ? (
             <>
-              <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
+              <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
                 <div className="flex items-start gap-3">
                   <Checkbox
                     id="enable-portal-on-create"
@@ -759,13 +698,13 @@ export function ClientForm({
                   </div>
                 </div>
                 {enablePortalOnCreate ? (
-                  <div className="space-y-3 rounded-md border border-border/60 bg-background/50 p-3">
-                    <p className="text-xs text-muted-foreground">
+                  <div className="space-y-4 rounded-lg bg-muted p-4">
+                    <p className="text-sm text-muted-foreground">
                       The client signs in with the <strong>email</strong> on this form and the password below (or the link we email, if you enable it).
                     </p>
-                    <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-1">
-                        <label className="text-xs text-muted-foreground" htmlFor="portal-password-new">
+                        <label className="text-sm text-muted-foreground" htmlFor="portal-password-new">
                           Portal password
                         </label>
                         <Input
@@ -775,11 +714,10 @@ export function ClientForm({
                           value={portalPassword}
                           onChange={(e) => setPortalPassword(e.target.value)}
                           placeholder="Min. 8 characters"
-                          className="h-9"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs text-muted-foreground" htmlFor="portal-confirm-new">
+                        <label className="text-sm text-muted-foreground" htmlFor="portal-confirm-new">
                           Confirm password
                         </label>
                         <Input
@@ -789,7 +727,6 @@ export function ClientForm({
                           value={portalConfirm}
                           onChange={(e) => setPortalConfirm(e.target.value)}
                           placeholder="Repeat password"
-                          className="h-9"
                         />
                       </div>
                     </div>
@@ -799,56 +736,47 @@ export function ClientForm({
                         checked={portalSendMagicLink}
                         onCheckedChange={(v) => setPortalSendMagicLink(v === true)}
                       />
-                      <label htmlFor="portal-send-magic-new" className="text-xs text-muted-foreground cursor-pointer">
-                        Also email login link (instead of password-only)
+                      <label htmlFor="portal-send-magic-new" className="text-sm text-muted-foreground cursor-pointer">
+                        Email a sign-in link as well
                       </label>
                     </div>
                   </div>
                 ) : null}
               </div>
-              <Separator />
             </>
           ) : null}
 
           {isEditing ? (
             <>
-              <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
+              <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <h3 className="text-sm font-medium text-foreground">Client Portal</h3>
+                    <h3 className="font-semibold">Client portal {portalEnabled ? "(on)" : "(off)"}</h3>
                     <p className="text-sm text-muted-foreground">
                       Allow this client to log in and view their case details.
                     </p>
                   </div>
                   <Button
                     type="button"
-                    variant={portalEnabled ? "default" : "outline"}
+                    variant="outline"
                     size="sm"
                     disabled={isPortalUpdating}
                     onClick={() => void handlePortalToggle(!portalEnabled)}
                     className="min-w-[90px]"
                   >
-                    {isPortalUpdating ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Saving
-                      </>
-                    ) : portalEnabled ? (
-                      "Enabled"
-                    ) : (
-                      "Disabled"
-                    )}
+                    {isPortalUpdating ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                    {portalEnabled ? "Turn off" : "Turn on"}
                   </Button>
                 </div>
                 {!portalEnabled && canSetPortalPassword ? (
-                  <div className="space-y-3 rounded-md border border-border/60 bg-background/50 p-3">
-                    <p className="text-xs font-medium text-foreground">Portal password (recommended)</p>
-                    <p className="text-xs text-muted-foreground">
-                      Set a password and share it securely with the client — they sign in at <strong>/sign-in</strong> with this email and password. Or enable &quot;Also email login link&quot; to use email sign-in instead of (or in addition to) a password.
+                  <div className="space-y-4 rounded-lg bg-muted p-4">
+                    <p className="text-sm font-medium text-foreground">Portal password (recommended)</p>
+                    <p className="text-sm text-muted-foreground">
+                      Set a password and share it securely with the client — they sign in at <strong>/client-login</strong> with this email and password. Or enable &quot;Email a sign-in link as well&quot; to use email sign-in instead of (or in addition to) a password.
                     </p>
-                    <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-1">
-                        <label className="text-xs text-muted-foreground" htmlFor="portal-password">
+                        <label className="text-sm text-muted-foreground" htmlFor="portal-password">
                           Password
                         </label>
                         <Input
@@ -858,11 +786,10 @@ export function ClientForm({
                           value={portalPassword}
                           onChange={(e) => setPortalPassword(e.target.value)}
                           placeholder="Min. 8 characters"
-                          className="h-9"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs text-muted-foreground" htmlFor="portal-confirm">
+                        <label className="text-sm text-muted-foreground" htmlFor="portal-confirm">
                           Confirm password
                         </label>
                         <Input
@@ -872,7 +799,6 @@ export function ClientForm({
                           value={portalConfirm}
                           onChange={(e) => setPortalConfirm(e.target.value)}
                           placeholder="Repeat password"
-                          className="h-9"
                         />
                       </div>
                     </div>
@@ -882,18 +808,18 @@ export function ClientForm({
                         checked={portalSendMagicLink}
                         onCheckedChange={(v) => setPortalSendMagicLink(v === true)}
                       />
-                      <label htmlFor="portal-send-magic" className="text-xs text-muted-foreground cursor-pointer">
-                        Also email login link (in addition to password)
+                      <label htmlFor="portal-send-magic" className="text-sm text-muted-foreground cursor-pointer">
+                        Email a sign-in link as well
                       </label>
                     </div>
                   </div>
                 ) : null}
                 {portalEnabled && canSetPortalPassword ? (
-                  <div className="space-y-3 rounded-md border border-border/60 bg-background/50 p-3">
-                    <p className="text-xs font-medium text-foreground">Update portal password</p>
-                    <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="space-y-4 rounded-lg bg-muted p-4">
+                    <p className="text-sm font-medium text-foreground">Update portal password</p>
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-1">
-                        <label className="text-xs text-muted-foreground" htmlFor="update-portal-pw">
+                        <label className="text-sm text-muted-foreground" htmlFor="update-portal-pw">
                           New password
                         </label>
                         <Input
@@ -902,11 +828,10 @@ export function ClientForm({
                           autoComplete="new-password"
                           value={updatePortalPassword}
                           onChange={(e) => setUpdatePortalPassword(e.target.value)}
-                          className="h-9"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs text-muted-foreground" htmlFor="update-portal-pw2">
+                        <label className="text-sm text-muted-foreground" htmlFor="update-portal-pw2">
                           Confirm
                         </label>
                         <Input
@@ -915,7 +840,6 @@ export function ClientForm({
                           autoComplete="new-password"
                           value={updatePortalConfirm}
                           onChange={(e) => setUpdatePortalConfirm(e.target.value)}
-                          className="h-9"
                         />
                       </div>
                     </div>
@@ -928,7 +852,7 @@ export function ClientForm({
                     >
                       {isPortalPasswordUpdating ? (
                         <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          <Loader2 className="h-4 w-4 animate-spin" />
                           Updating
                         </>
                       ) : (
@@ -937,57 +861,23 @@ export function ClientForm({
                     </Button>
                   </div>
                 ) : null}
-                {portalMessage ? <p className="text-sm text-emerald-600">{portalMessage}</p> : null}
+                {portalMessage ? <p className="text-sm text-success">{portalMessage}</p> : null}
                 {portalError ? <p className="text-sm text-destructive">{portalError}</p> : null}
               </div>
-              <Separator />
             </>
           ) : null}
 
           {/* Submit Button */}
           <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-            {isEditing && (
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => {
-                  onReset?.();
-                  form.reset({
-                    type: "individual",
-                    fullName: "",
-                    fatherName: "",
-                    organizationName: "",
-                    email: "",
-                    phone: "",
-                    cnic: "",
-                    address: "",
-                    city: "",
-                    province: "",
-                    country: "Pakistan",
-                    notes: "",
-                    representation: "self",
-                    representativeToWhom: "",
-                    representativeCapacity: "",
-                  });
-                  setFormError(null);
-                }}
-                disabled={isSubmitting}
-                className="w-full sm:w-auto"
-              >
-                <RefreshCcw className="mr-2 h-4 w-4 shrink-0" />
-                <span>Add New Instead</span>
-              </Button>
-            )}
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
               {isSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                  <span>{isEditing ? "Updating..." : "Creating..."}</span>
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                  <span>{isEditing ? "Saving…" : "Adding…"}</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
-                  <span>{isEditing ? "Update Client" : "Create Client"}</span>
+                  <span>{isEditing ? "Save changes" : "Add client"}</span>
                 </>
               )}
             </Button>

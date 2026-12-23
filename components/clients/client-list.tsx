@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { DeleteClientButton } from "@/components/clients/delete-client-button";
+import { useState } from "react";
+import { ChevronRight, Phone, Users } from "lucide-react";
+import { EmptyState } from "@/components/ui/empty-state";
+import { SearchInput } from "@/components/ui/search-input";
 
 type ClientListProps = {
   clients: Array<{
@@ -18,75 +19,71 @@ type ClientListProps = {
 };
 
 export function ClientList({ clients }: ClientListProps) {
-  if (!clients || clients.length === 0) {
+  const [query, setQuery] = useState("");
+
+  if (clients.length === 0) {
     return (
-      <>
-        <div className="sap-card-header">
-          <div className="min-w-0">
-            <h2 className="text-base font-semibold text-foreground sm:text-lg">Your clients</h2>
-            <p className="text-xs text-muted-foreground sm:text-sm">
-              Directory of all individual and corporate clients linked to your matters.
-            </p>
-          </div>
-        </div>
-        <div className="sap-subtle">
-          <p className="text-sm font-medium text-foreground sm:text-base">No clients yet</p>
-          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-            Create your first client to start linking matters, documents, and invoices.
-          </p>
-        </div>
-      </>
+      <EmptyState
+        icon={<Users />}
+        title="No clients yet"
+        description="Add your first client to start linking matters, documents and invoices."
+      />
     );
   }
 
+  const term = query.trim().toLowerCase();
+  const visible = term
+    ? clients.filter((client) =>
+        [client.fullName, client.organizationName, client.email, client.phone, client.city].some((value) =>
+          value?.toLowerCase().includes(term),
+        ),
+      )
+    : clients;
+
   return (
-    <>
-      <div className="sap-card-header">
-        <div className="min-w-0">
-          <h2 className="text-base font-semibold text-foreground sm:text-lg">Your clients</h2>
-          <p className="text-xs text-muted-foreground sm:text-sm">
-            Directory of all individual and corporate clients linked to your matters. ({clients.length} {clients.length === 1 ? "client" : "clients"})
-          </p>
-        </div>
-      </div>
-      <div className="space-y-2 sm:space-y-3">
-        {clients.map((client) => (
-          <article key={client.id} className="sap-tile space-y-2 sm:space-y-3 overflow-hidden">
-            <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3">
-              <div className="min-w-0 flex-1 overflow-hidden">
-                <h3 className="text-sm font-semibold text-foreground sm:text-base truncate" title={client.fullName}>{client.fullName}</h3>
-                {client.organizationName ? (
-                  <p className="text-xs text-muted-foreground sm:text-sm truncate" title={client.organizationName}>
-                    {client.organizationName}
-                  </p>
-                ) : null}
-              </div>
-              <Badge variant="outline" className="capitalize flex-shrink-0 text-[10px] sm:text-xs whitespace-nowrap">
-                {client.type}
-              </Badge>
-            </div>
-            <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-muted-foreground sm:gap-x-4 sm:gap-y-2 sm:text-sm">
-              {client.email ? <span className="truncate max-w-full" title={client.email}>Email: {client.email}</span> : null}
-              {client.phone ? <span className="truncate max-w-full" title={client.phone}>Phone: {client.phone}</span> : null}
-              {client.city ? <span className="truncate max-w-full" title={client.city}>City: {client.city}</span> : null}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button asChild size="sm" variant="outline" className="w-full sm:w-auto">
-                <Link href={`/clients/${client.id}`} className="flex items-center gap-2">
-                  <span className="whitespace-nowrap">View details</span>
-                </Link>
-              </Button>
-              <DeleteClientButton
-                clientId={client.id}
-                clientName={client.fullName}
-                size="sm"
-                className="w-full sm:w-auto"
-              />
-            </div>
-          </article>
-        ))}
-      </div>
-    </>
+    <div className="space-y-3">
+      <SearchInput value={query} onChange={setQuery} placeholder="Search name, phone, city" />
+      <p className="text-sm text-muted-foreground" aria-live="polite">
+        {visible.length} {visible.length === 1 ? "client" : "clients"}
+      </p>
+
+      {visible.length === 0 ? (
+        <EmptyState icon={<Users />} title="No match" description="Try a different name, phone number or city." />
+      ) : (
+        <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+          {visible.map((client) => (
+            <li key={client.id} className="flex items-center">
+              <Link
+                href={`/clients/${client.id}`}
+                className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3.5 hover:bg-muted"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-semibold">{client.fullName}</span>
+                  <span className="block truncate text-sm text-muted-foreground">
+                    {[
+                      client.type === "organization" ? (client.organizationName ?? "Organization") : null,
+                      client.city,
+                      client.phone ?? client.email,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || "No contact details"}
+                  </span>
+                </span>
+                <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
+              </Link>
+              {client.phone ? (
+                <a
+                  href={`tel:${client.phone.replace(/[^+\d]/g, "")}`}
+                  className="flex h-12 w-12 shrink-0 items-center justify-center text-primary hover:bg-muted"
+                  aria-label={`Call ${client.fullName}`}
+                >
+                  <Phone className="h-5 w-5" />
+                </a>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
-

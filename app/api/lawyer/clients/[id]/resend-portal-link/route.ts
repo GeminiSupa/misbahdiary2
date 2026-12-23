@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import { publicError } from "@/lib/server/public-error";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
-  normalizeEmail,
+  getPortalAccountEmail,
   sendClientPortalMagicLink,
   validatePortalEmail,
 } from "@/lib/server/client-portal-auth";
@@ -48,7 +49,7 @@ export async function POST(
 
     if (clientError) {
       return NextResponse.json(
-        { message: `Failed to load client: ${clientError.message}` },
+        { message: publicError("Failed to load client", clientError) },
         { status: 500 },
       );
     }
@@ -64,7 +65,9 @@ export async function POST(
       );
     }
 
-    const normalizedEmail = normalizeEmail(client.email ?? "");
+    // Send to the email of the linked login account, not whatever is currently
+    // typed on the client record (which firm members can edit).
+    const normalizedEmail = (await getPortalAccountEmail(client.auth_user_id)) ?? "";
     if (!validatePortalEmail(normalizedEmail)) {
       return NextResponse.json(
         { message: "Client must have a valid email to receive login links." },
@@ -89,7 +92,7 @@ export async function POST(
         );
       }
       return NextResponse.json(
-        { message: "Could not send login link.", details: linkResult.message },
+        { message: publicError("Could not send login link", linkResult.message) },
         { status: 502 },
       );
     }
@@ -106,7 +109,7 @@ export async function POST(
     });
   } catch (error) {
     return NextResponse.json(
-      { message: error instanceof Error ? error.message : "Internal server error." },
+      { message: publicError("Something went wrong", error) },
       { status: 500 },
     );
   }

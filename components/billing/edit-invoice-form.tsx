@@ -17,12 +17,14 @@ import {
   FormDescription,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Loader2, Receipt, User, Briefcase, Calendar, DollarSign, CheckCircle2, Clock } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { pakistanDate } from "@/lib/time";
 
 type EditInvoiceFormProps = {
   invoiceId: string;
@@ -58,9 +60,10 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
       clientId: invoice.clientId || "",
       matterId: invoice.matterId || "",
       status: invoice.status || "draft",
-      issueDate: invoice.issueDate || new Date().toISOString().slice(0, 10),
+      issueDate: invoice.issueDate || pakistanDate(),
       dueDate: invoice.dueDate || "",
-      subtotal: invoice.subtotal || 0,
+      // The stored subtotal already includes linked time entries, which are added back below and on save.
+      subtotal: Math.max((invoice.subtotal || 0) - linkedTimeEntries.reduce((sum, entry) => sum + entry.amount, 0), 0),
       taxAmount: invoice.taxAmount || 0,
       discountAmount: invoice.discountAmount || 0,
       notes: invoice.notes || "",
@@ -132,22 +135,18 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <div className="space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-              <Receipt className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Invoice Information</h3>
-            </div>
+            <h3 className="font-semibold">Invoice</h3>
 
             <FormField
               control={form.control}
               name="invoiceNumber"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="flex items-center gap-2">
-                    <Receipt className="h-3.5 w-3.5" />
-                    Invoice Number
+                  <FormLabel>
+                    Invoice number
                   </FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="INV-2025-001" className="h-10" />
+                    <Input {...field} placeholder="INV-2025-001" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -160,26 +159,18 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
                 name="clientId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <User className="h-3.5 w-3.5" />
+                    <FormLabel>
                       Client
                     </FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         <option value="">Select client</option>
                         {clients.map((client) => (
                           <option key={client.id} value={client.id}>
                             {client.label}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -191,26 +182,18 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
                 name="matterId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Briefcase className="h-3.5 w-3.5" />
-                      Matter (Optional)
+                    <FormLabel>
+                      Matter (optional)
                     </FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
-                        <option value="">Unassigned</option>
+                      <NativeSelect {...field}>
+                        <option value="">No matter</option>
                         {matters.map((matter) => (
                           <option key={matter.id} value={matter.id}>
                             {matter.label}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -224,12 +207,11 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
                 name="issueDate"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Calendar className="h-3.5 w-3.5" />
-                      Issue Date
+                    <FormLabel>
+                      Issue date
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} type="date" className="h-10" />
+                      <Input {...field} type="date" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -241,12 +223,11 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
                 name="dueDate"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Calendar className="h-3.5 w-3.5" />
-                      Due Date
+                    <FormLabel>
+                      Due date
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} type="date" className="h-10" />
+                      <Input {...field} type="date" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -260,20 +241,13 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
                   <FormItem>
                     <FormLabel>Status</FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         {invoiceStatusOptions.map((option) => (
                           <option key={option.value} value={option.value}>
                             {option.label}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -285,10 +259,7 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
           <Separator />
 
           <div className="space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-              <DollarSign className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Financial Details</h3>
-            </div>
+            <h3 className="font-semibold">Amounts</h3>
 
             <div className="grid gap-4 md:grid-cols-3">
               <FormField
@@ -301,10 +272,11 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
                       <Input
                         {...field}
                         type="number"
+                        inputMode="decimal"
                         min={0}
                         step="0.01"
                         onChange={(e) => field.onChange(Number(e.target.value))}
-                        className="h-10"
+                       
                       />
                     </FormControl>
                     <FormMessage />
@@ -316,15 +288,16 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
                 name="taxAmount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Tax Amount (PKR)</FormLabel>
+                    <FormLabel>Tax (PKR)</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
                         type="number"
+                        inputMode="decimal"
                         min={0}
                         step="0.01"
                         onChange={(e) => field.onChange(Number(e.target.value))}
-                        className="h-10"
+                       
                       />
                     </FormControl>
                     <FormMessage />
@@ -341,10 +314,11 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
                       <Input
                         {...field}
                         type="number"
+                        inputMode="decimal"
                         min={0}
                         step="0.01"
                         onChange={(e) => field.onChange(Number(e.target.value))}
-                        className="h-10"
+                       
                       />
                     </FormControl>
                     <FormMessage />
@@ -353,25 +327,24 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
               />
             </div>
 
-            <div className="rounded-xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-primary/10 p-4 space-y-2">
+            <div className="rounded-lg bg-muted p-4 space-y-2">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground flex items-center gap-2">
-                  <Clock className="h-3.5 w-3.5" />
+                <span className="text-muted-foreground">
                   Time Entries
                 </span>
-                <span className="font-semibold text-primary">
+                <span className="font-semibold">
                   PKR {timeEntryTotal.toLocaleString()}
                 </span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Base Subtotal</span>
-                <span className="font-semibold text-primary">
+                <span className="text-muted-foreground">Subtotal</span>
+                <span className="font-semibold">
                   PKR {subtotal.toLocaleString()}
                 </span>
               </div>
               <Separator />
               <div className="flex items-center justify-between text-base font-bold text-foreground">
-                <span>Total Amount</span>
+                <span>Total</span>
                 <span className="text-lg">PKR {totalAmount.toLocaleString()}</span>
               </div>
             </div>
@@ -381,10 +354,7 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
             <>
               <Separator />
               <div className="space-y-4">
-                <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-                  <Clock className="h-4 w-4 text-primary" />
-                  <h3 className="text-sm font-semibold text-foreground">Time Entries</h3>
-                </div>
+                <h3 className="font-semibold">Unbilled time</h3>
                 <FormField
                   control={form.control}
                   name="timeEntryIds"
@@ -399,8 +369,7 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
                               <label
                                 key={entry.id}
                                 className={cn(
-                                  "flex cursor-pointer items-center justify-between gap-3 rounded-lg border-2 px-4 py-3 text-sm transition-all",
-                                  "hover:scale-[1.01] active:scale-[0.99]",
+                                  "flex cursor-pointer items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm transition-colors",
                                   checked
                                     ? "border-primary bg-primary/10 text-primary font-medium"
                                     : "border-border bg-background hover:border-primary/50",
@@ -477,13 +446,12 @@ export function EditInvoiceForm({ invoiceId, invoice, clients, matters, unbilled
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
               {isSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                  <span>Updating...</span>
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                  <span>Updating…</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
-                  <span>Update Invoice</span>
+                  <span>Save changes</span>
                 </>
               )}
             </Button>

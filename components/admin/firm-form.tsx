@@ -72,9 +72,9 @@ export function FirmForm() {
 
   if (success) {
     return (
-      <Alert className="border-emerald-500/50 bg-emerald-50 dark:bg-emerald-950/20">
-        <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-        <AlertDescription className="text-emerald-800 dark:text-emerald-200">
+      <Alert className="border-success/40 bg-success-soft">
+        <CheckCircle2 className="h-4 w-4 text-success" />
+        <AlertDescription className="text-success">
           Firm and firm owner created successfully! The firm owner can now sign in with the provided credentials.
         </AlertDescription>
       </Alert>
@@ -235,12 +235,12 @@ export function FirmForm() {
           <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
             {isSubmitting ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                 <span>Creating...</span>
               </>
             ) : (
               <>
-                <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>Create Firm</span>
               </>
             )}

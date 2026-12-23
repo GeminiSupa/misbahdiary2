@@ -68,15 +68,15 @@ export function InviteAcceptanceForm({ token, email, roleLabel }: InviteAcceptan
         </Alert>
       ) : null}
 
-      <div className="grid gap-4 rounded-2xl border border-border/70 bg-card/80 p-5">
+      <div className="grid gap-4 rounded-lg bg-muted p-4 sm:grid-cols-2">
         <div>
-          <span className="text-xs uppercase tracking-wide text-muted-foreground">
+          <span className="text-sm text-muted-foreground">
             Email address
           </span>
           <p className="font-medium text-foreground">{email}</p>
         </div>
         <div>
-          <span className="text-xs uppercase tracking-wide text-muted-foreground">
+          <span className="text-sm text-muted-foreground">
             Role
           </span>
           <p className="font-medium text-foreground">{roleLabel}</p>
@@ -88,13 +88,13 @@ export function InviteAcceptanceForm({ token, email, roleLabel }: InviteAcceptan
           <label htmlFor="fullName" className="text-sm font-medium text-foreground">
             Full name
           </label>
-          <Input id="fullName" name="fullName" placeholder="Your full name" required />
+          <Input id="fullName" name="fullName" autoComplete="name" placeholder="Your full name" required />
         </div>
         <div className="space-y-2">
           <label htmlFor="phone" className="text-sm font-medium text-foreground">
             Contact number (optional)
           </label>
-          <Input id="phone" name="phone" placeholder="+92 300 1234567" />
+          <Input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+92 300 1234567" />
         </div>
       </div>
 
@@ -103,7 +103,7 @@ export function InviteAcceptanceForm({ token, email, roleLabel }: InviteAcceptan
           <label htmlFor="password" className="text-sm font-medium text-foreground">
             Password
           </label>
-          <Input id="password" name="password" type="password" required minLength={8} />
+          <Input id="password" name="password" type="password" autoComplete="new-password" required minLength={8} />
         </div>
         <div className="space-y-2">
           <label htmlFor="confirmPassword" className="text-sm font-medium text-foreground">
@@ -113,29 +113,18 @@ export function InviteAcceptanceForm({ token, email, roleLabel }: InviteAcceptan
             id="confirmPassword"
             name="confirmPassword"
             type="password"
+            autoComplete="new-password"
             required
             minLength={8}
           />
         </div>
       </div>
 
-      <div className="space-y-2">
-        <span className="text-sm font-medium text-foreground">Language preference</span>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <label className="flex cursor-pointer items-center justify-between rounded-lg border border-border/60 bg-background/60 px-4 py-2 text-sm transition hover:border-primary/60">
-            English
-            <input type="radio" name="languagePreference" value="en" defaultChecked />
-          </label>
-          <label className="flex cursor-pointer items-center justify-between rounded-lg border border-border/60 bg-background/60 px-4 py-2 text-sm transition hover:border-primary/60">
-            اردو
-            <input type="radio" name="languagePreference" value="ur" />
-          </label>
-        </div>
-      </div>
+      <input type="hidden" name="languagePreference" value="en" />
 
-      <Button type="submit" className="w-full sm:w-auto" disabled={isPending}>
-        {isPending ? <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" /> : null}
-        <span>Join workspace</span>
+      <Button type="submit" className="w-full" disabled={isPending}>
+        {isPending ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : null}
+        <span>Join the firm</span>
       </Button>
     </form>
   );

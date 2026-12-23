@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { LogoTile } from "@/components/brand/logo";
 import { ChevronLeft } from "lucide-react";
 import { LandingFooter } from "@/components/landing/landing-footer";
 
@@ -28,14 +28,8 @@ export function LegalPageLayout({
             <ChevronLeft className="h-4 w-4" />
             Back to Lawyer Diary
           </Link>
-          <Link href="/" className="shrink-0">
-            <Image
-              src="/ux4u-logo.png"
-              alt="UX4U"
-              width={80}
-              height={28}
-              className="h-7 w-auto"
-            />
+          <Link href="/" className="shrink-0" aria-label="Lawyer Diary home">
+            <LogoTile className="h-9 w-9" />
           </Link>
         </div>
       </header>

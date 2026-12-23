@@ -6,7 +6,8 @@ import {
   DndContext,
   closestCenter,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   useSensor,
   useSensors,
   DragEndEvent,
@@ -22,6 +23,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { formatTime } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import type { DashboardWidget } from "@/lib/types/dashboard";
 import { DashboardKpiCards } from "./dashboard-kpi-cards";
@@ -49,6 +51,7 @@ type CustomizableDashboardProps = {
       serial_number?: string;
       case_number?: string;
       court_name?: string;
+      client_name?: string;
     } | null;
   }>;
   showHeader?: boolean;
@@ -64,12 +67,12 @@ export function CustomizableDashboard({
 }: CustomizableDashboardProps) {
   const [widgets, setWidgets] = useState<DashboardWidget[]>(initialWidgets);
   const [isCustomizing, setIsCustomizing] = useState(false);
-  const [selectedWidget, setSelectedWidget] = useState<DashboardWidget | null>(null);
   const { toast } = useToast();
   const router = useRouter();
 
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     })
@@ -115,20 +118,15 @@ export function CustomizableDashboard({
 
     const result = await saveDashboardPreferences(newWidgets);
     if (result.success) {
-      toast({
-        title: "Widget updated",
-        description: "Your dashboard changes have been saved.",
-      });
       router.refresh();
     } else {
       setWidgets(previousWidgets);
       toast({
-        title: "Error",
-        description: result.message || "Failed to save changes",
+        title: "Could not save",
+        description: result.message || "Please try again.",
         variant: "destructive",
       });
     }
-    setSelectedWidget(null);
   };
 
   const handleToggleVisibility = async (widgetId: string) => {
@@ -155,38 +153,11 @@ export function CustomizableDashboard({
 
   return (
     <div className="space-y-4">
-      {/* Card Header - Only show if showHeader is true */}
-      {showHeader && (
-        <div className="sap-card-header">
-          <div className="min-w-0">
-            <h2 className="text-base font-semibold text-foreground sm:text-lg">Practice Overview</h2>
-            <p className="text-xs text-muted-foreground sm:text-sm">
-              Customizable widgets for your practice metrics and today&apos;s agenda.
-            </p>
-          </div>
-          <Button
-            variant={isCustomizing ? "default" : "outline"}
-            size="sm"
-            className="w-full sm:w-auto shrink-0"
-            onClick={() => {
-              setIsCustomizing(!isCustomizing);
-              if (isCustomizing) {
-                setSelectedWidget(null);
-              }
-            }}
-          >
-            <Settings2 className="mr-2 h-4 w-4 shrink-0" />
-            <span className="whitespace-nowrap">{isCustomizing ? "Done" : "Customize"}</span>
-          </Button>
-        </div>
-      )}
 
       {/* Customization Panel */}
       {isCustomizing && (
         <DashboardCustomizationPanel
           widgets={widgets}
-          selectedWidget={selectedWidget}
-          onSelectWidget={setSelectedWidget}
           onUpdateWidget={handleWidgetUpdate}
           onToggleVisibility={handleToggleVisibility}
         />
@@ -201,7 +172,6 @@ export function CustomizableDashboard({
                 key={widget.id}
                 widget={widget}
                 isCustomizing={isCustomizing}
-                onSelect={() => setSelectedWidget(widget)}
                 kpis={kpis}
                 hearingsToday={hearingsToday}
                 revenueChartData={revenueChartData}
@@ -209,15 +179,29 @@ export function CustomizableDashboard({
             ))}
             {visibleWidgets.length === 0 && (
               <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center sm:col-span-2 lg:col-span-3">
-                <p className="font-medium text-foreground">No widgets are visible</p>
+                <p className="font-medium text-foreground">Everything is hidden</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Use Customize above to turn a widget back on.
+                  Choose Customise dashboard below to turn one back on.
                 </p>
               </div>
             )}
           </div>
         </SortableContext>
       </DndContext>
+
+      {showHeader && (
+        <div className="flex justify-end">
+          <Button
+            variant={isCustomizing ? "default" : "ghost"}
+            size="sm"
+            className="w-full sm:w-auto"
+            onClick={() => setIsCustomizing(!isCustomizing)}
+          >
+            <Settings2 className="h-4 w-4 shrink-0" />
+            <span className="whitespace-nowrap">{isCustomizing ? "Done" : "Customise dashboard"}</span>
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
@@ -225,7 +209,6 @@ export function CustomizableDashboard({
 type SortableWidgetProps = {
   widget: DashboardWidget;
   isCustomizing: boolean;
-  onSelect: () => void;
   kpis: CustomizableDashboardProps["kpis"];
   hearingsToday: CustomizableDashboardProps["hearingsToday"];
   revenueChartData: MonthlyDatum[];
@@ -234,7 +217,6 @@ type SortableWidgetProps = {
 function SortableWidget({
   widget,
   isCustomizing,
-  onSelect,
   kpis,
   hearingsToday,
   revenueChartData,
@@ -277,9 +259,6 @@ function SortableWidget({
             <GripVertical className="h-5 w-5 shrink-0" />
             <span className="sm:hidden">Drag to reorder</span>
           </button>
-          <Button variant="outline" size="sm" onClick={onSelect} className="shrink-0">
-            <Settings2 className="h-4 w-4" />
-          </Button>
         </div>
       )}
       <WidgetRenderer
@@ -353,62 +332,39 @@ function WidgetRenderer({ widget, kpis, hearingsToday, revenueChartData }: Widge
 
 function AgendaWidget({ hearings }: { hearings: CustomizableDashboardProps["hearingsToday"] }) {
   return (
-    <Card className="h-full">
-      <CardContent className="p-4 sm:p-5 md:p-6">
-        <div className="flex items-center justify-between mb-4 sm:mb-5">
-          <h3 className="text-lg font-semibold text-foreground sm:text-xl md:text-2xl">Today&apos;s Agenda</h3>
-          {hearings.length > 0 && (
-            <Link
-              href="/calendar"
-              className="text-xs sm:text-sm text-primary hover:underline shrink-0 font-medium"
-            >
-              View all
-            </Link>
-          )}
-        </div>
-        {hearings.length > 0 ? (
-          <div className="space-y-2.5 sm:space-y-3">
-            {hearings.map((hearing) => (
+    <section className="sap-card">
+      <div className="flex items-center justify-between gap-3 px-4 pt-3 sm:px-5 sm:pt-4">
+        <h2 className="text-base font-semibold sm:text-lg">Today&apos;s hearings</h2>
+        <Link href="/calendar" className="py-2 text-sm font-semibold text-primary hover:underline">
+          Calendar
+        </Link>
+      </div>
+      {hearings.length > 0 ? (
+        <ul className="mt-1.5 divide-y divide-border border-t border-border">
+          {hearings.map((hearing) => (
+            <li key={hearing.id}>
               <Link
-                key={hearing.id}
                 href={`/calendar?hearing=${hearing.id}`}
-                className="block"
+                className="flex min-h-14 items-center gap-3 px-4 py-3 hover:bg-muted/60 sm:gap-4 sm:px-5"
               >
-                <div className="flex items-center justify-between p-3 sm:p-4 rounded-lg border bg-card/50 hover:bg-card/80 hover:border-primary/30 transition-all cursor-pointer group">
-                  <div className="min-w-0 flex-1 pr-3">
-                    <p className="font-semibold text-sm sm:text-base md:text-lg text-foreground truncate group-hover:text-primary transition-colors">
-                      {hearing.matter?.serial_number || hearing.matter?.case_number || "Matter"}
-                    </p>
-                    <p className="text-xs sm:text-sm text-muted-foreground truncate mt-1">
-                      {hearing.matter?.court_name ?? "Court not set"}
-                    </p>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <p className="text-sm sm:text-base font-semibold text-foreground">
-                      {new Intl.DateTimeFormat("en-PK", {
-                        timeZone: "Asia/Karachi",
-                        hour: "numeric",
-                        minute: "2-digit",
-                        hour12: true,
-                      }).format(new Date(hearing.scheduled_at))}
-                    </p>
-                  </div>
-                </div>
+                <span className="w-[4.6rem] shrink-0 text-sm font-bold tabular-nums">
+                  {formatTime(hearing.scheduled_at)}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium">
+                    {hearing.matter?.client_name || hearing.matter?.serial_number || hearing.matter?.case_number || "Matter"}
+                  </span>
+                  <span className="block truncate text-sm text-muted-foreground">
+                    {hearing.matter?.court_name ?? "Court not set"}
+                  </span>
+                </span>
               </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-6 sm:py-8">
-            <p className="text-sm sm:text-base text-muted-foreground mb-3">No hearings scheduled for today.</p>
-            <Link
-              href="/calendar"
-              className="inline-block text-sm sm:text-base text-primary hover:underline font-medium"
-            >
-              Schedule a hearing
-            </Link>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="px-4 pb-5 pt-1 text-sm text-muted-foreground sm:px-5">No hearings today.</p>
+      )}
+    </section>
   );
 }

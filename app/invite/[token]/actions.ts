@@ -1,6 +1,7 @@
 "use server";
 
 import { acceptInviteSchema } from "@/lib/validation/invite";
+import { publicError } from "@/lib/server/public-error";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
 import { findAuthUserByEmail, normalizeEmail } from "@/lib/server/client-portal-auth";
@@ -82,7 +83,7 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
     // If user is in a different firm, block the action
     if (existingProfile?.firm_id && existingProfile.firm_id !== invitation.firm_id) {
       return {
-        message: "You are already a member of another firm. Please contact your current firm administrator or leave your current firm before accepting this invitation.",
+        message: "You are already a member of another firm. Leave it first from Settings → Account → Leave firm, then open this invitation again.",
       };
     }
 
@@ -99,7 +100,7 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
       .eq("id", existingUser.id);
 
     if (profileError) {
-      return { message: `Unable to join the firm: ${profileError.message}` };
+      return { message: publicError("Unable to join the firm", profileError) };
     }
 
     const { error: acceptError } = await supabaseAdminClient
@@ -108,7 +109,7 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
       .eq("id", invitation.id);
 
     if (acceptError) {
-      return { message: `Unable to complete the invitation: ${acceptError.message}` };
+      return { message: publicError("Unable to complete the invitation", acceptError) };
     }
 
     return {
@@ -128,7 +129,7 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
 
   if (createUserResponse.error || !createUserResponse.data.user) {
     return {
-      message: createUserResponse.error?.message ?? "Unable to create account. Please try again.",
+      message: publicError("Unable to create your account", createUserResponse.error),
     };
   }
 
@@ -147,7 +148,7 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
 
   if (profileError) {
     await supabaseAdminClient.auth.admin.deleteUser(newUser.id);
-    return { message: `Unable to set up your profile: ${profileError.message}` };
+    return { message: publicError("Unable to set up your profile", profileError) };
   }
 
   const { error: acceptError } = await supabaseAdminClient
@@ -157,7 +158,7 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
 
   if (acceptError) {
     await supabaseAdminClient.auth.admin.deleteUser(newUser.id);
-    return { message: `Unable to complete the invitation: ${acceptError.message}` };
+    return { message: publicError("Unable to complete the invitation", acceptError) };
   }
 
   const supabase = await createSupabaseServerClient();

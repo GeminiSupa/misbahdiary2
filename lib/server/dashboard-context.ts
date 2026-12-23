@@ -2,6 +2,8 @@
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { canUserSeeAllCases } from "@/lib/server/access-control";
+import { invoiceDisplayStatus } from "@/lib/constants/invoices";
+import { pakistanDate } from "@/lib/time";
 import { getPakistanDashboardDates } from "@/lib/dashboard/date-ranges";
 
 export type DashboardAiContext = {
@@ -133,7 +135,9 @@ export async function buildDashboardAiContext(): Promise<DashboardAiContext | nu
     return sum;
   }, 0);
 
-  const overdueCount = invoiceSummary.filter((invoice) => invoice.status === "overdue").length;
+  const overdueCount = invoiceSummary.filter(
+    (invoice) => invoiceDisplayStatus(invoice.status, invoice.due_date, pakistanDate()) === "overdue",
+  ).length;
 
   const revenueThisMonth = invoiceSummary.reduce((sum, invoice) => {
     if (invoice.issue_date) {

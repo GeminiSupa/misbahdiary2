@@ -44,7 +44,7 @@ export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisC
     } catch (error) {
       toast({
         title: "Could not load analysis",
-        description: error instanceof Error ? error.message : "Unknown error",
+        description: error instanceof Error ? error.message : "Try again in a moment.",
         variant: "destructive",
       });
     } finally {
@@ -73,18 +73,18 @@ export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisC
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ documentId, text: text.trim() }),
       });
-      const data = (await res.json()) as { message?: string; chunks?: number };
+      const data = (await res.json()) as { message?: string };
       if (!res.ok) throw new Error(data.message || "Ingestion failed");
 
       toast({
-        title: "Document indexed",
-        description: `${data.chunks ?? 0} chunks added for AI search.`,
+        title: "Text added",
+        description: "The AI assistant can now search this document.",
       });
       await loadAnalysis();
     } catch (error) {
       toast({
-        title: "Indexing failed",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: "Could not add the text",
+        description: error instanceof Error ? error.message : "Try again in a moment.",
         variant: "destructive",
       });
     } finally {
@@ -100,7 +100,7 @@ export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisC
             <Sparkles className="h-4 w-4 text-primary" />
             <CardTitle className="text-sm">AI document analysis</CardTitle>
           </div>
-          <Button variant="ghost" size="sm" onClick={() => void loadAnalysis()} disabled={loading}>
+          <Button variant="ghost" size="sm" onClick={() => void loadAnalysis()} disabled={loading} aria-label="Refresh status">
             <RefreshCcw className={loading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
           </Button>
         </div>
@@ -119,10 +119,10 @@ export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisC
           <>
             <div className="flex flex-wrap gap-2">
               <Badge variant={analysis?.processed ? "secondary" : "outline"}>
-                {analysis?.status ?? "pending"}
+                {analysis?.processed ? "Added" : "No text added yet"}
               </Badge>
               {analysis?.chunkCount ? (
-                <Badge variant="outline">{analysis.chunkCount} chunks indexed</Badge>
+                <Badge variant="outline">Searchable</Badge>
               ) : null}
             </div>
 
@@ -133,7 +133,7 @@ export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisC
             {analysis?.entities && analysis.entities.length > 0 ? (
               <div className="flex flex-wrap gap-1">
                 {analysis.entities.map((entity) => (
-                  <Badge key={entity} variant="outline" className="text-[10px]">
+                  <Badge key={entity} variant="outline" className="text-[11px]">
                     {entity}
                   </Badge>
                 ))}
@@ -142,7 +142,7 @@ export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisC
 
             <div className="space-y-2 border-t pt-3">
               <p className="text-xs text-muted-foreground">
-                Paste document text to index it for AI search (PDF extraction coming later).
+                Paste the text of this document so the AI assistant can search it.
               </p>
               <Textarea
                 value={text}
@@ -160,11 +160,11 @@ export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisC
               >
                 {ingesting ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Indexing…
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Adding…
                   </>
                 ) : (
-                  "Index for AI"
+                  "Add text"
                 )}
               </Button>
             </div>

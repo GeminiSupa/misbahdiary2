@@ -16,13 +16,13 @@ import {
   FormDescription,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2, Calendar, Clock, MapPin, FileText, CheckCircle2, Briefcase } from "lucide-react";
 import { scheduleValidationSchema } from "@/lib/validation/hearings";
-import { cn } from "@/lib/utils";
 
 type HearingFormProps = {
   matters: Array<{ id: string; label: string }>;
@@ -117,21 +117,14 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                     Matter
                   </FormLabel>
                   <FormControl>
-                    <select
-                      {...field}
-                      className={cn(
-                        "flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm ring-offset-background",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                        "disabled:cursor-not-allowed disabled:opacity-50",
-                      )}
-                    >
+                    <NativeSelect {...field}>
                       <option value="">Select matter</option>
                       {matters.map((item) => (
                         <option key={item.id} value={item.id}>
                           {item.label}
                         </option>
                       ))}
-                    </select>
+                    </NativeSelect>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -149,7 +142,7 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                       Date & Time
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} type="datetime-local" className="h-10 text-base sm:text-sm" />
+                      <Input {...field} type="datetime-local" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -172,7 +165,7 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                         min={5}
                         step={5}
                         onChange={(e) => field.onChange(Number(e.target.value))}
-                        className="h-10 text-base sm:text-sm"
+                       
                       />
                     </FormControl>
                     <FormDescription className="text-xs">Minimum 5 minutes, increments of 5</FormDescription>
@@ -195,7 +188,7 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                     <Input
                       {...field}
                       placeholder="Court name or location"
-                      className="h-10 text-base sm:text-sm"
+                     
                     />
                   </FormControl>
                   <FormMessage />
@@ -210,20 +203,13 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                 <FormItem>
                   <FormLabel>Status</FormLabel>
                   <FormControl>
-                    <select
-                      {...field}
-                      className={cn(
-                        "flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm ring-offset-background",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                        "disabled:cursor-not-allowed disabled:opacity-50",
-                      )}
-                    >
+                    <NativeSelect {...field}>
                       {hearingStatusOptions.map((option) => (
                         <option key={option.value} value={option.value}>
                           {option.label}
                         </option>
                       ))}
-                    </select>
+                    </NativeSelect>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -251,7 +237,7 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                       {...field}
                       rows={4}
                       placeholder="Describe the nature of proceedings, prep checklist, evidence reminders..."
-                      className="resize-none text-base sm:text-sm"
+                      className="resize-none"
                     />
                   </FormControl>
                   <FormDescription className="text-xs">
@@ -279,12 +265,12 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto h-11 sm:h-10 text-base sm:text-sm">
               {isSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                   <span>Scheduling...</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>Schedule Hearing</span>
                 </>
               )}

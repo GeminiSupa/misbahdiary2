@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { AppPageHero } from "@/components/layout/app-page-shell";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { BookOpen, Users, Briefcase, Calendar, Banknote, CheckCircle2, ArrowRight } from "lucide-react";
@@ -31,14 +32,8 @@ export default async function UserManualPage() {
   // This page is accessible to all authenticated users
 
   return (
-    <div className="container max-w-5xl mx-auto py-6 px-4 space-y-6">
-      <div className="flex items-center gap-3">
-        <BookOpen className="h-8 w-8 text-primary" />
-        <div>
-          <h1 className="text-3xl font-bold">User Manual</h1>
-          <p className="text-muted-foreground">Complete guide to using Lawyer Diary</p>
-        </div>
-      </div>
+    <div className="mx-auto w-full max-w-5xl space-y-5">
+      <AppPageHero icon={<BookOpen />} title="User manual" />
 
       <Tabs defaultValue="english" className="w-full">
         <TabsList className="grid w-full max-w-md grid-cols-2">
@@ -103,7 +98,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Navigate to Clients</h3>
                     <p className="text-sm text-muted-foreground">
-                      Click on <strong>"Clients"</strong> in the sidebar (located right after Dashboard).
+                      Click on <strong>"Clients"</strong> in the menu.
                     </p>
                   </div>
                 </div>
@@ -112,7 +107,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Add New Client</h3>
                     <div className="text-sm text-muted-foreground">
-                      <p className="mb-2">Click the <strong>"Add Client"</strong> button. You can add:</p>
+                      <p className="mb-2">Click the <strong>"New client"</strong> button. You can add:</p>
                       <ul className="list-disc list-inside mt-2 space-y-1 ml-4">
                         <li>Individual clients (with full name, father's name, CNIC, contact details)</li>
                         <li>Organization clients (with organization name, representative details)</li>
@@ -159,7 +154,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Navigate to Cases</h3>
                     <p className="text-sm text-muted-foreground">
-                      Click on <strong>"Cases"</strong> (or "Matters") in the sidebar.
+                      Click on <strong>"Cases"</strong> (or "Matters") in the menu.
                     </p>
                   </div>
                 </div>
@@ -168,7 +163,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Create New Case</h3>
                     <p className="text-sm text-muted-foreground">
-                      Click <strong>"New Matter"</strong> button. Select a client from the dropdown (clients you added in Step 1).
+                      Click <strong>"New matter"</strong> button. Select a client from the dropdown (clients you added in Step 1).
                     </p>
                   </div>
                 </div>
@@ -218,7 +213,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Navigate to Calendar</h3>
                     <p className="text-sm text-muted-foreground">
-                      Click on <strong>"Calendar"</strong> in the sidebar to view all scheduled hearings.
+                      Click on <strong>"Calendar"</strong> in the menu to view all scheduled hearings.
                     </p>
                   </div>
                 </div>
@@ -227,7 +222,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Add New Hearing</h3>
                     <p className="text-sm text-muted-foreground">
-                      Click <strong>"New Hearing"</strong> to schedule a court date. Link it to a case, set date/time, duration, and location.
+                      Click <strong>"Schedule hearing"</strong> to schedule a court date. Link it to a case, set date/time, duration, and location.
                     </p>
                   </div>
                 </div>
@@ -236,7 +231,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">View Timeline</h3>
                     <p className="text-sm text-muted-foreground">
-                      The calendar shows upcoming hearings in a timeline view. You can filter by date range and see all scheduled events.
+                      Hearings are grouped by day. Search or filter by status, and print today's list before you leave for court.
                     </p>
                   </div>
                 </div>
@@ -261,7 +256,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Navigate to Billing</h3>
                     <p className="text-sm text-muted-foreground">
-                      Click on <strong>"Billing"</strong> in the sidebar to access invoice management.
+                      Click on <strong>"Billing"</strong> in the menu to access invoice management.
                     </p>
                   </div>
                 </div>
@@ -270,7 +265,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Create Invoice</h3>
                     <p className="text-sm text-muted-foreground">
-                      Click <strong>"New Invoice"</strong>. Select a client and case, add line items (services, fees), set due date, and generate the invoice.
+                      Click <strong>"New invoice"</strong>. Select a client and case, add line items (services, fees), set due date, and generate the invoice.
                     </p>
                   </div>
                 </div>
@@ -279,7 +274,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Track Payments</h3>
                     <p className="text-sm text-muted-foreground">
-                      Mark invoices as paid, view payment history, and see aging reports to track outstanding payments.
+                      Use <strong>Record payment</strong> for full or part payments. The cards at the top show what is outstanding and overdue.
                     </p>
                   </div>
                 </div>
@@ -344,7 +339,7 @@ export default async function UserManualPage() {
         </TabsContent>
 
         {/* Urdu Content */}
-        <TabsContent value="urdu" className="space-y-6 mt-6" dir="rtl">
+        <TabsContent lang="ur" value="urdu" className="space-y-6 mt-6" dir="rtl">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -409,7 +404,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">نیا کلائنٹ شامل کریں</h3>
                     <div className="text-sm text-muted-foreground">
-                      <p className="mb-2"><strong>"Add Client"</strong> بٹن پر کلک کریں۔ آپ شامل کر سکتے ہیں:</p>
+                      <p className="mb-2"><strong>"New client"</strong> بٹن پر کلک کریں۔ آپ شامل کر سکتے ہیں:</p>
                       <ul className="list-disc list-inside mt-2 space-y-1 ml-4" dir="rtl">
                         <li>انفرادی کلائنٹ (مکمل نام، والد کا نام، شناختی کارڈ، رابطے کی تفصیلات کے ساتھ)</li>
                         <li>تنظیمی کلائنٹ (تنظیم کا نام، نمائندے کی تفصیلات کے ساتھ)</li>
@@ -465,7 +460,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">نیا کیس بنائیں</h3>
                     <p className="text-sm text-muted-foreground">
-                      <strong>"New Matter"</strong> بٹن پر کلک کریں۔ ڈراپ ڈاؤن سے ایک کلائنٹ منتخب کریں (مرحلہ 1 میں آپ نے جو کلائنٹ شامل کیے)۔
+                      <strong>"New matter"</strong> بٹن پر کلک کریں۔ ڈراپ ڈاؤن سے ایک کلائنٹ منتخب کریں (مرحلہ 1 میں آپ نے جو کلائنٹ شامل کیے)۔
                     </p>
                   </div>
                 </div>
@@ -524,7 +519,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">نیا سماعت شامل کریں</h3>
                     <p className="text-sm text-muted-foreground">
-                      عدالت کی تاریخ شیڈول کرنے کے لیے <strong>"New Hearing"</strong> پر کلک کریں۔ اسے ایک کیس سے منسلک کریں، تاریخ/وقت، مدت، اور مقام مقرر کریں۔
+                      عدالت کی تاریخ شیڈول کرنے کے لیے <strong>"Schedule hearing"</strong> پر کلک کریں۔ اسے ایک کیس سے منسلک کریں، تاریخ/وقت، مدت، اور مقام مقرر کریں۔
                     </p>
                   </div>
                 </div>
@@ -567,7 +562,7 @@ export default async function UserManualPage() {
                   <div>
                     <h3 className="font-semibold mb-1">انوائس بنائیں</h3>
                     <p className="text-sm text-muted-foreground">
-                      <strong>"New Invoice"</strong> پر کلک کریں۔ ایک کلائنٹ اور کیس منتخب کریں، لائن آئٹمز (خدمات، فیس) شامل کریں، واجب الادا تاریخ مقرر کریں، اور انوائس تیار کریں۔
+                      <strong>"New invoice"</strong> پر کلک کریں۔ ایک کلائنٹ اور کیس منتخب کریں، لائن آئٹمز (خدمات، فیس) شامل کریں، واجب الادا تاریخ مقرر کریں، اور انوائس تیار کریں۔
                     </p>
                   </div>
                 </div>

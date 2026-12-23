@@ -15,12 +15,13 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { LogoTile } from "@/components/brand/logo";
 import { LandingFooter } from "@/components/landing/landing-footer";
-import { BRAND_ALIASES } from "@/lib/seo";
+import { BRAND_ALIASES, getSiteUrl } from "@/lib/seo";
 
 const prata = { className: "font-serif" };
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const baseUrl = getSiteUrl();
 
 const landingFaqs = [
   {
@@ -131,28 +132,24 @@ const features = [
     title: "Case & Matter Management",
     description:
       "Track clients, matters, court details, and case history in one place. Built for Pakistani law firms.",
-    metric: "One central workspace",
   },
   {
     icon: Banknote,
     title: "Billing & Invoicing",
     description:
       "Generate invoices, record payments, and manage time entries. Invoicing and payment tracking for Pakistani law firms.",
-    metric: "Faster daily admin",
   },
   {
     icon: CalendarDays,
     title: "Calendar & Hearings",
     description:
       "Schedule hearings, chamber meetings, and deadlines. Stay on top of court dates.",
-    metric: "Stay ahead of dates",
   },
   {
     icon: Scale,
     title: "Practice Management",
     description:
       "Team collaboration, document storage, and workflow for firms of any size.",
-    metric: "Scale with your firm",
   },
 ];
 
@@ -204,12 +201,10 @@ export function LandingPage() {
               className="flex shrink-0 items-center gap-2"
               onClick={() => setMobileMenuOpen(false)}
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm">
-                <Scale className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="hidden leading-tight min-[360px]:block">
+              <LogoTile className="h-10 w-10" />
+              <span className="leading-tight">
                 <span className="block text-sm font-bold text-slate-900">Lawyer Diary</span>
-                <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">by UX4U</span>
+                <span className="block text-xs text-slate-600">by UX4U</span>
               </span>
             </Link>
 
@@ -226,7 +221,7 @@ export function LandingPage() {
               ))}
               <Link
                 href="/sign-up"
-                className="ml-2 inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl bg-[#f97316] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#ea580c] active:scale-[0.98]"
+                className="ml-2 inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl bg-brand-navy px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-navy/90"
               >
                 Create Free Account
               </Link>
@@ -236,7 +231,7 @@ export function LandingPage() {
             <div className="flex items-center gap-2 lg:hidden">
               <Link
                 href="/sign-up"
-                className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl bg-[#f97316] px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#ea580c] active:scale-[0.98]"
+                className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl bg-brand-navy px-3 py-2 text-sm font-semibold text-white transition hover:bg-brand-navy/90"
               >
                 Join Free
               </Link>
@@ -279,35 +274,35 @@ export function LandingPage() {
         {/* Hero Section - Split Layout */}
         <section
           id="hero"
-          className="relative overflow-hidden bg-white pt-16 sm:pt-24 lg:pt-32 pb-16"
+          className="relative overflow-hidden bg-white pb-12 pt-10 sm:pb-16 sm:pt-20 lg:pt-28"
         >
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-8">
+            <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-8">
               {/* Left: Headline + CTAs */}
               <div className="text-center lg:text-left">
                 <h1 className={`${prata.className} text-balance text-4xl tracking-tight text-slate-900 sm:text-5xl lg:text-6xl xl:text-7xl`}>
                   Run Your Legal Practice
-                  <span className="block text-[#f97316] mt-2">With Less Admin.</span>
+                  <span className="mt-1 block text-[#b45309]">With Less Admin.</span>
                 </h1>
                 <p className="mx-auto mt-6 max-w-xl text-pretty text-lg text-slate-600 sm:text-xl lg:mx-0">
                   Manage matters, clients, hearings, documents, and PKR invoicing in one secure workspace built for advocates in Pakistan.
                 </p>
-                <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
                   <Link
                     href="/sign-up"
-                    className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center whitespace-nowrap rounded-xl bg-[#f97316] px-8 py-4 text-lg font-semibold text-white shadow-xl shadow-orange-500/20 transition hover:bg-[#ea580c] active:scale-[0.98]"
+                    className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center whitespace-nowrap rounded-xl bg-brand px-6 py-3 text-base font-semibold text-brand-foreground transition hover:bg-brand/90"
                   >
                     Create Your Free Account
                     <ChevronRight className="ml-2 h-5 w-5" />
                   </Link>
                   <Link
                     href="/sign-in"
-                    className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center whitespace-nowrap rounded-xl border border-slate-200 bg-white px-8 py-4 text-lg font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-[0.98]"
+                    className="inline-flex min-h-[56px] w-full sm:w-auto items-center justify-center whitespace-nowrap rounded-xl border border-slate-200 bg-white px-6 py-3 text-base font-semibold text-slate-700 transition hover:bg-slate-50"
                   >
                     Sign In
                   </Link>
                 </div>
-                <div className="mx-auto mt-10 flex max-w-xl flex-wrap justify-center gap-x-6 gap-y-3 lg:mx-0 lg:justify-start">
+                <div className="mx-auto mt-6 flex max-w-xl flex-wrap justify-center gap-x-6 gap-y-3 lg:mx-0 lg:justify-start">
                   <div className="flex items-center text-sm font-medium text-slate-600">
                     <svg className="mr-2 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -330,7 +325,7 @@ export function LandingPage() {
               </div>
 
               {/* Right: Hero Dashboard Image */}
-              <div className="flex justify-center lg:justify-end mt-12 lg:mt-0 relative">
+              <div className="flex justify-center lg:justify-end relative">
                 <div className="relative rounded-2xl bg-white p-2 shadow-2xl ring-1 ring-slate-900/5 sm:rounded-3xl lg:p-4 w-full">
                   <Image
                     src="/images/landing/hero-dashboard.png"
@@ -340,17 +335,6 @@ export function LandingPage() {
                     className="rounded-xl shadow-sm ring-1 ring-slate-900/10 object-cover w-full h-auto"
                     priority
                   />
-                  <div className="absolute -bottom-6 -left-6 hidden sm:block">
-                     <div className="rounded-xl bg-white p-4 shadow-xl ring-1 ring-slate-900/5 flex items-center gap-4">
-                        <div className="bg-orange-100 rounded-full p-2">
-                           <CalendarDays className="h-6 w-6 text-orange-600" />
-                        </div>
-                        <div>
-                           <p className="text-sm font-bold text-slate-900">Next Hearing</p>
-                           <p className="text-xs text-slate-500">Tomorrow at 9:00 AM</p>
-                        </div>
-                     </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -358,9 +342,9 @@ export function LandingPage() {
         </section>
 
         {/* Product Tour Section */}
-        <section className="border-b border-slate-200 bg-white py-16 sm:py-24">
+        <section className="border-b border-slate-200 bg-white py-12 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
               <h2 className={`${prata.className} text-3xl font-normal tracking-tight text-slate-900 sm:text-4xl`}>
                 Take a Tour of Lawyer Diary
               </h2>
@@ -434,7 +418,7 @@ export function LandingPage() {
         {/* Features Section - 2x2 with hover and metrics */}
         <section
           id="features"
-          className="border-y border-slate-200 bg-slate-50 py-16 sm:py-24 lg:py-32"
+          className="border-y border-slate-200 bg-slate-50 py-12 sm:py-20 lg:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto">
@@ -446,7 +430,7 @@ export function LandingPage() {
               </p>
             </div>
 
-            <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-8 items-center">
+            <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-8 items-center">
               {/* Features Grid */}
               <div className="grid gap-6 sm:grid-cols-2">
                 {features.map((feature) => {
@@ -456,13 +440,10 @@ export function LandingPage() {
                       key={feature.title}
                       className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md lg:p-8"
                     >
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-[#f97316]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand-text">
                         <Icon className="h-6 w-6" />
                       </div>
-                      <p className="mt-6 text-sm font-semibold text-[#f97316] uppercase tracking-wider">
-                        {feature.metric}
-                      </p>
-                      <h3 className={`${prata.className} mt-2 text-xl font-normal text-slate-900`}>
+                      <h3 className={`${prata.className} mt-5 text-xl font-normal text-slate-900`}>
                         {feature.title}
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -492,7 +473,7 @@ export function LandingPage() {
         {/* Product principles */}
         <section
           id="product-principles"
-          className="relative py-16 sm:py-24 lg:py-32"
+          className="relative py-12 sm:py-20 lg:py-24"
         >
           <div className="absolute inset-0 z-0">
              <Image
@@ -540,7 +521,7 @@ export function LandingPage() {
         {/* Prominent Lawyers by City Section */}
         <section
           id="lawyers"
-          className="border-b border-black/10 bg-white py-16 sm:py-20 lg:py-24"
+          className="border-b border-black/10 bg-white py-12 sm:py-20"
         >
           <div className="mx-auto max-w-6xl px-4">
             <div className="mb-12 text-center">
@@ -585,7 +566,7 @@ export function LandingPage() {
                     <p className="mt-2 text-sm text-black/60">
                       {city.description}
                     </p>
-                    <div className="mt-4 flex items-center text-sm font-semibold text-[#f97316]">
+                    <div className="mt-4 flex items-center text-sm font-semibold text-[#b45309]">
                       View Directory <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
@@ -636,17 +617,14 @@ export function LandingPage() {
 
         <section
           id="frequently-asked-questions"
-          className="border-b border-black/10 bg-slate-50/50 py-16 sm:py-20"
+          className="border-b border-black/10 bg-slate-50/50 py-12 sm:py-20"
           aria-labelledby="faq-heading"
         >
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-700">
-                Quick answers
-              </p>
               <h2
                 id="faq-heading"
-                className={`${prata.className} mt-3 text-2xl font-normal leading-tight text-black sm:text-3xl`}
+                className={`${prata.className} text-2xl font-normal leading-tight text-black sm:text-3xl`}
               >
                 Frequently Asked Questions
               </h2>
@@ -672,7 +650,7 @@ export function LandingPage() {
         {/* Free access */}
         <section
           id="free"
-          className="border-b border-black/10 bg-slate-50/50 py-16 sm:py-20"
+          className="border-b border-black/10 bg-slate-50/50 py-12 sm:py-20"
         >
           <div className="mx-auto max-w-3xl px-4 text-center">
             <h2 className={`${prata.className} text-2xl font-normal leading-tight tracking-normal text-black sm:text-3xl`}>
@@ -683,7 +661,7 @@ export function LandingPage() {
             </p>
             <Link
               href="/sign-up"
-              className="mt-8 inline-flex min-h-[48px] items-center whitespace-nowrap rounded-xl bg-[#f97316] px-8 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#ea580c] active:scale-[0.98]"
+              className="mt-8 inline-flex min-h-[48px] items-center whitespace-nowrap rounded-xl bg-brand px-8 py-3 text-base font-semibold text-brand-foreground transition hover:bg-brand/90"
             >
               Create free account
               <ChevronRight className="ml-2 h-4 w-4" />
@@ -693,17 +671,17 @@ export function LandingPage() {
               <p className="text-sm font-semibold text-black">Talk to UX4U</p>
               <div className="mt-2 grid gap-2 text-sm text-black/70 sm:grid-cols-3">
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-black/40">Address</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-black/60">Address</p>
                   <p className="mt-1">I 16/3 Service Road East Islamabad</p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-black/40">Email</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-black/60">Email</p>
                   <a className="mt-1 inline-block hover:text-[#E9730C] hover:underline" href="mailto:info@ux4u.online">
                     info@ux4u.online
                   </a>
                 </div>
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-black/40">WhatsApp</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-black/60">WhatsApp</p>
                   <a
                     className="mt-1 inline-block hover:text-[#E9730C] hover:underline"
                     href="https://wa.me/923490554719"

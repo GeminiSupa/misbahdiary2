@@ -4,733 +4,310 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-mono: "Courier New", Courier, monospace;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-text: var(--brand-text);
+  --color-brand-navy: var(--brand-navy);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/*
+ * Colours come from the logo: navy + orange.
+ * Navy carries text and primary actions in light mode (white on it is ~13:1).
+ * Orange is the accent; text ON it is navy, and orange TEXT uses --brand-text.
+ */
 :root {
+  color-scheme: light;
   --radius: 0.75rem;
-  /* Brand theme (UX4U / Lawyer Diary) */
-  /* Background */
-  --background: #F7F7F8;
-  --foreground: #0B1220;
-  /* Cards */
+
+  --background: #F5F7FA;
+  --foreground: #0B1A33;
   --card: #FFFFFF;
-  --card-foreground: #0B1220;
+  --card-foreground: #0B1A33;
   --popover: #FFFFFF;
-  --popover-foreground: #0B1220;
+  --popover-foreground: #0B1A33;
 
-  /* Primary (brand orange) */
-  --primary: #E9730C;
-  --primary-mobile: #E9730C;
+  --primary: #14305C;
   --primary-foreground: #FFFFFF;
+  --secondary: #E8EDF5;
+  --secondary-foreground: #14305C;
+  --muted: #EEF1F6;
+  --muted-foreground: #54627A;
+  --accent: #E8EDF5;
+  --accent-foreground: #14305C;
 
-  /* Secondary / muted */
-  --secondary: #FFF4E6;
-  --secondary-foreground: #9A3E00;
-  --muted: #F1F2F4;
-  --muted-foreground: #5A6472;
-  --accent: #EAF7F6; /* teal-tinted accent */
-  --accent-foreground: #005959;
+  --brand: #FF8A00;
+  --brand-foreground: #0B1A33;
+  --brand-soft: #FFF1DE;
+  --brand-text: #A84B00;
+  --brand-navy: #0B1A33;
 
-  /* Semantic */
-  --success: #107E3E;
-  --success-soft: #E8F5E9;
-  --warning: #E9730C;
-  --warning-soft: #FFF4E6;
+  --success: #0F7A3D;
+  --success-foreground: #FFFFFF;
+  --success-soft: #E4F5EA;
+  --warning: #9A5B00;
+  --warning-foreground: #FFFFFF;
+  --warning-soft: #FFF3D9;
   --destructive: #C1121F;
   --destructive-foreground: #FFFFFF;
-  --destructive-soft: #FFEBEE;
-  --muted-soft: #D9D9D9;
-  --neutral-accent: #E0E0E0; /* Subtle dividers for mobile */
-  --border: #E4E6EA;
-  --input: #E4E6EA;
-  --ring: #E9730C;
+  --destructive-soft: #FDEBED;
+  --info: #1D5FA8;
+  --info-soft: #E5F0FB;
+  --muted-soft: #E6EAF1;
 
-  /* Chart colors */
-  --chart-1: #E9730C;
-  --chart-2: #107E3E;
-  --chart-3: #005959;
+  --border: #DDE3EC;
+  --input: #C6CFDC;
+  --ring: #2F66B3;
+
+  --chart-1: #14305C;
+  --chart-2: #FF8A00;
+  --chart-3: #2C8C99;
   --chart-4: #C1121F;
-  --chart-5: #5C67E5;
-  /* Sidebar */
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #0B1220;
-  --sidebar-primary: #E9730C;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #FFF4E6;
-  --sidebar-accent-foreground: #9A3E00;
-  --sidebar-border: #E4E6EA;
-  --sidebar-ring: #E9730C;
+  --chart-5: #7A8CA8;
+
+  --sidebar: #0B1A33;
+  --sidebar-foreground: #C5D0E2;
+  --sidebar-primary: #FF8A00;
+  --sidebar-primary-foreground: #0B1A33;
+  --sidebar-accent: #1A3157;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #1D3357;
+  --sidebar-ring: #FFA62B;
 }
 
 .dark {
-  --background: #070B12;
-  --foreground: #EAF0F7;
-  --card: #0B1220;
-  --card-foreground: #EAF0F7;
-  --popover: #0B1220;
-  --popover-foreground: #EAF0F7;
-  --primary: #E9730C;
-  --primary-foreground: #0B1220;
-  --secondary: #111A2D;
-  --secondary-foreground: #EAF0F7;
-  --muted: #0E1626;
-  --muted-foreground: #9AA7B6;
-  --accent: #0E2A2A; /* deep teal */
-  --accent-foreground: #B9FFFA;
-  --success: #2FBF71;
-  --success-foreground: #070B12;
-  --warning: #FFB300;
-  --warning-foreground: #070B12;
-  --destructive: #FF5C77;
-  --destructive-foreground: #070B12;
-  --border: #1C2A3D;
-  --input: #1C2A3D;
-  --ring: #E9730C;
-  --chart-1: #E9730C;
-  --chart-2: #2FBF71;
-  --chart-3: #2DD4BF;
-  --chart-4: #FF5C77;
-  --chart-5: #7B8FFF;
-  --sidebar: #070B12;
-  --sidebar-foreground: #EAF0F7;
-  --sidebar-primary: #E9730C;
-  --sidebar-primary-foreground: #070B12;
-  --sidebar-accent: #111A2D;
-  --sidebar-accent-foreground: #EAF0F7;
-  --sidebar-border: #1C2A3D;
-  --sidebar-ring: #E9730C;
+  color-scheme: dark;
+
+  --background: #070F1E;
+  --foreground: #E9EFF8;
+  --card: #0E1A30;
+  --card-foreground: #E9EFF8;
+  --popover: #12203A;
+  --popover-foreground: #E9EFF8;
+
+  --primary: #FF9A2E;
+  --primary-foreground: #0B1A33;
+  --secondary: #1A2B49;
+  --secondary-foreground: #E9EFF8;
+  --muted: #14233D;
+  --muted-foreground: #9FB0C9;
+  --accent: #1A2B49;
+  --accent-foreground: #E9EFF8;
+
+  --brand: #FF9A2E;
+  --brand-soft: #33230F;
+  --brand-text: #FFB45E;
+
+  --success: #4ACB84;
+  --success-foreground: #07150D;
+  --success-soft: #0F2C1E;
+  --warning: #FFC04D;
+  --warning-foreground: #1C1200;
+  --warning-soft: #33270F;
+  --destructive: #FF7A8A;
+  --destructive-foreground: #23050A;
+  --destructive-soft: #38141B;
+  --info: #7DB5F2;
+  --info-soft: #12294A;
+  --muted-soft: #1A2B49;
+
+  --border: #203353;
+  --input: #35496D;
+  --ring: #FFA62B;
+
+  --chart-1: #6FA3E8;
+  --chart-2: #FF9A2E;
+  --chart-3: #4FB9C6;
+  --chart-4: #FF7A8A;
+  --chart-5: #8798B4;
+
+  --sidebar: #0A1527;
+  --sidebar-border: #182947;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
   }
-  /* SAP Fiori Horizon Typography */
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  @media (min-width: 640px) {
+    body {
+      font-size: 0.875rem;
+    }
+  }
   h1,
   h2,
   h3,
   h4 {
-    @apply text-foreground font-semibold;
-    font-family: var(--font-sans);
+    @apply font-semibold;
+    text-wrap: balance;
   }
-  /* Mobile-First Typography */
   h1 {
-    @apply text-3xl leading-[1.3] sm:text-2xl sm:leading-tight;
-    font-weight: 600;
+    @apply text-2xl leading-tight sm:text-3xl;
   }
   h2 {
-    @apply text-2xl leading-[1.3] sm:text-xl sm:leading-tight;
-    font-weight: 600;
+    @apply text-xl leading-snug;
   }
   h3 {
-    @apply text-xl leading-[1.4] sm:text-lg sm:leading-snug;
-    font-weight: 600;
+    @apply text-lg leading-snug;
   }
   h4 {
-    @apply text-lg leading-[1.4] sm:text-base sm:leading-snug;
-    font-weight: 600;
-  }
-  body {
-    font-size: 1rem; /* 16px - Mobile-first (prevents iOS zoom) */
-    line-height: 1.6; /* Increased for thumb-scrolling readability */
-  }
-  @media (min-width: 640px) {
-    body {
-      font-size: 0.875rem; /* 14px - Desktop density */
-      line-height: 1.5;
-    }
-  }
-  ::selection {
-    background-color: rgba(233, 115, 12, 0.22);
-  }
-}
-
-@layer components {
-  .sap-shell {
-    @apply min-h-screen bg-background text-foreground;
+    @apply text-base leading-snug;
   }
 
-  .sap-shell-bar {
-    @apply sticky top-0 z-40 border-b border-border/60 bg-card/95 shadow-[0_1px_3px_rgba(0,0,0,0.1),0_4px_12px_rgba(0,0,0,0.05)];
-  }
-  @media (min-width: 1024px) {
-    .sap-shell-bar {
-      @apply bg-card/80 backdrop-blur-xl;
-    }
-  }
-
-  .sap-container {
-    @apply w-full px-4 sm:px-4 md:px-5 lg:mx-auto lg:max-w-7xl lg:px-6 xl:px-8;
-  }
-
-  /* Mobile-First Cards: Solid background, single shadow */
-  .sap-card {
-    @apply rounded-xl border border-border/60 bg-card/95 shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-all duration-100 overflow-hidden;
-  }
-  /* Desktop: Backdrop blur and multi-layer shadows */
-  @media (min-width: 1024px) {
-    .sap-card {
-      @apply bg-card/80 backdrop-blur-xl shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.1),0_4px_12px_rgba(0,0,0,0.05)] duration-300;
-    }
-  }
-  /* Mobile tap feedback */
-  .sap-card:active {
-    @apply scale-[1.02] bg-card;
-  }
-  /* Desktop hover */
-  @media (min-width: 1024px) {
-    .sap-card:hover {
-      @apply border-primary/30 shadow-[0_0_0_1px_rgba(0,112,242,0.1),0_2px_8px_rgba(0,112,242,0.1),0_8px_24px_rgba(0,112,242,0.08)];
-      transform: translateY(-1px);
-    }
-  }
-
-  /* Colored card variants - SAP Fiori Horizon style */
-  .sap-card-primary {
-    @apply rounded-xl border shadow-[0_0_0_1px_rgba(0,112,242,0.1),0_1px_2px_rgba(0,112,242,0.08)];
-    border-color: rgba(0, 112, 242, 0.2);
-    background: linear-gradient(to bottom right, rgba(0, 112, 242, 0.05), rgba(0, 112, 242, 0.03), transparent);
-  }
-
-  .sap-card-success {
-    @apply rounded-xl border shadow-[0_0_0_1px_rgba(16,126,62,0.1),0_1px_2px_rgba(16,126,62,0.08)];
-    border-color: rgba(16, 126, 62, 0.2);
-    background: linear-gradient(to bottom right, rgba(16, 126, 62, 0.05), rgba(16, 126, 62, 0.03), transparent);
-  }
-
-  .sap-card-warning {
-    @apply rounded-xl border shadow-[0_0_0_1px_rgba(233,115,12,0.1),0_1px_2px_rgba(233,115,12,0.08)];
-    border-color: rgba(233, 115, 12, 0.2);
-    background: linear-gradient(to bottom right, rgba(233, 115, 12, 0.05), rgba(233, 115, 12, 0.03), transparent);
-  }
-
-  .sap-card-info {
-    @apply rounded-xl border shadow-[0_0_0_1px_rgba(92,103,229,0.1),0_1px_2px_rgba(92,103,229,0.08)];
-    border-color: rgba(92, 103, 229, 0.2);
-    background: linear-gradient(to bottom right, rgba(92, 103, 229, 0.05), rgba(92, 103, 229, 0.03), transparent);
-  }
-
-  /* Mobile: Solid tint (faster load) */
-  .sap-card-hero {
-    @apply rounded-xl border border-primary/30 bg-primary/8 shadow-[0_0_0_1px_rgba(0,112,242,0.15),0_2px_4px_rgba(0,112,242,0.12)];
-  }
-  /* Desktop: Gradient */
-  @media (min-width: 1024px) {
-    .sap-card-hero {
-      @apply bg-gradient-to-br from-primary/10 via-primary/5 to-transparent;
-    }
-    .sap-card-hero:hover {
-      @apply shadow-[0_0_0_1px_rgba(0,112,242,0.2),0_4px_8px_rgba(0,112,242,0.15)];
-    }
-  }
-
-
-  .sap-card-body {
-    @apply space-y-3 p-4 sm:space-y-4 sm:p-5 md:space-y-5 md:p-6;
-  }
-
-  .sap-card-header {
-    @apply flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-start sm:justify-between;
-  }
-  
-  .sap-card-header > * {
-    @apply min-w-0;
-  }
-
-  .sap-tile {
-    @apply rounded-xl border border-border/60 bg-card/80 backdrop-blur-xl p-4 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.1),0_4px_12px_rgba(0,0,0,0.05)] transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_0_1px_rgba(0,112,242,0.15),0_2px_8px_rgba(0,112,242,0.12),0_8px_24px_rgba(0,112,242,0.1)] sm:p-5;
-  }
-
-  .sap-tile:hover {
-    transform: translateY(-2px) scale(1.01);
-  }
-
-  .sap-pill-nav {
-    @apply hidden items-center gap-1 rounded-full border border-border/60 bg-card/90 p-1 shadow-sm md:flex;
-  }
-
-  .sap-pill-nav a,
-  .sap-pill-nav-link {
-    @apply rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition;
-  }
-
-  .sap-pill-nav-link:hover,
-  .sap-pill-nav a:hover {
-    @apply bg-secondary/70 text-foreground;
-  }
-
-  .sap-pill-active {
-    @apply bg-primary text-primary-foreground shadow-sm;
-  }
-
-  .sap-form {
-    @apply space-y-3 sm:space-y-4 md:space-y-5;
-  }
-
-  .sap-form-grid {
-    @apply grid gap-3 sm:gap-4 md:grid-cols-2 md:gap-5;
-  }
-
-  /* Mobile-first form inputs — 48px touch targets */
-  .sap-form input,
-  .sap-form textarea,
-  .sap-form select {
-    @apply w-full text-base sm:text-sm;
-    min-height: 48px;
-    padding: 0.75rem 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .sap-form input,
-    .sap-form textarea,
-    .sap-form select {
-      min-height: 40px;
-      padding: 0.625rem 0.875rem;
-    }
-  }
-
-  /* Ensure all inputs have mobile-friendly sizing */
-  input[type="text"],
-  input[type="email"],
-  input[type="password"],
-  input[type="number"],
-  input[type="tel"],
-  input[type="date"],
-  textarea,
-  select {
-    min-height: 48px;
-    font-size: 16px; /* Prevents zoom on iOS */
-  }
-
-  @media (min-width: 640px) {
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="number"],
-    input[type="tel"],
-    input[type="date"],
-    textarea,
-    select {
-      min-height: 40px;
-      font-size: 14px;
-    }
-  }
-
-  .sap-kpi-grid {
-    @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
-  }
-
-  .sap-kpi-tile {
-    @apply rounded-xl border border-border/60 bg-card/80 backdrop-blur-xl p-4 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.1),0_4px_12px_rgba(0,0,0,0.05)] transition-all duration-300 text-foreground sm:p-5 md:p-6 overflow-hidden min-w-0;
-    min-height: 120px;
-  }
-  @media (min-width: 640px) {
-    .sap-kpi-tile {
-      min-height: 140px;
-    }
-  }
-  @media (min-width: 1024px) {
-    .sap-kpi-tile {
-      min-height: 160px;
-    }
-  }
-
-  .sap-kpi-tile:hover {
-    transform: translateY(-2px);
-  }
-
-  /* Ensure KPI tiles with links are fully clickable */
-  .sap-kpi-tile a {
-    @apply block w-full h-full;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  /* Colored KPI tiles */
-  .sap-kpi-tile-primary {
-    @apply rounded-xl border p-4 shadow-[0_0_0_1px_rgba(0,112,242,0.1),0_1px_2px_rgba(0,112,242,0.08)] transition text-foreground sm:p-5 md:p-6 overflow-hidden min-w-0;
-    border-color: rgba(0, 112, 242, 0.2);
-    background: linear-gradient(to bottom right, rgba(0, 112, 242, 0.05), transparent);
-    min-height: 120px;
-  }
-  @media (min-width: 640px) {
-    .sap-kpi-tile-primary {
-      min-height: 140px;
-    }
-  }
-  @media (min-width: 1024px) {
-    .sap-kpi-tile-primary {
-      min-height: 160px;
-    }
-  }
-
-  .sap-kpi-tile-success {
-    @apply rounded-xl border p-4 shadow-[0_0_0_1px_rgba(16,126,62,0.1),0_1px_2px_rgba(16,126,62,0.08)] transition text-foreground sm:p-5 md:p-6 overflow-hidden min-w-0;
-    border-color: rgba(16, 126, 62, 0.2);
-    background: linear-gradient(to bottom right, rgba(16, 126, 62, 0.05), transparent);
-    min-height: 120px;
-  }
-  @media (min-width: 640px) {
-    .sap-kpi-tile-success {
-      min-height: 140px;
-    }
-  }
-  @media (min-width: 1024px) {
-    .sap-kpi-tile-success {
-      min-height: 160px;
-    }
-  }
-
-  .sap-kpi-tile-warning {
-    @apply rounded-xl border p-4 shadow-[0_0_0_1px_rgba(233,115,12,0.1),0_1px_2px_rgba(233,115,12,0.08)] transition text-foreground sm:p-5 md:p-6 overflow-hidden min-w-0;
-    border-color: rgba(233, 115, 12, 0.2);
-    background: linear-gradient(to bottom right, rgba(233, 115, 12, 0.05), transparent);
-    min-height: 120px;
-  }
-  @media (min-width: 640px) {
-    .sap-kpi-tile-warning {
-      min-height: 140px;
-    }
-  }
-  @media (min-width: 1024px) {
-    .sap-kpi-tile-warning {
-      min-height: 160px;
-    }
-  }
-
-  .sap-kpi-tile-info {
-    @apply rounded-xl border p-4 shadow-[0_0_0_1px_rgba(92,103,229,0.1),0_1px_2px_rgba(92,103,229,0.08)] transition text-foreground sm:p-5 md:p-6 overflow-hidden min-w-0;
-    border-color: rgba(92, 103, 229, 0.2);
-    background: linear-gradient(to bottom right, rgba(92, 103, 229, 0.05), transparent);
-    min-height: 120px;
-  }
-  @media (min-width: 640px) {
-    .sap-kpi-tile-info {
-      min-height: 140px;
-    }
-  }
-  @media (min-width: 1024px) {
-    .sap-kpi-tile-info {
-      min-height: 160px;
-    }
-  }
-
-
-  .sap-module-grid {
-    @apply grid gap-4 md:grid-cols-2;
-  }
-
-  .sap-module-card {
-    @apply flex flex-col gap-4 rounded-xl border border-border/60 bg-card/80 backdrop-blur-xl p-5 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.1),0_4px_12px_rgba(0,0,0,0.05)] transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_0_1px_rgba(0,112,242,0.15),0_2px_8px_rgba(0,112,242,0.12),0_8px_24px_rgba(0,112,242,0.1)] sm:p-6 overflow-hidden;
-    color: var(--foreground);
-  }
-
-  .sap-module-card:hover {
-    transform: translateY(-2px) scale(1.01);
-  }
-
-  .sap-module-card p {
-    @apply text-sm;
-    color: var(--muted-foreground);
-  }
-
-
-  .sap-icon-pill {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-md bg-muted text-foreground;
-  }
-
-  .sap-section-grid {
-    @apply grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)];
-  }
-
-  .sap-subtle {
-    @apply rounded-xl border border-dashed border-border bg-muted/50 p-5 text-center sm:p-6;
-  }
-  
-  /* Mobile-First Touch Targets: 48px minimum */
-  button, a[role="button"], [role="button"] {
-    min-height: 48px;
-    min-width: 48px;
-  }
-  
-  @media (min-width: 640px) {
-    button, a[role="button"], [role="button"] {
-      min-height: 40px;
-      min-width: 40px;
-    }
-  }
-  
-  input, textarea, select {
-    font-size: 16px; /* Prevents zoom on iOS - mobile-first */
-  }
-
-  @media (min-width: 640px) {
-    input, textarea, select {
-      font-size: 14px; /* Smaller on desktop */
-    }
-  }
-
-  /* Modern iOS 26 / Glass Morphism Style Enhancements */
-  .glass-effect {
-    @apply backdrop-blur-xl bg-white/80 dark:bg-slate-900/80 border border-white/20 dark:border-white/10;
-  }
-
-  .glass-card {
-    @apply backdrop-blur-xl bg-card/80 border border-border/60 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)] transition-all duration-300;
-  }
-
-  .glass-card:hover {
-    @apply bg-card/90 border-primary/30 shadow-[0_12px_40px_0_rgba(0,112,242,0.15)];
-    transform: translateY(-2px);
-  }
-
-  /* Gradient borders with glow */
-  .gradient-border {
-    position: relative;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
-    border: 1px solid transparent;
-  }
-
-  .gradient-border::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(139, 92, 246, 0.4), rgba(236, 72, 153, 0.3));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .gradient-border:hover::before {
-    opacity: 1;
-  }
-
-  /* Neon glow effects */
-  .neon-glow {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3),
-                0 0 40px rgba(139, 92, 246, 0.2),
-                0 0 60px rgba(236, 72, 153, 0.1);
-  }
-
-  .neon-glow-hover:hover {
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.4),
-                0 0 60px rgba(139, 92, 246, 0.3),
-                0 0 90px rgba(236, 72, 153, 0.2);
-    transition: box-shadow 0.3s ease;
-  }
-
-  /* Gradient shadow effects */
-  .gradient-shadow {
-    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15),
-                0 8px 40px rgba(139, 92, 246, 0.1);
-  }
-
-  .gradient-shadow-hover:hover {
-    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.2),
-                0 12px 50px rgba(139, 92, 246, 0.15);
-    transition: box-shadow 0.3s ease;
-  }
-
-  /* Mobile-First Transitions: Faster, no transforms */
-  * {
-    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 100ms;
-  }
-  /* Desktop: Slower with transforms */
-  @media (min-width: 1024px) {
-    * {
-      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
-      transition-duration: 150ms;
-    }
-  }
-  /* Reduced Motion Support */
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      transition-duration: 50ms !important;
-      animation-duration: 50ms !important;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-delay: -1ms !important;
-      transition-delay: -1ms !important;
-    }
-  }
-
-  /* Enhanced input focus states with gradient glow */
-  input:focus-visible,
-  textarea:focus-visible,
-  select:focus-visible {
-    @apply border-primary/50 ring-primary/20 ring-2;
-    color: var(--foreground) !important;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1),
-                0 0 20px rgba(59, 130, 246, 0.15),
-                inset 0 1px 2px rgba(0, 0, 0, 0.05);
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Ensure text is always visible in inputs and textareas */
-  input,
-  textarea,
-  select {
-    color: var(--foreground) !important;
+  button,
+  a,
+  [role="button"],
+  label,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 
   input::placeholder,
   textarea::placeholder {
     color: var(--muted-foreground);
+    opacity: 0.8;
   }
 
-  /* Mobile: Tap feedback only (no hover) */
-  .sap-card:active,
-  .sap-tile:active,
-  .sap-module-card:active,
-  .sap-kpi-tile:active {
-    @apply scale-[1.02];
-  }
-  /* Desktop: Hover effects */
-  @media (min-width: 1024px) {
-    .sap-card:hover,
-    .sap-tile:hover,
-    .sap-module-card:hover,
-    .sap-kpi-tile:hover {
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
-                  0 0 0 1px rgba(0, 112, 242, 0.15),
-                  0 4px 12px rgba(0, 112, 242, 0.1);
-    }
-  }
-
-  /* Ensure cards and tiles prevent overflow */
-  .sap-card,
-  .sap-tile,
-  .sap-module-card,
-  .sap-kpi-tile {
-    overflow: hidden;
-  }
-
-  /* Mobile-First Button Styles */
-  button:not(:disabled) {
-    transition: background-color 0.1s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-  }
-  /* Mobile: Tap feedback (ripple effect) */
-  button:not(:disabled):active {
-    transform: scale(0.95);
-    transition: all 0.1s ease;
-  }
-  /* Desktop: Hover effects with ripple */
-  @media (min-width: 1024px) {
-    button:not(:disabled) {
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    button:not(:disabled)::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      transform: translate(-50%, -50%);
-      transition: width 0.6s, height 0.6s;
-    }
-    button:not(:disabled):hover::before {
-      width: 300px;
-      height: 300px;
-    }
-    button:not(:disabled):hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15),
-                  0 0 20px rgba(59, 130, 246, 0.2);
-    }
-    button:not(:disabled):active {
-      transform: translateY(0) scale(0.98);
-    }
-  }
-
-  /* Smooth scroll */
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Enhanced focus states for accessibility with gradient glow */
-  *:focus-visible {
-    outline: 2px solid rgba(59, 130, 246, 0.5);
+  :focus-visible {
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
-    border-radius: 4px;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1),
-                0 0 20px rgba(59, 130, 246, 0.2);
+  }
+  ::selection {
+    background-color: rgba(255, 138, 0, 0.28);
+  }
+}
+
+@layer components {
+  .sap-shell {
+    @apply min-h-dvh bg-background text-foreground;
   }
 
-  /* Smooth page transitions */
-  @media (prefers-reduced-motion: no-preference) {
-    * {
-      scroll-behavior: smooth;
-    }
+  .sap-shell-bar {
+    @apply sticky top-0 z-40 border-b border-border bg-card/95 pt-[env(safe-area-inset-top)] backdrop-blur-md;
   }
 
-  /* Enhanced scrollbar styling */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  .sap-container {
+    @apply mx-auto w-full max-w-7xl px-4 lg:px-6 xl:px-8;
   }
 
-  ::-webkit-scrollbar-track {
-    @apply bg-muted/30 rounded-full;
+  .sap-card,
+  .sap-card-hero,
+  .sap-tile {
+    @apply min-w-0 overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-[0_1px_2px_rgba(11,26,51,0.05)];
   }
 
-  ::-webkit-scrollbar-thumb {
-    @apply bg-primary/30 rounded-full hover:bg-primary/50;
-    transition: background-color 0.2s ease;
+  .sap-card-success {
+    @apply min-w-0 overflow-hidden rounded-xl border border-success/25 bg-success-soft;
   }
 
-  /* Mobile-optimized: No hover transforms (already handled above) */
+  .sap-card-body {
+    @apply space-y-4 p-4 sm:p-5 md:p-6;
+  }
+
+  .sap-card-header {
+    @apply flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between;
+  }
+  .sap-card-header > * {
+    @apply min-w-0;
+  }
+
+  .sap-tile {
+    @apply p-4 transition-colors sm:p-5;
+  }
+
+  .sap-subtle {
+    @apply rounded-xl border border-dashed border-border bg-muted/50 p-6 text-center;
+  }
+}
+
+/* iOS zooms the page when a focused field is below 16px. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }

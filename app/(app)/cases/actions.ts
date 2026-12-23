@@ -12,6 +12,8 @@ import {
 } from "@/lib/constants/cases";
 import { COURT_NAME_OTHER_VALUE } from "@/lib/constants/geo";
 import { resolveCourtNameForDb } from "@/lib/court-name";
+import { publicError } from "@/lib/server/public-error";
+import { pakistanDate } from "@/lib/time";
 
 const matterSchema = z
   .object({
@@ -76,6 +78,7 @@ export type MatterFormValues = z.infer<typeof matterSchema>;
 
 type ActionState = {
   success?: boolean;
+  matterId?: string;
   message?: string;
   fieldErrors?: Record<string, string[]>;
 };
@@ -160,29 +163,17 @@ export async function createMatter(values: MatterFormValues): Promise<ActionStat
       created_by: user.id,
       updated_by: user.id,
     } as any)
-    .select("id, serial_number, case_file_date")
+    .select("id")
     .maybeSingle();
 
   if (insertError || !matterInsert) {
     if (insertError?.code === "23505") {
       return { message: "A matter with this serial or case number already exists." };
     }
-    return { message: `Could not create matter: ${insertError?.message ?? "Unknown error"}` };
+    return { message: publicError("Could not create the matter", insertError) };
   }
 
   const matterId = matterInsert.id;
-
-  const documentPaths = normaliseList(payload.documentsProvided);
-  if (documentPaths.length > 0) {
-    const documentRows = documentPaths.map((path) => ({
-      firm_id: profile.firm_id,
-      matter_id: matterId,
-      storage_path: path,
-      file_name: path.split("/").pop() ?? path,
-      uploaded_by: user.id,
-    }));
-    await supabase.from("documents").insert(documentRows as any);
-  }
 
   // Seed initial finance record if one does not exist
   await supabase.from("finances").insert({
@@ -196,7 +187,7 @@ export async function createMatter(values: MatterFormValues): Promise<ActionStat
   await supabase.from("case_histories").insert({
     firm_id: profile.firm_id,
     matter_id: matterId,
-    date: new Date().toISOString().slice(0, 10),
+    date: pakistanDate(),
     details: "Matter created",
     stage: "Intake",
     court_name: courtResolved,
@@ -204,24 +195,10 @@ export async function createMatter(values: MatterFormValues): Promise<ActionStat
     updated_by: user.id,
   } as any);
 
-  // Create calendar event for filing if a date is provided
-  if (matterInsert.case_file_date) {
-    await supabase.from("calendar_events").insert({
-      firm_id: profile.firm_id,
-      matter_id: matterId,
-      event_type: "hearing",
-      event_date: matterInsert.case_file_date,
-      description: "Initial filing / diary reminder",
-      notified_users: assignedAttorneys.length > 0 ? assignedAttorneys : [user.id],
-      created_by: user.id,
-    } as any);
-  }
-
   revalidatePath("/cases");
   revalidatePath("/dashboard");
-  revalidatePath("/calendar");
 
-  return { success: true };
+  return { success: true, matterId };
 }
 
 export async function updateMatterStatus(values: {
@@ -260,7 +237,7 @@ export async function updateMatterStatus(values: {
     .eq("firm_id", profile.firm_id);
 
   if (updateError) {
-    return { message: `Could not update status: ${updateError.message}` };
+    return { message: publicError("Could not update the status", updateError) };
   }
 
   revalidatePath("/cases");

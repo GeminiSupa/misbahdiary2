@@ -1,9 +1,9 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
   Form,
   FormControl,
@@ -13,12 +13,15 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { updateHearing, type HearingUpdateValues } from "@/app/(app)/calendar/actions";
 import { hearingStatusOptions } from "@/lib/constants/hearings";
 import { updateSchema } from "@/lib/validation/hearings";
-import { Loader2, PencilLine } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { toPakistanInput } from "@/lib/time";
+import { CalendarClock, Loader2 } from "lucide-react";
 
 type HearingEditDialogProps = {
   hearing: {
@@ -34,45 +37,72 @@ type HearingEditDialogProps = {
 };
 
 export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) {
+  const { toast } = useToast();
+  const [open, setOpen] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+
+  const savedValues = (): HearingUpdateValues => ({
+      hearingId: hearing.id,
+      matterId: hearing.matterId,
+      scheduledAt: toPakistanInput(hearing.scheduledAt),
+      durationMinutes: hearing.durationMinutes ?? 30,
+      location: hearing.location ?? "",
+      status: hearing.status as HearingUpdateValues["status"],
+      notes: hearing.notes ?? "",
+  });
 
   const form = useForm<HearingUpdateValues>({
     resolver: zodResolver(updateSchema) as Resolver<HearingUpdateValues>,
-    defaultValues: {
-      hearingId: hearing.id,
-      matterId: hearing.matterId,
-      scheduledAt: new Date(hearing.scheduledAt).toISOString().slice(0, 16),
-      durationMinutes: hearing.durationMinutes ?? 30,
-      location: hearing.location ?? "",
-      status: (hearing.status as HearingUpdateValues["status"]) ?? "scheduled",
-      notes: hearing.notes ?? "",
-    },
+    defaultValues: savedValues(),
   });
 
+  const onOpenChange = (next: boolean) => {
+    if (next) {
+      form.reset(savedValues());
+      setFormError(null);
+    }
+    setOpen(next);
+  };
+
   const onSubmit = (values: HearingUpdateValues) => {
+    setFormError(null);
     startTransition(async () => {
-      await updateHearing(values);
+      try {
+        const result = await updateHearing(values);
+        if (result.success) {
+          setOpen(false);
+          toast({ title: "Hearing updated", variant: "success" });
+          return;
+        }
+        const fields = Object.entries(result.fieldErrors ?? {});
+        for (const [key, messages] of fields) {
+          if (messages?.[0]) form.setError(key as keyof HearingUpdateValues, { type: "server", message: messages[0] });
+        }
+        if (result.message || fields.length === 0) setFormError(result.message ?? "Please try again.");
+      } catch {
+        setFormError("Check your connection and try again.");
+      }
     });
   };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="sm" className="w-full sm:w-auto">
-          <PencilLine className="mr-2 h-4 w-4 shrink-0" />
-          <span>Reschedule</span>
+        <Button variant="ghost" size="sm" className="flex-1 sm:flex-none">
+          <CalendarClock className="h-4 w-4" />
+          Reschedule
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-[95vw] sm:max-w-md max-h-[90vh] overflow-y-auto">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Update hearing</DialogTitle>
           <DialogDescription>
-            Adjust the hearing date, duration, or court. Notifications will be sent automatically.
+            The client and your team are told about the change.
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <input type="hidden" {...form.register("hearingId")} value={hearing.id} />
             <FormField
               control={form.control}
               name="matterId"
@@ -80,16 +110,13 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
                 <FormItem>
                   <FormLabel>Matter</FormLabel>
                   <FormControl>
-                    <select
-                      {...field}
-                      className="block h-10 w-full rounded-xl border border-border bg-background px-3 text-sm shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
+                    <NativeSelect {...field}>
                       {matters.map((matter) => (
                         <option key={matter.id} value={matter.id}>
                           {matter.label}
                         </option>
                       ))}
-                    </select>
+                    </NativeSelect>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -104,7 +131,7 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
                   <FormItem>
                     <FormLabel>Date & time</FormLabel>
                     <FormControl>
-                      <Input {...field} type="datetime-local" className="h-10 text-base sm:text-sm" />
+                      <Input {...field} type="datetime-local" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -118,7 +145,7 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
                   <FormItem>
                     <FormLabel>Duration (minutes)</FormLabel>
                     <FormControl>
-                      <Input {...field} type="number" min={5} step={5} className="h-10 text-base sm:text-sm" />
+                      <Input {...field} type="number" min={5} step={5} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -133,7 +160,7 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
                 <FormItem>
                   <FormLabel>Court</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="Court name or location" className="h-10 text-base sm:text-sm" />
+                    <Input {...field} placeholder="Court name or location" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -147,16 +174,13 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
                 <FormItem>
                   <FormLabel>Status</FormLabel>
                   <FormControl>
-                    <select
-                      {...field}
-                      className="block h-10 w-full rounded-xl border border-border bg-background px-3 text-sm shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
+                    <NativeSelect {...field}>
                       {hearingStatusOptions.map((option) => (
                         <option key={option.value} value={option.value}>
                           {option.label}
                         </option>
                       ))}
-                    </select>
+                    </NativeSelect>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -174,7 +198,7 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
                       {...field}
                       rows={3}
                       placeholder="Describe the nature of proceedings, guidance or preparation notes..."
-                      className="resize-none text-base sm:text-sm"
+                      className="resize-none"
                     />
                   </FormControl>
                   <FormMessage />
@@ -182,17 +206,15 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
               )}
             />
 
-            <div className="flex flex-col-reverse justify-end gap-2 pt-1 sm:flex-row">
-              <DialogClose asChild>
-                <Button variant="ghost" className="w-full sm:w-auto h-11 sm:h-10">
-                  <span>Cancel</span>
-                </Button>
-              </DialogClose>
-              <Button type="submit" disabled={isPending} className="w-full sm:w-auto h-11 sm:h-10 text-base sm:text-sm">
-                {isPending ? <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" /> : null}
-                <span>{isPending ? "Saving..." : "Save changes"}</span>
-              </Button>
-            </div>
+            {formError ? (
+              <p role="alert" className="text-sm text-destructive">
+                {formError}
+              </p>
+            ) : null}
+            <Button type="submit" disabled={isPending} className="w-full">
+              {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {isPending ? "Saving…" : "Save changes"}
+            </Button>
           </form>
         </Form>
       </DialogContent>

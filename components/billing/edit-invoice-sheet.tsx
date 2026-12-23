@@ -44,17 +44,17 @@ export function EditInvoiceSheet({
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         {trigger || (
-          <Button variant={variant} size={size} className="w-full sm:w-auto">
-            <Pencil className="mr-2 h-4 w-4 shrink-0" />
+          <Button variant={variant} size={size}>
+            <Pencil className="h-4 w-4 shrink-0" />
             <span>Edit</span>
           </Button>
         )}
       </SheetTrigger>
-      <SheetContent side="right" className="w-full sm:max-w-2xl overflow-y-auto">
+      <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>Edit Invoice</SheetTitle>
+          <SheetTitle>Edit invoice</SheetTitle>
         </SheetHeader>
-        <div className="mt-4">
+        <div>
           <EditInvoiceForm
             invoiceId={invoiceId}
             invoice={invoice}

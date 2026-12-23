@@ -6,6 +6,7 @@ import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { validateLegalDocument } from "@/lib/server/file-upload";
 import { logClientCreated, logClientDeleted } from "@/lib/audit/logger";
+import { publicError } from "@/lib/server/public-error";
 import {
   clientTypeOptions,
   clientRepresentationOptions,
@@ -190,11 +191,6 @@ export async function saveClient(values: ClientFormValues): Promise<ClientSaveRe
     created_by: user.id,
   } as any;
 
-  // Log for debugging (remove in production)
-  if (process.env.NODE_ENV === "development") {
-    console.log("[saveClient] Inserting client data:", JSON.stringify(insertData, null, 2));
-  }
-
   // Use the admin client for insert to bypass RLS if needed, or ensure RLS is properly configured
   const { data: insertedData, error: insertError } = await supabase
     .from("clients")
@@ -203,18 +199,8 @@ export async function saveClient(values: ClientFormValues): Promise<ClientSaveRe
     .single();
 
   if (insertError) {
-    // Log detailed error for debugging
-    if (process.env.NODE_ENV === "development") {
-      console.error("[saveClient] Insert error:", insertError);
-      console.error("[saveClient] Error code:", insertError.code);
-      console.error("[saveClient] Error details:", insertError.details);
-      console.error("[saveClient] Error hint:", insertError.hint);
-    }
-    
-    // Return user-friendly error message
-    const errorMessage = insertError.message || "Unknown error occurred";
     return { 
-      message: `Could not create client: ${errorMessage}`,
+      message: publicError("Could not create client", insertError),
       fieldErrors: insertError.code === "23505" ? {
         // Unique constraint violation
         email: insertError.message.includes("email") ? ["This email is already in use"] : undefined,
@@ -225,10 +211,6 @@ export async function saveClient(values: ClientFormValues): Promise<ClientSaveRe
 
   if (!insertedData) {
     return { message: "Client was created but no data was returned. Please refresh the page." };
-  }
-
-  if (process.env.NODE_ENV === "development") {
-    console.log("[saveClient] Client created successfully:", insertedData);
   }
 
   // Log audit event for new clients
@@ -374,7 +356,7 @@ export async function getSignedClientDocumentUrl(documentId: string) {
 
   const { data: document } = await supabase
     .from("documents")
-    .select("id, storage_path, firm_id")
+    .select("id, file_name, storage_path, firm_id")
     .eq("id", documentId)
     .maybeSingle();
 
@@ -384,7 +366,7 @@ export async function getSignedClientDocumentUrl(documentId: string) {
 
   const { data: signed, error: signedError } = await supabase.storage
     .from(DOCUMENT_BUCKET)
-    .createSignedUrl(document.storage_path, 60);
+    .createSignedUrl(document.storage_path, 60, { download: document.file_name || true });
 
   if (signedError || !signed) {
     return { success: false, message: signedError?.message ?? "Unable to generate signed URL." };

@@ -35,12 +35,30 @@ type InvoiceReminder = {
   amount_paid: number | null;
 };
 
+// The function runs in UTC; courts and lawyers work in Pakistan time.
+function pakistanDay(date: Date) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi" }).format(date);
+}
+
+function pakistanTime(value: string) {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Karachi",
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(new Date(value));
+}
+
 serve(async () => {
   const now = new Date();
   const nowIso = now.toISOString();
   const in24Hours = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
-  const today = now.toISOString().slice(0, 10);
-  const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const today = pakistanDay(now);
+  const tomorrow = pakistanDay(new Date(now.getTime() + 24 * 60 * 60 * 1000));
 
   const { data: hearings } = await supabase
     .from("hearings")
@@ -68,14 +86,12 @@ serve(async () => {
       await createReminderNotifications({
         firmId: hearing.firm_id,
         title: "Upcoming hearing",
-        message: `Hearing for ${hearing.matter?.serial_number ?? hearing.matter?.case_number ?? "matter"} starts at ${new Date(
-          hearing.scheduled_at,
-        ).toLocaleString()}.`,
+        message: `Hearing for ${hearing.matter?.serial_number ?? hearing.matter?.case_number ?? "matter"} starts at ${pakistanTime(hearing.scheduled_at)}.`,
         type: "hearing_reminder",
         relatedId: hearing.id,
         recipients,
         emailSubject: `Hearing reminder: ${hearing.matter?.serial_number ?? hearing.matter?.case_number ?? "Matter"}`,
-        emailBody: `Hearing scheduled for ${new Date(hearing.scheduled_at).toLocaleString()}.\n\nMatter reference: ${
+        emailBody: `Hearing scheduled for ${pakistanTime(hearing.scheduled_at)}.\n\nMatter reference: ${
           hearing.matter?.serial_number ?? hearing.matter?.case_number ?? "N/A"
         }.\nPlease confirm your availability.`,
       });

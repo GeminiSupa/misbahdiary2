@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { getBrowserClient } from "@/lib/supabase/client";
-import { format, formatDistanceToNow } from "date-fns";
-import { MessageSquare, Users, Send, Inbox, Check, CheckCheck } from "lucide-react";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Badge } from "@/components/ui/badge";
+import { MessageSquare } from "lucide-react";
+import { EmptyState } from "@/components/ui/empty-state";
+import { StatusPill } from "@/components/ui/status-pill";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { markMessageAsRead } from "@/app/(app)/messages/actions";
 import type { Database } from "@/lib/supabase/database.types";
+import { formatDateTime } from "@/lib/time";
 
 type MessageRow = Database["public"]["Tables"]["messages"]["Row"];
 
@@ -43,17 +43,9 @@ export function MessagesList({ messages: initialMessages, currentUserId, firmId 
   const [messages, setMessages] = useState(initialMessages);
   const [activeTab, setActiveTab] = useState("all");
   const [markedReadIds, setMarkedReadIds] = useState<Set<string>>(new Set());
-  const scrollRef = useRef<HTMLDivElement>(null);
   const supabase = getBrowserClient();
   const router = useRouter();
   const [, startTransition] = useTransition();
-
-  useEffect(() => {
-    // Scroll to bottom on mount
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages]);
 
   useEffect(() => {
     // Subscribe to new messages - filter by firm_id and user relevance
@@ -133,16 +125,6 @@ export function MessagesList({ messages: initialMessages, currentUserId, firmId 
     };
   }, [supabase, firmId, currentUserId]);
 
-  const getMessageLabel = (message: Message) => {
-    if (message.recipient_id === null) {
-      return "Group Message";
-    }
-    if (message.sender_id === currentUserId) {
-      return `To: ${message.recipient?.full_name || "Unknown"}`;
-    }
-    return `From: ${message.sender?.full_name || "Unknown"}`;
-  };
-
   const isMyMessage = (message: Message) => message.sender_id === currentUserId;
   const isGroupMessage = (message: Message) => message.recipient_id === null;
   const isReceivedMessage = (message: Message) => 
@@ -157,9 +139,6 @@ export function MessagesList({ messages: initialMessages, currentUserId, firmId 
     return true;
   });
 
-  const sentCount = messages.filter(m => isMyMessage(m) && !isGroupMessage(m)).length;
-  const receivedCount = messages.filter(m => isReceivedMessage(m)).length;
-  const groupCount = messages.filter(m => isGroupMessage(m)).length;
 
   // Mark received messages as read when viewing them
   useEffect(() => {
@@ -201,141 +180,66 @@ export function MessagesList({ messages: initialMessages, currentUserId, firmId 
     }
   }, [currentUserId, messages, markedReadIds, router, startTransition]);
 
-  return (
-    <div className="flex flex-col h-full">
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <div className="px-4 pt-4 pb-2 border-b">
-          <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
-            <TabsList className="inline-flex min-w-max gap-1 rounded-full bg-muted/60 px-1 py-1 sm:w-full sm:min-w-0 sm:grid sm:grid-cols-4">
-            <TabsTrigger value="all" className="relative">
-              All
-              {messages.length > 0 && (
-                <Badge variant="secondary" className="ml-2 h-5 min-w-5 px-1.5 text-xs">
-                  {messages.length}
-                </Badge>
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="sent" className="relative">
-              <Send className="h-3 w-3 mr-1" />
-              Sent
-              {sentCount > 0 && (
-                <Badge variant="secondary" className="ml-2 h-5 min-w-5 px-1.5 text-xs">
-                  {sentCount}
-                </Badge>
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="received" className="relative">
-              <Inbox className="h-3 w-3 mr-1" />
-              Received
-              {receivedCount > 0 && (
-                <Badge variant="secondary" className="ml-2 h-5 min-w-5 px-1.5 text-xs">
-                  {receivedCount}
-                </Badge>
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="group" className="relative">
-              <Users className="h-3 w-3 mr-1" />
-              Group
-              {groupCount > 0 && (
-                <Badge variant="secondary" className="ml-2 h-5 min-w-5 px-1.5 text-xs">
-                  {groupCount}
-                </Badge>
-              )}
-            </TabsTrigger>
-          </TabsList>
-          </div>
-        </div>
+  const tabs = [
+    { value: "all", label: "All" },
+    { value: "received", label: "Received" },
+    { value: "sent", label: "Sent" },
+    { value: "group", label: "Group" },
+  ];
 
-        <TabsContent value={activeTab} className="flex-1 mt-0 overflow-hidden">
-          <ScrollArea className="flex-1 h-full" ref={scrollRef}>
-            <div className="space-y-4 p-4">
-              {filteredMessages.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-full text-center py-12">
-                  <MessageSquare className="h-12 w-12 text-muted-foreground mb-4" />
-                  <p className="text-muted-foreground">
-                    {activeTab === "all" && "No messages yet"}
-                    {activeTab === "sent" && "No sent messages"}
-                    {activeTab === "received" && "No received messages"}
-                    {activeTab === "group" && "No group messages"}
-                  </p>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    {activeTab === "all" && "Start a conversation with your team members"}
-                    {activeTab === "sent" && "Messages you send will appear here"}
-                    {activeTab === "received" && "Messages sent to you will appear here"}
-                    {activeTab === "group" && "Group messages will appear here"}
-                  </p>
-                </div>
-              ) : (
-                filteredMessages.map((message) => (
-                  <div
-                    key={message.id}
-                    className={cn(
-                      "flex flex-col gap-2 p-4 rounded-lg border",
-                      isMyMessage(message)
-                        ? "bg-primary/5 border-primary/20 ml-auto max-w-[80%]"
-                        : "bg-muted/50 mr-auto max-w-[80%]",
-                      !message.is_read && !isMyMessage(message) && "border-primary/40 bg-primary/10 ring-2 ring-primary/20"
-                    )}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1 flex-wrap">
-                          {isGroupMessage(message) && (
-                            <Users className="h-3 w-3 text-muted-foreground" />
-                          )}
-                          {isMyMessage(message) && !isGroupMessage(message) && (
-                            <Send className="h-3 w-3 text-primary" />
-                          )}
-                          {isReceivedMessage(message) && (
-                            <Inbox className="h-3 w-3 text-info" />
-                          )}
-                          <span className="text-sm font-semibold">
-                            {isMyMessage(message)
-                              ? "You"
-                              : message.sender?.full_name || "Unknown"}
-                          </span>
-                          <Badge 
-                            variant={isMyMessage(message) ? "default" : "outline"} 
-                            className="text-xs"
-                          >
-                            {getMessageLabel(message)}
-                          </Badge>
-                          {isMyMessage(message) && !isGroupMessage(message) && (
-                            <span className="text-xs text-muted-foreground">
-                              {message.is_read ? (
-                                <CheckCheck className="h-3 w-3 text-primary inline" />
-                              ) : (
-                                <Check className="h-3 w-3 text-muted-foreground inline" />
-                              )}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-sm whitespace-pre-wrap break-words">
-                          {message.content}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between mt-2">
-                      <span className="text-xs text-muted-foreground">
-                        {format(new Date(message.created_at), "MMM d, yyyy 'at' h:mm a")}
-                        {" • "}
-                        {formatDistanceToNow(new Date(message.created_at), {
-                          addSuffix: true,
-                        })}
-                      </span>
-                      {!message.is_read && !isMyMessage(message) && (
-                        <Badge variant="default" className="text-xs">
-                          New
-                        </Badge>
-                      )}
-                    </div>
+  return (
+    <Tabs value={activeTab} onValueChange={setActiveTab}>
+      <TabsList className="grid w-full grid-cols-4">
+        {tabs.map((tab) => (
+          <TabsTrigger key={tab.value} value={tab.value} className="px-1">
+            {tab.label}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+
+      <TabsContent value={activeTab} className="mt-3">
+        {filteredMessages.length === 0 ? (
+          <EmptyState
+            icon={<MessageSquare />}
+            title="No messages here"
+            description="Messages between you, your team and your clients appear here."
+          />
+        ) : (
+          <ul className="space-y-3">
+            {filteredMessages.map((message) => {
+              const mine = isMyMessage(message);
+              const group = isGroupMessage(message);
+              const unread = isReceivedMessage(message) && !message.is_read;
+              return (
+                <li
+                  key={message.id}
+                  className={cn(
+                    "w-fit min-w-[60%] max-w-[90%] rounded-xl border px-4 py-3 sm:max-w-[80%]",
+                    mine ? "ml-auto border-transparent bg-secondary" : "border-border bg-card",
+                    unread && "border-brand",
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-sm font-semibold">
+                      {mine
+                        ? group
+                          ? "You to everyone"
+                          : `You to ${message.recipient?.full_name || "Unknown"}`
+                        : `${message.sender?.full_name || "Unknown"}${group ? " to everyone" : ""}`}
+                    </p>
+                    {unread ? <StatusPill tone="brand">New</StatusPill> : null}
                   </div>
-                ))
-              )}
-            </div>
-          </ScrollArea>
-        </TabsContent>
-      </Tabs>
-    </div>
+                  <p className="mt-1 whitespace-pre-wrap break-words">{message.content}</p>
+                  <p className="mt-1.5 text-xs text-muted-foreground">
+                    {formatDateTime(message.created_at)}
+                    {mine && !group ? (message.is_read ? " · Read" : " · Sent") : ""}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </TabsContent>
+    </Tabs>
   );
 }

@@ -27,7 +27,7 @@ import { updateTeamMember } from "@/app/(app)/settings/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import { Loader2, Pencil, Shield, User } from "lucide-react";
+import { Loader2, Pencil } from "lucide-react";
 
 const updateTeamMemberSchema = z.object({
   teamMemberId: z.string().uuid(),
@@ -121,17 +121,7 @@ export function EditTeamMemberSheet({
       </SheetTrigger>
       <SheetContent side="right" className="w-full sm:max-w-md overflow-y-auto">
         <SheetHeader>
-          <div className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-              <User className="h-5 w-5 text-primary" />
-            </div>
-            <div>
-              <SheetTitle>Edit Team Member</SheetTitle>
-              <p className="text-sm text-muted-foreground mt-1">
-                Update team member information and role
-              </p>
-            </div>
-          </div>
+          <SheetTitle>Edit team member</SheetTitle>
         </SheetHeader>
         <div className="mt-6">
           <Form {...form}>
@@ -141,12 +131,11 @@ export function EditTeamMemberSheet({
                 name="fullName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <User className="h-4 w-4" />
+                    <FormLabel>
                       Full Name
                     </FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" {...field} />
+                      <Input placeholder="Ahmed Raza" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -158,14 +147,13 @@ export function EditTeamMemberSheet({
                 name="role"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Shield className="h-4 w-4" />
+                    <FormLabel>
                       Role
                     </FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
-                      disabled={isOwner}
+                      disabled={isOwner || isCurrentUser}
                     >
                       <FormControl>
                         <SelectTrigger>
@@ -192,16 +180,16 @@ export function EditTeamMemberSheet({
               />
 
               <div className="rounded-lg border border-border/60 bg-muted/20 p-3">
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   <strong className="text-foreground">Email:</strong> {member.email}
                 </p>
                 {isOwner && (
-                  <p className="text-xs text-amber-600 mt-1">
+                  <p className="text-sm text-warning mt-1">
                     This is the firm owner. Their role cannot be changed.
                   </p>
                 )}
                 {isCurrentUser && (
-                  <p className="text-xs text-blue-600 mt-1">
+                  <p className="text-sm text-info mt-1">
                     This is your account. You cannot change your own role.
                   </p>
                 )}
@@ -217,16 +205,15 @@ export function EditTeamMemberSheet({
                 >
                   Cancel
                 </Button>
-                <Button type="submit" disabled={isPending || isOwner} className="w-full sm:w-auto">
+                <Button type="submit" disabled={isPending} className="flex-1">
                   {isPending ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                      <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                       <span className="whitespace-nowrap">Updating...</span>
                     </>
                   ) : (
                     <>
-                      <Pencil className="mr-2 h-4 w-4 shrink-0" />
-                      <span className="whitespace-nowrap">Update</span>
+                                            <span className="whitespace-nowrap">Save changes</span>
                     </>
                   )}
                 </Button>

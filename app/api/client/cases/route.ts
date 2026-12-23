@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { publicError } from "@/lib/server/public-error";
 import { requireClientPortalAccess } from "@/lib/server/client-portal";
 import { formatMatterPortalTitle } from "@/lib/server/client-portal-matters";
 
@@ -8,7 +9,7 @@ const MAX_HISTORY_SCAN = 5000;
 
 export async function GET() {
   try {
-    const { supabase, client } = await requireClientPortalAccess();
+    const { db: supabase, client } = await requireClientPortalAccess();
 
     const { data: matters, error: mattersError } = await supabase
       .from("matters")
@@ -19,7 +20,7 @@ export async function GET() {
       .order("created_at", { ascending: false });
 
     if (mattersError) {
-      return NextResponse.json({ message: `Failed to load matters: ${mattersError.message}` }, { status: 500 });
+      return NextResponse.json({ message: publicError("Failed to load matters", mattersError) }, { status: 500 });
     }
 
     const matterList = matters ?? [];
@@ -33,7 +34,7 @@ export async function GET() {
       .order("created_at", { ascending: false });
 
     if (legacyError) {
-      return NextResponse.json({ message: `Failed to load legacy cases: ${legacyError.message}` }, { status: 500 });
+      return NextResponse.json({ message: publicError("Failed to load legacy cases", legacyError) }, { status: 500 });
     }
 
     let historyByMatter = new Map<
@@ -59,7 +60,7 @@ export async function GET() {
 
       if (historyError) {
         return NextResponse.json(
-          { message: `Failed to load case history: ${historyError.message}` },
+          { message: publicError("Failed to load case history", historyError) },
           { status: 500 },
         );
       }
@@ -117,7 +118,7 @@ export async function GET() {
       return NextResponse.json({ message: status === 401 ? "Unauthorized." : "Forbidden." }, { status });
     }
     return NextResponse.json(
-      { message: error instanceof Error ? error.message : "Internal server error." },
+      { message: publicError("Something went wrong", error) },
       { status: 500 },
     );
   }

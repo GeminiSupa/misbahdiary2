@@ -29,7 +29,7 @@ import {
   CheckCircle2,
   X,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { pakistanDate } from "@/lib/time";
 
 type TimelineEntryFormProps = {
   matterId: string;
@@ -46,7 +46,7 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
     resolver: zodResolver(caseHistorySchema),
     defaultValues: {
       matterId,
-      date: new Date().toISOString().slice(0, 10),
+      date: pakistanDate(),
       details: "",
       stage: "",
       courtName: "",
@@ -75,7 +75,7 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
     if (result.success) {
       form.reset({
         matterId,
-        date: new Date().toISOString().slice(0, 10),
+        date: pakistanDate(),
         details: "",
         stage: "",
         courtName: "",
@@ -280,19 +280,19 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
                 onClick={onCancel}
                 disabled={isSubmitting}
               >
-                <X className="mr-2 h-4 w-4" />
+                <X className="h-4 w-4" />
                 Cancel
               </Button>
             )}
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
               {isSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                   <span>Adding...</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>Add Entry</span>
                 </>
               )}

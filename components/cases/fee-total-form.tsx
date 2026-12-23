@@ -118,7 +118,7 @@ export function FeeTotalForm({
               <h3 className="text-sm font-semibold text-foreground">Set Fee Total</h3>
             </div>
 
-            <div className="rounded-xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-primary/10 p-4">
+            <div className="rounded-lg bg-muted p-4">
               <div className="grid gap-3 text-sm mb-4">
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Current Fee Total</span>
@@ -127,7 +127,7 @@ export function FeeTotalForm({
                 {currentPaid > 0 && (
                   <div className="flex items-center justify-between">
                     <span className="text-muted-foreground">Already Paid</span>
-                    <span className="font-semibold text-emerald-600">PKR {currentPaid.toLocaleString()}</span>
+                    <span className="font-semibold text-success">PKR {currentPaid.toLocaleString()}</span>
                   </div>
                 )}
               </div>
@@ -174,19 +174,19 @@ export function FeeTotalForm({
                 onClick={onCancel}
                 disabled={isSubmitting}
               >
-                <X className="mr-2 h-4 w-4" />
+                <X className="h-4 w-4" />
                 Cancel
               </Button>
             )}
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
               {isSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                   <span>Updating...</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>Update Fee Total</span>
                 </>
               )}

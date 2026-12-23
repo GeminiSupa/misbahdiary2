@@ -1,17 +1,22 @@
 "use client";
 
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
-import { format, parseISO, isAfter, formatDistanceToNow } from "date-fns";
-import { hearingStatusOptions, type HearingStatusOption } from "@/lib/constants/hearings";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { HearingEditDialog } from "@/components/calendar/hearing-edit-dialog";
+import { CalendarDays, CalendarPlus, Check, FileCheck2, FileUp, Loader2, MapPin } from "lucide-react";
 import { markHearingCompleted } from "@/app/(app)/calendar/actions";
-import { Loader2, CheckCircle2, Download, FileText, Search, Clock } from "lucide-react";
+import { HearingEditDialog } from "@/components/calendar/hearing-edit-dialog";
 import { MatterDocumentUploader } from "@/components/cases/matter-document-uploader";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { NativeSelect } from "@/components/ui/native-select";
+import { SearchInput } from "@/components/ui/search-input";
+import { StatusPill, toneForStatus } from "@/components/ui/status-pill";
+import { StatBody } from "@/components/ui/stat-tile";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { hearingStatusOptions } from "@/lib/constants/hearings";
+import { useToast } from "@/hooks/use-toast";
+import { formatDate, formatDay, formatTime, pakistanDate } from "@/lib/time";
+import { cn } from "@/lib/utils";
 
 type HearingRecord = {
   id: string;
@@ -24,342 +29,251 @@ type HearingRecord = {
   durationMinutes: number | null;
   location: string | null;
   notes: string | null;
-  // Optional flag to show whether a hearing order document exists
-  hasOrder?: boolean;
+  hasOrder: boolean;
 };
 
 type HearingTimelineProps = {
   hearings: HearingRecord[];
   matters: Array<{ id: string; label: string }>;
+  /** Hearing opened from the dashboard or a notification. */
+  highlightId?: string;
 };
 
-function statusPillClass(status: string): string {
-  switch (status) {
-    case "scheduled":
-      return "border-amber-500/20 bg-amber-500/10 text-amber-200";
-    case "adjourned":
-      return "border-sky-500/20 bg-sky-500/10 text-sky-200";
-    case "completed":
-      return "border-emerald-500/20 bg-emerald-500/10 text-emerald-200";
-    case "cancelled":
-      return "border-rose-500/20 bg-rose-500/10 text-rose-200";
-    default:
-      return "border-white/10 bg-white/5 text-slate-200";
-  }
-}
+const DAY_MS = 24 * 60 * 60 * 1000;
+const statusLabel = new Map<string, string>(hearingStatusOptions.map((option) => [option.value, option.label]));
 
-export function HearingTimeline({ hearings, matters }: HearingTimelineProps) {
+export function HearingTimeline({ hearings, matters, highlightId }: HearingTimelineProps) {
   const [query, setQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [isCompleting, startTransition] = useTransition();
+  const [status, setStatus] = useState("all");
+  const today = pakistanDate();
 
-  const statusLabel = useMemo(
-    () => new Map(hearingStatusOptions.map((option) => [option.value, option.label])),
-    [],
-  );
+  // A hearing stays under "Upcoming" for the whole of its day, not just until its start time.
+  const isPast = (hearing: HearingRecord) => pakistanDate(hearing.scheduledAt) < today;
+  const highlighted = hearings.find((hearing) => hearing.id === highlightId);
+  const [tab, setTab] = useState(highlighted && isPast(highlighted) ? "past" : "upcoming");
 
-  const groupedHearings = useMemo(() => {
-    const upcoming: HearingRecord[] = [];
-    const past: HearingRecord[] = [];
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return hearings.filter(
+      (hearing) =>
+        (status === "all" || hearing.status === status) &&
+        (!needle ||
+          [hearing.matterSerial, hearing.clientName, hearing.matterCourt, hearing.location, hearing.notes]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(needle)),
+    );
+  }, [hearings, query, status]);
 
-    hearings.forEach((hearing) => {
-      if (
-        !query ||
-        [
-          hearing.matterSerial,
-          hearing.clientName,
-          hearing.matterCourt,
-          hearing.location ?? "",
-          hearing.notes ?? "",
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(query.toLowerCase())
-      ) {
-        const matchesStatus = statusFilter === "all" || hearing.status === statusFilter;
+  const upcoming = filtered.filter((hearing) => !isPast(hearing));
+  const past = filtered.filter(isPast).reverse();
 
-        if (!matchesStatus) return;
-
-        if (isAfter(parseISO(hearing.scheduledAt), new Date())) {
-          upcoming.push(hearing);
-        } else {
-          past.push(hearing);
-        }
-      }
-    });
-
-    const sortByDate = (items: HearingRecord[]) =>
-      items.sort(
-        (a, b) =>
-          parseISO(a.scheduledAt).getTime() - parseISO(b.scheduledAt).getTime(),
-      );
-
-    return {
-      upcoming: sortByDate(upcoming),
-      past: sortByDate(past).reverse(),
-    };
-  }, [hearings, query, statusFilter]);
-
-  const nextHearing = groupedHearings.upcoming[0];
-  const stats = useMemo(() => {
-    const now = new Date();
-    const in7Days = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-    const upcomingCount = groupedHearings.upcoming.length;
-    const thisWeekCount = groupedHearings.upcoming.filter((h) => {
-      const d = parseISO(h.scheduledAt);
-      return d.getTime() <= in7Days.getTime();
-    }).length;
-    const pendingOrders = hearings.filter((h) => isAfter(now, parseISO(h.scheduledAt)) && !h.hasOrder).length;
-    return { upcomingCount, thisWeekCount, pendingOrders };
-  }, [groupedHearings.upcoming, hearings]);
-
-  const handleMarkComplete = (hearingId: string) => {
-    startTransition(async () => {
-      await markHearingCompleted(hearingId);
-    });
+  const weekEnd = pakistanDate(new Date(`${today}T12:00:00+05:00`).getTime() + 7 * DAY_MS);
+  const active = hearings.filter((hearing) => hearing.status !== "cancelled");
+  const counts = {
+    today: active.filter((hearing) => pakistanDate(hearing.scheduledAt) === today).length,
+    week: active.filter((hearing) => !isPast(hearing) && pakistanDate(hearing.scheduledAt) <= weekEnd).length,
+    orders: hearings.filter((hearing) => hearing.status === "completed" && !hearing.hasOrder).length,
   };
 
-  return (
-    <div className="rounded-[28px] border border-white/10 bg-slate-950/85 p-4 text-slate-100 shadow-[0_20px_60px_rgba(2,6,23,0.35)] backdrop-blur-xl sm:p-5">
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0">
-            <h2 className="text-base font-black tracking-tight sm:text-lg">Hearings docket</h2>
-            <p className="mt-0.5 text-xs text-slate-300/80">
-              Search fast, update status, and keep orders attached.
-            </p>
-          </div>
-          <div className="flex w-full items-center gap-2 sm:w-auto">
-            <div className="relative w-full sm:w-[260px]">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <Input
-                placeholder="Search matter, client, court..."
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                className="h-10 w-full rounded-2xl border-white/10 bg-white/5 pl-9 text-slate-100 placeholder:text-slate-400 focus-visible:ring-teal-500/30"
-              />
-            </div>
-            <select
-              value={statusFilter}
-              onChange={(event) => setStatusFilter(event.target.value)}
-              className="h-10 w-[150px] rounded-2xl border border-white/10 bg-white/5 px-3 text-xs font-semibold text-slate-100 outline-none focus:ring-2 focus:ring-teal-500/30"
-            >
-              <option value="all">All</option>
-              {hearingStatusOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
+  if (hearings.length === 0) {
+    return (
+      <EmptyState
+        icon={<CalendarDays />}
+        title="No hearings yet"
+        description="Schedule a hearing and it appears here, on the dashboard and in the client's portal."
+      />
+    );
+  }
+
+  const renderDays = (items: HearingRecord[], empty: string) =>
+    items.length > 0 ? (
+      <div className="space-y-5">
+        {groupByDay(items).map(([day, dayHearings]) => (
+          <section key={day}>
+            <h2 className={cn("mb-2 text-sm font-semibold", day === today ? "text-brand-text" : "text-muted-foreground")}>
+              {dayHeading(day, today)}
+            </h2>
+            <div className="space-y-2.5">
+              {dayHearings.map((hearing) => (
+                <HearingCard
+                  key={hearing.id}
+                  hearing={hearing}
+                  matters={matters}
+                  highlighted={hearing.id === highlightId}
+                />
               ))}
-            </select>
-            {(query || statusFilter !== "all") && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setQuery("");
-                  setStatusFilter("all");
-                }}
-                className="h-10 rounded-2xl text-slate-200 hover:bg-white/10 hover:text-white"
-              >
-                Clear
-              </Button>
-            )}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-            <p className="text-lg font-black leading-none sm:text-xl">{stats.upcomingCount}</p>
-            <p className="mt-1 text-[11px] font-semibold text-slate-300/80">Upcoming</p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-            <p className="text-lg font-black leading-none sm:text-xl">{stats.thisWeekCount}</p>
-            <p className="mt-1 text-[11px] font-semibold text-slate-300/80">Next 7 days</p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-            <p className="text-lg font-black leading-none sm:text-xl">{stats.pendingOrders}</p>
-            <p className="mt-1 text-[11px] font-semibold text-slate-300/80">Orders pending</p>
-          </div>
-        </div>
-
-        {nextHearing ? (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-amber-500/15 bg-linear-to-r from-amber-500/10 via-white/5 to-white/5 px-4 py-3">
-            <div className="min-w-0">
-              <p className="text-[11px] font-black uppercase tracking-widest text-amber-200/90">
-                Next hearing
-              </p>
-              <p className="mt-0.5 truncate text-sm font-semibold text-slate-100">
-                {nextHearing.clientName} — {format(parseISO(nextHearing.scheduledAt), "dd MMM")}
-              </p>
-              <p className="mt-0.5 truncate text-[11px] text-slate-300/80">
-                {nextHearing.matterCourt}
-                {nextHearing.location ? ` • ${nextHearing.location}` : ""}
-              </p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold text-slate-200">
-              <Clock className="h-3.5 w-3.5" />
-              {format(parseISO(nextHearing.scheduledAt), "hh:mm a")}
-            </span>
-          </div>
-        ) : null}
+          </section>
+        ))}
+      </div>
+    ) : (
+      <EmptyState title={empty} />
+    );
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="sap-tile p-3 sm:p-4">
+          <StatBody label="Today" value={counts.today} />
+        </div>
+        <div className="sap-tile p-3 sm:p-4">
+          <StatBody label="Next 7 days" value={counts.week} />
+        </div>
+        <div className="sap-tile p-3 sm:p-4">
+          <StatBody label="Orders due" value={counts.orders} />
+        </div>
       </div>
 
-      <Tabs defaultValue="upcoming" className="mt-4">
-        <TabsList className="grid w-full grid-cols-2 rounded-2xl border border-white/10 bg-white/5 p-1">
-          <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
-          <TabsTrigger value="past">Past</TabsTrigger>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <SearchInput value={query} onChange={setQuery} placeholder="Search client, matter, court" />
+        <NativeSelect
+          aria-label="Filter by status"
+          value={status}
+          onChange={(event) => setStatus(event.target.value)}
+          className="sm:w-48 sm:shrink-0"
+        >
+          <option value="all">All statuses</option>
+          {hearingStatusOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </NativeSelect>
+      </div>
+
+      <Tabs value={tab} onValueChange={setTab}>
+        <TabsList className="grid w-full grid-cols-2 sm:w-80">
+          <TabsTrigger value="upcoming">Upcoming ({upcoming.length})</TabsTrigger>
+          <TabsTrigger value="past">Past ({past.length})</TabsTrigger>
         </TabsList>
-
-        <TabsContent value="upcoming" className="mt-3 space-y-2">
-          {groupedHearings.upcoming.length > 0 ? (
-            groupedHearings.upcoming.map((hearing) => (
-              <HearingCard
-                key={hearing.id}
-                hearing={hearing}
-                statusLabel={statusLabel}
-                matters={matters}
-                onMarkComplete={handleMarkComplete}
-                isCompleting={isCompleting}
-              />
-            ))
-          ) : (
-            <EmptyState message="No upcoming hearings match your filters." />
-          )}
+        <TabsContent value="upcoming" className="mt-4">
+          {renderDays(upcoming, "No upcoming hearings to show")}
         </TabsContent>
-
-        <TabsContent value="past" className="mt-3 space-y-2">
-          {groupedHearings.past.length > 0 ? (
-            groupedHearings.past.map((hearing) => (
-              <HearingCard
-                key={hearing.id}
-                hearing={hearing}
-                statusLabel={statusLabel}
-                matters={matters}
-                onMarkComplete={handleMarkComplete}
-                isCompleting={isCompleting}
-              />
-            ))
-          ) : (
-            <EmptyState message="No past hearings to display yet." />
-          )}
+        <TabsContent value="past" className="mt-4">
+          {renderDays(past, "No past hearings to show")}
         </TabsContent>
       </Tabs>
     </div>
   );
 }
 
+function groupByDay(items: HearingRecord[]) {
+  const days = new Map<string, HearingRecord[]>();
+  for (const item of items) {
+    const day = pakistanDate(item.scheduledAt);
+    days.set(day, [...(days.get(day) ?? []), item]);
+  }
+  return [...days];
+}
+
+function dayHeading(day: string, today: string) {
+  const label = day.slice(0, 4) === today.slice(0, 4) ? formatDay(day) : formatDate(day);
+  if (day === today) return `Today, ${label}`;
+  if (day === pakistanDate(new Date(today).getTime() + DAY_MS)) return `Tomorrow, ${label}`;
+  return label;
+}
+
 function HearingCard({
   hearing,
-  statusLabel,
   matters,
-  onMarkComplete,
-  isCompleting,
+  highlighted,
 }: {
   hearing: HearingRecord;
-  statusLabel: Map<HearingStatusOption, string>;
   matters: Array<{ id: string; label: string }>;
-  onMarkComplete: (hearingId: string) => void;
-  isCompleting: boolean;
+  highlighted: boolean;
 }) {
-  const scheduled = parseISO(hearing.scheduledAt);
-  const completed = hearing.status === "completed";
-  const [showOrderUploader, setShowOrderUploader] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const { toast } = useToast();
+  const [isCompleting, startTransition] = useTransition();
+  const [showUpload, setShowUpload] = useState(false);
+  const open = hearing.status === "scheduled" || hearing.status === "adjourned";
+
+  useEffect(() => {
+    if (highlighted) ref.current?.scrollIntoView({ block: "center" });
+  }, [highlighted]);
+
+  const complete = () =>
+    startTransition(async () => {
+      try {
+        const result = await markHearingCompleted(hearing.id);
+        if (result.success) {
+          toast({ title: "Hearing marked as done", variant: "success" });
+        } else {
+          toast({ title: "Not updated", description: result.message ?? "Please try again.", variant: "destructive" });
+        }
+      } catch {
+        toast({ title: "Not updated", description: "Check your connection and try again.", variant: "destructive" });
+      }
+    });
+
   return (
-    <article className="rounded-2xl border border-white/10 bg-white/4 px-4 py-3 transition hover:bg-white/6">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-slate-100">{hearing.clientName}</p>
-          <p className="mt-0.5 truncate text-[11px] text-slate-300/80">
-            {hearing.matterSerial} • {hearing.matterCourt}
-            {hearing.location ? ` • ${hearing.location}` : ""}
+    <article ref={ref} className={cn("sap-tile p-4", highlighted && "border-ring ring-2 ring-ring/30")}>
+      <div className="flex gap-3 sm:gap-4">
+        <p className="w-[4.6rem] shrink-0 pt-px text-sm font-bold tabular-nums">{formatTime(hearing.scheduledAt)}</p>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-2">
+            {hearing.matterId ? (
+              <Link href={`/cases/${hearing.matterId}`} className="min-w-0 truncate font-semibold hover:underline">
+                {hearing.clientName}
+              </Link>
+            ) : (
+              <p className="min-w-0 truncate font-semibold">{hearing.clientName}</p>
+            )}
+            <StatusPill tone={toneForStatus(hearing.status)}>
+              {statusLabel.get(hearing.status) ?? hearing.status}
+            </StatusPill>
+          </div>
+          <p className="mt-0.5 truncate text-sm text-muted-foreground">{hearing.matterSerial}</p>
+          <p className="mt-1 flex items-start gap-1.5 text-sm text-muted-foreground">
+            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+            <span className="min-w-0 break-words">{hearing.location || hearing.matterCourt}</span>
           </p>
-          <p className="mt-1 text-[11px] font-semibold text-slate-200">
-            {format(scheduled, "EEE, dd MMM")} • {format(scheduled, "hh:mm a")}
-          </p>
-        </div>
-        <span
-          className={[
-            "inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide",
-            statusPillClass(hearing.status),
-          ].join(" ")}
-        >
-          {statusLabel.get(hearing.status as HearingStatusOption) ?? hearing.status}
-        </span>
-      </div>
-
-      {hearing.notes ? (
-        <p className="mt-2 line-clamp-2 text-[12px] leading-relaxed text-slate-300/85">
-          {hearing.notes}
-        </p>
-      ) : null}
-
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <HearingEditDialog
-          hearing={{
-            id: hearing.id,
-            matterId: hearing.matterId,
-            scheduledAt: hearing.scheduledAt,
-            durationMinutes: hearing.durationMinutes,
-            location: hearing.location,
-            status: hearing.status,
-            notes: hearing.notes,
-          }}
-          matters={matters}
-        />
-        <Button
-          variant="ghost"
-          size="sm"
-          disabled={completed || isCompleting}
-          onClick={() => onMarkComplete(hearing.id)}
-          className="w-full sm:w-auto"
-        >
-          {isCompleting ? <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" /> : <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />}
-          <span>Mark complete</span>
-        </Button>
-        <Button variant="ghost" size="sm" className="w-full sm:w-auto" asChild>
-          <Link href={`/api/hearings/${hearing.id}/ics`} className="flex items-center gap-2">
-            <Download className="h-4 w-4 shrink-0" />
-            <span>ICS</span>
-          </Link>
-        </Button>
-        {hearing.hasOrder ? (
-          <span className="ml-auto inline-flex items-center rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-emerald-200">
-            <FileText className="mr-1 h-3 w-3" />
-            Order on file
-          </span>
-        ) : (
-          <span className="ml-auto text-[11px] font-semibold text-slate-300/70">
-            {formatDistanceToNow(scheduled, { addSuffix: true })}
-          </span>
-        )}
-      </div>
-
-      {hearing.matterId ? (
-        <div className="mt-3 border-t border-white/10 pt-3">
-          <button
-            type="button"
-            onClick={() => setShowOrderUploader((prev) => !prev)}
-            className="inline-flex w-full items-center gap-1 text-left text-xs font-semibold text-teal-200 hover:underline sm:w-auto"
-          >
-            <FileText className="mr-1 h-3 w-3" />
-            {showOrderUploader ? "Hide hearing order upload" : "Upload hearing order / order sheet"}
-          </button>
-          {showOrderUploader ? (
-            <div className="mt-2">
-              <MatterDocumentUploader matterId={hearing.matterId} hearingId={hearing.id} />
-            </div>
+          {hearing.notes ? <p className="mt-2 line-clamp-3 whitespace-pre-line text-sm">{hearing.notes}</p> : null}
+          {hearing.hasOrder ? (
+            <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-success">
+              <FileCheck2 className="h-4 w-4" aria-hidden />
+              Order on file
+            </p>
           ) : null}
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3 sm:flex sm:flex-wrap">
+        {open ? (
+          <Button variant="secondary" size="sm" disabled={isCompleting} onClick={complete}>
+            {isCompleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+            Mark done
+          </Button>
+        ) : null}
+        <HearingEditDialog hearing={hearing} matters={matters} />
+        {hearing.matterId ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-expanded={showUpload}
+            onClick={() => setShowUpload((shown) => !shown)}
+          >
+            <FileUp className="h-4 w-4" />
+            Add order
+          </Button>
+        ) : null}
+        {open ? (
+          <Button variant="ghost" size="sm" asChild className="sm:ml-auto">
+            <a href={`/api/hearings/${hearing.id}/ics`}>
+              <CalendarPlus className="h-4 w-4" />
+              Add to phone
+            </a>
+          </Button>
+        ) : null}
+      </div>
+
+      {showUpload ? (
+        <div className="mt-3">
+          <MatterDocumentUploader matterId={hearing.matterId} hearingId={hearing.id} />
         </div>
       ) : null}
     </article>
   );
 }
-
-function EmptyState({ message }: { message: string }) {
-  return (
-    <div className="rounded-2xl border border-dashed border-white/10 bg-white/4 p-6 text-center">
-      <p className="text-sm font-medium text-slate-300/80">{message}</p>
-    </div>
-  );
-}
-

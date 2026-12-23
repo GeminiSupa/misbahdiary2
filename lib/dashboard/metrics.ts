@@ -1,3 +1,6 @@
+import { getPakistanDateParts } from "@/lib/dashboard/date-ranges";
+import { pakistanDate } from "@/lib/time";
+
 type Numeric = number | string | null;
 
 export type MonthlyDatum = {
@@ -77,13 +80,14 @@ export function buildAgingBuckets(
   }>,
 ): AgingDatum[] {
   const buckets: AgingDatum[] = [
-    { label: "0-7 days", amount: 0 },
+    { label: "Not due", amount: 0 },
+    { label: "1-7 days", amount: 0 },
     { label: "8-30 days", amount: 0 },
     { label: "31-60 days", amount: 0 },
     { label: "61+ days", amount: 0 },
   ];
 
-  const today = new Date();
+  const today = new Date(pakistanDate());
 
   invoices.forEach((invoice) => {
     if (!invoice.due_date || (invoice.status !== "sent" && invoice.status !== "overdue")) return;
@@ -95,17 +99,9 @@ export function buildAgingBuckets(
       0,
     );
 
-    if (diffDays <= 7) {
-      buckets[0].amount += outstanding;
-    } else if (diffDays <= 30) {
-      buckets[1].amount += outstanding;
-    } else if (diffDays <= 60) {
-      buckets[2].amount += outstanding;
-    } else {
-      buckets[3].amount += outstanding;
-    }
+    const index = diffDays <= 0 ? 0 : diffDays <= 7 ? 1 : diffDays <= 30 ? 2 : diffDays <= 60 ? 3 : 4;
+    buckets[index].amount += outstanding;
   });
 
   return buckets;
 }
-import { getPakistanDateParts } from "@/lib/dashboard/date-ranges";

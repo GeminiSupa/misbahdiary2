@@ -50,11 +50,11 @@ const GUIDES = [
 export default function GuidesPage() {
   return (
     <div className="sap-shell bg-slate-50 dark:bg-[#070B12]">
-      <div className="bg-slate-900 py-16 sm:py-20">
+      <div className="bg-brand-navy py-10 sm:py-20">
         <div className="sap-container">
           <div className="max-w-2xl space-y-4">
-            <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
-              Legal <span className="text-teal-400">Guides</span>
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+              Legal <span className="text-brand">Guides</span>
             </h1>
             <p className="text-lg text-slate-400">
               Expert resources and procedure walk-throughs for Pakistani law.
@@ -76,7 +76,7 @@ export default function GuidesPage() {
                   <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${guide.bg} ${guide.color}`}>
                     <guide.icon className="h-6 w-6" />
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground bg-muted px-2 py-1 rounded">
+                  <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground bg-muted px-2 py-1 rounded">
                     {guide.category}
                   </span>
                 </div>

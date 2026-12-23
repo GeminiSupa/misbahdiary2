@@ -7,10 +7,7 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card"
       className={cn(
-        // Mobile-first: Solid background, single shadow, tap feedback
-        "bg-card/95 text-card-foreground flex flex-col gap-5 rounded-xl border border-border/60 py-5 shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-all duration-100 active:scale-[1.02]",
-        // Desktop: Backdrop blur, multi-layer shadows, hover effects
-        "lg:bg-card/80 lg:backdrop-blur-xl lg:shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.1),0_4px_12px_rgba(0,0,0,0.05)] lg:duration-300 lg:hover:border-primary/30 lg:hover:shadow-[0_0_0_1px_rgba(0,112,242,0.1),0_2px_8px_rgba(0,112,242,0.1),0_8px_24px_rgba(0,112,242,0.08)] lg:hover:-translate-y-0.5 lg:py-6 lg:gap-6",
+        "flex min-w-0 flex-col gap-5 rounded-xl border border-border bg-card py-5 text-card-foreground shadow-[0_1px_2px_rgba(11,26,51,0.05)] lg:gap-6 lg:py-6",
         className
       )}
       {...props}
@@ -35,7 +32,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("leading-none font-semibold", className)}
+      className={cn("leading-snug font-semibold", className)}
       {...props}
     />
   )

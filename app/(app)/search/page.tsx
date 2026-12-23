@@ -1,5 +1,10 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import Link from "next/link";
+import { Search } from "lucide-react";
+import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Input } from "@/components/ui/input";
 
 type SearchPageProps = {
   searchParams: Promise<{ q?: string }>;
@@ -15,18 +20,10 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   if (!user || !query) {
     return (
-      <div className="sap-card">
-        <div className="sap-card-body space-y-3">
-          <div className="sap-card-header">
-            <div>
-              <h1 className="text-2xl font-semibold text-foreground">Search</h1>
-              <p className="text-sm text-muted-foreground">
-                Type a matter reference, case number, court, client, CNIC, email, or invoice number.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <AppPageShell>
+        <AppPageHero icon={<Search />} title="Search" />
+        <SearchForm defaultValue="" />
+      </AppPageShell>
     );
   }
 
@@ -75,105 +72,82 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   const clients = (clientsRes.data as Array<{ id: string; full_name?: string | null; name?: string | null; cnic?: string | null; email?: string | null }> | null) ?? [];
   const invoices = invoicesRes.data ?? [];
 
+  const groups = [
+    {
+      title: "Matters",
+      items: matters.map((matter) => ({
+        id: matter.id,
+        href: `/cases/${matter.id}`,
+        title: [matter.serial_number, matter.case_number].filter(Boolean).join(" · ") || "Matter",
+        detail: matter.court_name,
+      })),
+    },
+    {
+      title: "Clients",
+      items: clients.map((client) => ({
+        id: client.id,
+        href: `/clients/${client.id}`,
+        title: client.full_name ?? client.name ?? "Client",
+        detail: [client.cnic, client.email].filter(Boolean).join(" · "),
+      })),
+    },
+    {
+      title: "Invoices",
+      items: invoices.map((invoice) => ({
+        id: invoice.id,
+        href: "/billing",
+        title: invoice.invoice_number,
+        detail: `PKR ${Number(invoice.total_amount ?? 0).toLocaleString()} · ${invoice.status}`,
+      })),
+    },
+  ].filter((group) => group.items.length > 0);
+
   return (
-    <div className="sap-card">
-      <div className="sap-card-body space-y-6">
-        <div className="sap-card-header">
-          <div>
-            <h1 className="text-2xl font-semibold text-foreground">
-              Search results for “{query}”
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Showing matches across matters, clients, and invoices.
-            </p>
-          </div>
-        </div>
+    <AppPageShell>
+      <AppPageHero icon={<Search />} title="Search" />
+      <SearchForm defaultValue={query} />
 
-        <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-muted-foreground">Matters</h2>
-          {matters.length === 0 ? (
-            <div className="sap-subtle text-xs text-muted-foreground">
-              No matters match this query.
-            </div>
-          ) : (
-            <div className="divide-y rounded-xl border border-border/60 bg-card/95">
-              {matters.map((matter) => (
-                <Link
-                  key={matter.id}
-                  href={`/cases/${matter.id}`}
-                  className="flex items-center justify-between gap-3 px-4 py-3 text-sm hover:bg-muted/60"
-                >
-                  <div>
-                    <p className="font-medium">
-                      {matter.serial_number || matter.case_number || "Matter"}
-                    </p>
-                    {matter.court_name ? (
-                      <p className="text-xs text-muted-foreground">{matter.court_name}</p>
+      {groups.length === 0 ? (
+        <EmptyState
+          icon={<Search />}
+          title={`Nothing found for "${query}"`}
+          description="Try a client name, CNIC, case number, court or invoice number."
+        />
+      ) : (
+        groups.map((group) => (
+          <section key={group.title}>
+            <h2 className="mb-2 font-semibold">{group.title}</h2>
+            <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+              {group.items.map((item) => (
+                <li key={item.id}>
+                  <Link href={item.href} className="block px-4 py-3 hover:bg-muted">
+                    <span className="block truncate font-medium">{item.title}</span>
+                    {item.detail ? (
+                      <span className="block truncate text-sm text-muted-foreground">{item.detail}</span>
                     ) : null}
-                  </div>
-                </Link>
+                  </Link>
+                </li>
               ))}
-            </div>
-          )}
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-muted-foreground">Clients</h2>
-          {clients.length === 0 ? (
-            <div className="sap-subtle text-xs text-muted-foreground">
-              No clients match this query.
-            </div>
-          ) : (
-            <div className="divide-y rounded-xl border border-border/60 bg-card/95">
-              {clients.map((client) => (
-                <Link
-                  key={client.id}
-                  href={`/clients/${client.id}`}
-                  className="flex items-center justify-between gap-3 px-4 py-3 text-sm hover:bg-muted/60"
-                >
-                  <div>
-                    <p className="font-medium">
-                      {client.full_name ?? client.name ?? "Client"}
-                    </p>
-                    {(client.cnic || client.email) && (
-                      <p className="text-xs text-muted-foreground">
-                        {[client.cnic, client.email].filter(Boolean).join(" • ")}
-                      </p>
-                    )}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-muted-foreground">Invoices</h2>
-          {invoices.length === 0 ? (
-            <div className="sap-subtle text-xs text-muted-foreground">
-              No invoices match this query.
-            </div>
-          ) : (
-            <div className="divide-y rounded-xl border border-border/60 bg-card/95">
-              {invoices.map((invoice) => (
-                <div
-                  key={invoice.id}
-                  className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
-                >
-                  <div>
-                    <p className="font-medium">{invoice.invoice_number}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {invoice.status} • PKR{" "}
-                      {Number(invoice.total_amount ?? 0).toLocaleString()}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-      </div>
-    </div>
+            </ul>
+          </section>
+        ))
+      )}
+    </AppPageShell>
   );
 }
 
+function SearchForm({ defaultValue }: { defaultValue: string }) {
+  return (
+    <form action="/search" role="search" className="flex gap-2">
+      <Input
+        name="q"
+        type="search"
+        defaultValue={defaultValue}
+        autoFocus={!defaultValue}
+        placeholder="Client, CNIC, case number, court"
+        aria-label="Search"
+      />
+      <Button type="submit">Search</Button>
+    </form>
+  );
+}

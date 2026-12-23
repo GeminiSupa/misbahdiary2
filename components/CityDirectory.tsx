@@ -77,7 +77,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
           <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:justify-center">
             <Link
               href="#listings"
-              className="inline-flex h-12 items-center justify-center rounded-xl bg-black px-8 text-base font-semibold text-white shadow-lg transition-all hover:bg-black/80 active:scale-95"
+              className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg transition-all hover:bg-primary/90 active:scale-95"
             >
               Find a Lawyer
             </Link>
@@ -157,7 +157,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
 
           {/* Sidebar */}
           <div className="space-y-8">
-            <aside className="rounded-2xl bg-black p-6 text-white shadow-xl">
+            <aside className="rounded-2xl bg-brand-navy p-6 text-white shadow-xl">
               <h3 className="text-lg font-bold">Are you a lawyer?</h3>
               <p className="mt-2 text-sm text-white/70">
                 Manage your practice, track hearings, and stay organized with Lawyer Diary.

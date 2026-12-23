@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Loader2, Bell, Calendar, Receipt, Megaphone, CheckCircle2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { notificationPreferencesSchema } from "@/lib/validation/settings";
 import type { NotificationPreferencesSchema } from "@/lib/validation/settings";
 
@@ -99,31 +99,23 @@ export function NotificationSettingsForm({ initialValues }: NotificationSettings
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 sm:space-y-6">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 py-2">
-                <Bell className="h-4 w-4 text-primary shrink-0" />
-                <h3 className="text-sm font-medium text-foreground">Notification types</h3>
-              </div>
-
               <FormField
                 control={form.control}
                 name="hearingReminders"
                 render={({ field }) => (
-                  <FormItem className="flex flex-row items-start justify-between gap-4 rounded-lg border border-border bg-muted/20 p-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
+                  <FormItem className="flex flex-row items-start justify-between gap-4 border-b border-border py-4">
                     <div className="flex items-start gap-3 flex-1 min-w-0">
-                      <div className="rounded-md bg-primary/10 p-2 shrink-0 mt-0.5">
-                        <Calendar className="h-4 w-4 text-primary" />
-                      </div>
                       <div className="min-w-0">
                         <FormLabel className="text-sm font-medium text-foreground cursor-pointer">
                           Hearing reminders
                         </FormLabel>
-                        <FormDescription className="text-xs mt-0.5 text-muted-foreground">
-                          Notified 24 hours before scheduled hearings or chamber meetings.
+                        <FormDescription className="text-sm mt-0.5 text-muted-foreground">
+                          A reminder the day before each hearing.
                         </FormDescription>
                       </div>
                     </div>
                     <FormControl>
-                      <label className="relative inline-flex items-center cursor-pointer shrink-0 touch-manipulation py-2 -my-2 px-1 -mx-1">
+                      <label className="relative inline-flex items-center cursor-pointer shrink-0 py-2 -my-2 px-1 -mx-1">
                         <input
                           type="checkbox"
                           className="sr-only peer"
@@ -141,22 +133,19 @@ export function NotificationSettingsForm({ initialValues }: NotificationSettings
                 control={form.control}
                 name="invoiceReminders"
                 render={({ field }) => (
-                  <FormItem className="flex flex-row items-start justify-between gap-4 rounded-lg border border-border bg-muted/20 p-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
+                  <FormItem className="flex flex-row items-start justify-between gap-4 border-b border-border py-4">
                     <div className="flex items-start gap-3 flex-1 min-w-0">
-                      <div className="rounded-md bg-primary/10 p-2 shrink-0 mt-0.5">
-                        <Receipt className="h-4 w-4 text-primary" />
-                      </div>
                       <div className="min-w-0">
                         <FormLabel className="text-sm font-medium text-foreground cursor-pointer">
                           Invoice reminders
                         </FormLabel>
-                        <FormDescription className="text-xs mt-0.5 text-muted-foreground">
-                          Alerts when invoices are issued, paid, or due within 24 hours.
+                        <FormDescription className="text-sm mt-0.5 text-muted-foreground">
+                          When an invoice is issued, paid or due soon.
                         </FormDescription>
                       </div>
                     </div>
                     <FormControl>
-                      <label className="relative inline-flex items-center cursor-pointer shrink-0 touch-manipulation py-2 -my-2 px-1 -mx-1">
+                      <label className="relative inline-flex items-center cursor-pointer shrink-0 py-2 -my-2 px-1 -mx-1">
                         <input
                           type="checkbox"
                           className="sr-only peer"
@@ -174,22 +163,19 @@ export function NotificationSettingsForm({ initialValues }: NotificationSettings
                 control={form.control}
                 name="announcementUpdates"
                 render={({ field }) => (
-                  <FormItem className="flex flex-row items-start justify-between gap-4 rounded-lg border border-border bg-muted/20 p-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
+                  <FormItem className="flex flex-row items-start justify-between gap-4 border-b border-border py-4">
                     <div className="flex items-start gap-3 flex-1 min-w-0">
-                      <div className="rounded-md bg-primary/10 p-2 shrink-0 mt-0.5">
-                        <Megaphone className="h-4 w-4 text-primary" />
-                      </div>
                       <div className="min-w-0">
                         <FormLabel className="text-sm font-medium text-foreground cursor-pointer">
                           Product updates
                         </FormLabel>
-                        <FormDescription className="text-xs mt-0.5 text-muted-foreground">
-                          New modules, integrations, and roadmap announcements.
+                        <FormDescription className="text-sm mt-0.5 text-muted-foreground">
+                          News about new features.
                         </FormDescription>
                       </div>
                     </div>
                     <FormControl>
-                      <label className="relative inline-flex items-center cursor-pointer shrink-0 touch-manipulation py-2 -my-2 px-1 -mx-1">
+                      <label className="relative inline-flex items-center cursor-pointer shrink-0 py-2 -my-2 px-1 -mx-1">
                         <input
                           type="checkbox"
                           className="sr-only peer"
@@ -208,27 +194,17 @@ export function NotificationSettingsForm({ initialValues }: NotificationSettings
 
             <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 pt-1">
               <Button
-                type="button"
-                variant="outline"
-                onClick={() => form.reset()}
-                disabled={isSubmitting}
-                className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px] touch-manipulation"
-              >
-                <span>Reset</span>
-              </Button>
-              <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px] touch-manipulation"
+                className="w-full sm:w-auto"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                     Saving…
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
                     Save preferences
                   </>
                 )}

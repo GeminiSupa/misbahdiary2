@@ -9,9 +9,9 @@ export default function SignInPage() {
     <div className="space-y-6">
       <Suspense
         fallback={
-          <div className="space-y-3 text-center text-white">
+          <div className="space-y-3 text-center text-foreground">
             <h1 className="text-xl font-semibold">Sign in</h1>
-            <p className="text-sm text-white/60">Loading secure sign in…</p>
+            <p className="text-sm text-muted-foreground">Loading secure sign in…</p>
           </div>
         }
       >

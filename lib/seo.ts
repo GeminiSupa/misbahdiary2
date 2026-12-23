@@ -23,9 +23,16 @@ export const BRAND_SEARCH_TERMS = [
   "law firm software Pakistan",
 ] as const;
 
+/**
+ * Public address of the site, without a trailing slash. NEXT_PUBLIC_SITE_URL
+ * wins; otherwise the address Netlify (URL) or Vercel gives the deployment.
+ */
 export function getSiteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  );
+  const vercel = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined;
+  return (
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    process.env.URL ||
+    vercel ||
+    "http://localhost:3000"
+  ).replace(/\/$/, "");
 }

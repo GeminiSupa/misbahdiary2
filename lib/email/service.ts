@@ -1,12 +1,12 @@
-"use server";
+import { getSiteUrl } from "@/lib/seo";
+import { formatDate } from "@/lib/time";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL;
 
-function getSiteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL 
-    ? `https://${process.env.VERCEL_URL}` 
-    : "http://localhost:3000");
+/** Notes and names typed by users go into emails, so they must not be read as HTML. */
+function escapeHtml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 type EmailOptions = {
@@ -34,7 +34,7 @@ export async function sendEmail({ to, subject, text, html }: EmailOptions): Prom
         to,
         subject,
         text,
-        html: html || text.replace(/\n/g, "<br>"),
+        html: html || escapeHtml(text).replace(/\n/g, "<br>"),
       }),
     });
 
@@ -58,7 +58,7 @@ export async function sendInvitationEmail(
   inviterName?: string,
 ): Promise<{ success: boolean; error?: string }> {
   const invitationLink = `${getSiteUrl()}/invite/${token}`;
-  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString();
+  const expiresAt = formatDate(Date.now() + 7 * 24 * 60 * 60 * 1000);
 
   const subject = `Invitation to join ${inviterName ? `${inviterName}'s` : "a"} law firm workspace`;
   const text = `You have been invited to join a law firm workspace.
@@ -91,7 +91,7 @@ This link expires in 15 minutes. If you did not request this, you can ignore thi
 
   const html = `
   <p>You requested access to your client portal.</p>
-  <p><a href="${clientLoginUrl}" style="color:#2563eb;font-weight:600;">Open your secure login page</a></p>
+  <p><a href="${clientLoginUrl}" style="color:#14305c;font-weight:600;">Open your secure login page</a></p>
   <p style="color:#64748b;font-size:14px;">After the page opens, use the button <strong>Continue to your dashboard</strong> to complete sign-in. This two-step flow keeps your one-time link safe from automated scanners.</p>
   <p style="color:#64748b;font-size:14px;">This link expires in 15 minutes.</p>
 `;

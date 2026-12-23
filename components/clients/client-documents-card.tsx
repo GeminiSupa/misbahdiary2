@@ -1,13 +1,11 @@
  "use client";
 
-import { format } from "date-fns";
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { uploadClientDocument, getSignedClientDocumentUrl } from "@/app/(app)/clients/actions";
 import { Loader2, Download, Camera, Upload as UploadIcon } from "lucide-react";
+import { formatDate } from "@/lib/time";
 
 export type ClientDocument = {
   id: string;
@@ -29,9 +27,6 @@ export function ClientDocumentsCard({ clientId, documents }: ClientDocumentsCard
         <div className="sap-card-header">
           <div>
             <h2 className="text-lg font-semibold text-foreground">Client documents</h2>
-            <p className="text-sm text-muted-foreground">
-              Store KYC, identity documents, engagement letters, and certificates for this client.
-            </p>
           </div>
         </div>
 
@@ -40,29 +35,19 @@ export function ClientDocumentsCard({ clientId, documents }: ClientDocumentsCard
         {documents.length === 0 ? (
           <div className="sap-subtle">
             <p className="text-sm text-muted-foreground">
-              No client-level documents have been added yet.
+              No documents yet.
             </p>
           </div>
         ) : (
           <div className="space-y-3">
             {documents.map((doc) => (
-              <article
-                key={doc.id}
-                className="rounded-xl border border-border/60 bg-background/70 px-4 py-3 text-sm shadow-sm"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p className="break-all font-medium text-foreground">{doc.fileName}</p>
-                    <p className="break-all text-xs text-muted-foreground">{doc.storagePath}</p>
-                  </div>
-                  <ClientDocumentDownloadButton documentId={doc.id} />
+              <div key={doc.id} className="flex items-center justify-between gap-3 rounded-lg border border-border px-4 py-3">
+                <div className="min-w-0">
+                  <p className="break-words font-medium">{doc.fileName}</p>
+                  <p className="text-sm text-muted-foreground">Added {formatDate(doc.createdAt)}</p>
                 </div>
-                <Separator className="my-3" />
-                <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
-                  <span>Uploaded {format(new Date(doc.createdAt), "dd MMM yyyy")}</span>
-                  {doc.uploadedBy ? <span>By {doc.uploadedBy}</span> : null}
-                </div>
-              </article>
+                <ClientDocumentDownloadButton documentId={doc.id} />
+              </div>
             ))}
           </div>
         )}
@@ -177,14 +162,14 @@ function ClientDocumentUploader({ clientId }: ClientDocumentUploaderProps) {
   return (
     <form
       ref={formRef}
-      className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-background/80 p-4"
+      className="flex flex-col gap-3 rounded-lg bg-muted p-3"
       onSubmit={handleSubmit}
     >
       {/* Hidden file inputs */}
       <input
         ref={fileInputRef}
         type="file"
-        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.xls,.xlsx"
+        accept=".pdf,.png,.jpg,.jpeg,.webp"
         className="hidden"
         onChange={handleFileChange}
       />
@@ -203,24 +188,24 @@ function ClientDocumentUploader({ clientId }: ClientDocumentUploaderProps) {
       />
 
       {/* Upload options */}
-      <div className="flex flex-col sm:flex-row gap-2">
+      <div className="flex gap-2">
         <Button
           type="button"
           variant="outline"
           onClick={triggerFileInput}
-          className="flex-1 h-11 sm:h-10 text-base sm:text-sm"
+          className="flex-1"
         >
-          <UploadIcon className="mr-2 h-4 w-4" />
-          Choose File
+          <UploadIcon className="h-4 w-4" />
+          Choose file
         </Button>
         <Button
           type="button"
           variant="outline"
           onClick={triggerCameraInput}
-          className="flex-1 h-11 sm:h-10 text-base sm:text-sm"
+          className="flex-1"
         >
-          <Camera className="mr-2 h-4 w-4" />
-          Take Photo
+          <Camera className="h-4 w-4" />
+          Take photo
         </Button>
       </div>
 
@@ -236,29 +221,29 @@ function ClientDocumentUploader({ clientId }: ClientDocumentUploaderProps) {
 
       {/* Upload button and info */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-        <p className="text-xs text-muted-foreground flex-1">
-          Upload CNIC scans, certificates, engagement letters, or other KYC files.
+        <p className="flex-1 text-sm text-muted-foreground">
+          CNIC, power of attorney, engagement letter. PDF or photo, up to 10 MB.
         </p>
         <Button 
           type="submit" 
           size="sm" 
           disabled={isPending || !selectedFile}
-          className="w-full sm:w-auto h-10 sm:h-9 text-base sm:text-sm"
+          className="w-full sm:w-auto"
         >
           {isPending ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
               Uploading...
             </>
           ) : (
             <>
-              <UploadIcon className="mr-2 h-4 w-4" />
+              <UploadIcon className="h-4 w-4" />
               Upload
             </>
           )}
         </Button>
       </div>
-      {error ? <p className="text-xs text-destructive">{error}</p> : null}
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
     </form>
   );
 }
@@ -285,7 +270,7 @@ function ClientDocumentDownloadButton({ documentId }: ClientDocumentDownloadButt
                 setError(result.message ?? "Unable to generate download link. Please try again or contact support at /contact if the issue persists.");
                 return;
               }
-              window.open(result.url, "_blank", "noopener,noreferrer");
+              window.location.assign(result.url);
             } catch (err) {
               setError(err instanceof Error ? err.message : "Unable to generate download link. Please try again.");
             }
@@ -294,13 +279,13 @@ function ClientDocumentDownloadButton({ documentId }: ClientDocumentDownloadButt
         disabled={isPending}
       >
         {isPending ? (
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          <Loader2 className="h-4 w-4 animate-spin" />
         ) : (
-          <Download className="mr-2 h-4 w-4" />
+          <Download className="h-4 w-4" />
         )}
         Download
       </Button>
-      {error ? <p className="text-[10px] text-destructive">{error}</p> : null}
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
     </div>
   );
 }

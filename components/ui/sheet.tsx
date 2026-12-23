@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Sheet = DialogPrimitive.Root;
@@ -19,7 +20,7 @@ const SheetOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-40 bg-black/40 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-50 bg-brand-navy/55 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className,
     )}
     {...props}
@@ -29,7 +30,7 @@ SheetOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 interface SheetContentProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
-  side?: "right" | "left";
+  side?: "right" | "left" | "bottom";
 }
 
 const SheetContent = React.forwardRef<
@@ -41,23 +42,29 @@ const SheetContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed z-50 flex h-full w-full flex-col rounded-none border-l border-border/40 bg-background p-4 shadow-lg outline-none data-[state=open]:animate-in data-[state=closed]:animate-out sm:p-6",
+        "fixed z-50 flex flex-col overflow-y-auto overscroll-contain border-border bg-background p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-xl outline-none data-[state=open]:animate-in data-[state=closed]:animate-out sm:p-6",
         side === "right" &&
-          "right-0 top-0 data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right w-full sm:w-[420px] lg:w-[540px]",
+          "inset-y-0 right-0 h-dvh w-full data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:w-[420px] sm:border-l lg:w-[540px]",
         side === "left" &&
-          "left-0 top-0 data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left w-full sm:w-[420px] lg:w-[540px]",
+          "inset-y-0 left-0 h-dvh w-full data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:w-[420px] sm:border-r lg:w-[540px]",
+        side === "bottom" &&
+          "inset-x-0 bottom-0 max-h-[85dvh] w-full rounded-t-2xl border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
         className,
       )}
       {...props}
     >
       {children}
+      <DialogPrimitive.Close className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:right-4 sm:top-4 sm:h-9 sm:w-9">
+        <X className="h-5 w-5" aria-hidden />
+        <span className="sr-only">Close</span>
+      </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </SheetPortal>
 ));
 SheetContent.displayName = DialogPrimitive.Content.displayName;
 
 const SheetHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("mb-3 space-y-1 sm:mb-4", className)} {...props} />
+  <div className={cn("mb-4 space-y-1 pr-12", className)} {...props} />
 );
 SheetHeader.displayName = "SheetHeader";
 
@@ -67,7 +74,7 @@ const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-base font-semibold leading-none tracking-tight sm:text-lg", className)}
+    className={cn("text-lg font-semibold leading-tight", className)}
     {...props}
   />
 ));
@@ -79,7 +86,7 @@ const SheetDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-xs text-muted-foreground sm:text-sm", className)}
+    className={cn("text-sm text-muted-foreground", className)}
     {...props}
   />
 ));

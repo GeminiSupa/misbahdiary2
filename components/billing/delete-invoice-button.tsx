@@ -22,7 +22,7 @@ export function DeleteInvoiceButton({
   invoiceId,
   invoiceNumber,
   status,
-  variant = "destructive",
+  variant = "outline",
   size = "sm",
   className,
 }: DeleteInvoiceButtonProps) {
@@ -78,22 +78,22 @@ export function DeleteInvoiceButton({
         size={size}
         onClick={() => setOpen(true)}
         disabled={isPending}
-        className={`w-full sm:w-auto ${className || ""}`}
+        className={className}
       >
         {isPending ? (
           <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
         ) : (
           <Trash2 className="h-4 w-4 shrink-0" />
         )}
-        <span className="whitespace-nowrap hidden sm:inline">Delete</span>
+        <span className="whitespace-nowrap">Delete</span>
       </Button>
 
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
         onConfirm={handleDelete}
-        title="Delete Invoice"
-        description={`Are you sure you want to delete invoice "${invoiceNumber}"? This action cannot be undone. Associated time entries will be unlinked.`}
+        title="Delete this invoice?"
+        description={`Draft ${invoiceNumber} will be deleted for good. Its time entries become unbilled again.`}
         confirmText="Delete"
         cancelText="Cancel"
         variant="destructive"
@@ -168,22 +168,22 @@ export function VoidInvoiceButton({
         size={size}
         onClick={() => setOpen(true)}
         disabled={isPending}
-        className={`w-full sm:w-auto ${className || ""}`}
+        className={className}
       >
         {isPending ? (
           <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
         ) : (
           <XCircle className="h-4 w-4 shrink-0" />
         )}
-        <span className="whitespace-nowrap hidden sm:inline">Void</span>
+        <span className="whitespace-nowrap">Void</span>
       </Button>
 
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
         onConfirm={handleVoid}
-        title="Void Invoice"
-        description={`Are you sure you want to void invoice "${invoiceNumber}"? This will mark the invoice as void and it cannot be undone. The invoice will remain in the system for record-keeping purposes.`}
+        title="Void this invoice?"
+        description={`Invoice ${invoiceNumber} will no longer count as money owed. It stays in your records, and this cannot be undone.`}
         confirmText="Void Invoice"
         cancelText="Cancel"
         variant="destructive"

@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { supabaseAdminClient } from "@/lib/supabase/admin";
+import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
 import { onboardingSchema } from "@/lib/validation/onboarding";
 import type { OnboardingSchema } from "@/lib/validation/onboarding";
 
@@ -38,6 +40,11 @@ export async function completeOnboarding(
 
   const { firmName, contactEmail, contactPhone, fullName } = parsed.data;
 
+  // Client-portal accounts must never become firm owners.
+  if (await getLinkedPortalClientId(supabase)) {
+    return { message: "Client portal accounts cannot create a firm." };
+  }
+
   const { data: existingProfile } = await supabase
     .from("profiles")
     .select("firm_id")
@@ -47,7 +54,9 @@ export async function completeOnboarding(
     return { message: "Your account already belongs to a firm." };
   }
 
-  const { data: firm, error: firmError } = await supabase
+  // Firm creation and role assignment are privileged writes, so they run with
+  // the service role after the checks above (users cannot set firm_id/role).
+  const { data: firm, error: firmError } = await supabaseAdminClient
     .from("firms")
     .insert({
       name: firmName,
@@ -60,43 +69,50 @@ export async function completeOnboarding(
     .select("id")
     .single();
 
-  if (firmError) {
-    return { message: `Could not create firm: ${firmError.message}` };
+  if (firmError || !firm) {
+    console.error("Onboarding firm creation failed:", firmError?.message);
+    return { message: "Could not create your firm. Please try again." };
   }
 
-  // Firm Owner should automatically be assigned principal_partner role
-  // (They are the firm owner, so they must have principal_partner permissions)
+  // Firm owner is always a principal partner.
   const userRole = "principal_partner";
 
-  const { error: profileError } = await supabase
+  // Older accounts may predate the profile trigger; make sure a row exists.
+  await supabaseAdminClient
     .from("profiles")
-    .upsert(
-      {
-        id: user.id,
-        firm_id: firm.id,
-        full_name: fullName,
-        role: userRole,
-        phone: contactPhone ? contactPhone : null,
-      },
-      { onConflict: "id" },
-    );
+    .upsert({ id: user.id }, { onConflict: "id", ignoreDuplicates: true });
 
-  if (profileError) {
-    const { error: rollbackError } = await supabase
+  const { data: claimedProfile, error: profileError } = await supabaseAdminClient
+    .from("profiles")
+    .update({
+      firm_id: firm.id,
+      full_name: fullName,
+      role: userRole,
+      phone: contactPhone ? contactPhone : null,
+    })
+    .eq("id", user.id)
+    .is("firm_id", null)
+    .select("id")
+    .maybeSingle();
+
+  if (profileError || !claimedProfile) {
+    const { error: rollbackError } = await supabaseAdminClient
       .from("firms")
       .delete()
       .eq("id", firm.id)
       .eq("owner_id", user.id);
+    console.error("Onboarding profile update failed:", profileError?.message);
     return {
       message: rollbackError
         ? "Profile setup failed and the incomplete firm could not be removed. Please contact support."
-        : `Profile update failed: ${profileError.message}`,
+        : "Could not finish setting up your profile. Please try again.",
     };
   }
 
   // Send welcome email (non-blocking; do not fail onboarding if email fails)
   const { sendWelcomeEmail } = await import("@/lib/email/welcome");
-  sendWelcomeEmail(contactEmail, fullName).then((result) => {
+  // Always send to the verified account email, never to a typed-in address.
+  sendWelcomeEmail(user.email ?? contactEmail, fullName).then((result) => {
     if (!result.success && process.env.NODE_ENV === "development") {
       console.warn("Welcome email not sent:", result.error);
     }

@@ -1,16 +1,16 @@
 import Link from "next/link";
+import { LogoTile } from "@/components/brand/logo";
+import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white px-4">
-      <h1 className="text-2xl font-semibold text-black">Page not found</h1>
-      <p className="text-black/70">The page you&apos;re looking for doesn&apos;t exist.</p>
-      <Link
-        href="/"
-        className="rounded-md bg-[#f97316] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#ea580c]"
-      >
-        Back to Lawyer Diary
-      </Link>
-    </div>
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-background px-4 text-center">
+      <LogoTile className="h-14 w-14" />
+      <h1 className="text-2xl font-bold tracking-tight">Page not found</h1>
+      <p className="text-muted-foreground">This page has moved or never existed.</p>
+      <Button asChild className="mt-2">
+        <Link href="/">Go to the home page</Link>
+      </Button>
+    </main>
   );
 }

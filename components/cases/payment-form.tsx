@@ -29,7 +29,7 @@ import {
   CheckCircle2,
   X,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { pakistanDate } from "@/lib/time";
 
 type PaymentFormProps = {
   matterId: string;
@@ -51,7 +51,7 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
     defaultValues: {
       matterId,
       amount: pending > 0 ? pending : undefined,
-      date: new Date().toISOString().slice(0, 10),
+      date: pakistanDate(),
       method: "",
       notes: "",
     },
@@ -74,7 +74,7 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
       form.reset({
         matterId,
         amount: undefined,
-        date: new Date().toISOString().slice(0, 10),
+        date: pakistanDate(),
         method: "",
         notes: "",
       });
@@ -113,7 +113,7 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
       )}
 
       {/* Summary Card */}
-      <div className="rounded-xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-primary/10 p-4">
+      <div className="rounded-lg bg-muted p-4">
         <div className="grid gap-3 text-sm">
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Fee Total</span>
@@ -121,12 +121,12 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
           </div>
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Already Paid</span>
-            <span className="font-semibold text-emerald-600">PKR {currentPaid.toLocaleString()}</span>
+            <span className="font-semibold text-success">PKR {currentPaid.toLocaleString()}</span>
           </div>
           <Separator />
           <div className="flex items-center justify-between">
             <span className="font-medium text-foreground">Outstanding</span>
-            <span className="text-lg font-bold text-amber-600">PKR {pending.toLocaleString()}</span>
+            <span className="text-lg font-bold text-warning">PKR {pending.toLocaleString()}</span>
           </div>
         </div>
       </div>
@@ -243,19 +243,19 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
                 disabled={isSubmitting}
                 className="w-full sm:w-auto"
               >
-                <X className="mr-2 h-4 w-4 shrink-0" />
+                <X className="h-4 w-4 shrink-0" />
                 <span>Cancel</span>
               </Button>
             )}
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
               {isSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                   <span>Recording...</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>Record Payment</span>
                 </>
               )}

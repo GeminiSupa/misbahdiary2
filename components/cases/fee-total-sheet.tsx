@@ -25,17 +25,17 @@ export function FeeTotalSheet({
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         {trigger || (
-          <Button variant="ghost" size="sm" className="w-full sm:w-auto">
-            <Settings className="mr-2 h-4 w-4 shrink-0" />
-            <span className="whitespace-nowrap">Set Fee Total</span>
+          <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
+            <Settings className="h-4 w-4 shrink-0" />
+            <span className="whitespace-nowrap">Set total fee</span>
           </Button>
         )}
       </SheetTrigger>
-      <SheetContent side="right" className="w-full sm:max-w-2xl overflow-y-auto">
+      <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>Set Fee Total</SheetTitle>
+          <SheetTitle>Set total fee</SheetTitle>
         </SheetHeader>
-        <div className="mt-6">
+        <div>
           <FeeTotalForm
             matterId={matterId}
             currentTotal={currentTotal}

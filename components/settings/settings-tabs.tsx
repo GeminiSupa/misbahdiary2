@@ -8,8 +8,9 @@ import { FirmSettingsCard } from "@/components/settings/firm-settings-card";
 import { TeamManagement } from "@/components/settings/team-management";
 import { BillingSettingsForm } from "@/components/settings/billing-settings-form";
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import { Separator } from "@/components/ui/separator";
-import { Bell, Building2, CreditCard, LogOut, Settings, User, Users } from "lucide-react";
+import { AccountActions } from "@/components/settings/account-actions";
+import { NativeSelect } from "@/components/ui/native-select";
+import { Bell, Building2, CreditCard, Settings, User, Users } from "lucide-react";
 
 type InviteRow = {
   id: string;
@@ -91,10 +92,10 @@ type SettingsTabsProps = {
 
 const TABS = [
   { id: "profile", label: "Profile", icon: User },
-  { id: "firm", label: "Firm info", icon: Building2 },
+  { id: "firm", label: "Firm", icon: Building2 },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "team", label: "Team", icon: Users },
-  { id: "billing", label: "Billing settings", icon: CreditCard },
+  { id: "billing", label: "Invoices and bank details", icon: CreditCard },
   { id: "account", label: "Account", icon: Settings },
 ];
 
@@ -118,32 +119,36 @@ export function SettingsTabs({
 
   return (
     <div className="flex flex-col gap-3 sm:gap-4">
-      {/* SAP Fiori-style horizontal tab menu - Mobile optimized */}
-      <div className="w-full -mx-4 sm:mx-0 px-4 sm:px-0">
-        <div className="flex flex-row gap-1 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory">
-          {TABS.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={cn(
-                  "inline-flex flex-col items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-medium transition-all whitespace-nowrap snap-start",
-                  "min-h-[64px] min-w-[80px] sm:min-h-[56px] sm:min-w-[100px] flex-shrink-0",
-                  "hover:scale-[1.02] active:scale-[0.98] touch-manipulation",
-                  isActive
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground bg-card/50 border border-border/40",
-                )}
-              >
-                <Icon className={cn("h-5 w-5 sm:h-4 sm:w-4 flex-shrink-0", isActive && "text-primary-foreground")} />
-                <span className="text-[10px] sm:text-xs leading-tight text-center">{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="sm:hidden">
+        <NativeSelect aria-label="Settings section" value={activeTab} onChange={(event) => setActiveTab(event.target.value)}>
+          {TABS.map((tab) => (
+            <option key={tab.id} value={tab.id}>
+              {tab.label}
+            </option>
+          ))}
+        </NativeSelect>
+      </div>
+      <div className="hidden flex-wrap gap-1 sm:flex">
+        {TABS.map((tab) => {
+          const Icon = tab.icon;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              aria-pressed={activeTab === tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={cn(
+                "inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors",
+                activeTab === tab.id
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              )}
+            >
+              <Icon className="h-4 w-4" aria-hidden />
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* Content panel */}
@@ -202,30 +207,15 @@ export function SettingsTabs({
         )}
 
         {activeTab === "account" && (
-          <div className="sap-card">
-            <div className="sap-card-body space-y-6">
+          <div className="divide-y divide-border rounded-xl border border-border bg-card">
+            <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-lg font-semibold text-foreground">Account Management</h2>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Manage your account and sign out of Lawyer Diary.
-                </p>
+                <p className="font-medium">Sign out</p>
+                <p className="text-sm text-muted-foreground">On this device only.</p>
               </div>
-              <Separator />
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl border border-border/60 bg-background/50">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-lg bg-destructive/10 p-2">
-                    <LogOut className="h-4 w-4 text-destructive" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-foreground">Sign Out</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      Sign out of your account on this device
-                    </p>
-                  </div>
-                </div>
-                <SignOutButton variant="destructive" className="w-full sm:w-auto" />
-              </div>
+              <SignOutButton variant="outline" className="w-full sm:w-auto" />
             </div>
+            <AccountActions isFirmOwner={Boolean(firmOwnerId && firmOwnerId === currentUserId)} />
           </div>
         )}
       </div>

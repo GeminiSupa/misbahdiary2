@@ -7,44 +7,30 @@ type AppPageShellProps = {
 };
 
 export function AppPageShell({ children, className }: AppPageShellProps) {
-  return (
-    <div
-      className={cn(
-        "-mx-4 px-4 py-4 sm:-mx-6 sm:px-6 sm:py-6 lg:mx-0 lg:px-0",
-        className,
-      )}
-    >
-      <div className="space-y-3 sm:space-y-4 lg:px-4">{children}</div>
-    </div>
-  );
+  return <div className={cn("min-w-0 space-y-4 lg:space-y-5", className)}>{children}</div>;
 }
 
 type AppPageHeroProps = {
   icon: ReactNode;
   title: string;
-  description: string;
+  description?: string;
   actions?: ReactNode;
 };
 
+/** Standard page heading: title on the left, main action on the right (full width on phones). */
 export function AppPageHero({ icon, title, description, actions }: AppPageHeroProps) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:rounded-[28px] sm:p-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-            {icon}
-          </div>
-          <div className="min-w-0">
-            <h1 className="truncate text-base font-black tracking-tight text-foreground sm:text-lg">
-              {title}
-            </h1>
-            <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{description}</p>
-          </div>
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-text sm:flex [&_svg]:h-5 [&_svg]:w-5">
+          {icon}
         </div>
-        {actions ? (
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2">{actions}</div>
-        ) : null}
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h1>
+          {description ? <p className="mt-0.5 text-sm text-muted-foreground">{description}</p> : null}
+        </div>
       </div>
+      {actions ? <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">{actions}</div> : null}
     </div>
   );
 }
@@ -53,22 +39,24 @@ export function AppPageSection({
   children,
   variant = "default",
   id,
+  className,
 }: {
   children: ReactNode;
+  /** "muted" drops the card frame, for content that already brings its own cards. */
   variant?: "default" | "muted";
   id?: string;
+  className?: string;
 }) {
   return (
-    <div
+    <section
       id={id}
       className={cn(
-        "rounded-2xl border p-4 sm:rounded-[28px] sm:p-5",
-        variant === "muted"
-          ? "border-border/60 bg-muted/30"
-          : "border-border bg-card shadow-sm",
+        "min-w-0",
+        variant === "default" && "rounded-xl border border-border bg-card p-4 sm:p-5",
+        className,
       )}
     >
       {children}
-    </div>
+    </section>
   );
 }

@@ -51,9 +51,9 @@ export function SignOutButton({
       title="Sign out"
     >
       {isLoading ? (
-        <Loader2 className={cn("animate-spin shrink-0", isIconOnly ? "h-4 w-4" : "mr-2 h-4 w-4")} />
+        <Loader2 className={cn("animate-spin shrink-0", isIconOnly ? "h-4 w-4" : "h-4 w-4")} />
       ) : (
-        <LogOut className={cn("shrink-0", isIconOnly ? "h-4 w-4" : "mr-2 h-4 w-4")} />
+        <LogOut className={cn("shrink-0", isIconOnly ? "h-4 w-4" : "h-4 w-4")} />
       )}
       {!isIconOnly && <span className="whitespace-nowrap">Sign out</span>}
     </Button>

@@ -15,11 +15,13 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { invitationFormSchema, type InvitationFormSchema } from "@/lib/validation/settings";
 import { useToast } from "@/hooks/use-toast";
+import { formatDate } from "@/lib/time";
 
 type Invitation = {
   id: string;
@@ -112,9 +114,9 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
     <div className="sap-card">
       <div className="sap-card-body space-y-3 sm:space-y-4">
         <div>
-          <h2 className="text-base sm:text-lg font-semibold text-foreground">Team Invitations</h2>
+          <h2 className="text-base sm:text-lg font-semibold text-foreground">Invite people</h2>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            Send secure invitation links to add team members
+            They get an email with a link to join your firm.
           </p>
         </div>
 
@@ -142,7 +144,7 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="colleague@lawfirm.pk" className="min-h-[44px] sm:min-h-[40px]" />
+                      <Input {...field} type="email" inputMode="email" placeholder="colleague@lawfirm.pk" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -156,17 +158,14 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
                   <FormItem>
                     <FormLabel>Role</FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className="block w-full rounded-xl border border-border bg-background px-3 py-2.5 text-base sm:text-sm shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-h-[44px] sm:min-h-[40px]"
-                      >
+                      <NativeSelect {...field}>
                         <option value="principal_partner">Principal / Partner</option>
                         <option value="associate">Associate</option>
                         <option value="paralegal">Paralegal</option>
                         <option value="of_counsel">Of Counsel</option>
                         <option value="staff">Staff</option>
                         <option value="client">Client</option>
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -174,8 +173,8 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
               />
 
               <div className="flex items-end sm:col-span-2 md:col-span-1">
-                <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px]">
-                  {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" /> : null}
+                <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
+                  {isSubmitting ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : null}
                   <span>Send invite</span>
                 </Button>
               </div>
@@ -203,14 +202,14 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
                       <TableCell>{invite.email}</TableCell>
                       <TableCell className="capitalize">{invite.role.replace("_", " ")}</TableCell>
                       <TableCell className="capitalize">{invite.status}</TableCell>
-                      <TableCell>{new Date(invite.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "2-digit", day: "2-digit" })}</TableCell>
+                      <TableCell>{formatDate(invite.createdAt)}</TableCell>
                       <TableCell>
                         {invite.status === "pending" ? (
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => handleRevoke(invite.id)}
-                            className="min-h-[44px] sm:min-h-[40px]"
+                           
                           >
                             Revoke
                           </Button>
@@ -249,7 +248,7 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
                   </div>
                   <div className="flex items-center justify-between pt-2 border-t border-border/40">
                     <span className="text-xs text-muted-foreground">
-                      Sent: {new Date(invite.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "2-digit", day: "2-digit" })}
+                      Sent: {formatDate(invite.createdAt)}
                     </span>
                     {invite.status === "pending" ? (
                       <Button

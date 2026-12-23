@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { LogoTile } from "@/components/brand/logo";
 import { BlogHeaderActions } from "@/components/blog/blog-header-actions";
 
 export default function BlogLayout({
@@ -17,15 +17,8 @@ export default function BlogLayout({
           >
             ← Lawyer Diary
           </Link>
-          <Link href="/blog" className="shrink-0">
-            <Image
-              src="/ux4u-logo.png"
-              alt="UX4U"
-              width={80}
-              height={28}
-              className="h-7 w-auto"
-              unoptimized
-            />
+          <Link href="/blog" className="shrink-0" aria-label="Blog home">
+            <LogoTile className="h-9 w-9" />
           </Link>
           <BlogHeaderActions />
         </div>

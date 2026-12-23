@@ -1,21 +1,27 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import type { Tables } from "@/lib/supabase/database.types";
+import { supabaseAdminClient } from "@/lib/supabase/admin";
 import type { User } from "@supabase/supabase-js";
 
 export type ClientRole = "client" | "lawyer_admin";
 
-/**
- * Returns the enabled client record mapped to the auth user.
- * If no enabled mapping exists, returns null.
- */
-export async function getClientFromUser(
-  userId: string,
-): Promise<Tables<"clients"> | null> {
-  const supabase = await createSupabaseServerClient();
+/** The only client fields portal code may rely on (no internal notes etc.). */
+export type PortalClient = {
+  id: string;
+  firm_id: string;
+  full_name: string;
+  email: string | null;
+};
 
-  const { data, error } = await supabase
+/**
+ * Returns the enabled client record mapped to the auth user, or null.
+ * Portal clients have no direct table access (see security hardening
+ * migration), so this lookup runs with the service role and selects only
+ * portal-safe columns.
+ */
+export async function getClientFromUser(userId: string): Promise<PortalClient | null> {
+  const { data, error } = await supabaseAdminClient
     .from("clients")
-    .select("*")
+    .select("id, firm_id, full_name, email")
     .eq("auth_user_id", userId)
     .eq("portal_enabled", true)
     .maybeSingle();
@@ -39,12 +45,15 @@ export async function detectUserRole(userId: string): Promise<ClientRole> {
 
 /**
  * Central request-time guard for client APIs.
- * Validates user session and active client mapping on every request.
+ * Validates the user session and active client mapping on every request.
+ *
+ * `db` is a service-role client: every query made with it MUST be filtered by
+ * `client.id` / `client.firm_id` and select only portal-safe columns.
  */
 export async function requireClientPortalAccess(): Promise<{
-  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>;
+  db: typeof supabaseAdminClient;
   user: User;
-  client: Tables<"clients">;
+  client: PortalClient;
 }> {
   const supabase = await createSupabaseServerClient();
   const {
@@ -65,5 +74,5 @@ export async function requireClientPortalAccess(): Promise<{
     throw forbiddenError;
   }
 
-  return { supabase, user, client };
+  return { db: supabaseAdminClient, user, client };
 }

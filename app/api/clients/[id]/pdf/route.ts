@@ -8,6 +8,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const dateFormatter = new Intl.DateTimeFormat("en-PK", {
+  timeZone: "Asia/Karachi",
   dateStyle: "medium",
   timeStyle: "short",
 });

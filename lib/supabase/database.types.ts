@@ -1497,7 +1497,13 @@ export type Database = {
         }
         Returns: string
       }
+      find_auth_user_id_by_email: { Args: { p_email: string }; Returns: string | null }
+      hit_rate_limit: {
+        Args: { p_key: string; p_window_seconds: number; p_max: number }
+        Returns: boolean
+      }
       is_member_of_firm: { Args: { target_firm: string }; Returns: boolean }
+      portal_linked_client_id: { Args: never; Returns: string | null }
     }
     Enums: {
       calendar_event_type:

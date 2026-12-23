@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { sendEmail } from "@/lib/email/service";
 import { z } from "zod";
+import { getClientIp, isRateLimited } from "@/lib/server/rate-limit";
+import { verifyTurnstileToken } from "@/lib/server/turnstile";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters").max(100),
@@ -8,11 +10,8 @@ const contactSchema = z.object({
   subject: z.string().min(3, "Subject must be at least 3 characters").max(160),
   message: z.string().min(10, "Message must be at least 10 characters").max(5000),
   website: z.string().max(200).optional(),
+  turnstileToken: z.string().max(2048).optional(),
 });
-
-const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
-const RATE_LIMIT_MAX = 5;
-const contactAttempts = new Map<string, { count: number; resetsAt: number }>();
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>'"]/g, (character) => {
@@ -27,22 +26,10 @@ function escapeHtml(value: string): string {
   });
 }
 
-function isRateLimited(key: string): boolean {
-  const now = Date.now();
-  const attempt = contactAttempts.get(key);
-  if (!attempt || attempt.resetsAt <= now) {
-    contactAttempts.set(key, { count: 1, resetsAt: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-  attempt.count += 1;
-  return attempt.count > RATE_LIMIT_MAX;
-}
-
 export async function POST(request: Request) {
   try {
-    const forwardedFor = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    const rateLimitKey = forwardedFor || request.headers.get("x-real-ip") || "unknown";
-    if (isRateLimited(rateLimitKey)) {
+    const clientIp = getClientIp(request);
+    if (await isRateLimited(`contact:ip:${clientIp}`, 60 * 60, 5)) {
       return NextResponse.json(
         { success: false, message: "Too many messages. Please try again later." },
         { status: 429 },
@@ -59,10 +46,18 @@ export async function POST(request: Request) {
       );
     }
 
-    const { name, email, subject, message, website } = parsed.data;
+    const { name, email, subject, message, website, turnstileToken } = parsed.data;
 
     if (website) {
       return NextResponse.json({ success: true, message: "Message received." });
+    }
+
+    const captcha = await verifyTurnstileToken(turnstileToken, clientIp);
+    if (!captcha.ok) {
+      return NextResponse.json(
+        { success: false, message: "Please complete the security check and try again." },
+        { status: 400 },
+      );
     }
 
     const safeName = escapeHtml(name);

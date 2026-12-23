@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { publicError } from "@/lib/server/public-error";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { canSetClientPortalCredentials } from "@/lib/server/access-control";
-import { portalPasswordSchema, updateAuthUserPortalPassword } from "@/lib/server/client-portal-auth";
+import {
+  PortalAccountConflictError,
+  portalPasswordSchema,
+  updateAuthUserPortalPassword,
+} from "@/lib/server/client-portal-auth";
 
 type Body = { password?: unknown };
 
@@ -64,7 +69,7 @@ export async function POST(
 
     if (clientError) {
       return NextResponse.json(
-        { message: `Failed to load client: ${clientError.message}` },
+        { message: publicError("Failed to load client", clientError) },
         { status: 500 },
       );
     }
@@ -80,7 +85,7 @@ export async function POST(
       );
     }
 
-    await updateAuthUserPortalPassword(client.auth_user_id, passwordRaw);
+    await updateAuthUserPortalPassword(client.auth_user_id, passwordRaw, profile.firm_id);
 
     console.info("[client-portal] password-updated", {
       clientId: client.id,
@@ -93,8 +98,11 @@ export async function POST(
       message: "Portal password updated. Share the new password securely with the client.",
     });
   } catch (error) {
+    if (error instanceof PortalAccountConflictError) {
+      return NextResponse.json({ message: error.message }, { status: error.status });
+    }
     return NextResponse.json(
-      { message: error instanceof Error ? error.message : "Internal server error." },
+      { message: publicError("Something went wrong", error) },
       { status: 500 },
     );
   }

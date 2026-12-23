@@ -1,19 +1,10 @@
-"use server";
-
+import { getSiteUrl } from "@/lib/seo";
 import { sendEmail } from "@/lib/email/service";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
 import type { NotificationPreferenceKey } from "@/lib/server/preferences";
 
 function isEmailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL);
-}
-
-function siteOrigin(): string {
-  const base =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    process.env.NEXT_PUBLIC_APP_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
-  return base.replace(/\/$/, "");
 }
 
 async function emailsForProfileIds(profileIds: string[]): Promise<string[]> {
@@ -68,7 +59,7 @@ export async function sendFirmEmailByPreference(options: {
 
   const url =
     options.linkPath && options.linkPath.startsWith("/")
-      ? `${siteOrigin()}${options.linkPath}`
+      ? `${getSiteUrl()}${options.linkPath}`
       : null;
 
   const text = url ? `${options.text}\n\nOpen: ${url}\n` : options.text;
@@ -96,7 +87,7 @@ export async function sendClientEmail(options: {
 
   const url =
     options.linkPath && options.linkPath.startsWith("/")
-      ? `${siteOrigin()}${options.linkPath}`
+      ? `${getSiteUrl()}${options.linkPath}`
       : null;
   const text = url ? `${options.text}\n\nOpen: ${url}\n` : options.text;
 

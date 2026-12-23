@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -11,7 +10,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, MessageSquare } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { formatDateTime } from "@/lib/time";
 
 type LawyerOption = { id: string; full_name: string | null; role: string | null };
 
@@ -112,22 +112,12 @@ export function ClientPortalMessagesLawyerCard({
   return (
     <div className="sap-card">
       <div className="sap-card-body space-y-4">
-        <div className="sap-card-header">
-          <div className="flex items-center gap-2">
-            <MessageSquare className="h-5 w-5 text-primary" />
-            <div>
-              <h2 className="text-lg font-semibold text-foreground">Client portal messages</h2>
-              <p className="text-sm text-muted-foreground">
-                Thread by lawyer the client chose. You can reply on behalf of your firm.
-              </p>
-            </div>
-          </div>
-        </div>
+        <h2 className="font-semibold">Portal messages</h2>
 
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
         <div className="space-y-2">
-          <label className="text-sm font-medium">Thread (lawyer)</label>
+          <label className="text-sm font-medium">Conversation with</label>
           <Select value={threadLawyerId} onValueChange={setThreadLawyerId}>
             <SelectTrigger className="w-full max-w-md">
               <SelectValue placeholder="Select thread" />
@@ -143,7 +133,7 @@ export function ClientPortalMessagesLawyerCard({
           </Select>
         </div>
 
-        <div className="max-h-[280px] space-y-2 overflow-y-auto rounded-md border border-border bg-muted/20 p-3">
+        <div className="max-h-80 space-y-2 overflow-y-auto rounded-lg bg-muted p-3">
           {loading ? (
             <p className="text-sm text-muted-foreground flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -167,7 +157,7 @@ export function ClientPortalMessagesLawyerCard({
                   }`}
                 >
                   <p className="text-xs opacity-80 mb-1">
-                    {label} · {new Date(m.created_at).toLocaleString()}
+                    {label} · {formatDateTime(m.created_at)}
                   </p>
                   <p className="whitespace-pre-wrap">{m.content}</p>
                 </div>
@@ -186,13 +176,13 @@ export function ClientPortalMessagesLawyerCard({
         />
         <Button
           type="button"
-          size="sm"
+          className="w-full sm:w-auto"
           onClick={() => void sendReply()}
           disabled={sending || !content.trim() || !threadLawyerId}
         >
           {sending ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
               Sending
             </>
           ) : (

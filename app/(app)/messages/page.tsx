@@ -43,6 +43,7 @@ export default async function MessagesPage() {
     .from("clients")
     .select("id, full_name")
     .eq("firm_id", profile.firm_id)
+    .eq("portal_enabled", true)
     .order("full_name");
 
   // Get recent messages - messages where user is sender, recipient, or group messages
@@ -65,47 +66,26 @@ export default async function MessagesPage() {
 
   return (
     <AppPageShell>
-      <AppPageHero
-        icon={<MessageCircle className="h-5 w-5" />}
-        title="Messages"
-        description="Message team members and clients without leaving your dashboard."
-      />
+      <AppPageHero icon={<MessageCircle />} title="Messages" />
 
-      <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
-        <div className="md:col-span-2">
-          <AppPageSection>
-            <div className="mb-3">
-              <h2 className="text-base font-semibold text-foreground sm:text-lg">Inbox</h2>
-              <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
-                Team message history and group announcements.
-              </p>
-            </div>
-            <div className="flex min-h-0 flex-col overflow-hidden">
-              <MessagesList
-                key={(messages || []).map((message) => `${message.id}:${message.is_read}`).join("|")}
-                messages={messages || []}
-                currentUserId={user.id}
-                firmId={profile.firm_id}
-              />
-            </div>
-          </AppPageSection>
-        </div>
+      <div className="grid items-start gap-4 lg:grid-cols-3">
+        <AppPageSection className="lg:order-2">
+          <h2 className="mb-3 font-semibold">New message</h2>
+          <MessageComposer
+            teamMembers={teamMembers || []}
+            clients={clients || []}
+            currentUserId={user.id}
+            firmId={profile.firm_id}
+          />
+        </AppPageSection>
 
-        <div className="md:col-span-1">
-          <AppPageSection variant="muted">
-            <div className="mb-3">
-              <h2 className="text-base font-semibold text-foreground sm:text-lg">Compose</h2>
-              <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
-                Send to a team member, a client, or broadcast to your team.
-              </p>
-            </div>
-            <MessageComposer
-              teamMembers={teamMembers || []}
-              clients={clients || []}
-              currentUserId={user.id}
-              firmId={profile.firm_id}
-            />
-          </AppPageSection>
+        <div className="min-w-0 lg:col-span-2">
+          <MessagesList
+            key={(messages || []).map((message) => `${message.id}:${message.is_read}`).join("|")}
+            messages={messages || []}
+            currentUserId={user.id}
+            firmId={profile.firm_id}
+          />
         </div>
       </div>
     </AppPageShell>

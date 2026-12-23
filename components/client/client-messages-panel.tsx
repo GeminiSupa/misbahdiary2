@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useCallback, useEffect, useState } from "react";
+import { formatDateTime } from "@/lib/time";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -119,12 +120,7 @@ export function ClientMessagesPanel() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold">Messages</h1>
-        <p className="text-sm text-muted-foreground">
-          Send a note to a lawyer at your firm. They can reply here when they are logged in.
-        </p>
-      </div>
+      <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Messages</h1>
 
       {error ? (
         <p className="text-sm text-destructive" role="alert">
@@ -133,11 +129,7 @@ export function ClientMessagesPanel() {
       ) : null}
 
       <Card>
-        <CardHeader>
-          <CardTitle>Conversation</CardTitle>
-          <CardDescription>Choose who to message, then type below.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 pt-5">
           {loadingLawyers ? (
             <p className="text-sm text-muted-foreground flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -155,7 +147,7 @@ export function ClientMessagesPanel() {
                 <SelectContent>
                   {lawyers.map((l) => (
                     <SelectItem key={l.id} value={l.id}>
-                      {l.full_name?.trim() || l.id.slice(0, 8)} ({l.role.replace(/_/g, " ")})
+                      {l.full_name?.trim() || l.id.slice(0, 8)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -182,7 +174,7 @@ export function ClientMessagesPanel() {
                     }`}
                   >
                     <p className="text-xs opacity-80 mb-1">
-                      {mine ? "You" : "Law firm"} · {new Date(m.created_at).toLocaleString()}
+                      {mine ? "You" : "Law firm"} · {formatDateTime(m.created_at)}
                     </p>
                     <p className="whitespace-pre-wrap">{m.content}</p>
                   </div>
@@ -200,10 +192,10 @@ export function ClientMessagesPanel() {
               disabled={!lawyerId || sending}
               className="resize-none"
             />
-            <Button type="button" onClick={() => void handleSend()} disabled={!lawyerId || sending || !content.trim()}>
+            <Button type="button" className="w-full sm:w-auto" onClick={() => void handleSend()} disabled={!lawyerId || sending || !content.trim()}>
               {sending ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Sending
                 </>
               ) : (

@@ -1,0 +1,45 @@
+import {
+  Activity,
+  Banknote,
+  BookOpen,
+  Briefcase,
+  CalendarDays,
+  Calculator,
+  LayoutDashboard,
+  MessageCircle,
+  MessageSquare,
+  Search,
+  Settings,
+  Sparkles,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+
+export type NavItem = { href: string; label: string; icon: LucideIcon };
+
+/** One list for the desktop sidebar and the mobile tab bar, so they never drift apart. */
+export const mainNav: NavItem[] = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/cases", label: "Cases", icon: Briefcase },
+  { href: "/calendar", label: "Calendar", icon: CalendarDays },
+  { href: "/clients", label: "Clients", icon: Users },
+];
+
+export const workNav: NavItem[] = [
+  { href: "/billing", label: "Billing", icon: Banknote },
+  { href: "/messages", label: "Messages", icon: MessageSquare },
+  { href: "/ai-assistant", label: "AI Assistant", icon: Sparkles },
+  { href: "/search", label: "Search", icon: Search },
+  { href: "/activity", label: "Activity", icon: Activity },
+];
+
+export const supportNav: NavItem[] = [
+  { href: "/zakat-calculator", label: "Zakat Calculator", icon: Calculator },
+  { href: "/user-manual", label: "User Manual", icon: BookOpen },
+  { href: "/contact", label: "Contact", icon: MessageCircle },
+  { href: "/settings", label: "Settings", icon: Settings },
+];
+
+export function isNavActive(pathname: string, href: string) {
+  return pathname === href || (href !== "/dashboard" && pathname.startsWith(`${href}/`));
+}

@@ -135,7 +135,7 @@ export function PremiumBlogArticle({
           <div className="text-center" dir={dir}>
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-teal-500/20 bg-teal-500/5 px-4 py-2">
               <Zap className="h-4 w-4 text-teal-400" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-teal-300">
+              <span className="text-[11px] font-black uppercase tracking-[0.2em] text-teal-300">
                 {badgeLabel}
               </span>
             </div>
@@ -179,7 +179,7 @@ export function PremiumBlogArticle({
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-12 lg:grid-cols-4">
           <aside className="hidden border-r border-slate-200 pr-8 lg:col-span-1 lg:block">
             <div className="sticky top-40 space-y-8">
-              <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+              <h2 className="text-[11px] font-black uppercase tracking-widest text-slate-400">
                 On this page
               </h2>
               {toc.length > 0 ? (

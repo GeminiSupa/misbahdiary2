@@ -15,8 +15,8 @@ import {
   FormDescription,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { createMatter, type MatterFormValues } from "@/app/(app)/cases/actions";
 import {
   matterStatusOptions,
@@ -27,10 +27,9 @@ import {
 import { COURT_NAME_OTHER_VALUE, pakistanCourtOptions, pakistanDistrictOptions } from "@/lib/constants/geo";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Loader2, User, Users, Briefcase, Calendar, FileText, CheckCircle2, XCircle, Sparkles, Copy } from "lucide-react";
+import { Loader2, FileText, CheckCircle2, Sparkles, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
-import { Badge } from "@/components/ui/badge";
 import { getAiCapabilitiesStatus } from "@/lib/server/ai-status";
 
 const formSchema = z
@@ -192,7 +191,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
   const handleAiSuggest = async () => {
     setAiMessage(null);
     if (aiStatus && !aiStatus.openai) {
-      setAiMessage("Field suggestions require OPENAI_API_KEY to be configured.");
+      setAiMessage("Field suggestions are not available right now.");
       return;
     }
     const text = aiNotes.trim();
@@ -217,7 +216,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
         return;
       }
       if (data.configured === false) {
-        setAiMessage(data.message ?? "Configure OPENAI_API_KEY to enable AI suggestions.");
+        setAiMessage(data.message ?? "AI suggestions is not available right now.");
         return;
       }
       if (data.suggestions && typeof data.suggestions === "object") {
@@ -237,7 +236,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
     setAiMessage(null);
     setAiDraft(null);
     if (aiStatus && !aiStatus.groq) {
-      setAiMessage("Document drafting requires GROQ_API_KEY to be configured.");
+      setAiMessage("Document drafting is not available right now.");
       return;
     }
     const text = aiNotes.trim();
@@ -273,7 +272,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
         return;
       }
       if (data.configured === false) {
-        setAiMessage(data.message ?? "Configure GROQ_API_KEY to enable AI drafting.");
+        setAiMessage(data.message ?? "AI drafting is not available right now.");
         return;
       }
 
@@ -311,9 +310,9 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
     }
   };
 
-  const FORM_STEPS = [
-    { key: "assist", label: "AI Assist", fields: [] as const },
-    { key: "basic", label: "Basic", fields: ["clientId", "matterType", "assignedAttorneys"] as const },
+  const ALL_STEPS = [
+    { key: "assist", label: "Describe the matter (optional)", fields: [] as const },
+    { key: "basic", label: "Client", fields: ["clientId", "matterType", "assignedAttorneys"] as const },
     {
       key: "court",
       label: "Court",
@@ -341,7 +340,17 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
     { key: "review", label: "Review", fields: [] as const },
   ] as const;
 
-  const [currentStep, setCurrentStep] = useState(0);
+  // The AI step only exists when a provider is set up.
+  const aiReady = Boolean(aiStatus?.openai || aiStatus?.groq);
+  const FORM_STEPS = ALL_STEPS.filter((step) => step.key !== "assist" || aiReady);
+
+  const [stepKey, setStepKey] = useState<(typeof ALL_STEPS)[number]["key"]>("basic");
+  const currentStep = Math.max(
+    FORM_STEPS.findIndex((step) => step.key === stepKey),
+    0,
+  );
+  const goToStep = (index: number) =>
+    setStepKey(FORM_STEPS[Math.min(Math.max(index, 0), FORM_STEPS.length - 1)].key);
   const isLastStep = currentStep === FORM_STEPS.length - 1;
 
   const goNext = async () => {
@@ -350,10 +359,10 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
       const valid = await form.trigger([...fields]);
       if (!valid) return;
     }
-    setCurrentStep((s) => Math.min(s + 1, FORM_STEPS.length - 1));
+    goToStep(currentStep + 1);
   };
 
-  const goBack = () => setCurrentStep((s) => Math.max(s - 1, 0));
+  const goBack = () => goToStep(currentStep - 1);
 
   const toggleAttorney = (attorneyId: string) => {
     const current = form.getValues("assignedAttorneys") || [];
@@ -387,13 +396,19 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
 
     if (result.success) {
       form.reset();
-      router.refresh();
       onSuccess?.();
+      if (result.matterId) {
+        router.push(`/cases/${result.matterId}`);
+      }
+      router.refresh();
       setIsSubmitting(false);
       return;
     }
 
     if (result.fieldErrors) {
+      const badFields = Object.keys(result.fieldErrors);
+      const step = ALL_STEPS.find((item) => (item.fields as readonly string[]).some((field) => badFields.includes(field)));
+      if (step) setStepKey(step.key);
       Object.entries(result.fieldErrors).forEach(([key, messages]) => {
         const message = messages?.[0];
         if (message) {
@@ -423,9 +438,9 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <div className="rounded-lg border border-border bg-muted/20 p-3 sm:p-4">
+          <div>
             <div className="mb-3 flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Step {currentStep + 1} of {FORM_STEPS.length}
               </p>
               <p className="text-sm font-semibold text-foreground">{FORM_STEPS[currentStep].label}</p>
@@ -435,7 +450,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 <button
                   key={step.key}
                   type="button"
-                  onClick={() => index < currentStep && setCurrentStep(index)}
+                  onClick={() => index < currentStep && goToStep(index)}
                   className={cn(
                     "h-1.5 flex-1 rounded-full transition-colors",
                     index <= currentStep ? "bg-primary" : "bg-border",
@@ -447,21 +462,11 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
             </div>
           </div>
 
-          <div className={cn("space-y-3", currentStep !== 0 && "hidden")}>
+          <div className={cn("space-y-3", stepKey !== "assist" && "hidden")}>
           <div className="rounded-lg border border-dashed border-primary/30 bg-primary/5 p-4 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <Sparkles className="h-4 w-4 shrink-0 text-primary" />
               <h3 className="text-sm font-medium text-foreground">AI draft assist</h3>
-              {aiStatus ? (
-                <div className="flex flex-wrap gap-1.5">
-                  <Badge variant={aiStatus.openai ? "secondary" : "outline"} className="text-[10px]">
-                    Suggest: {aiStatus.openai ? "ready" : "needs OpenAI key"}
-                  </Badge>
-                  <Badge variant={aiStatus.groq ? "secondary" : "outline"} className="text-[10px]">
-                    Draft: {aiStatus.groq ? "ready" : "needs Groq key"}
-                  </Badge>
-                </div>
-              ) : null}
             </div>
             <p className="text-xs text-muted-foreground">
               Describe the matter in your own words (parties, court, relief sought). AI can suggest text for several
@@ -475,10 +480,9 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               className="resize-none text-sm"
             />
             <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto] sm:items-center">
-              <select
+              <NativeSelect
                 value={aiTemplateType}
                 onChange={(e) => setAiTemplateType(e.target.value as typeof aiTemplateType)}
-                className="min-h-[48px] w-full rounded-lg border border-input bg-background px-3 text-base sm:min-h-[40px] sm:text-sm"
                 disabled={aiLoading}
               >
                 <option value="generic">Generic (case note + prayer)</option>
@@ -487,7 +491,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 <option value="bail_application">Bail application</option>
                 <option value="criminal_complaint">Criminal complaint</option>
                 <option value="appeal_memo">Appeal memo / revision</option>
-              </select>
+              </NativeSelect>
               <Button
                 type="button"
                 variant="secondary"
@@ -498,12 +502,12 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               >
                 {aiLoading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                     Working…
                   </>
                 ) : (
                   <>
-                    <Sparkles className="mr-2 h-4 w-4 shrink-0" />
+                    <Sparkles className="h-4 w-4 shrink-0" />
                     Suggest fields
                   </>
                 )}
@@ -518,12 +522,12 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               >
                 {aiLoading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                     Drafting…
                   </>
                 ) : (
                   <>
-                    <FileText className="mr-2 h-4 w-4 shrink-0" />
+                    <FileText className="h-4 w-4 shrink-0" />
                     Generate draft
                   </>
                 )}
@@ -537,7 +541,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h4 className="text-xs font-semibold text-foreground">Draft output</h4>
                   <Button type="button" variant="ghost" size="sm" onClick={() => void copyDraft()}>
-                    <Copy className="mr-2 h-4 w-4 shrink-0" />
+                    <Copy className="h-4 w-4 shrink-0" />
                     Copy draft
                   </Button>
                 </div>
@@ -578,13 +582,10 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
           </div>
           </div>
 
-          <div className={cn("space-y-4", currentStep !== 1 && "hidden")}>
+          <div className={cn("space-y-4", stepKey !== "basic" && "hidden")}>
           {/* Basic Information Section */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
-            <div className="flex items-center gap-2 py-2">
-              <Briefcase className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">Basic information</h3>
-            </div>
+          <div className="space-y-4">
+            <h3 className="font-semibold">Basic information</h3>
 
             <div className="grid gap-4 md:grid-cols-2">
               <FormField
@@ -592,28 +593,18 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="clientId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <User className="h-3.5 w-3.5" />
+                    <FormLabel>
                       Client
                     </FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex min-h-[44px] h-11 w-full rounded-lg border border-input bg-background px-3 py-2.5 text-base ring-offset-background sm:h-10 sm:text-sm sm:min-h-[40px]",
-                          "file:border-0 file:bg-transparent file:text-sm file:font-medium",
-                          "placeholder:text-muted-foreground",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         <option value="">Select a client</option>
                         {clients.map((client) => (
                           <option key={client.id} value={client.id}>
                             {client.name}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -625,8 +616,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="matterType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Briefcase className="h-3.5 w-3.5" />
+                    <FormLabel>
                       Matter Type
                     </FormLabel>
                     <FormControl>
@@ -638,7 +628,6 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                             onClick={() => field.onChange(option.value)}
                             className={cn(
                               "flex-1 min-w-[100px] min-h-[44px] rounded-lg border-2 px-3 py-2.5 text-base font-medium transition-all sm:min-h-[40px] sm:text-sm",
-                              "hover:scale-[1.02] active:scale-[0.98]",
                               field.value === option.value
                                 ? "border-primary bg-primary text-primary-foreground shadow-md"
                                 : "border-border bg-background hover:border-primary/50 hover:bg-accent",
@@ -660,8 +649,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               name="assignedAttorneys"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="flex items-center gap-2">
-                    <Users className="h-3.5 w-3.5" />
+                  <FormLabel>
                     Assigned Attorneys
                   </FormLabel>
                   <FormControl>
@@ -679,7 +667,6 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                                 onClick={() => toggleAttorney(member.id)}
                                 className={cn(
                                   "flex items-center justify-between gap-2 rounded-lg border px-3 py-2.5 min-h-[44px] text-base transition-all sm:min-h-[40px] sm:text-sm",
-                                  "active:scale-[0.98]",
                                   isSelected
                                     ? "border-primary bg-primary/10 text-primary font-medium"
                                     : "border-border bg-background hover:border-primary/50 hover:bg-muted/30",
@@ -708,13 +695,10 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
           </div>
           </div>
 
-          <div className={cn("space-y-4", currentStep !== 2 && "hidden")}>
+          <div className={cn("space-y-4", stepKey !== "court" && "hidden")}>
           {/* Court & Case Details Section */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
-            <div className="flex items-center gap-2 py-2">
-              <FileText className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">Court & case details</h3>
-            </div>
+          <div className="space-y-4">
+            <h3 className="font-semibold">Court & case details</h3>
 
             <div className="grid gap-4 md:grid-cols-2">
               <FormField
@@ -724,21 +708,14 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                   <FormItem>
                     <FormLabel>Court Name</FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex min-h-[44px] h-11 w-full rounded-lg border border-input bg-background px-3 py-2.5 text-base ring-offset-background sm:h-10 sm:text-sm sm:min-h-[40px]",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         {pakistanCourtOptions.map((court) => (
                           <option key={court} value={court}>
                             {court}
                           </option>
                         ))}
                         <option value={COURT_NAME_OTHER_VALUE}>Other (type court name)</option>
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -752,20 +729,13 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                   <FormItem>
                     <FormLabel>District</FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex min-h-[44px] h-11 w-full rounded-lg border border-input bg-background px-3 py-2.5 text-base ring-offset-background sm:h-10 sm:text-sm sm:min-h-[40px]",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         {pakistanDistrictOptions.map((district) => (
                           <option key={district} value={district}>
                             {district}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -798,20 +768,13 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                   <FormItem>
                     <FormLabel>Status</FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex min-h-[44px] h-11 w-full rounded-lg border border-input bg-background px-3 py-2.5 text-base ring-offset-background sm:h-10 sm:text-sm sm:min-h-[40px]",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         {matterStatusOptions.map((option) => (
                           <option key={option.value} value={option.value}>
                             {option.label}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -828,7 +791,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                       <Input
                         {...field}
                         placeholder="Optional until court allocates"
-                        className="h-10"
+                       
                       />
                     </FormControl>
                     <FormDescription className="text-xs">Leave blank if not yet assigned</FormDescription>
@@ -842,12 +805,11 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="caseFileDate"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Calendar className="h-3.5 w-3.5" />
+                    <FormLabel>
                       Case File Date
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} type="date" className="h-10" />
+                      <Input {...field} type="date" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -863,21 +825,14 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                   <FormItem>
                     <FormLabel>Case Type</FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex min-h-[44px] h-11 w-full rounded-lg border border-input bg-background px-3 py-2.5 text-base ring-offset-background sm:h-10 sm:text-sm sm:min-h-[40px]",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         <option value="">Select case type</option>
                         {matterCaseTypeOptions.map((option) => (
                           <option key={option.value} value={option.value}>
                             {option.label}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -896,7 +851,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                       <Input
                         {...field}
                         placeholder="Enter the case type (e.g. Family, Labour, etc.)"
-                        className="h-10"
+                       
                       />
                     </FormControl>
                     <FormMessage />
@@ -907,13 +862,10 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
           </div>
           </div>
 
-          <div className={cn("space-y-4", currentStep !== 3 && "hidden")}>
+          <div className={cn("space-y-4", stepKey !== "details" && "hidden")}>
           {/* Case Details Section */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
-            <div className="flex items-center gap-2 py-2">
-              <FileText className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">Case details</h3>
-            </div>
+          <div className="space-y-4">
+            <h3 className="font-semibold">Case details</h3>
 
             <FormField
               control={form.control}
@@ -961,20 +913,13 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                   <FormItem>
                     <FormLabel>Party Type</FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex min-h-[44px] h-11 w-full rounded-lg border border-input bg-background px-3 py-2.5 text-base ring-offset-background sm:h-10 sm:text-sm sm:min-h-[40px]",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         {matterPartyTypeOptions.map((option) => (
                           <option key={option.value} value={option.value}>
                             {option.label}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -984,13 +929,10 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
           </div>
           </div>
 
-          <div className={cn("space-y-4", currentStep !== 4 && "hidden")}>
+          <div className={cn("space-y-4", stepKey !== "documents" && "hidden")}>
           {/* Documents Section */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4 hover:border-border/80 hover:bg-muted/30 transition-colors">
-            <div className="flex items-center gap-2 py-2">
-              <FileText className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">Documents & evidence</h3>
-            </div>
+          <div className="space-y-4">
+            <h3 className="font-semibold">Documents & evidence</h3>
 
             <div className="grid gap-4 md:grid-cols-2">
               <FormField
@@ -998,16 +940,15 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="evidenceProvided"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Evidence Provided</FormLabel>
+                    <FormLabel>Evidence provided</FormLabel>
                     <FormControl>
                       <Textarea
                         {...field}
                         rows={3}
-                        placeholder="List evidence items (one per line)..."
+                        placeholder="One per line"
                         className="resize-none"
                       />
                     </FormControl>
-                    <FormDescription className="text-xs">Separate each item on a new line</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -1018,16 +959,15 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="documentsProvided"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Documents Uploaded</FormLabel>
+                    <FormLabel>Documents received</FormLabel>
                     <FormControl>
                       <Textarea
                         {...field}
                         rows={3}
-                        placeholder="List key documents in storage..."
+                        placeholder="One per line"
                         className="resize-none"
                       />
                     </FormControl>
-                    <FormDescription className="text-xs">Documents linked in Supabase storage</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -1039,19 +979,17 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               name="pendingDocuments"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="flex items-center gap-2">
-                    <XCircle className="h-3.5 w-3.5 text-muted-foreground" />
-                    Pending Documentation
+                  <FormLabel>
+                    Documents still needed
                   </FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={3}
-                      placeholder="List items outstanding from the client..."
+                      placeholder="One per line"
                       className="resize-none"
                     />
                   </FormControl>
-                  <FormDescription className="text-xs">Items still needed from the client</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -1059,7 +997,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
           </div>
           </div>
 
-          <div className={cn("space-y-4", currentStep !== 5 && "hidden")}>
+          <div className={cn("space-y-4", stepKey !== "review" && "hidden")}>
             <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-3">
               <h3 className="text-sm font-medium text-foreground">Review before saving</h3>
               <dl className="grid gap-2 text-sm sm:grid-cols-2">
@@ -1088,48 +1026,23 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
             </div>
           </div>
 
-          {/* Step nav + submit — sticky on mobile above bottom nav */}
-          <div className="sticky bottom-16 z-40 -mx-4 border-t border-border bg-background/95 px-4 py-3 backdrop-blur-sm sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none lg:bottom-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex gap-2">
-                {currentStep > 0 ? (
-                  <Button type="button" variant="outline" onClick={goBack} className="flex-1 sm:flex-none">
-                    Back
-                  </Button>
-                ) : null}
-                {!isLastStep ? (
-                  <Button type="button" onClick={() => void goNext()} className="flex-1 sm:flex-none">
-                    Next
-                  </Button>
-                ) : null}
-              </div>
-              <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => form.reset()}
-                  disabled={isSubmitting}
-                  className="w-full sm:w-auto"
-                >
-                  <span>Reset</span>
-                </Button>
-                {isLastStep ? (
-                  <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                        <span>Saving...</span>
-                      </>
-                    ) : (
-                      <>
-                        <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
-                        <span>Save Matter</span>
-                      </>
-                    )}
-                  </Button>
-                ) : null}
-              </div>
-            </div>
+          <div className="sticky bottom-0 z-10 -mx-4 flex gap-3 border-t border-border bg-background px-4 py-3 sm:-mx-6 sm:px-6">
+            {currentStep > 0 ? (
+              <Button type="button" variant="outline" onClick={goBack} disabled={isSubmitting} className="flex-1">
+                Back
+              </Button>
+            ) : null}
+            {/* Separate keys, or the tap on "Next" also lands on the submit button that replaces it. */}
+            {isLastStep ? (
+              <Button key="save" type="submit" disabled={isSubmitting} className="flex-1">
+                {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                {isSubmitting ? "Saving…" : "Save matter"}
+              </Button>
+            ) : (
+              <Button key="next" type="button" onClick={() => void goNext()} className="flex-1">
+                Next
+              </Button>
+            )}
           </div>
         </form>
       </Form>

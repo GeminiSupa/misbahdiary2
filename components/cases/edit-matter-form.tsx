@@ -15,6 +15,7 @@ import {
   FormDescription,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
@@ -27,7 +28,7 @@ import {
   matterPartyTypeOptions,
 } from "@/lib/constants/cases";
 import { COURT_NAME_OTHER_VALUE, pakistanCourtOptions, pakistanDistrictOptions } from "@/lib/constants/geo";
-import { Loader2, User, Users, Briefcase, Calendar, FileText, CheckCircle2, X, MapPin, Scale, Sparkles, Copy } from "lucide-react";
+import { Loader2, FileText, X, Sparkles, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
 
@@ -101,9 +102,10 @@ type EditMatterFormProps = {
   staff: Array<{ id: string; label: string }>;
   onSuccess?: () => void;
   onCancel?: () => void;
+  aiReady?: boolean;
 };
 
-export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: EditMatterFormProps) {
+export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, aiReady = false }: EditMatterFormProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -220,7 +222,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
         return;
       }
       if (data.configured === false) {
-        setAiMessage(data.message ?? "Configure GROQ_API_KEY to enable AI drafting.");
+        setAiMessage(data.message ?? "AI drafting is not set up for this app.");
         return;
       }
 
@@ -329,149 +331,139 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <div className="rounded-lg border border-dashed border-primary/30 bg-primary/5 p-4 space-y-3">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-primary shrink-0" />
-              <h3 className="text-sm font-medium text-foreground">AI drafting assistant</h3>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Draft a pleading template and get field suggestions from your notes. Always review before filing.
-            </p>
-            <Textarea
-              value={aiNotes}
-              onChange={(e) => setAiNotes(e.target.value)}
-              placeholder="Add facts, parties, dates, forum, relief sought…"
-              rows={3}
-              className="resize-none text-sm"
-              disabled={aiLoading}
-            />
-            <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto] sm:items-center">
-              <select
-                value={aiTemplateType}
-                onChange={(e) => setAiTemplateType(e.target.value as any)}
-                className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
-                disabled={aiLoading}
-              >
-                <option value="generic">Generic (case note + prayer)</option>
-                <option value="civil_plaint">Civil plaint</option>
-                <option value="writ_petition">Writ petition (HC)</option>
-                <option value="bail_application">Bail application</option>
-                <option value="criminal_complaint">Criminal complaint</option>
-                <option value="appeal_memo">Appeal memo / revision</option>
-              </select>
-
-              <Button
-                type="button"
-                variant="default"
-                size="sm"
-                disabled={aiLoading}
-                onClick={() => void handleAiDraft()}
-                className="w-full sm:w-auto"
-              >
-                {aiLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                    Drafting…
-                  </>
-                ) : (
-                  <>
-                    <FileText className="mr-2 h-4 w-4 shrink-0" />
-                    Generate draft
-                  </>
-                )}
-              </Button>
-
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                disabled={aiLoading || !aiDraft?.draft}
-                onClick={() => void saveDraft()}
-                className="w-full sm:w-auto"
-              >
-                Save to timeline
-              </Button>
-            </div>
-
-            {aiMessage ? <p className="text-xs text-muted-foreground">{aiMessage}</p> : null}
-
-            {aiDraft?.draft ? (
-              <div className="rounded-lg border border-border bg-background/60 p-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-xs font-semibold text-foreground">Draft output</h4>
-                  <Button type="button" variant="ghost" size="sm" onClick={() => void copyDraft()}>
-                    <Copy className="mr-2 h-4 w-4 shrink-0" />
-                    Copy draft
-                  </Button>
-                </div>
-                <Tabs defaultValue="draft" className="mt-2">
-                  <TabsList className="w-full sm:w-auto">
-                    <TabsTrigger value="draft">Draft</TabsTrigger>
-                    <TabsTrigger value="checklist">Checklist</TabsTrigger>
-                    <TabsTrigger value="questions">Questions</TabsTrigger>
-                    <TabsTrigger value="risks">Risks</TabsTrigger>
-                  </TabsList>
-                  <TabsContent value="draft" className="mt-2">
-                    <Textarea value={aiDraft.draft} readOnly rows={10} className="resize-none text-sm" />
-                  </TabsContent>
-                  <TabsContent value="checklist" className="mt-2">
-                    <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
-                      {(aiDraft.checklist ?? []).map((x, idx) => (
-                        <li key={idx}>{x}</li>
-                      ))}
-                    </ul>
-                  </TabsContent>
-                  <TabsContent value="questions" className="mt-2">
-                    <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
-                      {(aiDraft.questionsForClient ?? []).map((x, idx) => (
-                        <li key={idx}>{x}</li>
-                      ))}
-                    </ul>
-                  </TabsContent>
-                  <TabsContent value="risks" className="mt-2">
-                    <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
-                      {(aiDraft.riskNotes ?? []).map((x, idx) => (
-                        <li key={idx}>{x}</li>
-                      ))}
-                    </ul>
-                  </TabsContent>
-                </Tabs>
+          {aiReady ? (
+            <div className="rounded-lg border border-dashed border-primary/30 bg-primary/5 p-4 space-y-3">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-primary shrink-0" />
+                <h3 className="text-sm font-medium text-foreground">AI drafting assistant</h3>
               </div>
-            ) : null}
-          </div>
+              <p className="text-xs text-muted-foreground">
+                Draft a pleading template and get field suggestions from your notes. Always review before filing.
+              </p>
+              <Textarea
+                value={aiNotes}
+                onChange={(e) => setAiNotes(e.target.value)}
+                placeholder="Add facts, parties, dates, forum, relief sought…"
+                rows={3}
+                className="resize-none text-sm"
+                disabled={aiLoading}
+              />
+              <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto] sm:items-center">
+                <NativeSelect
+                  value={aiTemplateType}
+                  onChange={(e) => setAiTemplateType(e.target.value as any)}
+                  disabled={aiLoading}
+                >
+                  <option value="generic">Generic (case note + prayer)</option>
+                  <option value="civil_plaint">Civil plaint</option>
+                  <option value="writ_petition">Writ petition (HC)</option>
+                  <option value="bail_application">Bail application</option>
+                  <option value="criminal_complaint">Criminal complaint</option>
+                  <option value="appeal_memo">Appeal memo / revision</option>
+                </NativeSelect>
+  
+                <Button
+                  type="button"
+                  variant="default"
+                  size="sm"
+                  disabled={aiLoading}
+                  onClick={() => void handleAiDraft()}
+                  className="w-full sm:w-auto"
+                >
+                  {aiLoading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                      Drafting…
+                    </>
+                  ) : (
+                    <>
+                      <FileText className="h-4 w-4 shrink-0" />
+                      Generate draft
+                    </>
+                  )}
+                </Button>
+  
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  disabled={aiLoading || !aiDraft?.draft}
+                  onClick={() => void saveDraft()}
+                  className="w-full sm:w-auto"
+                >
+                  Save to timeline
+                </Button>
+              </div>
+  
+              {aiMessage ? <p className="text-xs text-muted-foreground">{aiMessage}</p> : null}
+  
+              {aiDraft?.draft ? (
+                <div className="rounded-lg border border-border bg-background/60 p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="text-xs font-semibold text-foreground">Draft output</h4>
+                    <Button type="button" variant="ghost" size="sm" onClick={() => void copyDraft()}>
+                      <Copy className="h-4 w-4 shrink-0" />
+                      Copy draft
+                    </Button>
+                  </div>
+                  <Tabs defaultValue="draft" className="mt-2">
+                    <TabsList className="w-full sm:w-auto">
+                      <TabsTrigger value="draft">Draft</TabsTrigger>
+                      <TabsTrigger value="checklist">Checklist</TabsTrigger>
+                      <TabsTrigger value="questions">Questions</TabsTrigger>
+                      <TabsTrigger value="risks">Risks</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="draft" className="mt-2">
+                      <Textarea value={aiDraft.draft} readOnly rows={10} className="resize-none text-sm" />
+                    </TabsContent>
+                    <TabsContent value="checklist" className="mt-2">
+                      <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
+                        {(aiDraft.checklist ?? []).map((x, idx) => (
+                          <li key={idx}>{x}</li>
+                        ))}
+                      </ul>
+                    </TabsContent>
+                    <TabsContent value="questions" className="mt-2">
+                      <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
+                        {(aiDraft.questionsForClient ?? []).map((x, idx) => (
+                          <li key={idx}>{x}</li>
+                        ))}
+                      </ul>
+                    </TabsContent>
+                    <TabsContent value="risks" className="mt-2">
+                      <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
+                        {(aiDraft.riskNotes ?? []).map((x, idx) => (
+                          <li key={idx}>{x}</li>
+                        ))}
+                      </ul>
+                    </TabsContent>
+                  </Tabs>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
 
           {/* Basic Information */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-              <Briefcase className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Basic Information</h3>
-            </div>
+            <h3 className="font-semibold">Basic Information</h3>
 
             <FormField
               control={form.control}
               name="clientId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="flex items-center gap-2">
-                    <User className="h-3.5 w-3.5" />
+                  <FormLabel>
                     Client
                   </FormLabel>
                   <FormControl>
-                    <select
-                      {...field}
-                      className={cn(
-                        "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                        "disabled:cursor-not-allowed disabled:opacity-50",
-                      )}
-                    >
+                    <NativeSelect {...field}>
                       <option value="">Select client</option>
                       {clients.map((client) => (
                         <option key={client.id} value={client.id}>
                           {client.label}
                         </option>
                       ))}
-                    </select>
+                    </NativeSelect>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -486,20 +478,13 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                   <FormItem>
                     <FormLabel>Matter Type</FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         {matterTypeOptions.map((option) => (
                           <option key={option.value} value={option.value}>
                             {option.label}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -513,20 +498,13 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                   <FormItem>
                     <FormLabel>Status</FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         {matterStatusOptions.map((option) => (
                           <option key={option.value} value={option.value}>
                             {option.label}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -539,10 +517,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
 
           {/* Court Information */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-              <Scale className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Court Information</h3>
-            </div>
+            <h3 className="font-semibold">Court Information</h3>
 
             <div className="grid gap-4 md:grid-cols-2">
               <FormField
@@ -550,19 +525,11 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                 name="courtName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Scale className="h-3.5 w-3.5" />
+                    <FormLabel>
                       Court Name
                     </FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         <option value="">Select court</option>
                         {pakistanCourtOptions.map((court) => (
                           <option key={court} value={court}>
@@ -570,7 +537,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                           </option>
                         ))}
                         <option value={COURT_NAME_OTHER_VALUE}>Other (type court name)</option>
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -582,26 +549,18 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                 name="district"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <MapPin className="h-3.5 w-3.5" />
+                    <FormLabel>
                       District
                     </FormLabel>
                     <FormControl>
-                      <select
-                        {...field}
-                        className={cn(
-                          "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                          "disabled:cursor-not-allowed disabled:opacity-50",
-                        )}
-                      >
+                      <NativeSelect {...field}>
                         <option value="">Select district</option>
                         {pakistanDistrictOptions.map((district) => (
                           <option key={district} value={district}>
                             {district}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -617,7 +576,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                   <FormItem>
                     <FormLabel>Custom court name</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Full name of court or bench" className="h-10" />
+                      <Input {...field} placeholder="Full name of court or bench" />
                     </FormControl>
                     <FormDescription className="text-xs">Use when your court is not listed above.</FormDescription>
                     <FormMessage />
@@ -635,7 +594,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                     <FormItem>
                       <FormLabel>Case Number</FormLabel>
                       <FormControl>
-                        <Input {...field} placeholder="23/25" className="h-10" />
+                        <Input {...field} placeholder="23/25" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -647,12 +606,11 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                   name="caseFileDate"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="flex items-center gap-2">
-                        <Calendar className="h-3.5 w-3.5" />
+                      <FormLabel>
                         Filing Date
                       </FormLabel>
                       <FormControl>
-                        <Input {...field} type="date" className="h-10" />
+                        <Input {...field} type="date" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -666,21 +624,14 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                     <FormItem>
                       <FormLabel>Case Type</FormLabel>
                       <FormControl>
-                        <select
-                          {...field}
-                          className={cn(
-                            "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background",
-                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                            "disabled:cursor-not-allowed disabled:opacity-50",
-                          )}
-                        >
+                        <NativeSelect {...field}>
                           <option value="">Select type</option>
                           {matterCaseTypeOptions.map((option) => (
                             <option key={option.value} value={option.value}>
                               {option.label}
                             </option>
                           ))}
-                        </select>
+                        </NativeSelect>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -698,7 +649,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                           <Input
                             {...field}
                             placeholder="Enter the case type (e.g. Family, Labour, etc.)"
-                            className="h-10"
+                           
                           />
                         </FormControl>
                         <FormMessage />
@@ -714,10 +665,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
 
           {/* Client Brief */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-              <FileText className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Client Brief</h3>
-            </div>
+            <h3 className="font-semibold">Client Brief</h3>
 
             <FormField
               control={form.control}
@@ -746,10 +694,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
 
           {/* Team Assignment */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-border/40">
-              <Users className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Team Assignment</h3>
-            </div>
+            <h3 className="font-semibold">Team Assignment</h3>
 
             <FormField
               control={form.control}
@@ -765,8 +710,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                           <label
                             key={member.id}
                             className={cn(
-                              "flex cursor-pointer items-center justify-between gap-3 rounded-lg border-2 px-4 py-3 text-sm transition-all",
-                              "hover:scale-[1.01] active:scale-[0.99]",
+                              "flex cursor-pointer items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm transition-colors",
                               checked
                                 ? "border-primary bg-primary/10 text-primary font-medium"
                                 : "border-border bg-background hover:border-primary/50",
@@ -812,20 +756,19 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel }: 
                 disabled={isSubmitting}
                 className="w-full sm:w-auto"
               >
-                <X className="mr-2 h-4 w-4 shrink-0" />
+                <X className="h-4 w-4 shrink-0" />
                 <span className="whitespace-nowrap">Cancel</span>
               </Button>
             )}
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
               {isSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                  <span className="whitespace-nowrap">Updating...</span>
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                  <span className="whitespace-nowrap">Updating…</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="mr-2 h-4 w-4 shrink-0" />
-                  <span className="whitespace-nowrap">Update Matter</span>
+                  <span className="whitespace-nowrap">Save changes</span>
                 </>
               )}
             </Button>

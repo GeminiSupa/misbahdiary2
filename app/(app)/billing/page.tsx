@@ -3,11 +3,13 @@ import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { NewInvoiceSheet } from "@/components/billing/new-invoice-sheet";
 import { InvoiceBoard } from "@/components/billing/invoice-board";
-import { BillingStatsCards } from "@/components/billing/billing-stats-cards";
+import { BillingStatsCards, type BillingStat } from "@/components/billing/billing-stats-cards";
 import { buildAgingBuckets } from "@/lib/dashboard/metrics";
 import { AgingChartCard } from "@/components/billing/aging-chart-card";
+import { invoiceDisplayStatus } from "@/lib/constants/invoices";
+import { pakistanDate } from "@/lib/time";
 import { Banknote } from "lucide-react";
-import { AppPageHero, AppPageSection, AppPageShell } from "@/components/layout/app-page-shell";
+import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
 
 export const metadata: Metadata = {
   title: "Billing",
@@ -26,13 +28,17 @@ export default async function BillingPage() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("firm_id")
+    .select("firm_id, role")
     .eq("id", user.id)
     .maybeSingle();
 
   if (!profile?.firm_id) {
     redirect("/onboarding");
   }
+
+  const { data: firm } = await supabase.from("firms").select("owner_id").eq("id", profile.firm_id).maybeSingle();
+  const canManage = firm?.owner_id === user.id || profile.role === "principal_partner";
+  const today = pakistanDate();
 
   const { data: invoices } = await supabase
     .from("invoices")
@@ -124,6 +130,7 @@ export default async function BillingPage() {
         id: invoice.id,
         invoiceNumber: invoice.invoice_number,
         status: invoice.status,
+        displayStatus: invoiceDisplayStatus(invoice.status, invoice.due_date, today),
         issueDate: invoice.issue_date,
         dueDate: invoice.due_date,
         totalAmount: Number(invoice.total_amount ?? 0),
@@ -156,78 +163,40 @@ export default async function BillingPage() {
 
   const agingBuckets = buildAgingBuckets(invoices ?? []);
 
-  // Calculate financial KPIs
-  const totalPaid =
-    invoices?.reduce(
-      (sum, invoice) => (invoice.status === "paid" ? sum + Number(invoice.amount_paid ?? 0) : sum),
-      0,
-    ) ?? 0;
+  const unpaid = invoiceItems.filter((invoice) => invoice.status === "sent" || invoice.status === "overdue");
+  const balance = (items: typeof invoiceItems) =>
+    items.reduce((sum, invoice) => sum + Math.max(invoice.totalAmount - invoice.amountPaid, 0), 0);
+  const overdue = unpaid.filter((invoice) => invoice.displayStatus === "overdue");
+  const weekAhead = pakistanDate(new Date().getTime() + 7 * 24 * 60 * 60 * 1000);
+  const dueSoon = unpaid.filter(
+    (invoice) => invoice.dueDate && invoice.dueDate >= today && invoice.dueDate <= weekAhead,
+  );
+  // Part payments count too, not only invoices that are fully paid.
+  const collected = invoiceItems
+    .filter((invoice) => invoice.status !== "void" && invoice.status !== "draft")
+    .reduce((sum, invoice) => sum + invoice.amountPaid, 0);
 
-  const outstanding =
-    invoices?.reduce((sum, invoice) => {
-      if (invoice.status === "sent" || invoice.status === "overdue") {
-        const paid = Number(invoice.amount_paid ?? 0);
-        const total = Number(invoice.total_amount ?? 0);
-        return sum + Math.max(total - paid, 0);
-      }
-      return sum;
-    }, 0) ?? 0;
+  const pkr = (amount: number) => `PKR ${Math.round(amount).toLocaleString("en-PK")}`;
+  const count = (items: unknown[]) => `${items.length} ${items.length === 1 ? "invoice" : "invoices"}`;
 
-  const overdueInvoices =
-    invoices?.filter((invoice) => invoice.status === "overdue").length ?? 0;
-
-  const upcomingDue =
-    invoices?.filter((invoice) => {
-      if (!invoice.due_date) return false;
-      const dueDate = new Date(invoice.due_date);
-      const now = new Date();
-      const diff = dueDate.getTime() - now.getTime();
-      const days = diff / (1000 * 60 * 60 * 24);
-      return days >= 0 && days <= 7 && (invoice.status === "sent" || invoice.status === "overdue");
-    }).length ?? 0;
-
-  const currency = new Intl.NumberFormat("en-PK", {
-    style: "currency",
-    currency: "PKR",
-    maximumFractionDigits: 0,
-  });
-
-  const stats = [
+  const stats: BillingStat[] = [
+    { label: "Outstanding", value: pkr(balance(unpaid)), hint: count(unpaid), tab: "outstanding" },
     {
-      label: "Outstanding receivables",
-      value: currency.format(outstanding),
-      hint: "Across sent and overdue invoices",
+      label: "Overdue",
+      value: pkr(balance(overdue)),
+      hint: count(overdue),
+      tone: overdue.length > 0 ? "danger" : undefined,
+      tab: "outstanding",
     },
-    {
-      label: "Collected this cycle",
-      value: currency.format(totalPaid),
-      hint: "Invoices marked as paid",
-    },
-    {
-      label: "Invoices overdue",
-      value: overdueInvoices.toString(),
-      hint: "Follow up with finance team",
-    },
-    {
-      label: "Due within 7 days",
-      value: upcomingDue.toString(),
-      hint: "Includes upcoming reminders",
-    },
-  ];
-
-  const statColors = [
-    { bg: "from-blue-500/10 via-blue-600/5", border: "border-blue-200/50", icon: "text-blue-600" },
-    { bg: "from-green-500/10 via-green-600/5", border: "border-green-200/50", icon: "text-green-600" },
-    { bg: "from-red-500/10 via-red-600/5", border: "border-red-200/50", icon: "text-red-600" },
-    { bg: "from-amber-500/10 via-amber-600/5", border: "border-amber-200/50", icon: "text-amber-600" },
+    { label: "Due in 7 days", value: pkr(balance(dueSoon)), hint: count(dueSoon), tab: "outstanding" },
+    { label: "Collected", value: pkr(collected), hint: "All time", tab: "paid" },
   ];
 
   return (
     <AppPageShell>
       <AppPageHero
         icon={<Banknote className="h-5 w-5" />}
-        title="Billing & Finance"
-        description="Generate invoices, track balances, and convert time entries into billable work."
+        title="Billing"
         actions={
           <NewInvoiceSheet
             clients={clientOptions}
@@ -237,28 +206,19 @@ export default async function BillingPage() {
         }
       />
 
-      <AppPageSection variant="muted">
-        <BillingStatsCards stats={stats} />
-      </AppPageSection>
+      <BillingStatsCards stats={stats} />
 
-      <AppPageSection id="invoice-board">
-        <div className="mb-3">
-          <h2 className="text-base font-semibold text-foreground sm:text-lg">Invoice ledger</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
-            Filter invoices, open details, and create new invoices from the side drawer.
-          </p>
-        </div>
+      <section id="invoice-board" className="scroll-mt-20" aria-label="Invoices">
         <InvoiceBoard
           invoices={invoiceItems}
           clients={clientOptions}
           matters={matterOptions}
           unbilledTimeEntries={unbilledEntries}
+          canManage={canManage}
         />
-      </AppPageSection>
+      </section>
 
-      <AppPageSection variant="muted">
-        <AgingChartCard data={agingBuckets} />
-      </AppPageSection>
+      <AgingChartCard data={agingBuckets} />
     </AppPageShell>
   );
 }

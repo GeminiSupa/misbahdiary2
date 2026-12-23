@@ -1,0 +1,21 @@
+# Netlify picks up its Next.js runtime by itself; no plugin needs installing.
+[build]
+  # Public pages, emails and sign-in links need the site address at build time.
+  # NEXT_PUBLIC_SITE_URL wins; otherwise use the address Netlify gives the site.
+  command = "NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-$URL} npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Test deploys sign in on their own address, not the live site.
+[context.deploy-preview]
+  command = "NEXT_PUBLIC_SITE_URL=$DEPLOY_PRIME_URL npm run build"
+
+[context.branch-deploy]
+  command = "NEXT_PUBLIC_SITE_URL=$DEPLOY_PRIME_URL npm run build"
+
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

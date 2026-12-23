@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { getSiteUrl } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { StartRegistrationButton } from "./cta-button";
 
-const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+const baseUrl = getSiteUrl();
 const pagePath = "/secp-company-registration-pakistan";
 const pageUrl = `${baseUrl}${pagePath}`;
 
