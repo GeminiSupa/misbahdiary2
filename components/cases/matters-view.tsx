@@ -61,11 +61,11 @@ export function MattersView({ cases }: { cases: CaseItem[] }) {
           ) : null}
           <TabsList className={view === "list" ? "shrink-0" : "w-full lg:w-auto"}>
             <TabsTrigger value="list" className="flex-1 gap-1.5">
-              <List className="h-4 w-4" aria-hidden />
+              <List className="h-4 w-4 shrink-0" aria-hidden />
               List
             </TabsTrigger>
             <TabsTrigger value="board" className="flex-1 gap-1.5">
-              <Columns3 className="h-4 w-4" aria-hidden />
+              <Columns3 className="h-4 w-4 shrink-0" aria-hidden />
               Board
             </TabsTrigger>
           </TabsList>

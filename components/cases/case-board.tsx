@@ -11,14 +11,17 @@ export function CaseBoard({ cases }: { cases: CaseItem[] }) {
   return (
     <ul className="sap-card divide-y divide-border">
       {cases.map((matter) => {
-        const place = [matter.courtName, matter.district].filter(Boolean).join(", ");
+        // "Islamabad High Court" already says where it is.
+        const place = [matter.courtName, matter.courtName?.includes(matter.district ?? "") ? null : matter.district]
+          .filter(Boolean)
+          .join(", ");
         return (
           <li key={matter.id}>
             <Link
               href={`/cases/${matter.id}`}
               className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none active:bg-muted"
             >
-              <div className="min-w-0 flex-1 lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.4fr)_9rem_auto] lg:items-center lg:gap-4">
+              <div className="min-w-0 flex-1 lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.4fr)_7rem_8rem] lg:items-center lg:gap-4">
                 <div className="flex items-start justify-between gap-2 lg:block">
                   <div className="min-w-0">
                     <p className="truncate font-semibold">{matter.clientName ?? "No client"}</p>
@@ -38,7 +41,7 @@ export function CaseBoard({ cases }: { cases: CaseItem[] }) {
                 <p className="hidden text-sm capitalize text-muted-foreground lg:block">
                   {matter.filingDate ? formatDate(matter.filingDate) : matter.caseType ?? matter.matterType}
                 </p>
-                <StatusPill tone={toneForStatus(matter.status)} className="hidden lg:inline-flex">
+                <StatusPill tone={toneForStatus(matter.status)} className="hidden justify-self-end lg:inline-flex">
                   {statusLabel.get(matter.status) ?? matter.status}
                 </StatusPill>
               </div>

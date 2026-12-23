@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { AppScreenshot } from "@/components/landing/app-screenshot";
 import Link from "next/link";
 import {
   Briefcase,
@@ -87,7 +88,7 @@ const structuredData = [
     url: baseUrl,
     description:
       "Legal practice management software for Pakistani law firms and solo practitioners. Case management, billing, calendar, and hearing scheduling.",
-    image: `${baseUrl}/lawyer-diary-dashboard.png`,
+    image: `${baseUrl}/screenshots/app/dashboard-desktop.webp`,
     publisher: {
       "@type": "Organization",
       name: "UX4U",
@@ -154,13 +155,13 @@ const features = [
 ];
 
 const productScreenshots = [
-  { src: "/screenshots/Dashboard.png", label: "Dashboard" },
-  { src: "/screenshots/Matters.png", label: "Matters" },
-  { src: "/screenshots/CalenderAndHearing.png", label: "Hearing Calendar" },
-  { src: "/screenshots/ClientProfiles.png", label: "Client Profiles" },
-  { src: "/screenshots/BillingAndFinance.png", label: "Billing & Finance" },
-  { src: "/screenshots/ActivityLogs.png", label: "Activity Logs" },
-  { src: "/screenshots/TeamMessages.png", label: "Team Messages" },
+  { name: "dashboard", label: "Dashboard" },
+  { name: "matters", label: "Matters" },
+  { name: "calendar", label: "Hearing Calendar" },
+  { name: "clients", label: "Client Profiles" },
+  { name: "billing", label: "Billing & Finance" },
+  { name: "activity", label: "Activity Log" },
+  { name: "messages", label: "Team Messages" },
 ];
 
 export function LandingPage() {
@@ -326,13 +327,11 @@ export function LandingPage() {
 
               {/* Right: Hero Dashboard Image */}
               <div className="flex justify-center lg:justify-end relative">
-                <div className="relative rounded-2xl bg-white p-2 shadow-2xl ring-1 ring-slate-900/5 sm:rounded-3xl lg:p-4 w-full">
-                  <Image
-                    src="/images/landing/hero-dashboard.png"
-                    alt="Lawyer Diary Dashboard Overview"
-                    width={1000}
-                    height={700}
-                    className="rounded-xl shadow-sm ring-1 ring-slate-900/10 object-cover w-full h-auto"
+                <div className="relative w-full max-w-[280px] rounded-[2rem] bg-white p-2 shadow-2xl ring-1 ring-slate-900/5 sm:max-w-none sm:rounded-2xl lg:p-3">
+                  <AppScreenshot
+                    name="dashboard"
+                    alt="Lawyer Diary dashboard with today's hearings, matters and invoices"
+                    className="rounded-3xl ring-1 ring-slate-900/10 sm:rounded-xl"
                     priority
                   />
                 </div>
@@ -362,14 +361,11 @@ export function LandingPage() {
                     {activeScreenshot + 1} of {productScreenshots.length}
                   </p>
                 </div>
-                <div className="relative aspect-[16/10] w-full bg-white sm:aspect-[16/9]">
-                  <Image
-                    key={productScreenshots[activeScreenshot].src}
-                    src={productScreenshots[activeScreenshot].src}
+                <div className="mx-auto w-full max-w-[300px] sm:max-w-none">
+                  <AppScreenshot
+                    key={productScreenshots[activeScreenshot].name}
+                    name={productScreenshots[activeScreenshot].name}
                     alt={`${productScreenshots[activeScreenshot].label} screen in Lawyer Diary`}
-                    fill
-                    className="object-contain object-top"
-                    sizes="(max-width: 1024px) 100vw, 1024px"
                   />
                 </div>
               </div>
@@ -387,7 +383,7 @@ export function LandingPage() {
                 <div className="hidden flex-wrap justify-center gap-2 sm:flex" aria-label="Choose product screen">
                   {productScreenshots.map((item, index) => (
                     <button
-                      key={item.src}
+                      key={item.name}
                       type="button"
                       onClick={() => setActiveScreenshot(index)}
                       className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
@@ -456,13 +452,14 @@ export function LandingPage() {
 
               {/* Mobile Mockup */}
               <div className="flex justify-center">
-                <div className="relative w-full max-w-[320px] lg:max-w-[400px]">
+                <div className="w-full max-w-[280px] rounded-[2.5rem] bg-slate-900 p-2.5 shadow-2xl">
                   <Image
-                    src="/images/landing/mobile-app.png"
-                    alt="Lawyer Diary Mobile App Mockup"
-                    width={800}
-                    height={800}
-                    className="h-auto w-full object-contain drop-shadow-2xl"
+                    src="/screenshots/app/calendar-phone.webp"
+                    alt="Hearings in Lawyer Diary on a phone"
+                    width={780}
+                    height={1560}
+                    sizes="280px"
+                    className="h-auto w-full rounded-[2rem]"
                   />
                 </div>
               </div>

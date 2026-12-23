@@ -67,6 +67,7 @@ function formatCurrency(amount: number, currencyCode: string): string {
   try {
     return new Intl.NumberFormat("en-PK", {
       style: "currency",
+      currencyDisplay: "code",
       currency: currencyCode || "PKR",
       maximumFractionDigits: 0,
     }).format(amount ?? 0);

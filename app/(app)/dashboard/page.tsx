@@ -175,6 +175,7 @@ export default async function DashboardPage() {
 
   const currency = new Intl.NumberFormat("en-PK", {
     style: "currency",
+    currencyDisplay: "code",
     currency: "PKR",
     maximumFractionDigits: 0,
   });
