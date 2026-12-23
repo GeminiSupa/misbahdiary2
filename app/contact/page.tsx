@@ -62,12 +62,12 @@ export default function ContactPage() {
               <div>
                 <p className="font-medium">WhatsApp</p>
                 <a
-                  href="https://wa.me/923255116929"
+                  href="https://wa.me/923490554719"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline"
                 >
-                  +92 325 511 6929
+                  +92 349 0554719
                 </a>
               </div>
             </div>

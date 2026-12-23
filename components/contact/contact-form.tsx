@@ -177,7 +177,7 @@ export function ContactForm() {
           type="button"
           variant="outline"
           onClick={() => {
-            window.open("https://wa.me/923255116929", "_blank", "noopener,noreferrer");
+            window.open("https://wa.me/923490554719", "_blank", "noopener,noreferrer");
           }}
           className="flex-1"
         >
@@ -193,12 +193,12 @@ export function ContactForm() {
         </a>{" "}
         |{" "}
         <a
-          href="https://wa.me/923255116929"
+          href="https://wa.me/923490554719"
           target="_blank"
           rel="noopener noreferrer"
           className="text-primary hover:underline"
         >
-          +92 325 511 6929
+          +92 349 0554719
         </a>
       </p>
     </form>
