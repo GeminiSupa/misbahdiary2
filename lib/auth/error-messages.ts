@@ -6,6 +6,8 @@
 const AUTH_ERROR_MESSAGES: Record<string, string> = {
   "link-expired": "That link has expired or was already used. Please request a new one.",
   "oauth-failed": "Google sign-in didn't complete. Please try again.",
+  "sign-in-incomplete":
+    "Sign-in didn't complete. Please try again. If you used an email link, open it in the same browser where you asked for it.",
   "session-expired": "Your session has expired. Please sign in again.",
 };
 

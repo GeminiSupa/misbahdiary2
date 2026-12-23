@@ -36,16 +36,9 @@ function safeRedirectPath(value: string | null): string {
 }
 
 function getAuthCallbackUrl(nextPath: string): string {
-  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL;
-  let baseUrl: string;
-  if (fromEnv?.trim()) {
-    baseUrl = fromEnv.replace(/\/$/, "");
-  } else if (typeof window !== "undefined") {
-    baseUrl = window.location.origin;
-  } else {
-    baseUrl = "http://localhost:3000";
-  }
-  const callbackUrl = new URL("/auth/callback", baseUrl);
+  // Always return to the address the visitor started from: the key that completes
+  // the sign-in is a cookie on that address.
+  const callbackUrl = new URL("/auth/callback", window.location.origin);
   callbackUrl.searchParams.set("next", safeRedirectPath(nextPath));
   return callbackUrl.toString();
 }
