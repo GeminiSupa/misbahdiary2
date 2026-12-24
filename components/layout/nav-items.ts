@@ -5,6 +5,7 @@ import {
   Briefcase,
   CalendarDays,
   Calculator,
+  IdCard,
   LayoutDashboard,
   MessageCircle,
   MessageSquare,
@@ -30,6 +31,7 @@ export const workNav: NavItem[] = [
   { href: "/messages", label: "Messages", icon: MessageSquare },
   { href: "/ai-assistant", label: "AI Assistant", icon: Sparkles },
   { href: "/search", label: "Search", icon: Search },
+  { href: "/my-listing", label: "Public Listing", icon: IdCard },
   { href: "/activity", label: "Activity", icon: Activity },
 ];
 

@@ -20,7 +20,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
     "@graph": [
       {
         "@type": "CollectionPage",
-        name: `Featured Lawyers in ${data.city}`,
+        name: `Law firms in ${data.city}`,
         description: data.intro,
       },
       {
@@ -31,7 +31,6 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
           item: {
             "@type": "LegalService",
             name: l.name,
-            description: l.description,
             url: l.website || undefined,
             telephone: l.contact || undefined,
             address: {
@@ -67,23 +66,23 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
             City Directory • {data.city}
           </p>
           <h1 className="text-4xl font-normal tracking-tight sm:text-5xl md:text-6xl text-black">
-            Featured Lawyers in <span className="text-[#f97316]">{data.city}</span>
+            Law firms in <span className="text-[#f97316]">{data.city}</span>
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-black/60 sm:text-xl">
             {data.intro}
           </p>
           <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:justify-center">
             <Link
-              href="#listings"
+              href={`/lawyers?city=${data.city}`}
               className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg transition-all hover:bg-primary/90 active:scale-95"
             >
-              Find a Lawyer
+              Find a licence-checked lawyer
             </Link>
             <Link
-              href="/contact"
+              href="#listings"
               className="inline-flex h-12 items-center justify-center rounded-xl border border-black/10 bg-white px-8 text-base font-semibold text-black shadow-sm transition-all hover:bg-slate-50 active:scale-95"
             >
-              Get Legal Advice
+              See law firms
             </Link>
           </div>
         </div>
@@ -95,9 +94,14 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
           <div className="lg:col-span-2 space-y-12">
             <section id="listings" className="space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold tracking-tight text-black">Featured Law Firms</h2>
+                <h2 className="text-2xl font-bold tracking-tight text-black">Law firms</h2>
                 <span className="text-sm font-medium text-black/40">{data.lawyers.length} Results</span>
               </div>
+              <p className="text-sm text-black/60">
+                We have not checked, ranked or recommended these firms.
+                If this is your firm,{" "}
+                <Link href="/contact" className="font-semibold underline">ask us to correct or remove it</Link>.
+              </p>
               <div className="space-y-6">
                 {data.lawyers.map((lawyer, i) => (
                   <div key={i} className="rounded-2xl border border-black/10 bg-white p-6 shadow-sm transition-all hover:border-[#f97316]/30 hover:shadow-md">
@@ -120,9 +124,6 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
                         </Link>
                       )}
                     </div>
-                    <p className="mt-4 text-sm text-black/60 leading-relaxed">
-                      {lawyer.description}
-                    </p>
                     {lawyer.contact && (
                       <div className="flex items-center gap-2 pt-4 text-sm font-medium text-black/80">
                         <svg className="h-4 w-4 text-[#f97316]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -158,7 +159,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
             <aside className="rounded-2xl bg-brand-navy p-6 text-white shadow-xl">
               <h3 className="text-lg font-bold">Are you a lawyer?</h3>
               <p className="mt-2 text-sm text-white/70">
-                Manage your practice, track hearings, and stay organized with Lawyer Diary.
+                Create a free account, then open Public Listing to be found by city, court and practice area.
               </p>
               <Link
                 href="/sign-up"
@@ -179,31 +180,6 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
                     {area}
                   </span>
                 ))}
-              </div>
-            </aside>
-
-            <aside className="rounded-2xl border border-black/10 bg-slate-50 p-6">
-              <h3 className="text-lg font-bold text-black">Contact Support</h3>
-              <p className="mt-2 text-sm text-black/60">
-                Need help choosing a lawyer? Our team can guide you to the right professional.
-              </p>
-              <div className="mt-6 space-y-4">
-                <div className="flex items-center gap-3 text-sm text-black/70">
-                  <div className="rounded-lg bg-black/5 p-2 text-black">
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <a href="mailto:info@ux4u.site" className="hover:underline">info@ux4u.site</a>
-                </div>
-                <div className="flex items-center gap-3 text-sm text-black/70">
-                  <div className="rounded-lg bg-black/5 p-2 text-black">
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <span>Mon - Sat: 9:00 AM - 6:00 PM</span>
-                </div>
               </div>
             </aside>
           </div>

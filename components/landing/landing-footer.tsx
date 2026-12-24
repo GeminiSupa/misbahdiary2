@@ -12,6 +12,7 @@ const COLUMNS = [
       { label: "Create free account", href: "/sign-up" },
       { label: "Sign in", href: "/sign-in" },
       { label: "Client portal", href: "/client-login" },
+      { label: "Find a lawyer", href: "/lawyers" },
       { label: "Islamabad advocates", href: "/islamabad" },
       { label: "Lahore advocates", href: "/lahore" },
       { label: "Karachi advocates", href: "/karachi" },
@@ -50,10 +51,11 @@ const SOCIAL = [
 
 const linkClass = "inline-flex min-h-11 items-center text-[15px] text-white/75 hover:text-white hover:underline sm:min-h-9";
 
-export function LandingFooter() {
+/** `whatsapp` is off in the lawyer directory, where our own button could be mistaken for the lawyer's. */
+export function LandingFooter({ whatsapp = true }: { whatsapp?: boolean }) {
   return (
     <footer className="bg-brand-navy text-white">
-      <WhatsAppFloat />
+      {whatsapp ? <WhatsAppFloat /> : null}
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">

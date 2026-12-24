@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSuperAdmin } from "@/lib/server/access-control";
-import { Building2, Users, Briefcase, FileText, ArrowRight } from "lucide-react";
+import { Building2, IdCard, Users, Briefcase, FileText, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { AppPageHero } from "@/components/layout/app-page-shell";
@@ -25,11 +25,12 @@ export default async function AdminPage() {
 
   // Use admin client to bypass RLS - super admins need accurate platform stats
   const { supabaseAdminClient } = await import("@/lib/supabase/admin");
-  const [firmsCount, usersCount, mattersCount, clientsCount] = await Promise.all([
+  const [firmsCount, usersCount, mattersCount, clientsCount, waitingListings] = await Promise.all([
     supabaseAdminClient.from("firms").select("id", { count: "exact", head: true }),
     supabaseAdminClient.from("profiles").select("id", { count: "exact", head: true }),
     supabaseAdminClient.from("matters").select("id", { count: "exact", head: true }),
     supabaseAdminClient.from("clients").select("id", { count: "exact", head: true }),
+    supabaseAdminClient.from("lawyer_listings").select("id", { count: "exact", head: true }).eq("status", "pending"),
   ]);
 
   return (
@@ -127,7 +128,21 @@ export default async function AdminPage() {
           </CardContent>
         </Card>
 
-
+        <Card>
+          <CardHeader>
+            <CardTitle>Lawyer Listings</CardTitle>
+            <CardDescription>{waitingListings.count ?? 0} waiting for a licence check</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild variant="outline" className="w-full">
+              <Link href="/admin/lawyers" className="flex items-center justify-center">
+                <IdCard className="h-4 w-4 shrink-0" />
+                Check Listings
+                <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

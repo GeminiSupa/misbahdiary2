@@ -1140,6 +1140,99 @@ export type Database = {
           },
         ]
       }
+      lawyer_listings: {
+        Row: {
+          area: string | null
+          bar_council: string
+          card_path: string | null
+          city: string
+          consent_at: string
+          courts: string[]
+          created_at: string
+          enrolled_as: string
+          enrolment_year: number
+          full_name: string
+          id: string
+          languages: string[]
+          licence_checked_at: string | null
+          licence_number: string
+          phone: string
+          phone_on_whatsapp: boolean
+          practice_areas: string[]
+          public_office: string | null
+          qualifications: string | null
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          revision: number
+          slug: string
+          status: string
+          submitted_at: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          area?: string | null
+          bar_council: string
+          card_path?: string | null
+          city: string
+          consent_at: string
+          courts?: string[]
+          created_at?: string
+          enrolled_as: string
+          enrolment_year: number
+          full_name: string
+          id?: string
+          languages?: string[]
+          licence_checked_at?: string | null
+          licence_number: string
+          phone: string
+          phone_on_whatsapp?: boolean
+          practice_areas?: string[]
+          public_office?: string | null
+          qualifications?: string | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          revision?: number
+          slug: string
+          status?: string
+          submitted_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          area?: string | null
+          bar_council?: string
+          card_path?: string | null
+          city?: string
+          consent_at?: string
+          courts?: string[]
+          created_at?: string
+          enrolled_as?: string
+          enrolment_year?: number
+          full_name?: string
+          id?: string
+          languages?: string[]
+          licence_checked_at?: string | null
+          licence_number?: string
+          phone?: string
+          phone_on_whatsapp?: boolean
+          practice_areas?: string[]
+          public_office?: string | null
+          qualifications?: string | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          revision?: number
+          slug?: string
+          status?: string
+          submitted_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null

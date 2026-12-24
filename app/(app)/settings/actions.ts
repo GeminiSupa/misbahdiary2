@@ -1,5 +1,6 @@
 "use server";
 import { randomBytes } from "node:crypto";
+import { deleteCard } from "@/lib/server/lawyer-listings";
 import { publicError } from "@/lib/server/public-error";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -859,12 +860,21 @@ export async function deleteTeamMember(teamMemberId: string): Promise<ActionStat
     const { data: authUser } = await supabaseAdminClient.auth.admin.getUserById(teamMemberId);
     const teamMemberEmail = authUser?.user?.email ?? "unknown";
 
+    // Their public listing goes with the account, but a bar card file would not.
+    const { data: listing } = await supabaseAdminClient
+      .from("lawyer_listings")
+      .select("card_path")
+      .eq("user_id", teamMemberId)
+      .maybeSingle();
+
     // Delete user from Supabase Auth (this will cascade delete the profile)
     const { error: deleteError } = await supabaseAdminClient.auth.admin.deleteUser(teamMemberId);
 
     if (deleteError) {
       return { message: publicError("Failed to delete team member", deleteError) };
     }
+
+    await deleteCard(listing?.card_path);
 
     await logUserDeleted(teamMemberId, teamMemberEmail).catch((error) => {
       console.error("Failed to log audit event for user deletion:", error);

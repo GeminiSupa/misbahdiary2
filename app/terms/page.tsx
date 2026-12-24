@@ -8,13 +8,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
 };
 
-const LAST_UPDATED = "2026-08-28";
+const LAST_UPDATED = "2026-12-24";
 
 const TOC = [
   { id: "acceptance", label: "Acceptance of terms" },
   { id: "description", label: "Description of service" },
   { id: "accounts", label: "Accounts and eligibility" },
   { id: "free-access", label: "Free access" },
+  { id: "lawyer-listings", label: "Lawyer listings" },
   { id: "acceptable-use", label: "Acceptable use" },
   { id: "data-ownership", label: "Data ownership and licence" },
   { id: "disclaimer", label: "Disclaimer" },
@@ -82,7 +83,12 @@ export default function TermsOfServicePage() {
       <h2 id="free-access">4. Free access</h2>
       <ul>
         <li>
-          Lawyer Diary is offered free of charge.
+          Lawyer Diary, including the public lawyer listing, is free of charge
+          at present.
+        </li>
+        <li>
+          We may introduce paid plans later. We will give at least 30 days&apos;
+          notice, and nobody is charged without first agreeing to a paid plan.
         </li>
         <li>
           We may change, add, or retire features as the Service evolves and will
@@ -94,7 +100,34 @@ export default function TermsOfServicePage() {
         </li>
       </ul>
 
-      <h2 id="acceptable-use">5. Acceptable use</h2>
+      <h2 id="lawyer-listings">5. Lawyer listings</h2>
+      <ul>
+        <li>
+          Only advocates enrolled with a bar council in Pakistan may be listed,
+          under their own name and licence.
+        </li>
+        <li>
+          Listings state facts only. Advocates are responsible for following the
+          Pakistan Legal Practitioners and Bar Councils Rules, 1976, including
+          Rule 135 on advertising.
+        </li>
+        <li>
+          Places in search results are not sold. We take no commission, referral
+          fee or share of any legal fee.
+        </li>
+        <li>
+          &quot;Licence checked&quot; means we compared the details with the bar
+          card and bar council record on the date shown. It is not a
+          recommendation, and we are not a party to any agreement between a
+          client and an advocate.
+        </li>
+        <li>
+          We may send back, suspend or remove a listing that is wrong, promotional
+          or reported to us. Advocates can remove their own listing at any time.
+        </li>
+      </ul>
+
+      <h2 id="acceptable-use">6. Acceptable use</h2>
       <p>You agree not to:</p>
       <ul>
         <li>
@@ -125,7 +158,7 @@ export default function TermsOfServicePage() {
         terms or pose a security risk.
       </p>
 
-      <h2 id="data-ownership">6. Data ownership and licence</h2>
+      <h2 id="data-ownership">7. Data ownership and licence</h2>
       <p>
         You retain ownership of the data you input into the Service (client
         information, case files, invoices, etc.). By using the Service, you grant
@@ -135,7 +168,7 @@ export default function TermsOfServicePage() {
         governed by our Privacy Policy and applicable data protection norms.
       </p>
 
-      <h2 id="disclaimer">7. Disclaimer</h2>
+      <h2 id="disclaimer">8. Disclaimer</h2>
       <p>
         The Service is provided &quot;as is&quot; and &quot;as available&quot;.
         To the maximum extent permitted by law, we disclaim all warranties,
@@ -146,7 +179,7 @@ export default function TermsOfServicePage() {
         obligations and local regulations.
       </p>
 
-      <h2 id="limitation">8. Limitation of liability</h2>
+      <h2 id="limitation">9. Limitation of liability</h2>
       <p>
         To the maximum extent permitted by applicable law (including the
         Contract Act 1872 and related laws of Pakistan), we shall not be liable
@@ -160,7 +193,7 @@ export default function TermsOfServicePage() {
         by law.
       </p>
 
-      <h2 id="termination">9. Termination</h2>
+      <h2 id="termination">10. Termination</h2>
       <p>
         You may request account closure at any time by contacting us. We may suspend or terminate
         your access for violation of these Terms or for other
@@ -169,7 +202,7 @@ export default function TermsOfServicePage() {
         data in accordance with our Privacy Policy and applicable law.
       </p>
 
-      <h2 id="governing-law">10. Governing law and jurisdiction</h2>
+      <h2 id="governing-law">11. Governing law and jurisdiction</h2>
       <p>
         These Terms are governed by the laws of Pakistan. Any dispute arising
         out of or in connection with these Terms or the Service shall be
@@ -177,7 +210,7 @@ export default function TermsOfServicePage() {
         agree to submit to the jurisdiction of such courts.
       </p>
 
-      <h2 id="changes">11. Changes to terms</h2>
+      <h2 id="changes">12. Changes to terms</h2>
       <p>
         We may update these Terms from time to time. We will notify you of
         material changes by posting the updated Terms on this page and updating
@@ -186,7 +219,7 @@ export default function TermsOfServicePage() {
         do not agree, you must stop using the Service.
       </p>
 
-      <h2 id="contact">12. Contact</h2>
+      <h2 id="contact">13. Contact</h2>
       <p>
         For questions about these Terms of Service:
       </p>

@@ -1,0 +1,185 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { BadgeCheck, ChevronRight, Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
+import {
+  directoryCities,
+  directoryCourts,
+  languageOptions,
+  practiceAreaOptions,
+} from "@/lib/constants/directory";
+import { LISTINGS_PER_PAGE, searchListings, type ListingFilters } from "@/lib/server/lawyer-listings";
+import { formatDate } from "@/lib/time";
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+const oneOf = (options: readonly string[], value: unknown) =>
+  typeof value === "string" && options.includes(value) ? value : undefined;
+
+function readFilters(params: Awaited<SearchParams>): { filters: ListingFilters; page: number } {
+  const page = Number(params.page);
+  return {
+    filters: {
+      city: oneOf(directoryCities, params.city),
+      court: oneOf(directoryCourts, params.court),
+      practice: oneOf(practiceAreaOptions, params.practice),
+      language: oneOf(languageOptions, params.language),
+      area: typeof params.area === "string" ? params.area.trim().slice(0, 80) || undefined : undefined,
+    },
+    page: Number.isInteger(page) && page > 0 && page <= 50 ? page : 1,
+  };
+}
+
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const { filters, page } = readFilters(await searchParams);
+  const filtered = Object.values(filters).some(Boolean) || page > 1;
+  // Search results and an empty directory are not worth a place in Google.
+  const index = !filtered && (await searchListings({}, 1)).total > 0;
+  return {
+    title: "Find a Lawyer in Pakistan by City, Court and Practice Area",
+    description:
+      "Search advocates in Pakistan by city, area, court and practice area. Every listed advocate's licence details are checked before the listing is published.",
+    alternates: { canonical: "/lawyers" },
+    ...(index ? {} : { robots: { index: false, follow: true } }),
+  };
+}
+
+const CITY_PAGES = ["Islamabad", "Lahore", "Karachi"];
+
+export default async function LawyersPage({ searchParams }: { searchParams: SearchParams }) {
+  const { filters, page } = readFilters(await searchParams);
+  const { listings, total, failed } = await searchListings(filters, page);
+  const filtered = Object.values(filters).some(Boolean);
+  const pages = Math.ceil(total / LISTINGS_PER_PAGE);
+  const pageHref = (target: number) => {
+    const query = new URLSearchParams(Object.entries(filters).filter((entry): entry is [string, string] => Boolean(entry[1])));
+    if (target > 1) query.set("page", String(target));
+    return `/lawyers${query.size ? `?${query}` : ""}`;
+  };
+
+  const select = (name: keyof ListingFilters, label: string, any: string, options: readonly string[]) => (
+    <div className="space-y-1.5">
+      <label htmlFor={`filter-${name}`} className="text-sm font-medium">{label}</label>
+      <NativeSelect id={`filter-${name}`} name={name} defaultValue={filters[name] ?? ""}>
+        <option value="">{any}</option>
+        {options.map((option) => <option key={option}>{option}</option>)}
+      </NativeSelect>
+    </div>
+  );
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Find a lawyer</h1>
+      <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
+        Search by city, court and practice area, then contact the advocate yourself. Searching is free and needs no account.
+      </p>
+
+      <form
+        // Clearing the filters is a soft navigation; the key resets the fields.
+        key={JSON.stringify(filters)}
+        action="/lawyers"
+        className="mt-8 grid items-end gap-4 rounded-xl border border-border bg-card p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3"
+      >
+        {select("city", "City", "Any city", directoryCities)}
+        {select("practice", "Practice area", "Any practice area", practiceAreaOptions)}
+        {select("court", "Court", "Any court", directoryCourts)}
+        <div className="space-y-1.5">
+          <label htmlFor="filter-area" className="text-sm font-medium">Area</label>
+          <Input id="filter-area" name="area" maxLength={80} defaultValue={filters.area ?? ""} placeholder="Blue Area" />
+        </div>
+        {select("language", "Language", "Any language", languageOptions)}
+        <div className="flex gap-2">
+          <Button type="submit" className="flex-1">
+            <Search className="h-4 w-4" /> Search
+          </Button>
+          {filtered ? (
+            <Button asChild variant="outline">
+              <Link href="/lawyers">Clear</Link>
+            </Button>
+          ) : null}
+        </div>
+      </form>
+
+      {listings.length > 0 ? (
+        <>
+          <p className="mt-8 text-sm text-muted-foreground">
+            {total} {total === 1 ? "lawyer" : "lawyers"}. The order changes every day and nobody can pay for a higher place.
+          </p>
+          <ul className="mt-3 grid gap-3 lg:grid-cols-2">
+            {listings.map((lawyer) => (
+              <li key={lawyer.slug}>
+                <Link
+                  href={`/lawyers/${lawyer.slug}`}
+                  className="group flex h-full items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40 sm:p-5"
+                >
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-lg font-semibold group-hover:underline">{lawyer.full_name}</h2>
+                    <p className="text-sm text-muted-foreground">
+                      {lawyer.enrolled_as}, {[lawyer.area, lawyer.city].filter(Boolean).join(", ")}
+                    </p>
+                    <p className="mt-2 text-sm">{lawyer.practice_areas.join(" · ")}</p>
+                    {lawyer.licence_checked_at ? (
+                      <p className="mt-2 flex items-center gap-1.5 text-sm text-success">
+                        <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden /> Licence checked {formatDate(lawyer.licence_checked_at)}
+                      </p>
+                    ) : null}
+                  </div>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <section className="mt-8 rounded-xl border border-border bg-card p-6 sm:p-8">
+          <h2 className="text-lg font-semibold">
+            {failed
+              ? "The directory is not available right now"
+              : total > 0
+                ? "There are no more lawyers on this page"
+                : filtered
+                  ? "No listed lawyer matches this search yet"
+                  : "The first lawyers are being checked"}
+          </h2>
+          <p className="mt-1 text-muted-foreground">
+            {filtered && !failed ? "Try fewer filters, or see" : "Meanwhile, see"} the law firms we know of in{" "}
+            {CITY_PAGES.map((city, index) => (
+              <span key={city}>
+                {index === 0 ? "" : index === CITY_PAGES.length - 1 ? " and " : ", "}
+                <Link href={`/lawyers-in-${city.toLowerCase()}`} className="font-medium text-primary underline">{city}</Link>
+              </span>
+            ))}
+            .
+          </p>
+        </section>
+      )}
+
+      {pages > 1 ? (
+        <nav aria-label="Pages" className="mt-6 flex items-center justify-center gap-3">
+          {page > 1 ? <Button asChild variant="outline"><Link href={pageHref(page - 1)}>Previous</Link></Button> : null}
+          <span className="text-sm text-muted-foreground">Page {page} of {pages}</span>
+          {page < pages ? <Button asChild variant="outline"><Link href={pageHref(page + 1)}>Next</Link></Button> : null}
+        </nav>
+      ) : null}
+
+      <div className="mt-12 grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
+        <section>
+          <h2 className="font-semibold">What &ldquo;licence checked&rdquo; means</h2>
+          <p className="mt-1 text-muted-foreground">
+            We compared the advocate&apos;s details with their bar card and bar council record on the date shown. It is not a
+            recommendation. Ask the bar council if you need to confirm that a licence is active today.
+          </p>
+        </section>
+        <section>
+          <h2 className="font-semibold">Are you an advocate?</h2>
+          <p className="mt-1 text-muted-foreground">
+            Create a free account, then open Public Listing.{" "}
+            <Link href="/sign-up" className="font-medium text-primary underline">Create free account</Link>
+          </p>
+        </section>
+      </div>
+    </main>
+  );
+}

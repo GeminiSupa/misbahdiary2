@@ -194,6 +194,9 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
             <div>
               <h2 className={heading}>Looking for a lawyer?</h2>
               <p className="mt-4 text-lg text-muted-foreground">Browse listings and practice areas by city.</p>
+              <Link href="/lawyers" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-text hover:underline">
+                Search by court and practice area <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
             </div>
             <ul>
               {CITIES.map(({ city, court, slug }) => (

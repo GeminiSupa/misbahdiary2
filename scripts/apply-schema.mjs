@@ -17,11 +17,13 @@ async function main() {
   // Must run last: re-applying schema.sql recreates older, looser policies.
   const hardeningPath = resolve(process.cwd(), "supabase/migrations/20261202_security_hardening.sql");
   const lookupPath = resolve(process.cwd(), "supabase/migrations/20261203_auth_user_lookup.sql");
-  const [schemaSql, mattersPoliciesSql, hardeningSql, lookupSql] = await Promise.all([
+  const listingsPath = resolve(process.cwd(), "supabase/migrations/20261224_lawyer_listings.sql");
+  const [schemaSql, mattersPoliciesSql, hardeningSql, lookupSql, listingsSql] = await Promise.all([
     readFile(schemaPath, "utf8"),
     readFile(mattersPoliciesPath, "utf8"),
     readFile(hardeningPath, "utf8"),
     readFile(lookupPath, "utf8"),
+    readFile(listingsPath, "utf8"),
   ]);
 
   const client = new Client({
@@ -36,6 +38,7 @@ async function main() {
     await client.query(mattersPoliciesSql);
     await client.query(hardeningSql);
     await client.query(lookupSql);
+    await client.query(listingsSql);
     await client.query("commit;");
     console.log("Schema, role-based matter policies and security hardening applied successfully");
   } catch (error) {

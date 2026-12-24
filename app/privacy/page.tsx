@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const LAST_UPDATED = "2026-08-28";
+const LAST_UPDATED = "2026-12-24";
 
 const TOC = [
   { id: "scope", label: "Scope and applicability" },
@@ -58,6 +58,14 @@ export default function PrivacyPolicyPage() {
           information, invoices, and other data you input while using the Service.
         </li>
         <li>
+          <strong>Public lawyer listings (optional):</strong> If an advocate asks
+          to be listed, we publish their name, enrolment, city, area, courts,
+          practice areas, languages, qualifications and phone number. The licence
+          number is used only for checking and is never published. The bar card
+          file is stored privately and deleted once we have reviewed it.
+          Removing the listing deletes these details.
+        </li>
+        <li>
           <strong>Technical and usage data:</strong> IP address, device type,
           browser information, and logs for security, operations, and product
           improvement.
@@ -69,6 +77,7 @@ export default function PrivacyPolicyPage() {
       <ul>
         <li>Providing authentication, access, and core product features.</li>
         <li>Firm onboarding and team management.</li>
+        <li>Checking and publishing lawyer listings, with the advocate&apos;s consent.</li>
         <li>Preventing fraud, abuse, and unauthorized access (PECA compliance).</li>
         <li>Fulfilling legal obligations and responding to lawful requests.</li>
         <li>Operating, securing, and improving the Service.</li>

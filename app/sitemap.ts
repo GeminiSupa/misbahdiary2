@@ -2,11 +2,14 @@ import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { CITY_DATA } from "@/lib/city-data";
 import { getSiteUrl } from "@/lib/seo";
+import { getListingSitemapEntries } from "@/lib/server/lawyer-listings";
 import { BLOG_AUTHOR_PROFILES, getBlogAuthorPath } from "@/lib/blog-authors";
 
 const baseUrl = getSiteUrl();
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogUrls: MetadataRoute.Sitemap = BLOG_POSTS.map((p) => ({
     url: `${baseUrl}/blog/${p.slug}`,
     lastModified: new Date(p.updatedAt ?? p.publishedAt),
@@ -76,7 +79,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticPages, ...blogUrls, ...authorUrls];
+  const listings = await getListingSitemapEntries();
+  const listingUrls: MetadataRoute.Sitemap =
+    listings.length === 0
+      ? []
+      : [
+          { url: `${baseUrl}/lawyers` },
+          ...listings.map((listing) => ({
+            url: `${baseUrl}/lawyers/${listing.slug}`,
+            lastModified: new Date(listing.updated_at),
+          })),
+        ];
+
+  return [...staticPages, ...listingUrls, ...blogUrls, ...authorUrls];
 }
 
 function latestAuthorPostUpdate(authorName: string): Date {
