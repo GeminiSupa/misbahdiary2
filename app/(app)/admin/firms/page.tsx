@@ -6,6 +6,7 @@ import { Building2, ArrowLeft, Mail, User, Calendar, BadgeCheck } from "lucide-r
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { FirmActions } from "@/components/admin/firm-actions";
 import { formatDate, formatDateTime } from "@/lib/time";
 
 export default async function FirmsPage() {
@@ -124,6 +125,7 @@ export default async function FirmsPage() {
                     {formatDateTime(firm.created_at)}
                   </span>
                 </div>
+                <FirmActions id={firm.id} name={firm.name} />
               </CardContent>
             </Card>
           ))}

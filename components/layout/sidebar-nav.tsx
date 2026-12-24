@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { isNavActive, mainNav, supportNav, workNav } from "@/components/layout/nav-items";
+import { adminNav, isNavActive, mainNav, supportNav, workNav } from "@/components/layout/nav-items";
 import { cn } from "@/lib/utils";
 
 const groups = [
@@ -11,12 +11,12 @@ const groups = [
   { label: "Support", items: supportNav },
 ];
 
-export function SidebarNav() {
+export function SidebarNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Main navigation" className="space-y-5 px-3 py-4">
-      {groups.map((group) => (
+      {(isSuperAdmin ? [{ label: "Platform", items: adminNav }, ...groups] : groups).map((group) => (
         <div key={group.label}>
           <p className="mb-1.5 px-3 text-xs font-medium text-sidebar-foreground/60">{group.label}</p>
           <ul className="space-y-0.5">

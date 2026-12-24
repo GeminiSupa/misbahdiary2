@@ -11,6 +11,7 @@ import {
   MessageSquare,
   Search,
   Settings,
+  ShieldCheck,
   Sparkles,
   Users,
   type LucideIcon,
@@ -41,6 +42,9 @@ export const supportNav: NavItem[] = [
   { href: "/contact", label: "Contact", icon: MessageCircle },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
+
+/** Shown to super admins only. The pages check again on the server. */
+export const adminNav: NavItem[] = [{ href: "/admin", label: "Super Admin", icon: ShieldCheck }];
 
 export function isNavActive(pathname: string, href: string) {
   return pathname === href || (href !== "/dashboard" && pathname.startsWith(`${href}/`));

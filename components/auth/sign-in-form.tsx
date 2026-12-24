@@ -112,6 +112,8 @@ export function SignInForm() {
           setError(
             "Please confirm your email first. Didn't get the email? Use Create account with the same email and we'll send a fresh link.",
           );
+        } else if (signInError.message.toLowerCase().includes("banned")) {
+          setError("This account is blocked. Please contact us.");
         } else {
           setError(signInError.message || "Failed to sign in. Please check your credentials.");
         }

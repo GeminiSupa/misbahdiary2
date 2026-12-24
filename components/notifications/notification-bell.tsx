@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 type NotificationRecord = {
   id: string;
@@ -101,7 +102,15 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
                   <>
                     <span className="block font-medium">{item.title}</span>
                     {item.message ? (
-                      <span className="mt-0.5 line-clamp-2 block text-sm text-muted-foreground">{item.message}</span>
+                      <span
+                        className={cn(
+                          "mt-0.5 block text-sm text-muted-foreground",
+                          // Without a page to open, this is the only place to read it all.
+                          item.link ? "line-clamp-2" : "whitespace-pre-line break-words",
+                        )}
+                      >
+                        {item.message}
+                      </span>
                     ) : null}
                     <span className="mt-1 block text-xs text-muted-foreground">
                       {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}

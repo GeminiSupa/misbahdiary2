@@ -6,8 +6,7 @@ import { Users, ArrowLeft, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
-import { UserTableRow } from "@/components/admin/user-table-row";
-import { UserCard } from "@/components/admin/user-card";
+import { UserList } from "@/components/admin/user-list";
 
 export default async function AdminUsersPage() {
   const supabase = await createSupabaseServerClient();
@@ -50,7 +49,7 @@ export default async function AdminUsersPage() {
               <div className="min-w-0">
                 <h1 className="text-xl font-semibold text-foreground sm:text-2xl">All Users</h1>
                 <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
-                  View all users, roles, and firm ownership.
+                  Message, block or delete accounts.
                 </p>
               </div>
             </div>
@@ -81,33 +80,7 @@ export default async function AdminUsersPage() {
           </CardContent>
         </Card>
       ) : (
-        <>
-          {/* Mobile: card layout */}
-          <div className="grid gap-4 md:hidden">
-            {users.map((u) => (
-              <UserCard key={u.id} {...u} />
-            ))}
-          </div>
-          {/* Desktop: table */}
-          <div className="hidden md:block overflow-x-auto">
-            <table className="w-full min-w-[680px] text-sm">
-              <thead>
-                <tr className="border-b">
-                  <th className="text-left py-3 px-4 font-medium">User</th>
-                  <th className="text-left py-3 px-4 font-medium">Email</th>
-                  <th className="text-left py-3 px-4 font-medium">Role</th>
-                  <th className="text-left py-3 px-4 font-medium">Firm</th>
-                  <th className="text-left py-3 px-4 font-medium">Access</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((u) => (
-                  <UserTableRow key={u.id} {...u} />
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
+        <UserList users={users} currentUserId={user.id} />
       )}
     </div>
   );

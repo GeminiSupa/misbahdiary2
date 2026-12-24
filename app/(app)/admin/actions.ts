@@ -214,6 +214,8 @@ export async function listAllUsers(): Promise<
         firm_id: string | null;
         firm_name: string | null;
         is_firm_owner: boolean;
+        is_super_admin: boolean;
+        is_blocked: boolean;
         created_at: string;
       }>;
     }
@@ -228,7 +230,7 @@ export async function listAllUsers(): Promise<
 
   const { data: profiles, error } = await supabaseAdminClient
     .from("profiles")
-    .select("id, full_name, role, firm_id, created_at")
+    .select("id, full_name, role, firm_id, is_super_admin, created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -255,6 +257,7 @@ export async function listAllUsers(): Promise<
   }
 
   const emails: Record<string, string | null> = {};
+  const blocked = new Set<string>();
   let page = 1;
   const perPage = 1000;
   let hasMore = true;
@@ -262,6 +265,7 @@ export async function listAllUsers(): Promise<
     const { data } = await supabaseAdminClient.auth.admin.listUsers({ page, perPage });
     for (const u of data.users ?? []) {
       if (u.email) emails[u.id] = u.email;
+      if (u.banned_until && new Date(u.banned_until) > new Date()) blocked.add(u.id);
     }
     hasMore = (data.users?.length ?? 0) === perPage;
     page++;
@@ -280,6 +284,8 @@ export async function listAllUsers(): Promise<
           firm_id: p.firm_id ?? null,
           firm_name: firm?.name ?? null,
           is_firm_owner: isFirmOwner,
+          is_super_admin: p.is_super_admin,
+          is_blocked: blocked.has(p.id),
           created_at: p.created_at,
         };
       }) ?? [],

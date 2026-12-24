@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSuperAdmin } from "@/lib/server/access-control";
-import { Building2, IdCard, Users, Briefcase, FileText, ArrowRight } from "lucide-react";
+import { Building2, IdCard, Megaphone, Users, Briefcase, FileText, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { AppPageHero } from "@/components/layout/app-page-shell";
@@ -122,6 +122,22 @@ export default async function AdminPage() {
             <Button asChild variant="outline" className="w-full">
               <Link href="/admin/firms" className="flex items-center justify-center">
                 View All Firms
+                <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Send a Notice</CardTitle>
+            <CardDescription>Message one person, one firm or everyone</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild variant="outline" className="w-full">
+              <Link href="/admin/notices" className="flex items-center justify-center">
+                <Megaphone className="h-4 w-4 shrink-0" />
+                Write a Notice
                 <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
               </Link>
             </Button>

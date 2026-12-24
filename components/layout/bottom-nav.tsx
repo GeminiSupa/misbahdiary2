@@ -5,14 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MoreHorizontal } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import { isNavActive, mainNav, supportNav, workNav } from "@/components/layout/nav-items";
+import { adminNav, isNavActive, mainNav, supportNav, workNav } from "@/components/layout/nav-items";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-const moreItems = [...workNav, ...supportNav];
-
 /** Thumb-reachable tab bar. The four daily sections, everything else under "More". */
-export function BottomNav() {
+export function BottomNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
+  const moreItems = [...(isSuperAdmin ? adminNav : []), ...workNav, ...supportNav];
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
   const moreActive = moreItems.some((item) => isNavActive(pathname, item.href));

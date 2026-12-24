@@ -1583,6 +1583,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_delete_firm: { Args: { p_firm_id: string }; Returns: number }
+      admin_end_sessions: { Args: { p_user_id: string }; Returns: undefined }
       generate_matter_serial: {
         Args: {
           p_firm_id: string

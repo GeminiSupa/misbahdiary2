@@ -70,7 +70,7 @@ export default async function AppLayout({
   }));
 
   return (
-    <AppShell firmName={firm?.name} notifications={notificationSummaries}>
+    <AppShell firmName={firm?.name} isSuperAdmin={isSuperAdmin} notifications={notificationSummaries}>
       {children}
     </AppShell>
   );

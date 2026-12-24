@@ -21,11 +21,12 @@ type NotificationSummary = {
 
 type AppShellProps = {
   firmName?: string | null;
+  isSuperAdmin?: boolean;
   notifications: NotificationSummary[];
   children: ReactNode;
 };
 
-export function AppShell({ firmName, notifications, children }: AppShellProps) {
+export function AppShell({ firmName, isSuperAdmin = false, notifications, children }: AppShellProps) {
   const practice = firmName ?? "Your practice";
 
   return (
@@ -42,7 +43,7 @@ export function AppShell({ firmName, notifications, children }: AppShellProps) {
           <Logo tone="light" subtitle={practice} />
         </Link>
         <div className="min-h-0 flex-1 overflow-y-auto [color-scheme:dark] [scrollbar-width:thin]">
-          <SidebarNav />
+          <SidebarNav isSuperAdmin={isSuperAdmin} />
         </div>
         <div className="shrink-0 border-t border-sidebar-border p-3">
           <SignOutButton
@@ -95,7 +96,7 @@ export function AppShell({ firmName, notifications, children }: AppShellProps) {
         </main>
       </div>
 
-      <BottomNav />
+      <BottomNav isSuperAdmin={isSuperAdmin} />
     </div>
   );
 }
