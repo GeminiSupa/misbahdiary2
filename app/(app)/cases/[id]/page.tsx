@@ -7,6 +7,7 @@ import { MatterTimeline } from "@/components/cases/matter-timeline";
 import { MatterFinanceCard } from "@/components/cases/matter-finance-card";
 import { MatterDocumentsCard } from "@/components/cases/matter-documents-card";
 import { MatterTeamCard, type MatterTeamMember } from "@/components/cases/matter-team-card";
+import { MatterTimeCard } from "@/components/time/matter-time-card";
 import { EditMatterSheet } from "@/components/cases/edit-matter-sheet";
 import { DeleteMatterButton } from "@/components/cases/delete-matter-button";
 import { StatusPill, toneForStatus } from "@/components/ui/status-pill";
@@ -58,7 +59,7 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
-    .select("firm_id")
+    .select("firm_id, role")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -74,6 +75,9 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
   if (!profile?.firm_id) {
     redirect("/onboarding");
   }
+
+  const { data: firm } = await supabase.from("firms").select("owner_id").eq("id", profile.firm_id).maybeSingle();
+  const canEditAllTime = profile.role === "principal_partner" || firm?.owner_id === user.id;
 
   // Fetch matter with client relationship
   const { data: matter, error: matterError } = await supabase
@@ -126,7 +130,7 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
   }
 
   // Fetch related data separately to avoid nested query issues
-  const [financesResult, caseHistoriesResult, documentsResult, nextHearingResult] = await Promise.all([
+  const [financesResult, caseHistoriesResult, documentsResult, nextHearingResult, timeResult, runningResult, lastRateResult] = await Promise.all([
     supabase
       .from("finances")
       .select("fee_total, fee_paid, fee_pending, payment_history, updated_at")
@@ -149,6 +153,26 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
       .in("status", ["scheduled", "adjourned"])
       .gte("scheduled_at", getPakistanDashboardDates().startOfDay.toISOString())
       .order("scheduled_at", { ascending: true })
+      .limit(1),
+    supabase
+      .from("time_entries")
+      .select("id, user_id, started_at, duration_minutes, description, billable, billing_rate, amount, invoice_id")
+      .eq("matter_id", matter.id)
+      .not("ended_at", "is", null)
+      .order("started_at", { ascending: false }),
+    supabase
+      .from("time_entries")
+      .select("id, started_at, matter_id")
+      .eq("user_id", user.id)
+      .is("ended_at", null)
+      .order("started_at", { ascending: false })
+      .limit(1),
+    supabase
+      .from("time_entries")
+      .select("billing_rate")
+      .eq("user_id", user.id)
+      .not("billing_rate", "is", null)
+      .order("created_at", { ascending: false })
       .limit(1),
   ]);
   const nextHearing = nextHearingResult.data?.[0] ?? null;
@@ -191,6 +215,7 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
       profileIds.add(entry.updated_by);
     }
   });
+  timeResult.data?.forEach((entry) => profileIds.add(entry.user_id));
   documentsResult.data?.forEach((doc) => {
     if (doc.uploaded_by) {
       profileIds.add(doc.uploaded_by);
@@ -297,6 +322,16 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
       courts: staffRow?.assigned_courts ?? [],
     };
   });
+
+  if (timeResult.error) console.error("Error fetching time:", timeResult.error.message);
+  const runningRow = runningResult.data?.[0];
+  const running = runningRow ? { id: runningRow.id, startedAt: runningRow.started_at, matterId: runningRow.matter_id } : null;
+  const lastRate = lastRateResult.data?.[0]?.billing_rate;
+  const timeEntries = (timeResult.data ?? []).map((entry) => ({
+    ...entry,
+    workerName: profileMap.get(entry.user_id)?.full_name ?? null,
+    canEdit: canEditAllTime || entry.user_id === user.id,
+  }));
 
   const matterSummary = {
     serial: matter.serial_number ?? "N/A",
@@ -461,6 +496,7 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
         </div>
         <div className="space-y-4 lg:space-y-5">
           <MatterFinanceCard finance={finance} matterId={matter.id} />
+          <MatterTimeCard matterId={matter.id} running={running} entries={timeEntries} defaultRate={lastRate == null ? null : Number(lastRate)} />
           <MatterTeamCard members={teamMembers} client={clientSummary} />
         </div>
       </div>

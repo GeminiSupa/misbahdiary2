@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { EditInvoiceForm } from "@/components/billing/edit-invoice-form";
 import { Pencil } from "lucide-react";
+import type { BillableTime } from "@/components/billing/time-entry-picker";
 import { Button } from "@/components/ui/button";
 import type { InvoiceFormValues } from "@/app/(app)/billing/actions";
 
@@ -12,16 +13,8 @@ type EditInvoiceSheetProps = {
   invoice: InvoiceFormValues & { id: string };
   clients: Array<{ id: string; label: string }>;
   matters: Array<{ id: string; label: string }>;
-  unbilledTimeEntries: Array<{
-    id: string;
-    label: string;
-    amount: number;
-  }>;
-  linkedTimeEntries?: Array<{
-    id: string;
-    label: string;
-    amount: number;
-  }>;
+  unbilledTimeEntries: BillableTime[];
+  linkedTimeEntries?: BillableTime[];
   trigger?: React.ReactNode;
   variant?: "default" | "outline" | "secondary" | "ghost";
   size?: "default" | "sm" | "lg" | "icon";

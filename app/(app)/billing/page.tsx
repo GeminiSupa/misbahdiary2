@@ -7,7 +7,9 @@ import { BillingStatsCards, type BillingStat } from "@/components/billing/billin
 import { buildAgingBuckets } from "@/lib/dashboard/metrics";
 import { AgingChartCard } from "@/components/billing/aging-chart-card";
 import { invoiceDisplayStatus } from "@/lib/constants/invoices";
-import { pakistanDate } from "@/lib/time";
+import type { BillableTime } from "@/components/billing/time-entry-picker";
+import { formatDate, pakistanDate } from "@/lib/time";
+import { formatMinutes } from "@/lib/validation/time-entry";
 import { Banknote } from "lucide-react";
 import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
 
@@ -86,34 +88,39 @@ export default async function BillingPage() {
     .select(
       `
         id,
-        matter:matters ( serial_number, case_number ),
+        matter:matters ( serial_number, case_number, client_id ),
+        matter_id,
         description,
+        duration_minutes,
         amount,
         started_at,
         invoice_id
       `,
     )
     .eq("firm_id", profile.firm_id)
+    .eq("billable", true)
+    .not("ended_at", "is", null)
+    .not("amount", "is", null)
     .order("started_at", { ascending: false });
 
-  const unbilledEntries =
-    timeEntries?.filter((e) => !e.invoice_id).map((entry) => ({
-      id: entry.id,
-      label: `${entry.matter?.serial_number ?? entry.matter?.case_number ?? "Matter"} — PKR ${Number(entry.amount ?? 0).toLocaleString()} (${entry.description ?? "No description"})`,
-      amount: Number(entry.amount ?? 0),
-    })) ?? [];
+  const toBillableTime = (entry: NonNullable<typeof timeEntries>[number]): BillableTime => ({
+    id: entry.id,
+    label: [
+      entry.matter?.serial_number ?? entry.matter?.case_number ?? "Deleted matter",
+      formatDate(entry.started_at),
+      formatMinutes(entry.duration_minutes ?? 0),
+      entry.description ?? "No description",
+    ].join(", "),
+    amount: Number(entry.amount ?? 0),
+    clientId: entry.matter?.client_id ?? null,
+    matterId: entry.matter_id,
+  });
+  const unbilledEntries = timeEntries?.filter((entry) => !entry.invoice_id).map(toBillableTime) ?? [];
 
-  const linkedByInvoice = new Map<string, Array<{ id: string; label: string; amount: number }>>();
-  timeEntries?.filter((e) => e.invoice_id).forEach((entry) => {
-    const invId = entry.invoice_id as string;
-    if (!linkedByInvoice.has(invId)) {
-      linkedByInvoice.set(invId, []);
-    }
-    linkedByInvoice.get(invId)!.push({
-      id: entry.id,
-      label: `${entry.matter?.serial_number ?? entry.matter?.case_number ?? "Matter"} — PKR ${Number(entry.amount ?? 0).toLocaleString()} (${entry.description ?? "No description"})`,
-      amount: Number(entry.amount ?? 0),
-    });
+  const linkedByInvoice = new Map<string, BillableTime[]>();
+  timeEntries?.forEach((entry) => {
+    if (!entry.invoice_id) return;
+    linkedByInvoice.set(entry.invoice_id, [...(linkedByInvoice.get(entry.invoice_id) ?? []), toBillableTime(entry)]);
   });
 
   const invoiceItems =

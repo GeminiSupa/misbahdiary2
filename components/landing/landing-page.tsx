@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import {
-  ArrowRight, BadgeCheck, CalendarPlus, Inbox, LockKeyhole, MapPin, Pencil, Plus, ReceiptText, Search, Smartphone, UserRoundCheck,
+  ArrowRight, BadgeCheck, CalendarPlus, Inbox, LockKeyhole, MapPin, Pencil, Plus, ReceiptText, Search, Smartphone, Timer, UserRoundCheck,
 } from "lucide-react";
 import "@/components/landing/landing.css";
 import { AppScreenshot } from "@/components/landing/app-screenshot";
@@ -24,6 +24,7 @@ const landingFont = localFont({
 
 const FACTS = [
   { icon: ReceiptText, title: "Invoices in PKR", text: "Numbered invoices as PDF, part payments, and a clear overdue list." },
+  { icon: Timer, title: "A timer for your work", text: "Start it on a case, stop it when you finish, and add the time to an invoice." },
   { icon: UserRoundCheck, title: "A portal for your clients", text: "Clients sign in to follow their own matter and message you, instead of calling for every date." },
   { icon: LockKeyhole, title: "Your firm’s records stay yours", text: "Each firm sees only its own files, and a client sees only their own matters." },
   { icon: CalendarPlus, title: "Dates in your own calendar", text: "Send a hearing to the calendar already on your phone." },

@@ -1,16 +1,9 @@
-import { Document, Page, Text, View, StyleSheet, Font } from "@react-pdf/renderer";
+import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 
-Font.register({
-  family: "Inter",
-  fonts: [
-    { src: "https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTd2W3lhd.woff", fontWeight: 400 },
-    { src: "https://fonts.gstatic.com/s/inter/v12/UcCZ3FwrK3iLTd2W3lhdVroo.woff", fontWeight: 600 },
-  ],
-});
-
+// Helvetica is built into every PDF reader, so nothing has to be downloaded.
 const styles = StyleSheet.create({
   page: {
-    fontFamily: "Inter",
+    fontFamily: "Helvetica",
     fontSize: 11,
     padding: 32,
     color: "#073B4C",
@@ -25,7 +18,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
-    fontWeight: 600,
+    fontFamily: "Helvetica-Bold",
     marginBottom: 4,
     color: "#2563eb",
   },
@@ -43,7 +36,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 14,
-    fontWeight: 600,
+    fontFamily: "Helvetica-Bold",
     marginBottom: 12,
     color: "#0f172a",
     borderBottom: "1 solid #e2e8f0",
@@ -58,7 +51,7 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     color: "#64748b",
     width: "35%",
-    fontWeight: 600,
+    fontFamily: "Helvetica-Bold",
   },
   value: {
     fontSize: 11,
@@ -74,7 +67,7 @@ const styles = StyleSheet.create({
     padding: "4 8",
     borderRadius: 4,
     fontSize: 9,
-    fontWeight: 600,
+    fontFamily: "Helvetica-Bold",
     textTransform: "uppercase",
   },
   notes: {

@@ -7,6 +7,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { BottomNav } from "@/components/layout/bottom-nav";
+import { TimerChip, type RunningTimer } from "@/components/time/timer-buttons";
 import { Button } from "@/components/ui/button";
 import { SITE_NAME } from "@/lib/seo";
 
@@ -23,10 +24,11 @@ type AppShellProps = {
   firmName?: string | null;
   isSuperAdmin?: boolean;
   notifications: NotificationSummary[];
+  timer?: RunningTimer | null;
   children: ReactNode;
 };
 
-export function AppShell({ firmName, isSuperAdmin = false, notifications, children }: AppShellProps) {
+export function AppShell({ firmName, isSuperAdmin = false, notifications, timer, children }: AppShellProps) {
   const practice = firmName ?? "Your practice";
 
   return (
@@ -80,6 +82,7 @@ export function AppShell({ firmName, isSuperAdmin = false, notifications, childr
             </form>
 
             <div className="ml-auto flex shrink-0 items-center gap-0.5">
+              {timer ? <TimerChip timer={timer} /> : null}
               <Button asChild variant="ghost" size="icon" className="lg:hidden">
                 <Link href="/search" aria-label="Search">
                   <Search />

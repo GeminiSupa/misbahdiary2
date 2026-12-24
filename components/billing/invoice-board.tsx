@@ -5,6 +5,7 @@ import { Download, ReceiptText } from "lucide-react";
 import { DeleteInvoiceButton, VoidInvoiceButton } from "@/components/billing/delete-invoice-button";
 import { EditInvoiceSheet } from "@/components/billing/edit-invoice-sheet";
 import { RecordPaymentDialog } from "@/components/billing/record-payment-dialog";
+import type { BillableTime } from "@/components/billing/time-entry-picker";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SearchInput } from "@/components/ui/search-input";
@@ -14,7 +15,7 @@ import { invoiceStatusOptions } from "@/lib/constants/invoices";
 import { formatDate } from "@/lib/time";
 
 type Option = { id: string; label: string };
-type TimeEntry = Option & { amount: number };
+type TimeEntry = BillableTime;
 
 type InvoiceRecord = {
   id: string;

@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Document, renderToBuffer } from "@react-pdf/renderer";
+import { renderPdf } from "@/lib/pdf/render";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { InvoicePdfDocument } from "@/lib/pdf/invoice-pdf";
-import { createElement, type ComponentProps, type ReactElement } from "react";
+import { createElement } from "react";
+
+import { formatMinutes } from "@/lib/validation/time-entry";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -69,17 +71,20 @@ export async function GET(
 
   const { data: timeEntries } = await supabase
     .from("time_entries")
-    .select("description, amount")
+    .select("description, amount, duration_minutes")
     .eq("invoice_id", invoiceId)
-    .eq("firm_id", profile.firm_id);
+    .eq("firm_id", profile.firm_id)
+    .order("started_at", { ascending: true });
 
   const lineItems = (timeEntries ?? []).map((entry, index) => ({
-    label: entry.description ?? `Time entry ${index + 1}`,
+    label: `${entry.description ?? `Time entry ${index + 1}`}${entry.duration_minutes ? ` (${formatMinutes(entry.duration_minutes)})` : ""}`,
     amount: Number(entry.amount ?? 0),
   }));
 
-  if (lineItems.length === 0) {
-    lineItems.push({ label: "Professional services", amount: Number(invoice.subtotal ?? 0) });
+  // Whatever the time does not cover is the fixed fee, so the lines always add up to the subtotal.
+  const fixedFee = Number(invoice.subtotal ?? 0) - lineItems.reduce((sum, item) => sum + item.amount, 0);
+  if (lineItems.length === 0 || fixedFee >= 0.01) {
+    lineItems.unshift({ label: "Professional services", amount: fixedFee });
   }
 
   const issueDateFormatted = invoice.issue_date
@@ -107,9 +112,7 @@ export async function GET(
     lineItems,
   });
 
-    const pdfBuffer = await renderToBuffer(
-      pdfElement as unknown as ReactElement<ComponentProps<typeof Document>>,
-    );
+    const pdfBuffer = await renderPdf(pdfElement);
 
     return new NextResponse(new Uint8Array(pdfBuffer), {
       headers: {

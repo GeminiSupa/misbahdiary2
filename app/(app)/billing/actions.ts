@@ -40,18 +40,41 @@ async function computeTotals(
   supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
   firmId: string,
   payload: z.output<typeof invoiceSchema>,
-) {
+  invoiceId?: string,
+): Promise<{ error: string } | { error?: undefined; subtotal: number; total: number }> {
   let timeEntriesTotal = 0;
-  if (payload.timeEntryIds?.length) {
-    const { data: entries } = await supabase
+  const ids = [...new Set(payload.timeEntryIds ?? [])];
+  if (ids.length > 0) {
+    const { data: entries, error } = await supabase
       .from("time_entries")
-      .select("amount")
+      .select("id, amount, billable, ended_at, invoice_id, matter_id")
       .eq("firm_id", firmId)
-      .in("id", payload.timeEntryIds);
-    timeEntriesTotal = entries?.reduce((sum, entry) => sum + Number(entry.amount ?? 0), 0) ?? 0;
+      .in("id", ids);
+    if (error) return { error: publicError("Could not load the time entries", error) };
+    const usable = entries.filter(
+      (entry) => entry.ended_at && entry.billable && entry.amount !== null && (!entry.invoice_id || entry.invoice_id === invoiceId),
+    );
+    if (usable.length !== ids.length) {
+      return { error: "Some of the time you chose was already billed, changed or removed. Reload the page and choose again." };
+    }
+
+    // One client must never be billed for work done for another.
+    const matterIds = [...new Set(entries.flatMap((entry) => entry.matter_id ?? []))];
+    if (matterIds.length > 0) {
+      const { data: matters, error: mattersError } = await supabase
+        .from("matters")
+        .select("client_id")
+        .eq("firm_id", firmId)
+        .in("id", matterIds);
+      if (mattersError) return { error: publicError("Could not check the time entries", mattersError) };
+      if (matters.some((matter) => matter.client_id !== payload.clientId)) {
+        return { error: "Some of the time you chose belongs to another client. Untick it, or change the client." };
+      }
+    }
+    timeEntriesTotal = entries.reduce((sum, entry) => sum + Number(entry.amount), 0);
   }
-  const subtotal = payload.subtotal + timeEntriesTotal;
-  const total = subtotal + payload.taxAmount - payload.discountAmount;
+  const subtotal = Math.round((payload.subtotal + timeEntriesTotal) * 100) / 100;
+  const total = Math.round((subtotal + payload.taxAmount - payload.discountAmount) * 100) / 100;
   return { subtotal, total };
 }
 
@@ -132,7 +155,9 @@ export async function createInvoice(values: InvoiceFormValues): Promise<ActionSt
     return { message: "You must belong to a firm before creating invoices." };
   }
 
-  const { subtotal, total } = await computeTotals(supabase, profile.firm_id, payload);
+  const totals = await computeTotals(supabase, profile.firm_id, payload);
+  if (totals.error !== undefined) return { message: totals.error };
+  const { subtotal, total } = totals;
   if (total < 0) return DISCOUNT_TOO_LARGE;
 
   const { data: invoice, error: insertError } = await supabase
@@ -164,16 +189,22 @@ export async function createInvoice(values: InvoiceFormValues): Promise<ActionSt
     return { message: publicError("Could not create invoice", insertError) };
   }
 
-  if (payload.timeEntryIds && payload.timeEntryIds.length > 0) {
-    const updateData: Record<string, unknown> = { invoice_id: invoice.id };
-    if (payload.matterId) {
-      updateData.matter_id = payload.matterId;
-    }
-    await supabase
+  // A void invoice charges nothing, so its time stays free for another invoice.
+  const timeEntryIds = payload.status === "void" ? [] : [...new Set(payload.timeEntryIds ?? [])];
+  if (timeEntryIds.length > 0) {
+    // Only time still unbilled: two people may be invoicing at once.
+    const { data: linked, error: linkError } = await supabase
       .from("time_entries")
-      .update(updateData)
+      .update({ invoice_id: invoice.id })
       .eq("firm_id", profile.firm_id)
-      .in("id", payload.timeEntryIds);
+      .is("invoice_id", null)
+      .in("id", timeEntryIds)
+      .select("id");
+    if (linkError || linked.length !== timeEntryIds.length) {
+      // Deleting the invoice also frees any time that was linked to it.
+      await supabase.from("invoices").delete().eq("id", invoice.id).eq("firm_id", profile.firm_id);
+      return { message: "Some of the time you chose was just billed by someone else. Reload the page and try again." };
+    }
   }
 
   // A draft is internal: nobody is told about it until it is sent.
@@ -380,7 +411,9 @@ export async function updateInvoice(
     }
   }
 
-  const { subtotal, total } = await computeTotals(supabase, profile.firm_id, payload);
+  const totals = await computeTotals(supabase, profile.firm_id, payload, invoiceId);
+  if (totals.error !== undefined) return { message: totals.error };
+  const { subtotal, total } = totals;
   if (total < 0) return DISCOUNT_TOO_LARGE;
 
   const { error: updateError } = await supabase
@@ -408,7 +441,8 @@ export async function updateInvoice(
     return { message: publicError("Could not update invoice", updateError) };
   }
 
-  const newTimeEntryIds = new Set(payload.timeEntryIds ?? []);
+  // A void invoice charges nothing, so its time goes back to unbilled.
+  const newTimeEntryIds = new Set(payload.status === "void" ? [] : (payload.timeEntryIds ?? []));
   const { data: previouslyLinked } = await supabase
     .from("time_entries")
     .select("id")
@@ -579,6 +613,14 @@ export async function voidInvoice(invoiceId: string): Promise<ActionState> {
   if (updateError) {
     return { message: publicError("Could not void invoice", updateError) };
   }
+
+  // Nothing was charged, so the time can go on another invoice.
+  const { error: timeError } = await supabase
+    .from("time_entries")
+    .update({ invoice_id: null })
+    .eq("invoice_id", invoiceId)
+    .eq("firm_id", profile.firm_id);
+  if (timeError) console.error("[Could not free the time on a void invoice]", timeError.message);
 
   revalidatePath("/billing");
   revalidatePath("/dashboard");

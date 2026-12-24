@@ -84,6 +84,7 @@ export const BLOG_POSTS: BlogPost[] = [
     <tr><td><strong>Made for</strong></td><td>Advocates and law firms in Pakistan</td><td>Any business, with a setup for law firms</td><td>Law firms, with trust accounting on US rules</td><td>Mid-size and large companies</td></tr>
     <tr><td><strong>Price</strong></td><td>Free</td><td>One app free. All apps from US$8.95 per user a month</td><td>US$50 to US$130 per user a month, paid yearly</td><td>By quote: a yearly licence plus a one-time setup fee</td></tr>
     <tr><td><strong>Hearings and court dates</strong></td><td>Built in, with Pakistani courts</td><td>You plan court dates inside a case</td><td>Case calendar</td><td>Not the main purpose</td></tr>
+    <tr><td><strong>Work timer for billing</strong></td><td>Included</td><td>Included with timesheets</td><td>Included</td><td>Depends on your setup</td></tr>
     <tr><td><strong>Client portal</strong></td><td>Included</td><td>Case files can be shared with clients</td><td>Limited on Basic, full on higher plans</td><td>Depends on your setup</td></tr>
     <tr><td><strong>Public lawyer directory in Pakistan</strong></td><td>Included and optional</td><td>No</td><td>No</td><td>No</td></tr>
     <tr><td><strong>Full accounting</strong></td><td>No. Invoices and payments only</td><td>Yes</td><td>Paid add-on, US$39 per user a month</td><td>Yes</td></tr>
@@ -108,6 +109,8 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>You save each hearing with its date, time, court and notes. Today’s dates and the next ones appear in order. After the hearing you record what happened and set the next date.</p>
 <h3>Fees are in rupees</h3>
 <p>Agree a total fee, record part payments, send a numbered PDF invoice in PKR, and see who still owes you.</p>
+<h3>Your time turns into an invoice</h3>
+<p>Start a timer on a case and stop it when you finish. Set your hourly rate, then add the time to an invoice next to any fixed fee.</p>
 <h3>Clients can follow their own case</h3>
 <p>Your client signs in to see their matter, hearing dates and payments, and can write to you there. That means fewer calls asking for the next date.</p>
 <h3>New clients can find you</h3>
@@ -118,11 +121,11 @@ export const BLOG_POSTS: BlogPost[] = [
 <h3>Odoo: accounting and business tools in one place</h3>
 <p>Odoo includes accounting, HR, a website builder, document signing and automatic timesheets. If you have someone to set it up and want one system for the whole office, it is good value. For a court diary alone, it is more than most chambers need.</p>
 <h3>MyCase: automation for firms that bill by the hour</h3>
-<p>MyCase has time tracking, online payments, eSignature and automatic workflows. It follows US trust account rules, so it suits a firm with American clients better than a practice in the district courts.</p>
+<p>MyCase has online payments, eSignature and automatic workflows as well as time tracking. It follows US trust account rules, so it suits a firm with American clients better than a practice in the district courts.</p>
 <h3>NetSuite: large groups with several companies</h3>
 <p>NetSuite can combine the accounts of several companies, currencies and tax systems. A large multi-office firm with its own finance team may need that. A normal chamber does not.</p>
 <h3>What Lawyer Diary does not do yet</h3>
-<p>It has no full accounting ledger, no payroll, no work timer and no built-in eSignature. If you need those every day, use separate accounting software next to it, or look at Odoo.</p>
+<p>It has no full accounting ledger, no payroll and no built-in eSignature. If you need those every day, use separate accounting software next to it, or look at Odoo.</p>
 
 <h2>Which One Should You Choose?</h2>
 <ul>

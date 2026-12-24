@@ -318,7 +318,7 @@ export default async function UserManualPage() {
                 <div className="space-y-2">
                   <h3 className="font-semibold">Time Tracking</h3>
                   <p className="text-sm text-muted-foreground">
-                    Track time spent on cases and activities for accurate billing.
+                    Open a case and press Start timer, or use Add time. Set your hourly rate, then tick the time when you create an invoice.
                   </p>
                 </div>
                 <div className="space-y-2">

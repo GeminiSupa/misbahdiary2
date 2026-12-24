@@ -1,16 +1,9 @@
-import { Document, Page, Text, View, StyleSheet, Font } from "@react-pdf/renderer";
+import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 
-Font.register({
-  family: "Inter",
-  fonts: [
-    { src: "https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTd2W3lhd.woff", fontWeight: 400 },
-    { src: "https://fonts.gstatic.com/s/inter/v12/UcCZ3FwrK3iLTd2W3lhdVroo.woff", fontWeight: 600 },
-  ],
-});
-
+// Helvetica is built into every PDF reader, so nothing has to be downloaded.
 const styles = StyleSheet.create({
   page: {
-    fontFamily: "Inter",
+    fontFamily: "Helvetica",
     fontSize: 11,
     padding: 32,
     color: "#073B4C",
@@ -23,7 +16,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 12,
-    fontWeight: 600,
+    fontFamily: "Helvetica-Bold",
     marginBottom: 6,
   },
   block: {
@@ -109,12 +102,12 @@ export function InvoicePdfDocument({
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>
           <View>
-            <Text style={{ fontSize: 20, fontWeight: 600 }}>Invoice</Text>
+            <Text style={{ fontSize: 20, fontFamily: "Helvetica-Bold" }}>Invoice</Text>
             <Text>{firmName}</Text>
             {firmAddress ? <Text>{firmAddress}</Text> : null}
           </View>
           <View>
-            <Text style={{ textAlign: "right", fontSize: 12, fontWeight: 600 }}>#{invoiceNumber}</Text>
+            <Text style={{ textAlign: "right", fontSize: 12, fontFamily: "Helvetica-Bold" }}>#{invoiceNumber}</Text>
             <Text style={{ textAlign: "right" }}>Issued: {issueDate}</Text>
             {dueDate ? <Text style={{ textAlign: "right" }}>Due: {dueDate}</Text> : null}
           </View>
@@ -123,7 +116,7 @@ export function InvoicePdfDocument({
         <View style={styles.block}>
           <Text style={styles.sectionTitle}>Bill to</Text>
           <View>
-            <Text style={{ fontSize: 12, fontWeight: 600 }}>{clientName}</Text>
+            <Text style={{ fontSize: 12, fontFamily: "Helvetica-Bold" }}>{clientName}</Text>
             {clientEmail ? <Text>{clientEmail}</Text> : null}
             {clientPhone ? <Text>{clientPhone}</Text> : null}
           </View>
@@ -161,7 +154,7 @@ export function InvoicePdfDocument({
           </View>
           <View style={styles.row}>
             <Text style={styles.label}>Total</Text>
-            <Text style={[styles.value, { fontWeight: 600 }]}>
+            <Text style={[styles.value, { fontFamily: "Helvetica-Bold" }]}>
               {currency.format(totalAmount)}
             </Text>
           </View>

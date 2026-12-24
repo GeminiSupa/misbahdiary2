@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Document, renderToBuffer } from "@react-pdf/renderer";
+import { renderPdf } from "@/lib/pdf/render";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { ClientPdfDocument } from "@/lib/pdf/client-pdf";
-import { createElement, type ComponentProps, type ReactElement } from "react";
+import { createElement } from "react";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -139,9 +139,7 @@ export async function GET(
       generatedAt,
     });
 
-    const pdfBuffer = await renderToBuffer(
-      pdfElement as unknown as ReactElement<ComponentProps<typeof Document>>,
-    );
+    const pdfBuffer = await renderPdf(pdfElement);
 
     const clientNameSlug = (clientData.full_name ?? clientData.name ?? "client")
       .toLowerCase()

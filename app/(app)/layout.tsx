@@ -59,6 +59,17 @@ export default async function AppLayout({
         .limit(20)
     : { data: null };
 
+  const { data: timers } = firmId
+    ? await supabase
+        .from("time_entries")
+        .select("id, started_at, matter_id")
+        .eq("user_id", user.id)
+        .is("ended_at", null)
+        .order("started_at", { ascending: false })
+        .limit(1)
+    : { data: null };
+  const timer = timers?.[0] ? { id: timers[0].id, startedAt: timers[0].started_at, matterId: timers[0].matter_id } : null;
+
   const notifications = notificationsResult.data ?? [];
   const notificationSummaries = notifications.map((notification) => ({
     id: notification.id,
@@ -70,7 +81,7 @@ export default async function AppLayout({
   }));
 
   return (
-    <AppShell firmName={firm?.name} isSuperAdmin={isSuperAdmin} notifications={notificationSummaries}>
+    <AppShell firmName={firm?.name} isSuperAdmin={isSuperAdmin} notifications={notificationSummaries} timer={timer}>
       {children}
     </AppShell>
   );

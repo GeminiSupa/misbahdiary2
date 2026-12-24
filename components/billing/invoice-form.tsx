@@ -14,26 +14,21 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-  FormDescription,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
+import { TimeEntryPicker, type BillableTime } from "@/components/billing/time-entry-picker";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { pakistanDate } from "@/lib/time";
 
 type InvoiceFormProps = {
   clients: Array<{ id: string; label: string }>;
   matters: Array<{ id: string; label: string }>;
-  unbilledTimeEntries: Array<{
-    id: string;
-    label: string;
-    amount: number;
-  }>;
+  unbilledTimeEntries: BillableTime[];
   onSuccess?: () => void;
 };
 
@@ -63,6 +58,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
     control: form.control,
     name: ["subtotal", "taxAmount", "discountAmount"],
   });
+  const [watchedClientId, watchedMatterId] = useWatch({ control: form.control, name: ["clientId", "matterId"] });
   const watchedTimeEntryIds = useWatch({
     control: form.control,
     name: "timeEntryIds",
@@ -274,7 +270,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 name="subtotal"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Subtotal (PKR)</FormLabel>
+                    <FormLabel>Fixed fee (PKR)</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
@@ -338,14 +334,14 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
             <div className="rounded-lg bg-muted p-4 space-y-2">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">
-                  Unbilled time
+                  Time worked
                 </span>
                 <span className="font-semibold">
                   PKR {timeEntryTotal.toLocaleString()}
                 </span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Subtotal</span>
+                <span className="text-muted-foreground">Fixed fee</span>
                 <span className="font-semibold">
                   PKR {subtotal.toLocaleString()}
                 </span>
@@ -362,52 +358,20 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
             <>
               <Separator />
               <div className="space-y-4">
-                <h3 className="font-semibold">Unbilled time</h3>
+                <h3 className="font-semibold">Time worked</h3>
                 <FormField
                   control={form.control}
                   name="timeEntryIds"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Add unbilled time</FormLabel>
-                      <FormControl>
-                        <div className="grid gap-2 max-h-48 overflow-y-auto p-3 border rounded-lg bg-muted/30">
-                          {unbilledTimeEntries.map((entry) => {
-                            const checked = field.value?.includes(entry.id) ?? false;
-                            return (
-                              <label
-                                key={entry.id}
-                                className={cn(
-                                  "flex cursor-pointer items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm transition-colors",
-                                  checked
-                                    ? "border-primary bg-primary/10 text-primary font-medium"
-                                    : "border-border bg-background hover:border-primary/50",
-                                )}
-                              >
-                                <span className="flex-1">{entry.label}</span>
-                                <span className="text-xs font-semibold">
-                                  PKR {entry.amount.toLocaleString()}
-                                </span>
-                                <input
-                                  type="checkbox"
-                                  checked={checked}
-                                  onChange={(event) => {
-                                    const selected = field.value ?? [];
-                                    if (event.target.checked) {
-                                      field.onChange([...selected, entry.id]);
-                                    } else {
-                                      field.onChange(selected.filter((id) => id !== entry.id));
-                                    }
-                                  }}
-                                  className="h-4 w-4 rounded border-primary text-primary focus:ring-primary"
-                                />
-                              </label>
-                            );
-                          })}
-                        </div>
-                      </FormControl>
-                      <FormDescription className="text-xs">
-                        Select time entries to include in this invoice
-                      </FormDescription>
+                      
+                      <TimeEntryPicker
+                        entries={unbilledTimeEntries}
+                        clientId={watchedClientId}
+                        matterId={watchedMatterId}
+                        value={field.value ?? []}
+                        onChange={field.onChange}
+                      />
                       <FormMessage />
                     </FormItem>
                   )}
