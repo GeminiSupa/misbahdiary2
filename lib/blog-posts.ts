@@ -54,6 +54,107 @@ export type BlogTopic =
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "best-law-firm-software-pakistan-odoo-mycase-netsuite",
+    image: "/screenshots/app/dashboard-desktop.webp",
+    imageAlt: "Lawyer Diary dashboard with today’s hearings, active matters and PKR invoices",
+    title: "Best Law Firm Software in Pakistan: Lawyer Diary vs Odoo, MyCase and NetSuite",
+    description:
+      "Compare Lawyer Diary, Odoo, MyCase and NetSuite for law firms in Pakistan: real prices, court diary, client portal, and when each one makes sense.",
+    publishedAt: "2026-12-24",
+    keywords: [
+      "best law firm software Pakistan",
+      "legal practice management software Pakistan",
+      "free law firm software",
+      "MyCase alternative Pakistan",
+      "Odoo for law firms",
+      "ERP for law firms",
+    ],
+    badgeLabel: "Comparison 2026",
+    content: `
+<p><strong>For a solo advocate or a small or midsize firm in Pakistan, we think Lawyer Diary is the best place to start.</strong> It is free to use, and it is built around the things you write in your diary every day: the court, the case number, the next date and the fee. MyCase costs at least 50 US dollars per user each month. Odoo and NetSuite are general business systems that you set up to suit a law firm.</p>
+<p>We make Lawyer Diary, so read this knowing that. We checked the other products’ own websites on 24 December 2026, and we also say where each of them is the better choice.</p>
+
+<h2>Quick Comparison</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Comparison table">
+<table style="min-width:720px">
+  <thead>
+    <tr><th></th><th>Lawyer Diary</th><th>Odoo</th><th>MyCase</th><th>NetSuite</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Made for</strong></td><td>Advocates and law firms in Pakistan</td><td>Any business, with a setup for law firms</td><td>Law firms, with trust accounting on US rules</td><td>Mid-size and large companies</td></tr>
+    <tr><td><strong>Price</strong></td><td>Free</td><td>One app free. All apps from US$8.95 per user a month</td><td>US$50 to US$130 per user a month, paid yearly</td><td>By quote: a yearly licence plus a one-time setup fee</td></tr>
+    <tr><td><strong>Hearings and court dates</strong></td><td>Built in, with Pakistani courts</td><td>You plan court dates inside a case</td><td>Case calendar</td><td>Not the main purpose</td></tr>
+    <tr><td><strong>Client portal</strong></td><td>Included</td><td>Case files can be shared with clients</td><td>Limited on Basic, full on higher plans</td><td>Depends on your setup</td></tr>
+    <tr><td><strong>Public lawyer directory in Pakistan</strong></td><td>Included and optional</td><td>No</td><td>No</td><td>No</td></tr>
+    <tr><td><strong>Full accounting</strong></td><td>No. Invoices and payments only</td><td>Yes</td><td>Paid add-on, US$39 per user a month</td><td>Yes</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The Odoo price is the one shown to visitors in our region, before a first-year discount. Odoo changes its prices by country, so check yours.</p>
+
+<h2>What a Firm of Five Pays in a Year</h2>
+<ul>
+  <li><strong>Lawyer Diary:</strong> nothing.</li>
+  <li><strong>Odoo Standard:</strong> US$537 at the regular price, plus any help you pay for to set it up.</li>
+  <li><strong>MyCase Basic:</strong> US$3,000. The Pro plan is US$6,000.</li>
+  <li><strong>NetSuite:</strong> no public price. You ask for a quote.</li>
+</ul>
+<p>The foreign plans are priced in US dollars, so your bill in rupees moves with the exchange rate.</p>
+
+<h2>Where Lawyer Diary Wins</h2>
+<h3>It is free</h3>
+<p>You can use cases, hearings, clients, documents and invoices without a card or a trial period. You can also add your partners, associates and staff.</p>
+<h3>It follows your day in court</h3>
+<p>You save each hearing with its date, time, court and notes. Today’s dates and the next ones appear in order. After the hearing you record what happened and set the next date.</p>
+<h3>Fees are in rupees</h3>
+<p>Agree a total fee, record part payments, send a numbered PDF invoice in PKR, and see who still owes you.</p>
+<h3>Clients can follow their own case</h3>
+<p>Your client signs in to see their matter, hearing dates and payments, and can write to you there. That means fewer calls asking for the next date.</p>
+<h3>New clients can find you</h3>
+<p>You can add a <a href="/for-lawyers">free public listing</a> with your cities, courts and practice areas. Clients in Pakistan and <a href="/overseas">abroad</a> can call or message you from it. Lawyers whose licence we have checked get a badge. None of the other three runs a lawyer directory for Pakistan.</p>
+
+<h2>Where the Others Are Stronger</h2>
+<p>No software is right for every firm. These are good reasons to choose another one.</p>
+<h3>Odoo: accounting and business tools in one place</h3>
+<p>Odoo includes accounting, HR, a website builder, document signing and automatic timesheets. If you have someone to set it up and want one system for the whole office, it is good value. For a court diary alone, it is more than most chambers need.</p>
+<h3>MyCase: automation for firms that bill by the hour</h3>
+<p>MyCase has time tracking, online payments, eSignature and automatic workflows. It follows US trust account rules, so it suits a firm with American clients better than a practice in the district courts.</p>
+<h3>NetSuite: large groups with several companies</h3>
+<p>NetSuite can combine the accounts of several companies, currencies and tax systems. A large multi-office firm with its own finance team may need that. A normal chamber does not.</p>
+<h3>What Lawyer Diary does not do yet</h3>
+<p>It has no full accounting ledger, no payroll, no work timer and no built-in eSignature. If you need those every day, use separate accounting software next to it, or look at Odoo.</p>
+
+<h2>Which One Should You Choose?</h2>
+<ul>
+  <li><strong>Solo advocate or small chamber:</strong> Lawyer Diary.</li>
+  <li><strong>Growing firm in Pakistan:</strong> start with Lawyer Diary for cases and fees, and keep your accountant’s software for the books.</li>
+  <li><strong>Firm that wants accounting, HR and cases in one system:</strong> Odoo.</li>
+  <li><strong>Firm that bills US clients by the hour:</strong> MyCase.</li>
+  <li><strong>Large group with several companies:</strong> NetSuite.</li>
+</ul>
+
+<h2>Try It With One Case</h2>
+<p>You do not have to move every file. <a href="/sign-up">Create a free account</a>, add one client and one hearing, and use it for a week. If it does not suit you, you have paid nothing.</p>
+<p>Still using a paper register? Read <a href="/blog/lawyer-diary-vs-manual-register-vs-indian-apps">Lawyer Diary compared with a manual register</a>.</p>
+
+<h2>Common Questions</h2>
+<h3>What is the difference between an ERP and legal practice management software?</h3>
+<p>An ERP runs the back office of a business: accounts, purchasing, staff and stock. Legal practice management software runs the legal work: cases, hearings, clients, documents and fees. Most small firms need the second one first.</p>
+<h3>Is Lawyer Diary really free?</h3>
+<p>Yes. It is free to use today, for solo advocates and for firms.</p>
+<h3>Can I use Odoo for free?</h3>
+<p>Yes, for one app with unlimited users. A law firm usually needs several apps together, such as projects, timesheets and accounting, and that needs a paid plan.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.mycase.com/pricing/" rel="nofollow noopener">MyCase pricing</a></li>
+  <li><a href="https://www.odoo.com/pricing" rel="nofollow noopener">Odoo pricing</a> and <a href="https://www.odoo.com/industries/law-firm" rel="nofollow noopener">Odoo for law firms</a></li>
+  <li><a href="https://www.netsuite.com/portal/products/erp.shtml" rel="nofollow noopener">NetSuite ERP and how it is priced</a></li>
+</ul>
+<p>Prices and features change. If something here is out of date, <a href="/contact">tell us</a> and we will correct it. Odoo, MyCase and NetSuite are trademarks of their owners, who are not connected with Lawyer Diary.</p>
+`,
+  },
+  {
     slug: "cda-demolition-rights-e-12-f-12-g-12-islamabad",
     image: "/images/blog/cda-demolition-rights-islamabad.webp",
     imageAlt: "Illustration of houses beside an excavator with the Margalla Hills behind",
