@@ -69,6 +69,11 @@ const faqs = [
       "Both. A solo advocate can run everything from one account. A firm can add partners, associates and staff who share matters, messages and hearing dates.",
   },
   {
+    question: "Is it safe to keep confidential case files here?",
+    answer:
+      "Each firm’s records are kept apart in the database, access inside a firm depends on the person’s role, and data is encrypted in transit and in storage. The Security page explains this and lists what we do not offer yet, such as our own two-factor sign-in.",
+  },
+  {
     question: "Can clients find me through Lawyer Diary?",
     answer:
       "Yes, if you add a public listing. It is free and optional. Clients can search by city, court and practice area, then call or message you directly.",

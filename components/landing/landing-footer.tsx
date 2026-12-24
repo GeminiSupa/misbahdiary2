@@ -117,6 +117,9 @@ export function LandingFooter({ whatsapp = true }: { whatsapp?: boolean }) {
           <p>{t("Lawyer Diary by UX4U")}</p>
           <div className="flex flex-wrap items-center gap-x-6">
             <LanguageSwitch className="-ms-2.5 text-[15px] hover:text-white" />
+            <Link href="/security" className={linkClass}>
+              {t("Security")}
+            </Link>
             <Link href="/privacy" className={linkClass}>
               {t("Privacy")}
             </Link>

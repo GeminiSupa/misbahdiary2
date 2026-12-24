@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "@/components/i18n/link";
 import localFont from "next/font/local";
 import {
-  ArrowRight, BadgeCheck, BookOpenCheck, CalendarPlus, Inbox, Link2, LockKeyhole, MapPin, Pencil, PenLine, Plus, ReceiptText, Search, Smartphone, Timer, UserRoundCheck,
+  ArrowRight, BadgeCheck, BookOpenCheck, CalendarPlus, Inbox, Link2, LockKeyhole, MapPin, Pencil, PenLine, Plus, ReceiptText, Search, ShieldCheck, Smartphone, Sparkles, Timer, UserRoundCheck, UsersRound,
 } from "lucide-react";
 import "@/components/landing/landing.css";
 import { AppScreenshot } from "@/components/landing/app-screenshot";
@@ -31,9 +31,15 @@ const FACTS = [
   { icon: PenLine, title: "Signed on a phone", text: "Send a fee agreement as a private link and keep a record of who signed and when." },
   { icon: Link2, title: "Get paid from a link", text: "Clients see your Raast, bank or wallet details and send you the transaction number." },
   { icon: UserRoundCheck, title: "A portal for your clients", text: "Clients sign in to follow their own matter and message you, instead of calling for every date." },
-  { icon: LockKeyhole, title: "Your firm’s records stay yours", text: "Each firm sees only its own files, and a client sees only their own matters." },
   { icon: CalendarPlus, title: "Dates in your own calendar", text: "Send a hearing to the calendar already on your phone." },
   { icon: Smartphone, title: "Works like an app", text: "Open it in the browser and add it to your home screen. Nothing to install from a store." },
+];
+
+const SECURITY_FACTS = [
+  { icon: LockKeyhole, title: "Your firm’s records stay yours", text: "Each firm sees only its own files, and a client sees only their own matters." },
+  { icon: UsersRound, title: "Juniors see their own cases", text: "Partners see every case. Associates and staff see the ones they work on." },
+  { icon: ShieldCheck, title: "Encrypted on the way and in storage", text: "Case files sit in private storage, and each download link stops working after 60 seconds." },
+  { icon: Sparkles, title: "AI only when you use it", text: "Nothing goes to an AI provider until someone in your firm uses an AI feature." },
 ];
 
 const LISTING_FACTS = [
@@ -174,13 +180,31 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                 {t("Not a foreign system with the currency changed. Courts, case numbers, stages and fees work the way you already write them.")}
               </p>
               <Link href={blogPathIn(t.locale, COMPARISON_PATH)} className="mt-4 flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
-                {t("Compare with Odoo, MyCase and NetSuite")} <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
+                {t("Compare with Odoo, MyCase and NetSuite")} <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
               <Link href={blogPathIn(t.locale, HOW_TO_PATH)} className="flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
-                {t("How to use it, step by step")} <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
+                {t("How to use it, step by step")} <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             </div>
             <FactList facts={FACTS} />
+          </div>
+        </section>
+
+        <section id="security" className="bg-[#eef2f8] py-16 sm:py-24">
+          <div className={cn(wrap, "grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20")}>
+            <div>
+              <h2 className={heading}>{t("Your client’s secrets stay in your chamber.")}</h2>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
+                {t("Criminal records, property disputes, agreements, court orders. See what protects them, who can open them, and what we do not offer yet.")}
+              </p>
+              <Link
+                href="/security"
+                className="press mt-6 inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand-navy px-7 py-3 text-lg font-semibold text-white hover:bg-[#1a3157]"
+              >
+                {t("How we protect your files")}{" "}<ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            </div>
+            <FactList facts={SECURITY_FACTS} />
           </div>
         </section>
 

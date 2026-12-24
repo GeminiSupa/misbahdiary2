@@ -1,4 +1,5 @@
 import { LegalPageLayout } from "@/components/legal/legal-page-layout";
+import Link from "@/components/i18n/link";
 import { useT } from "#i18n";
 import { pageMetadata } from "@/lib/i18n/metadata";
 
@@ -107,6 +108,9 @@ export default function PrivacyPolicyPage() {
       <h2 id="security">{t("6. Security measures")}</h2>
       <p>
         {t("We implement technical and organizational measures to protect your data against unauthorized access, alteration, disclosure, or destruction, in line with requirements under PECA 2016. This includes encryption in transit and at rest, access controls, and secure development practices.")}
+      </p>
+      <p>
+        {t.rich("The <0>security page</0> explains how this works in the app.", [(children) => <Link href="/security">{children}</Link>])}
       </p>
 
       <h2 id="your-rights">{t("7. Your rights")}</h2>

@@ -33,6 +33,7 @@ export function GET() {
     link("Case diary", "/", "what the software does"),
     link("Why choose it", COMPARISON_PATH, "price and features next to Odoo, MyCase and NetSuite"),
     link("How to use it", HOW_TO_PATH, "step-by-step guide for lawyers"),
+    link("Security", "/security", "how firms are kept apart, who sees what, what AI features send out, and what is not offered yet"),
     link("Urdu guide", `${HOW_TO_PATH}-urdu`, "the same guide in Urdu"),
     link("Urdu website", "/ur", "the same site in Urdu"),
     "- Price: free for solo advocates and firms, with no charge per user.",

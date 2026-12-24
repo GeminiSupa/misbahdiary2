@@ -57,6 +57,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/privacy`,
     },
     {
+      url: `${baseUrl}/security`,
+    },
+    {
       url: `${baseUrl}/terms`,
     },
     {

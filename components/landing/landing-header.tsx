@@ -10,7 +10,8 @@ import { useT } from "#i18n";
 const NAV_LINKS = [
   { href: "/#day", label: "How it works" },
   { href: "/#firm", label: "For firms" },
-  { href: "/guides", label: "Legal guides" },
+  { href: "/security", label: "Security" },
+  { href: "/guides", label: "Legal guides", wideOnly: true },
   { href: "/blog", label: "Blog" },
   { href: "/lawyers", label: "Find a lawyer" },
   { href: "/for-lawyers", label: "Get listed" },
@@ -42,7 +43,7 @@ export function LandingHeader() {
             <Link
               key={link.label}
               href={link.href}
-              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-[15px] text-white/80 xl:px-3 transition-colors hover:text-white"
+              className={`${link.wideOnly ? "hidden xl:inline-flex" : "inline-flex"} min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-[15px] text-white/80 xl:px-3 transition-colors hover:text-white`}
             >
               {t(link.label)}
             </Link>

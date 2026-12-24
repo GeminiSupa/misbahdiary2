@@ -36,6 +36,7 @@ const PUBLIC_ROUTES = [
   "/api/contact",
   "/api/exchange-rates",
   "/privacy",
+  "/security",
   "/terms",
 ] as const;
 
