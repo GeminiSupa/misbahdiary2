@@ -1,16 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
 import { MoreHorizontal } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { adminNav, isNavActive, mainNav, supportNav, workNav } from "@/components/layout/nav-items";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 /** Thumb-reachable tab bar. The four daily sections, everything else under "More". */
 export function BottomNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
+  const t = useT();
   const moreItems = [...(isSuperAdmin ? adminNav : []), ...workNav, ...supportNav];
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
@@ -27,7 +30,7 @@ export function BottomNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
     <>
       <nav
         className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
-        aria-label="Main navigation"
+        aria-label={t("Main navigation")}
       >
         <div className="mx-auto flex h-16 max-w-xl items-stretch">
           {mainNav.map((item) => {
@@ -43,7 +46,7 @@ export function BottomNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
                 {active ? marker : null}
                 <Icon className="h-[22px] w-[22px]" aria-hidden />
                 <span className="w-full truncate text-center text-xs">
-                  {item.href === "/dashboard" ? "Home" : item.label}
+                  {item.href === "/dashboard" ? t("Home") : t(item.label)}
                 </span>
               </Link>
             );
@@ -57,7 +60,7 @@ export function BottomNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
           >
             {moreActive ? marker : null}
             <MoreHorizontal className="h-[22px] w-[22px]" aria-hidden />
-            <span className="w-full truncate text-center text-xs">More</span>
+            <span className="w-full truncate text-center text-xs">{t("More")}</span>
           </button>
         </div>
       </nav>
@@ -65,7 +68,7 @@ export function BottomNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
       <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
         <SheetContent side="bottom" aria-describedby={undefined}>
           <SheetHeader>
-            <SheetTitle>More</SheetTitle>
+            <SheetTitle>{t("More")}</SheetTitle>
           </SheetHeader>
           <ul className="grid grid-cols-3 gap-2">
             {moreItems.map((item) => {
@@ -85,13 +88,14 @@ export function BottomNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
                     )}
                   >
                     <Icon className={cn("h-5 w-5", active ? "text-brand-text" : "text-muted-foreground")} aria-hidden />
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 </li>
               );
             })}
           </ul>
-          <SignOutButton variant="outline" className="mt-3 w-full" />
+          <LanguageSwitch signedIn className="mt-3 w-full justify-center border border-border" />
+          <SignOutButton variant="outline" className="mt-2 w-full" />
         </SheetContent>
       </Sheet>
     </>

@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { Loader2 } from "lucide-react";
 import { formatDateTime } from "@/lib/time";
+import { useT } from "#i18n";
 
 type LawyerOption = { id: string; full_name: string | null; role: string | null };
 
@@ -36,6 +37,7 @@ export function ClientPortalMessagesLawyerCard({
   currentUserId,
   clientAuthUserId,
 }: ClientPortalMessagesLawyerCardProps) {
+  const t = useT();
   const [threadLawyerId, setThreadLawyerId] = useState<string>(lawyers[0]?.id ?? "");
   const [messages, setMessages] = useState<MessageRow[]>([]);
   const [content, setContent] = useState("");
@@ -102,7 +104,7 @@ export function ClientPortalMessagesLawyerCard({
       <div className="sap-card">
         <div className="sap-card-body">
           <p className="text-sm text-muted-foreground">
-            Add team members to your firm to exchange portal messages with this client.
+            {t("Add team members to your firm to exchange portal messages with this client.")}
           </p>
         </div>
       </div>
@@ -112,21 +114,21 @@ export function ClientPortalMessagesLawyerCard({
   return (
     <div className="sap-card">
       <div className="sap-card-body space-y-4">
-        <h2 className="font-semibold">Portal messages</h2>
+        <h2 className="font-semibold">{t("Portal messages")}</h2>
 
-        {error ? <p className="text-sm text-destructive">{error}</p> : null}
+        {error ? <p className="text-sm text-destructive">{t.msg(error)}</p> : null}
 
         <div className="space-y-2">
-          <label className="text-sm font-medium">Conversation with</label>
+          <label className="text-sm font-medium">{t("Conversation with")}</label>
           <Select value={threadLawyerId} onValueChange={setThreadLawyerId}>
             <SelectTrigger className="w-full max-w-md">
-              <SelectValue placeholder="Select thread" />
+              <SelectValue placeholder={t("Select thread")} />
             </SelectTrigger>
             <SelectContent>
               {lawyers.map((l) => (
                 <SelectItem key={l.id} value={l.id}>
                   {l.full_name?.trim() || l.id.slice(0, 8)}
-                  {l.role ? ` (${l.role.replace(/_/g, " ")})` : ""}
+                  {l.role ? ` (${t(l.role.replace(/_/g, " "))})` : ""}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -134,15 +136,10 @@ export function ClientPortalMessagesLawyerCard({
         </div>
 
         <div className="max-h-80 space-y-2 overflow-y-auto rounded-lg bg-muted p-3">
-          {loading ? (
-            <p className="text-sm text-muted-foreground flex items-center gap-2">
+          {loading ? (<p className="text-sm text-muted-foreground flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Loading…
-            </p>
-          ) : messages.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No messages in this thread yet.</p>
-          ) : (
-            messages.map((m) => {
+              {t("Loading…")}
+            </p>) : messages.length === 0 ? (<p className="text-sm text-muted-foreground">{t("No messages in this thread yet.")}</p>) : (messages.map((m) => {
               const mine = m.sender_auth_user_id === currentUserId;
               const fromClient =
                 Boolean(clientAuthUserId) && m.sender_auth_user_id === clientAuthUserId;
@@ -152,22 +149,21 @@ export function ClientPortalMessagesLawyerCard({
                   key={m.id}
                   className={`rounded-lg px-3 py-2 text-sm ${
                     mine
-                      ? "ml-8 bg-primary text-primary-foreground"
-                      : "mr-8 bg-card border border-border"
+                      ? "ms-8 bg-primary text-primary-foreground"
+                      : "me-8 bg-card border border-border"
                   }`}
                 >
                   <p className="text-xs opacity-80 mb-1">
-                    {label} · {formatDateTime(m.created_at)}
+                    {t(label)} · {t.date(formatDateTime(m.created_at))}
                   </p>
                   <p className="whitespace-pre-wrap">{m.content}</p>
                 </div>
               );
-            })
-          )}
+            }))}
         </div>
 
         <Textarea
-          placeholder="Reply to the client…"
+          placeholder={t("Reply to the client…")}
           value={content}
           onChange={(e) => setContent(e.target.value)}
           rows={3}
@@ -180,14 +176,10 @@ export function ClientPortalMessagesLawyerCard({
           onClick={() => void sendReply()}
           disabled={sending || !content.trim() || !threadLawyerId}
         >
-          {sending ? (
-            <>
+          {sending ? (<>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Sending
-            </>
-          ) : (
-            "Send reply"
-          )}
+              {t("Sending")}
+            </>) : (t("Send reply"))}
         </Button>
       </div>
     </div>

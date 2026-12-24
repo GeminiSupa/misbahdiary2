@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { updateFirmSettings } from "@/app/(app)/settings/actions";
+import { updateFirmSettings } from "@/app/[locale]/(app)/settings/actions";
 import {
   Form,
   FormControl,
@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2, ShieldQuestion, CheckCircle2 } from "lucide-react";
 import { firmFormSchema, type FirmFormSchema } from "@/lib/validation/settings";
+import { useT } from "#i18n";
 
 type FirmSettingsCardProps = {
   initialValues: {
@@ -31,6 +32,7 @@ type FirmSettingsCardProps = {
 };
 
 export function FirmSettingsCard({ initialValues, canEdit }: FirmSettingsCardProps) {
+  const t = useT();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const [formSuccess, setFormSuccess] = useState<string | null>(null);
@@ -91,35 +93,29 @@ export function FirmSettingsCard({ initialValues, canEdit }: FirmSettingsCardPro
       <div className="sap-card-body space-y-4 sm:space-y-6">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <h2 className="text-base sm:text-lg font-semibold text-foreground">Firm details</h2>
+            <h2 className="text-base sm:text-lg font-semibold text-foreground">{t("Firm details")}</h2>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Firm details appear on invoices and communications
+              {t("Firm details appear on invoices and communications")}
             </p>
           </div>
-          {!canEdit && (
-            <div className="flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning-soft px-2.5 py-1.5 text-[11px] sm:text-xs font-medium text-warning shrink-0">
+          {!canEdit && (<div className="flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning-soft px-2.5 py-1.5 text-[11px] sm:text-xs font-medium text-warning shrink-0">
               <ShieldQuestion className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-              <span className="hidden sm:inline">Owner only</span>
-              <span className="sm:hidden">Owner</span>
-            </div>
-          )}
+              <span className="hidden sm:inline">{t("Owner only")}</span>
+              <span className="sm:hidden">{t("Owner")}</span>
+            </div>)}
         </div>
 
-        {formSuccess && (
-          <Alert className="border-success/40 bg-success-soft">
+        {formSuccess && (<Alert className="border-success/40 bg-success-soft">
             <CheckCircle2 className="h-4 w-4 text-success" />
             <AlertDescription className="text-success">
-              {formSuccess}
+              {t.msg(formSuccess)}
             </AlertDescription>
-          </Alert>
-        )}
+          </Alert>)}
 
-      {formError ? (
-        <Alert variant="destructive">
-          <AlertTitle>Unable to update firm</AlertTitle>
-          <AlertDescription>{formError}</AlertDescription>
-        </Alert>
-      ) : null}
+      {formError ? (<Alert variant="destructive">
+          <AlertTitle>{t("Unable to update firm")}</AlertTitle>
+          <AlertDescription>{t.msg(formError)}</AlertDescription>
+        </Alert>) : null}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5">
@@ -128,7 +124,7 @@ export function FirmSettingsCard({ initialValues, canEdit }: FirmSettingsCardPro
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Firm name</FormLabel>
+                <FormLabel>{t("Firm name")}</FormLabel>
                 <FormControl>
                   <Input {...field} disabled={!canEdit} />
                 </FormControl>
@@ -143,7 +139,7 @@ export function FirmSettingsCard({ initialValues, canEdit }: FirmSettingsCardPro
               name="contactEmail"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Contact email</FormLabel>
+                  <FormLabel>{t("Contact email")}</FormLabel>
                   <FormControl>
                     <Input {...field} type="email" disabled={!canEdit} />
                   </FormControl>
@@ -157,7 +153,7 @@ export function FirmSettingsCard({ initialValues, canEdit }: FirmSettingsCardPro
               name="contactPhone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Contact phone</FormLabel>
+                  <FormLabel>{t("Contact phone")}</FormLabel>
                   <FormControl>
                     <Input {...field} placeholder="+92 21 1234567" disabled={!canEdit} />
                   </FormControl>
@@ -172,12 +168,12 @@ export function FirmSettingsCard({ initialValues, canEdit }: FirmSettingsCardPro
             name="address"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Office address</FormLabel>
+                <FormLabel>{t("Office address")}</FormLabel>
                 <FormControl>
                   <Textarea
                     {...field}
                     rows={3}
-                    placeholder="Office #10, State Life Building, Karachi"
+                    placeholder={t("Office #10, State Life Building, Karachi")}
                     disabled={!canEdit}
                   />
                 </FormControl>
@@ -186,22 +182,16 @@ export function FirmSettingsCard({ initialValues, canEdit }: FirmSettingsCardPro
             )}
           />
 
-          {canEdit && (
-            <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-border/60">
+          {canEdit && (<div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-border/60">
               <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-                {isSubmitting ? (
-                  <>
+                {isSubmitting ? (<>
                     <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                    <span>Saving…</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Save changes</span>
-                  </>
-                )}
+                    <span>{t("Saving…")}</span>
+                  </>) : (<>
+                    <span>{t("Save changes")}</span>
+                  </>)}
               </Button>
-            </div>
-          )}
+            </div>)}
         </form>
       </Form>
     </div>

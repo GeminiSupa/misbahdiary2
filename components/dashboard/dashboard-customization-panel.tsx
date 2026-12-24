@@ -4,6 +4,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import type { DashboardWidget, WidgetSize } from "@/lib/types/dashboard";
+import { useT } from "#i18n";
 
 type DashboardCustomizationPanelProps = {
   widgets: DashboardWidget[];
@@ -29,32 +30,33 @@ export function DashboardCustomizationPanel({
   onUpdateWidget,
   onToggleVisibility,
 }: DashboardCustomizationPanelProps) {
+  const t = useT();
   return (
-    <section className="rounded-xl border border-border bg-card" aria-label="Customize dashboard">
+    <section className="rounded-xl border border-border bg-card" aria-label={t("Customize dashboard")}>
       <p className="border-b border-border px-4 py-3 text-sm text-muted-foreground">
-        Choose what to show. Drag a card below to move it.
+        {t("Choose what to show. Drag a card below to move it.")}
       </p>
       <ul className="divide-y divide-border">
         {widgets.map((widget) => {
-          const name = widgetName(widget.type);
+          const name = t(widgetName(widget.type));
           return (
             <li key={widget.id} className="flex items-center gap-2 px-4 py-2">
               <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
               <NativeSelect
-                aria-label={`Size of ${name}`}
+                aria-label={t("Size of {0}", [name])}
                 className="w-28"
                 value={widget.size}
                 onChange={(event) => onUpdateWidget({ ...widget, size: event.target.value as WidgetSize })}
               >
-                <option value="small">Small</option>
-                <option value="medium">Medium</option>
-                <option value="large">Large</option>
+                <option value="small">{t("Small")}</option>
+                <option value="medium">{t("Medium")}</option>
+                <option value="large">{t("Large")}</option>
               </NativeSelect>
               <Button
                 variant="ghost"
                 size="icon"
                 aria-pressed={widget.isVisible}
-                aria-label={widget.isVisible ? `Hide ${name}` : `Show ${name}`}
+                aria-label={widget.isVisible ? t("Hide {0}", [name]) : t("Show {0}", [name])}
                 onClick={() => onToggleVisibility(widget.id)}
               >
                 {widget.isVisible ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-muted-foreground" />}

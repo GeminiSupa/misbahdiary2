@@ -311,3 +311,39 @@
     display: none !important;
   }
 }
+
+/*
+ * Urdu. Noto Nastaliq Urdu only covers Urdu letters, so English words, numbers and
+ * case references keep the normal font. Nastaliq slopes down along the line and
+ * needs about twice the height of English text, or lines cut into each other.
+ */
+html:lang(ur) {
+  font-size: 106.25%;
+}
+:lang(ur) body,
+:lang(ur) .landing,
+[lang|="ur"]:not(html) {
+  font-family: var(--font-nastaliq), var(--font-landing, system-ui), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:lang(ur) body :not(svg, svg *):lang(ur),
+[lang|="ur"]:not(html, button),
+[lang|="ur"]:not(html, button) :not(svg, svg *):lang(ur) {
+  line-height: 2.1;
+  letter-spacing: 0;
+}
+:lang(ur) body :is(h1, h2, h3, h4):lang(ur),
+:lang(ur) body :is(h1, h2, h3, h4) *:lang(ur),
+[lang|="ur"]:not(html) :is(h1, h2, h3, h4) {
+  line-height: 1.85;
+}
+/* Numbers, emails and dates are typed left to right but start on the reader's side. */
+:lang(ur) :is(input[type="email"], input[type="tel"], input[type="url"], input[type="number"], input[type="password"], [data-ltr]) {
+  direction: ltr;
+  text-align: right;
+}
+[dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-chevron-left, .lucide-chevron-right) {
+  transform: scaleX(-1);
+}
+[dir="ltr"] :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-chevron-left, .lucide-chevron-right) {
+  transform: none;
+}

@@ -5,6 +5,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { HearingForm } from "@/components/calendar/hearing-form";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useT } from "#i18n";
 
 type NewHearingSheetProps = {
   matters: Array<{ id: string; label: string }>;
@@ -19,21 +20,20 @@ export function NewHearingSheet({
   variant = "default",
   size = "default",
 }: NewHearingSheetProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        {trigger || (
-          <Button variant={variant} size={size} className="w-full sm:w-auto">
+        {trigger || (<Button variant={variant} size={size} className="w-full sm:w-auto">
             <Plus className="h-4 w-4 shrink-0" />
-            <span>Schedule hearing</span>
-          </Button>
-        )}
+            <span>{t("Schedule hearing")}</span>
+          </Button>)}
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>Schedule hearing</SheetTitle>
+          <SheetTitle>{t("Schedule hearing")}</SheetTitle>
         </SheetHeader>
         <div>
           <HearingForm matters={matters} onSuccess={() => setOpen(false)} />

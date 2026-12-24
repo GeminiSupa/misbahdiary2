@@ -11,6 +11,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 import { AccountActions } from "@/components/settings/account-actions";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Bell, Building2, CreditCard, Settings, User, Users } from "lucide-react";
+import { useT } from "#i18n";
 
 type InviteRow = {
   id: string;
@@ -115,15 +116,16 @@ export function SettingsTabs({
   currentUserId,
   firmOwnerId,
 }: SettingsTabsProps) {
+  const t = useT();
   const [activeTab, setActiveTab] = useState<string>("profile");
 
   return (
     <div className="flex flex-col gap-3 sm:gap-4">
       <div className="sm:hidden">
-        <NativeSelect aria-label="Settings section" value={activeTab} onChange={(event) => setActiveTab(event.target.value)}>
+        <NativeSelect aria-label={t("Settings section")} value={activeTab} onChange={(event) => setActiveTab(event.target.value)}>
           {TABS.map((tab) => (
             <option key={tab.id} value={tab.id}>
-              {tab.label}
+              {t(tab.label)}
             </option>
           ))}
         </NativeSelect>
@@ -145,7 +147,7 @@ export function SettingsTabs({
               )}
             >
               <Icon className="h-4 w-4" aria-hidden />
-              {tab.label}
+              {t(tab.label)}
             </button>
           );
         })}
@@ -153,20 +155,13 @@ export function SettingsTabs({
 
       {/* Content panel */}
       <div className="w-full">
-        {activeTab === "profile" && (
-          <ProfileSettingsForm initialValues={profileInitial} />
-        )}
+        {activeTab === "profile" && (<ProfileSettingsForm initialValues={profileInitial} />)}
 
-        {activeTab === "firm" && (
-          <FirmSettingsCard initialValues={firmInitial} canEdit={canEditFirm} />
-        )}
+        {activeTab === "firm" && (<FirmSettingsCard initialValues={firmInitial} canEdit={canEditFirm} />)}
 
-        {activeTab === "notifications" && (
-          <NotificationSettingsForm initialValues={notificationInitial} />
-        )}
+        {activeTab === "notifications" && (<NotificationSettingsForm initialValues={notificationInitial} />)}
 
-        {activeTab === "team" && (
-          <TeamManagement
+        {activeTab === "team" && (<TeamManagement
             teamMembers={teamMembers}
             invitations={inviteRows}
             staffMembers={staffRows}
@@ -175,11 +170,9 @@ export function SettingsTabs({
             currentUserRole={currentUserRole}
             currentUserId={currentUserId}
             firmOwnerId={firmOwnerId}
-          />
-        )}
+          />)}
 
-        {activeTab === "billing" && (
-          <BillingSettingsForm 
+        {activeTab === "billing" && (<BillingSettingsForm 
             initialValues={billingInitial || {
               invoicePrefix: "INV",
               invoiceNumberFormat: "YYYY-####",
@@ -203,21 +196,18 @@ export function SettingsTabs({
               autoGenerateInvoiceNumber: true,
             }} 
             canEdit={canEditBilling} 
-          />
-        )}
+          />)}
 
-        {activeTab === "account" && (
-          <div className="divide-y divide-border rounded-xl border border-border bg-card">
+        {activeTab === "account" && (<div className="divide-y divide-border rounded-xl border border-border bg-card">
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="font-medium">Sign out</p>
-                <p className="text-sm text-muted-foreground">On this device only.</p>
+                <p className="font-medium">{t("Sign out")}</p>
+                <p className="text-sm text-muted-foreground">{t("On this device only.")}</p>
               </div>
               <SignOutButton variant="outline" className="w-full sm:w-auto" />
             </div>
             <AccountActions isFirmOwner={Boolean(firmOwnerId && firmOwnerId === currentUserId)} />
-          </div>
-        )}
+          </div>)}
       </div>
     </div>
   );

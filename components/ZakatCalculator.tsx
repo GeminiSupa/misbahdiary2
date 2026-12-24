@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useT } from "#i18n";
 
 type SupportedCurrency = "USD" | "EUR" | "GBP" | "PKR" | "SAR" | "AED" | "INR";
 type NisabMethod = "gold" | "silver";
@@ -119,6 +120,7 @@ async function fetchFxRates(): Promise<RatesState> {
 }
 
 export default function ZakatCalculator() {
+  const t = useT();
   const [currency, setCurrency] = useState<SupportedCurrency>("PKR");
   const [fiqh, setFiqh] = useState<FiqhView>("hanafi");
   const [nisabMethod, setNisabMethod] = useState<NisabMethod>("silver");
@@ -244,24 +246,24 @@ export default function ZakatCalculator() {
     <section className="mx-auto w-full max-w-5xl rounded-2xl border border-border/60 bg-card/95 p-4 shadow-sm backdrop-blur sm:p-6">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">Zakat Calculator</h2>
+          <h2 className="text-2xl font-bold text-foreground">{t("Zakat Calculator")}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Multi-currency, fiqh-aware, and computed entirely in your browser.
+            {t("Multi-currency, fiqh-aware, and computed entirely in your browser.")}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="rounded-full border border-border px-2 py-1 text-muted-foreground">
-            Base currency: USD
+            {t("Base currency: USD")}
           </span>
           <span className="rounded-full border border-border px-2 py-1 text-muted-foreground">
-            Zakat rate: 2.5%
+            {t("Zakat rate: 2.5%")}
           </span>
         </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
         <label className="space-y-1">
-          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Currency</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("Currency")}</span>
           <select
             value={currency}
             onChange={(e) => setCurrency(e.target.value as SupportedCurrency)}
@@ -276,7 +278,7 @@ export default function ZakatCalculator() {
         </label>
 
         <label className="space-y-1">
-          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Fiqh view</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("Fiqh view")}</span>
           <select
             value={fiqh}
             onChange={(e) => changeFiqh(e.target.value as FiqhView)}
@@ -284,145 +286,133 @@ export default function ZakatCalculator() {
           >
             {FIQH_OPTIONS.map((view) => (
               <option key={view.value} value={view.value}>
-                {view.label}
+                {t(view.label)}
               </option>
             ))}
           </select>
         </label>
 
         <label className="space-y-1">
-          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Nisab method</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("Nisab method")}</span>
           <select
             value={nisabMethod}
             onChange={(e) => setNisabMethod(e.target.value as NisabMethod)}
             className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-primary/30"
           >
-            <option value="gold">Gold-based</option>
-            <option value="silver">Silver-based</option>
+            <option value="gold">{t("Gold-based")}</option>
+            <option value="silver">{t("Silver-based")}</option>
           </select>
         </label>
       </div>
 
       <div className="mt-4 rounded-xl border border-border/60 bg-muted/25 p-3 text-xs">
-        {ratesLoading ? (
-          <p className="text-muted-foreground">Loading live exchange rates...</p>
-        ) : ratesError ? (
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-destructive">{ratesError}</p>
+        {ratesLoading ? (<p className="text-muted-foreground">{t("Loading live exchange rates...")}</p>) : ratesError ? (<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-destructive">{t.msg(ratesError)}</p>
             <button
               type="button"
               onClick={refreshRates}
               className="rounded-md border border-border bg-background px-3 py-1.5 font-semibold text-foreground transition hover:bg-muted"
             >
-              Retry rates
+              {t("Retry rates")}
             </button>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-1 text-muted-foreground">
+          </div>) : (<div className="flex flex-col gap-1 text-muted-foreground">
             <p>
-              Live FX source:{" "}
-              <a
+              {t.rich("Live FX source: <0>{1}</0>", [(children) => <a
                 href="https://www.exchangerate-api.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-foreground underline underline-offset-2"
-              >
-                {ratesState.source}
-              </a>
+              >{children}</a>, ratesState.source])}
             </p>
             <p>
-              1 USD = {ratesState.rates[currency]?.toFixed(4) || "N/A"} {currency}
-              {ratesState.fetchedAt ? `  •  Updated ${new Date(ratesState.fetchedAt).toLocaleTimeString()}` : ""}
+              {t("1 USD = {0} {1}{2}", [ratesState.rates[currency]?.toFixed(4) || t("N/A"), currency, ratesState.fetchedAt ? t("  •  Updated {0}", [t.date(new Date(ratesState.fetchedAt).toLocaleTimeString())]) : ""])}
             </p>
-          </div>
-        )}
+          </div>)}
       </div>
 
-      {!canConvertSelectedCurrency && (
-        <p className="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
-          Conversion unavailable for {currency} because live rates are missing. Switch to USD or refresh rates.
-        </p>
-      )}
+      {!canConvertSelectedCurrency && (<p className="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+          {t("Conversion unavailable for {0} because live rates are missing. Switch to USD or refresh rates.", [currency])}
+        </p>)}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Zakatable wealth</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("Zakatable wealth")}</h3>
           <div className="grid gap-3 sm:grid-cols-2">
-            <Field label={`Cash (${currency})`} value={inputs.cash} onChange={(v) => setInputField("cash", v)} />
+            <Field label={t("Cash ({0})", [currency])} value={inputs.cash} onChange={(v) => setInputField("cash", v)} />
             <Field
-              label={`Bank balance (${currency})`}
+              label={t("Bank balance ({0})", [currency])}
               value={inputs.bankBalance}
               onChange={(v) => setInputField("bankBalance", v)}
             />
             <Field
-              label={`Business assets (${currency})`}
+              label={t("Business assets ({0})", [currency])}
               value={inputs.businessAssets}
               onChange={(v) => setInputField("businessAssets", v)}
             />
             <Field
-              label={`Other assets (${currency})`}
+              label={t("Other assets ({0})", [currency])}
               value={inputs.otherAssets}
               onChange={(v) => setInputField("otherAssets", v)}
             />
-            <Field label="Gold (grams)" value={inputs.goldGrams} onChange={(v) => setInputField("goldGrams", v)} />
+            <Field label={t("Gold (grams)")} value={inputs.goldGrams} onChange={(v) => setInputField("goldGrams", v)} />
             <Field
-              label="Silver (grams)"
+              label={t("Silver (grams)")}
               value={inputs.silverGrams}
               onChange={(v) => setInputField("silverGrams", v)}
             />
-            <Field label={`Debts (${currency})`} value={inputs.debts} onChange={(v) => setInputField("debts", v)} />
+            <Field label={t("Debts ({0})", [currency])} value={inputs.debts} onChange={(v) => setInputField("debts", v)} />
           </div>
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Nisab prices</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("Nisab prices")}</h3>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <Field
-              label={`Gold price / gram (${currency})`}
+              label={t("Gold price / gram ({0})", [currency])}
               value={goldPricePerGram}
               onChange={setGoldPricePerGram}
             />
             <Field
-              label={`Silver price / gram (${currency})`}
+              label={t("Silver price / gram ({0})", [currency])}
               value={silverPricePerGram}
               onChange={setSilverPricePerGram}
             />
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Enter today&apos;s local gold or silver price per gram. The calculator will not assume a Nisab value when the price is zero.
+            {t("Enter today's local gold or silver price per gram. The calculator will not assume a Nisab value when the price is zero.")}
           </p>
 
           <div className="mt-2 rounded-xl border border-border/60 bg-background p-4">
-            <h4 className="mb-3 text-sm font-semibold text-foreground">Result</h4>
+            <h4 className="mb-3 text-sm font-semibold text-foreground">{t("Result")}</h4>
             <dl className="space-y-2 text-sm">
               <ResultRow
-                label={`Total wealth (${currency})`}
+                label={t("Total wealth ({0})", [currency])}
                 value={formatMoney(calculation.totalWealthSelected, currency)}
               />
-              <ResultRow label={`Nisab (${currency})`} value={formatMoney(calculation.nisabSelected, currency)} />
+              <ResultRow label={t("Nisab ({0})", [currency])} value={formatMoney(calculation.nisabSelected, currency)} />
               <ResultRow
-                label={`Zakat due (${currency})`}
+                label={t("Zakat due ({0})", [currency])}
                 value={formatMoney(calculation.zakatSelected, currency)}
                 strong
               />
               <ResultRow
-                label="Selected fiqh"
-                value={FIQH_OPTIONS.find((v) => v.value === fiqh)?.label || fiqh}
+                label={t("Selected fiqh")}
+                value={t(FIQH_OPTIONS.find((v) => v.value === fiqh)?.label || fiqh)}
               />
               <ResultRow
-                label="Exchange rate used"
+                label={t("Exchange rate used")}
                 value={`1 USD = ${ratesState.rates[currency]?.toFixed(4) || "N/A"} ${currency}`}
               />
               <ResultRow
-                label="Status"
+                label={t("Status")}
                 value={
                   !calculation.hasNisabPrice
-                    ? "Enter the selected metal price"
+                    ? t("Enter the selected metal price")
                     : calculation.qualifies
-                      ? "Nisab reached"
-                      : "Below nisab"
+                      ? t("Nisab reached")
+                      : t("Below nisab")
                 }
               />
             </dl>
@@ -436,19 +426,19 @@ export default function ZakatCalculator() {
           onClick={refreshRates}
           className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
         >
-          Refresh exchange rates
+          {t("Refresh exchange rates")}
         </button>
         <button
           type="button"
           onClick={resetAll}
           className="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-border bg-background px-4 text-sm font-semibold text-foreground transition hover:bg-muted active:scale-[0.98]"
         >
-          Reset
+          {t("Reset")}
         </button>
       </div>
 
       <p className="mt-5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
-        This calculator is for guidance only. Please consult a qualified scholar for detailed rulings.
+        {t("This calculator is for guidance only. Please consult a qualified scholar for detailed rulings.")}
       </p>
     </section>
   );
@@ -465,9 +455,10 @@ function Field({
   onChange: (v: string) => void;
   disabled?: boolean;
 }) {
+  const t = useT();
   return (
     <label className="space-y-1">
-      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+      <span className="text-xs font-medium text-muted-foreground">{t(label)}</span>
       <input
         inputMode="decimal"
         value={value}
@@ -481,9 +472,10 @@ function Field({
 }
 
 function ResultRow({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
+  const t = useT();
   return (
     <div className="flex items-start justify-between gap-3">
-      <dt className="text-muted-foreground">{label}</dt>
+      <dt className="text-muted-foreground">{t(label)}</dt>
       <dd className={strong ? "font-bold text-foreground" : "font-medium text-foreground"}>{value}</dd>
     </div>
   );

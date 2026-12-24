@@ -23,11 +23,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { updateTeamMember } from "@/app/(app)/settings/actions";
+import { updateTeamMember } from "@/app/[locale]/(app)/settings/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { Loader2, Pencil } from "lucide-react";
+import { useT } from "#i18n";
 
 const updateTeamMemberSchema = z.object({
   teamMemberId: z.string().uuid(),
@@ -60,6 +61,7 @@ export function EditTeamMemberSheet({
   currentUserId,
   firmOwnerId,
 }: EditTeamMemberSheetProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
@@ -113,15 +115,13 @@ export function EditTeamMemberSheet({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        {trigger || (
-          <Button variant="outline" size="sm">
+        {trigger || (<Button variant="outline" size="sm">
             <Pencil className="h-4 w-4" />
-          </Button>
-        )}
+          </Button>)}
       </SheetTrigger>
       <SheetContent side="right" className="w-full sm:max-w-md overflow-y-auto">
         <SheetHeader>
-          <SheetTitle>Edit team member</SheetTitle>
+          <SheetTitle>{t("Edit team member")}</SheetTitle>
         </SheetHeader>
         <div className="mt-6">
           <Form {...form}>
@@ -132,10 +132,10 @@ export function EditTeamMemberSheet({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Full Name
+                      {t("Full Name")}
                     </FormLabel>
                     <FormControl>
-                      <Input placeholder="Ahmed Raza" {...field} />
+                      <Input placeholder={t("Ahmed Raza")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -148,7 +148,7 @@ export function EditTeamMemberSheet({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Role
+                      {t("Role")}
                     </FormLabel>
                     <Select
                       onValueChange={field.onChange}
@@ -157,22 +157,20 @@ export function EditTeamMemberSheet({
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a role" />
+                          <SelectValue placeholder={t("Select a role")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="principal_partner">Principal Partner</SelectItem>
-                        <SelectItem value="associate">Associate</SelectItem>
-                        <SelectItem value="of_counsel">Of Counsel</SelectItem>
-                        <SelectItem value="paralegal">Paralegal</SelectItem>
-                        <SelectItem value="staff">Staff</SelectItem>
-                        <SelectItem value="client">Client</SelectItem>
+                        <SelectItem value="principal_partner">{t("Principal Partner")}</SelectItem>
+                        <SelectItem value="associate">{t("Associate")}</SelectItem>
+                        <SelectItem value="of_counsel">{t("Of Counsel")}</SelectItem>
+                        <SelectItem value="paralegal">{t("Paralegal")}</SelectItem>
+                        <SelectItem value="staff">{t("Staff")}</SelectItem>
+                        <SelectItem value="client">{t("Client")}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormDescription>
-                      {isOwner
-                        ? "The firm owner must remain a Principal Partner."
-                        : "This determines what the user can see and do in the system."}
+                      {isOwner ? t("The firm owner must remain a Principal Partner.") : t("This determines what the user can see and do in the system.")}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -181,18 +179,14 @@ export function EditTeamMemberSheet({
 
               <div className="rounded-lg border border-border/60 bg-muted/20 p-3">
                 <p className="text-sm text-muted-foreground">
-                  <strong className="text-foreground">Email:</strong> {member.email}
+                  <strong className="text-foreground">{t("Email:")}</strong> {member.email}
                 </p>
-                {isOwner && (
-                  <p className="text-sm text-warning mt-1">
-                    This is the firm owner. Their role cannot be changed.
-                  </p>
-                )}
-                {isCurrentUser && (
-                  <p className="text-sm text-info mt-1">
-                    This is your account. You cannot change your own role.
-                  </p>
-                )}
+                {isOwner && (<p className="text-sm text-warning mt-1">
+                    {t("This is the firm owner. Their role cannot be changed.")}
+                  </p>)}
+                {isCurrentUser && (<p className="text-sm text-info mt-1">
+                    {t("This is your account. You cannot change your own role.")}
+                  </p>)}
               </div>
 
               <div className="flex gap-3 pt-4">
@@ -203,19 +197,15 @@ export function EditTeamMemberSheet({
                   disabled={isPending}
                   className="flex-1"
                 >
-                  Cancel
+                  {t("Cancel")}
                 </Button>
                 <Button type="submit" disabled={isPending} className="flex-1">
-                  {isPending ? (
-                    <>
+                  {isPending ? (<>
                       <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                      <span className="whitespace-nowrap">Updating...</span>
-                    </>
-                  ) : (
-                    <>
-                                            <span className="whitespace-nowrap">Save changes</span>
-                    </>
-                  )}
+                      <span className="whitespace-nowrap">{t("Updating...")}</span>
+                    </>) : (<>
+                                            <span className="whitespace-nowrap">{t("Save changes")}</span>
+                    </>)}
                 </Button>
               </div>
             </form>

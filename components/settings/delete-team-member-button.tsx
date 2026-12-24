@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
-import { deleteTeamMember } from "@/app/(app)/settings/actions";
+import { deleteTeamMember } from "@/app/[locale]/(app)/settings/actions";
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
@@ -17,6 +17,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Trash2, Loader2 } from "lucide-react";
+import { useT } from "#i18n";
 
 type DeleteTeamMemberButtonProps = {
   member: {
@@ -33,6 +34,7 @@ export function DeleteTeamMemberButton({
   currentUserId,
   firmOwnerId,
 }: DeleteTeamMemberButtonProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
@@ -70,34 +72,30 @@ export function DeleteTeamMemberButton({
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
-        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" aria-label={`Remove ${member.name}`}>
+        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" aria-label={t("Remove {0}", [member.name])}>
           <Trash2 className="h-4 w-4 shrink-0" />
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remove {member.name}?</AlertDialogTitle>
+          <AlertDialogTitle>{t("Remove {0}?", [member.name])}</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently deletes the account of {member.email}. It cannot be undone.
+            {t("This permanently deletes the account of {0}. It cannot be undone.", [member.email])}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isPending}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isPending}>{t("Cancel")}</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleDelete}
             disabled={isPending}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
-            {isPending ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 shrink-0 animate-spin" />
-                <span>Removing...</span>
-              </>
-            ) : (
-              <>
-                <span>Remove</span>
-              </>
-            )}
+            {isPending ? (<>
+                <Loader2 className="me-2 h-4 w-4 shrink-0 animate-spin" />
+                <span>{t("Removing...")}</span>
+              </>) : (<>
+                <span>{t("Remove")}</span>
+              </>)}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

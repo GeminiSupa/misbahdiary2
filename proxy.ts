@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { LOCALE_COOKIE, hasUrduAddress, isLocale, stripLocale, type Locale } from "@/lib/i18n/config";
 
 const PUBLIC_ROUTES = [
   "/blog",
@@ -9,6 +10,9 @@ const PUBLIC_ROUTES = [
   "/for-lawyers",
   "/overseas",
   "/conversation",
+  "/pay",
+  "/sign",
+  "/api/cron",
   "/lawyers-in-islamabad",
   "/lawyers-in-lahore",
   "/lawyers-in-karachi",
@@ -36,6 +40,7 @@ const PUBLIC_ROUTES = [
 ] as const;
 
 const PROTECTED_ROUTES = [
+  "/accounts",
   "/activity",
   "/admin",
   "/ai-assistant",
@@ -48,8 +53,10 @@ const PROTECTED_ROUTES = [
   "/messages",
   "/my-listing",
   "/onboarding",
+  "/payroll",
   "/search",
   "/settings",
+  "/tasks",
   "/user-manual",
 ] as const;
 
@@ -57,25 +64,62 @@ function matchesRoute(pathname: string, route: string) {
   return pathname === route || pathname.startsWith(`${route}/`);
 }
 
-export async function proxy(request: NextRequest) {
-  let response = NextResponse.next({
-    request: {
-      headers: request.headers,
-    },
-  });
+/** Files and endpoints that are the same in every language. */
+function hasNoLanguage(pathname: string) {
+  return (
+    pathname === "/api" ||
+    pathname.startsWith("/api/") ||
+    pathname.toLowerCase() === "/bingsiteauth.xml" ||
+    ["/robots.txt", "/sitemap.xml", "/ads.txt", "/llms.txt", "/manifest.webmanifest"].includes(pathname)
+  );
+}
 
-  const pathname = request.nextUrl.pathname;
+const YEAR = 60 * 60 * 24 * 365;
+
+export async function proxy(request: NextRequest) {
+  const address = request.nextUrl.pathname;
+  const noLanguage = hasNoLanguage(address);
+  const pathname = noLanguage ? address : stripLocale(address);
+  const prefix = pathname === address ? null : address.split("/")[1];
+  const saved = request.cookies.get(LOCALE_COOKIE)?.value;
+  let locale: Locale = prefix === "ur" ? "ur" : isLocale(saved) ? saved : "en";
+
+  const moveTo = (path: string) => {
+    const url = request.nextUrl.clone();
+    url.pathname = path;
+    const move = NextResponse.redirect(url);
+    if (prefix === "ur") move.cookies.set(LOCALE_COOKIE, "ur", { path: "/", maxAge: YEAR, sameSite: "lax" });
+    return move;
+  };
+
+  if (!noLanguage && request.method === "GET") {
+    // Pages live under app/[locale]. English has no prefix, and only public pages have an Urdu address.
+    if (prefix === "en" || (prefix === "ur" && !hasUrduAddress(pathname))) return moveTo(pathname);
+    if (!prefix && locale === "ur" && hasUrduAddress(pathname)) return moveTo(`/ur${pathname === "/" ? "" : pathname}`);
+  }
+  // A page without the /ur prefix is English at that address for everyone.
+  if (!prefix && hasUrduAddress(pathname) && request.method !== "GET") locale = "en";
+
+  /** Continues to the page in the reader's language. */
+  const proceed = () => {
+    const init = { request: { headers: request.headers } };
+    if (noLanguage) return NextResponse.next(init);
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+    const page = NextResponse.rewrite(url, init);
+    if (prefix === "ur" && saved !== "ur") {
+      page.cookies.set(LOCALE_COOKIE, "ur", { path: "/", maxAge: YEAR, sameSite: "lax" });
+    }
+    return page;
+  };
+
+  let response = proceed();
   const lowerPath = pathname.toLowerCase();
 
   // Verification and public content should not wait on an authentication call.
   // Protected pages perform the session refresh and authorization work below.
   if (
-    lowerPath === "/bingsiteauth.xml" ||
-    pathname === "/robots.txt" ||
-    pathname === "/sitemap.xml" ||
-    pathname === "/ads.txt" ||
-    pathname === "/llms.txt" ||
-    pathname === "/manifest.webmanifest" ||
+    (noLanguage && !lowerPath.startsWith("/api")) ||
     lowerPath === "/" ||
     PUBLIC_ROUTES.some((route) => matchesRoute(lowerPath, route.toLowerCase()))
   ) {
@@ -96,11 +140,7 @@ export async function proxy(request: NextRequest) {
             value,
             ...options,
           });
-          response = NextResponse.next({
-            request: {
-              headers: request.headers,
-            },
-          });
+          response = proceed();
           response.cookies.set({
             name,
             value,
@@ -113,11 +153,7 @@ export async function proxy(request: NextRequest) {
             value: "",
             ...options,
           });
-          response = NextResponse.next({
-            request: {
-              headers: request.headers,
-            },
-          });
+          response = proceed();
           response.cookies.set({
             name,
             value: "",

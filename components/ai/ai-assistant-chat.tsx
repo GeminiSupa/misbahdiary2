@@ -9,6 +9,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { getAiCapabilitiesStatus } from "@/lib/server/ai-status";
+import { useT } from "#i18n";
 
 type Message = {
   id: string;
@@ -23,6 +24,7 @@ type AiAssistantChatProps = {
 };
 
 export function AiAssistantChat({ matterId, className }: AiAssistantChatProps) {
+  const t = useT();
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
@@ -114,14 +116,12 @@ export function AiAssistantChat({ matterId, className }: AiAssistantChatProps) {
 
   return (
     <Card className={cn("flex h-[min(720px,calc(100dvh-14rem))] flex-col overflow-hidden", className)}>
-      {aiReady === false ? (
-        <p className="border-b border-border px-4 py-3 text-sm font-medium">
-          The assistant is not set up yet. Ask your administrator to add an AI service key.
-        </p>
-      ) : null}
+      {aiReady === false ? (<p className="border-b border-border px-4 py-3 text-sm font-medium">
+          {t("The assistant is not set up yet. Ask your administrator to add an AI service key.")}
+        </p>) : null}
 
       <div className="border-b border-border bg-warning-soft px-4 py-3 text-sm text-warning">
-        AI answers can be wrong and are not legal advice. What you type may be sent to an outside AI service, so leave out anything you are not allowed to share.
+        {t("AI answers can be wrong and are not legal advice. What you type may be sent to an outside AI service, so leave out anything you are not allowed to share.")}
       </div>
 
       <ScrollArea className="flex-1 p-4">
@@ -132,20 +132,19 @@ export function AiAssistantChat({ matterId, className }: AiAssistantChatProps) {
               className={cn(
                 "flex max-w-[90%] flex-col gap-2 rounded-2xl px-4 py-3 text-sm",
                 msg.role === "user"
-                  ? "ml-auto bg-primary text-primary-foreground"
+                  ? "ms-auto bg-primary text-primary-foreground"
                   : "bg-muted",
               )}
             >
               <div className="flex items-center gap-1.5 opacity-70">
                 {msg.role === "user" ? <User className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />}
                 <span className="text-xs font-semibold">
-                  {msg.role === "user" ? "You" : "Assistant"}
+                  {msg.role === "user" ? t("You") : t("Assistant")}
                 </span>
               </div>
-              <div className="whitespace-pre-wrap">{msg.content}</div>
-              {msg.sources && msg.sources.length > 0 ? (
-                <div className="mt-2 space-y-1 border-t border-border/50 pt-2">
-                  <p className="text-xs font-semibold opacity-70">Sources</p>
+              <div className="whitespace-pre-wrap">{msg.id === "welcome" ? t(msg.content) : msg.content}</div>
+              {msg.sources && msg.sources.length > 0 ? (<div className="mt-2 space-y-1 border-t border-border/50 pt-2">
+                  <p className="text-xs font-semibold opacity-70">{t("Sources")}</p>
                   {msg.sources.map((s, i) => (
                     <div key={i} className="flex items-start gap-1.5 text-xs opacity-90">
                       <FileText className="mt-0.5 h-3 w-3 shrink-0" />
@@ -154,16 +153,13 @@ export function AiAssistantChat({ matterId, className }: AiAssistantChatProps) {
                       </span>
                     </div>
                   ))}
-                </div>
-              ) : null}
+                </div>) : null}
             </div>
           ))}
-          {isLoading ? (
-            <div className="flex items-center gap-2 rounded-2xl bg-muted px-4 py-3 text-sm">
+          {isLoading ? (<div className="flex items-center gap-2 rounded-2xl bg-muted px-4 py-3 text-sm">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Thinking…
-            </div>
-          ) : null}
+              {t("Thinking…")}
+            </div>) : null}
           <div ref={bottomRef} />
         </div>
       </ScrollArea>
@@ -172,12 +168,12 @@ export function AiAssistantChat({ matterId, className }: AiAssistantChatProps) {
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask a question"
-          aria-label="Ask the assistant"
+          placeholder={t("Ask a question")}
+          aria-label={t("Ask the assistant")}
           disabled={isLoading || aiReady === false}
           className="flex-1"
         />
-        <Button type="submit" size="icon" aria-label="Send" disabled={isLoading || !input.trim() || aiReady === false}>
+        <Button type="submit" size="icon" aria-label={t("Send")} disabled={isLoading || !input.trim() || aiReady === false}>
           {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         </Button>
       </form>

@@ -8,9 +8,10 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { StatusPill } from "@/components/ui/status-pill";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
-import { markMessageAsRead } from "@/app/(app)/messages/actions";
+import { markMessageAsRead } from "@/app/[locale]/(app)/messages/actions";
 import type { Database } from "@/lib/supabase/database.types";
 import { formatDateTime } from "@/lib/time";
+import { useT } from "#i18n";
 
 type MessageRow = Database["public"]["Tables"]["messages"]["Row"];
 
@@ -40,6 +41,7 @@ type MessagesListProps = {
 };
 
 export function MessagesList({ messages: initialMessages, currentUserId, firmId }: MessagesListProps) {
+  const t = useT();
   const [messages, setMessages] = useState(initialMessages);
   const [activeTab, setActiveTab] = useState("all");
   const [markedReadIds, setMarkedReadIds] = useState<Set<string>>(new Set());
@@ -192,20 +194,17 @@ export function MessagesList({ messages: initialMessages, currentUserId, firmId 
       <TabsList className="grid w-full grid-cols-4">
         {tabs.map((tab) => (
           <TabsTrigger key={tab.value} value={tab.value} className="px-1">
-            {tab.label}
+            {t(tab.label)}
           </TabsTrigger>
         ))}
       </TabsList>
 
       <TabsContent value={activeTab} className="mt-3">
-        {filteredMessages.length === 0 ? (
-          <EmptyState
+        {filteredMessages.length === 0 ? (<EmptyState
             icon={<MessageSquare />}
-            title="No messages here"
-            description="Messages between you, your team and your clients appear here."
-          />
-        ) : (
-          <ul className="space-y-3">
+            title={t("No messages here")}
+            description={t("Messages between you, your team and your clients appear here.")}
+          />) : (<ul className="space-y-3">
             {filteredMessages.map((message) => {
               const mine = isMyMessage(message);
               const group = isGroupMessage(message);
@@ -215,30 +214,25 @@ export function MessagesList({ messages: initialMessages, currentUserId, firmId 
                   key={message.id}
                   className={cn(
                     "w-fit min-w-[60%] max-w-[90%] rounded-xl border px-4 py-3 sm:max-w-[80%]",
-                    mine ? "ml-auto border-transparent bg-secondary" : "border-border bg-card",
+                    mine ? "ms-auto border-transparent bg-secondary" : "border-border bg-card",
                     unread && "border-brand",
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-semibold">
-                      {mine
-                        ? group
-                          ? "You to everyone"
-                          : `You to ${message.recipient?.full_name || "Unknown"}`
-                        : `${message.sender?.full_name || "Unknown"}${group ? " to everyone" : ""}`}
+                      {mine ? group ? t("You to everyone") : t("You to {0}", [message.recipient?.full_name || t("Unknown")]) : group ? t("{0} to everyone", [message.sender?.full_name || t("Unknown")]) : message.sender?.full_name || t("Unknown")}
                     </p>
-                    {unread ? <StatusPill tone="brand">New</StatusPill> : null}
+                    {unread ? <StatusPill tone="brand">{t("New")}</StatusPill> : null}
                   </div>
                   <p className="mt-1 whitespace-pre-wrap break-words">{message.content}</p>
                   <p className="mt-1.5 text-xs text-muted-foreground">
-                    {formatDateTime(message.created_at)}
-                    {mine && !group ? (message.is_read ? " · Read" : " · Sent") : ""}
+                    {t.date(formatDateTime(message.created_at))}
+                    {mine && !group ? (message.is_read ? t(" · Read") : t(" · Sent")) : ""}
                   </p>
                 </li>
               );
             })}
-          </ul>
-        )}
+          </ul>)}
       </TabsContent>
     </Tabs>
   );

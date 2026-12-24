@@ -3,10 +3,11 @@
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
-import { uploadMatterDocument, getSignedMatterDocumentUrl } from "@/app/(app)/cases/[id]/actions";
+import { uploadMatterDocument, getSignedMatterDocumentUrl } from "@/app/[locale]/(app)/cases/[id]/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loader2, Download } from "lucide-react";
+import { useT } from "#i18n";
 
 type MatterDocumentUploaderProps = {
   matterId: string;
@@ -22,6 +23,7 @@ type DocumentDownloadButtonProps = {
 };
 
 export function MatterDocumentUploader({ matterId, hearingId }: MatterDocumentUploaderProps) {
+  const t = useT();
   const formRef = useRef<HTMLFormElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -67,22 +69,23 @@ export function MatterDocumentUploader({ matterId, hearingId }: MatterDocumentUp
         });
       }}
     >
-      <Input name="file" aria-label="Choose a file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.xls,.xlsx" />
+      <Input name="file" aria-label={t("Choose a file")} type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.xls,.xlsx" />
       <div className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <span className="min-w-0 wrap-break-word">
-          PDF, Word, Excel or photo, up to 10 MB
+          {t("PDF, Word, Excel or photo, up to 10 MB")}
         </span>
         <Button type="submit" size="sm" disabled={isPending} className="w-full sm:w-auto" variant="secondary">
           {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-          Upload
+          {t("Upload")}
         </Button>
       </div>
-      {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-destructive">{t.msg(error)}</p> : null}
     </form>
   );
 }
 
 export function DocumentDownloadButton({ documentId }: DocumentDownloadButtonProps) {
+  const t = useT();
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -110,9 +113,9 @@ export function DocumentDownloadButton({ documentId }: DocumentDownloadButtonPro
         disabled={isPending}
       >
         {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} 
-        <span className="sr-only sm:not-sr-only">Download</span>
+        <span className="sr-only sm:not-sr-only">{t("Download")}</span>
       </Button>
-      {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-destructive">{t.msg(error)}</p> : null}
     </div>
   );
 }

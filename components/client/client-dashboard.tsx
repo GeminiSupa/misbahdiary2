@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusPill, toneForStatus } from "@/components/ui/status-pill";
+import { useT } from "#i18n";
 
 type ClientProgressEntry = {
   id: string;
@@ -94,6 +95,7 @@ function truncate(text: string, max: number): string {
 type Row = { key: string; title: React.ReactNode; fields: Array<[string, React.ReactNode]> };
 
 function RowList({ rows, empty }: { rows: Row[]; empty: string }) {
+  const tr = useT();
   if (rows.length === 0) {
     return <p className="text-sm text-muted-foreground">{empty}</p>;
   }
@@ -101,11 +103,11 @@ function RowList({ rows, empty }: { rows: Row[]; empty: string }) {
     <ul className="divide-y divide-border">
       {rows.map((row) => (
         <li key={row.key} className="py-3 first:pt-0 last:pb-0">
-          <p className="font-medium leading-snug">{row.title}</p>
+          <p className="font-medium leading-snug">{typeof row.title === "string" ? tr(row.title) : row.title}</p>
           <dl className="mt-2 grid grid-cols-[6rem_1fr] gap-x-3 gap-y-1 text-sm">
             {row.fields.map(([label, value]) => (
               <div key={label} className="contents">
-                <dt className="text-muted-foreground">{label}</dt>
+                <dt className="text-muted-foreground">{tr(label)}</dt>
                 <dd className="min-w-0 break-words">{value}</dd>
               </div>
             ))}
@@ -117,6 +119,7 @@ function RowList({ rows, empty }: { rows: Row[]; empty: string }) {
 }
 
 export function ClientDashboard() {
+  const tr = useT();
   const [cases, setCases] = useState<ClientCase[]>([]);
   const [hearings, setHearings] = useState<ClientHearing[]>([]);
   const [payments, setPayments] = useState<ClientPayment[]>([]);
@@ -201,50 +204,39 @@ export function ClientDashboard() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4 sm:p-6">
-      <h1 className="text-xl font-bold tracking-tight sm:text-2xl">My case</h1>
+      <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{tr("My case")}</h1>
 
-      {loading ? <p className="text-sm text-muted-foreground">Loading…</p> : null}
-      {error ? (
-        <Card>
+      {loading ? <p className="text-sm text-muted-foreground">{tr("Loading…")}</p> : null}
+      {error ? (<Card>
           <CardContent className="pt-6">
-            <p className="text-sm text-destructive">{error}</p>
+            <p className="text-sm text-destructive">{tr.msg(error)}</p>
           </CardContent>
-        </Card>
-      ) : null}
+        </Card>) : null}
 
-      {!loading && !error ? (
-        <>
+      {!loading && !error ? (<>
           <Card>
             <CardHeader>
-              <CardTitle>Next hearing</CardTitle>
+              <CardTitle>{tr("Next hearing")}</CardTitle>
             </CardHeader>
             <CardContent>
-              {nextUpcomingHearing ? (
-                <div className="flex flex-col gap-1.5">
+              {nextUpcomingHearing ? (<div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-lg font-semibold">{formatDate(nextUpcomingHearing.scheduled_at)}</p>
-                    <StatusPill tone={toneForStatus(nextUpcomingHearing.status)}>{sentence(nextUpcomingHearing.status)}</StatusPill>
+                    <p className="text-lg font-semibold">{tr.date(formatDate(nextUpcomingHearing.scheduled_at))}</p>
+                    <StatusPill tone={toneForStatus(nextUpcomingHearing.status)}>{tr(sentence(nextUpcomingHearing.status))}</StatusPill>
                   </div>
-                  {nextUpcomingHearing.location ? (
-                    <p className="text-sm text-muted-foreground">Location: {nextUpcomingHearing.location}</p>
-                  ) : null}
-                  {nextUpcomingHearing.judge ? (
-                    <p className="text-sm text-muted-foreground">Judge: {nextUpcomingHearing.judge}</p>
-                  ) : null}
-                </div>
-              ) : (
-                <p className="text-sm text-muted-foreground">No hearing scheduled.</p>
-              )}
+                  {nextUpcomingHearing.location ? (<p className="text-sm text-muted-foreground">{tr("Location: {0}", [nextUpcomingHearing.location])}</p>) : null}
+                  {nextUpcomingHearing.judge ? (<p className="text-sm text-muted-foreground">{tr("Judge: {0}", [nextUpcomingHearing.judge])}</p>) : null}
+                </div>) : (<p className="text-sm text-muted-foreground">{tr("No hearing scheduled.")}</p>)}
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>My matters</CardTitle>
+              <CardTitle>{tr("My matters")}</CardTitle>
             </CardHeader>
             <CardContent>
               <RowList
-                empty="No matters found."
+                empty={tr("No matters found.")}
                 rows={cases.map((caseItem) => {
                   const latest = caseItem.progress[0];
                   return {
@@ -252,12 +244,12 @@ export function ClientDashboard() {
                     title: caseItem.title,
                     fields: [
                       ["Reference", caseItem.case_number],
-                      ["Status", sentence(caseItem.status)],
-                      ["Court", caseItem.court_name || "-"],
+                      ["Status", tr(sentence(caseItem.status))],
+                      ["Court", tr(caseItem.court_name) || "-"],
                       [
                         "Latest",
                         latest
-                          ? `${formatDateOnly(latest.date)}${latest.stage ? ` · ${latest.stage}` : ""}: ${truncate(latest.details, 120)}`
+                          ? `${tr.date(formatDateOnly(latest.date))}${latest.stage ? ` · ${latest.stage}` : ""}: ${truncate(latest.details, 120)}`
                           : "—",
                       ],
                     ],
@@ -269,14 +261,14 @@ export function ClientDashboard() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Updates from your lawyer</CardTitle>
+              <CardTitle>{tr("Updates from your lawyer")}</CardTitle>
             </CardHeader>
             <CardContent>
               <RowList
-                empty="No progress entries yet."
+                empty={tr("No progress entries yet.")}
                 rows={recentProgressRows.map((row) => ({
                   key: row.id,
-                  title: `${formatDateOnly(row.date)} · ${truncate(row.matterLabel, 48)}`,
+                  title: `${tr.date(formatDateOnly(row.date))} · ${truncate(row.matterLabel, 48)}`,
                   fields: [
                     ["Stage", row.stage || "—"],
                     ["Details", row.details],
@@ -288,16 +280,16 @@ export function ClientDashboard() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Other hearings</CardTitle>
+              <CardTitle>{tr("Other hearings")}</CardTitle>
             </CardHeader>
             <CardContent>
               <RowList
-                empty="No hearing history found."
+                empty={tr("No hearing history found.")}
                 rows={hearingHistory.map((hearing) => ({
                   key: hearing.id,
-                  title: formatDate(hearing.scheduled_at),
+                  title: tr.date(formatDate(hearing.scheduled_at)),
                   fields: [
-                    ["Status", sentence(hearing.status)],
+                    ["Status", tr(sentence(hearing.status))],
                     ["Location", hearing.location || "-"],
                     ["Judge", hearing.judge || "-"],
                   ],
@@ -308,18 +300,18 @@ export function ClientDashboard() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Invoices</CardTitle>
+              <CardTitle>{tr("Invoices")}</CardTitle>
             </CardHeader>
             <CardContent>
               <RowList
-                empty="No payment history found."
+                empty={tr("No payment history found.")}
                 rows={payments.map((payment) => ({
                   key: payment.id,
-                  title: `Invoice ${payment.invoice_number}`,
+                  title: tr("Invoice {0}", [payment.invoice_number]),
                   fields: [
-                    ["Status", sentence(payment.status)],
-                    ["Issued", formatDateOnly(payment.issue_date)],
-                    ["Paid", formatDateOnly(payment.paid_at)],
+                    ["Status", tr(sentence(payment.status))],
+                    ["Issued", tr.date(formatDateOnly(payment.issue_date))],
+                    ["Paid", tr.date(formatDateOnly(payment.paid_at))],
                     ["Total", formatCurrency(payment.total_amount, payment.billing_currency)],
                     ["Received", formatCurrency(payment.amount_paid, payment.billing_currency)],
                   ],
@@ -327,8 +319,7 @@ export function ClientDashboard() {
               />
             </CardContent>
           </Card>
-        </>
-      ) : null}
+        </>) : null}
     </div>
   );
 }

@@ -16,12 +16,13 @@ import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { updateHearing, type HearingUpdateValues } from "@/app/(app)/calendar/actions";
+import { updateHearing, type HearingUpdateValues } from "@/app/[locale]/(app)/calendar/actions";
 import { hearingStatusOptions } from "@/lib/constants/hearings";
 import { updateSchema } from "@/lib/validation/hearings";
 import { useToast } from "@/hooks/use-toast";
 import { toPakistanInput } from "@/lib/time";
 import { CalendarClock, Loader2 } from "lucide-react";
+import { useT } from "#i18n";
 
 type HearingEditDialogProps = {
   hearing: {
@@ -37,6 +38,7 @@ type HearingEditDialogProps = {
 };
 
 export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) {
+  const t = useT();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -91,14 +93,14 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
       <DialogTrigger asChild>
         <Button variant="ghost" size="sm" className="flex-1 sm:flex-none">
           <CalendarClock className="h-4 w-4" />
-          Reschedule
+          {t("Reschedule")}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Update hearing</DialogTitle>
+          <DialogTitle>{t("Update hearing")}</DialogTitle>
           <DialogDescription>
-            The client and your team are told about the change.
+            {t("The client and your team are told about the change.")}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -108,12 +110,12 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
               name="matterId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Matter</FormLabel>
+                  <FormLabel>{t("Matter")}</FormLabel>
                   <FormControl>
                     <NativeSelect {...field}>
                       {matters.map((matter) => (
                         <option key={matter.id} value={matter.id}>
-                          {matter.label}
+                          {t(matter.label)}
                         </option>
                       ))}
                     </NativeSelect>
@@ -129,7 +131,7 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
                 name="scheduledAt"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Date & time</FormLabel>
+                    <FormLabel>{t("Date & time")}</FormLabel>
                     <FormControl>
                       <Input {...field} type="datetime-local" />
                     </FormControl>
@@ -143,7 +145,7 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
                 name="durationMinutes"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Duration (minutes)</FormLabel>
+                    <FormLabel>{t("Duration (minutes)")}</FormLabel>
                     <FormControl>
                       <Input {...field} type="number" min={5} step={5} />
                     </FormControl>
@@ -158,9 +160,9 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
               name="location"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Court</FormLabel>
+                  <FormLabel>{t("Court")}</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="Court name or location" />
+                    <Input {...field} placeholder={t("Court name or location")} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -172,12 +174,12 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
               name="status"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Status</FormLabel>
+                  <FormLabel>{t("Status")}</FormLabel>
                   <FormControl>
                     <NativeSelect {...field}>
                       {hearingStatusOptions.map((option) => (
                         <option key={option.value} value={option.value}>
-                          {option.label}
+                          {t(option.label)}
                         </option>
                       ))}
                     </NativeSelect>
@@ -192,12 +194,12 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
               name="notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nature of Proceedings</FormLabel>
+                  <FormLabel>{t("Nature of Proceedings")}</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={3}
-                      placeholder="Describe the nature of proceedings, guidance or preparation notes..."
+                      placeholder={t("Describe the nature of proceedings, guidance or preparation notes...")}
                       className="resize-none"
                     />
                   </FormControl>
@@ -206,14 +208,12 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
               )}
             />
 
-            {formError ? (
-              <p role="alert" className="text-sm text-destructive">
-                {formError}
-              </p>
-            ) : null}
+            {formError ? (<p role="alert" className="text-sm text-destructive">
+                {t.msg(formError)}
+              </p>) : null}
             <Button type="submit" disabled={isPending} className="w-full">
               {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              {isPending ? "Saving…" : "Save changes"}
+              {isPending ? t("Saving…") : t("Save changes")}
             </Button>
           </form>
         </Form>

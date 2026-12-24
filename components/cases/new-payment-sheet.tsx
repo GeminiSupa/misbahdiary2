@@ -5,6 +5,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { PaymentForm } from "@/components/cases/payment-form";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
+import { useT } from "#i18n";
 
 type NewPaymentSheetProps = {
   matterId: string;
@@ -19,21 +20,20 @@ export function NewPaymentSheet({
   currentPaid = 0,
   trigger,
 }: NewPaymentSheetProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        {trigger || (
-          <Button variant="default" size="sm" className="flex-1 sm:flex-none">
+        {trigger || (<Button variant="default" size="sm" className="flex-1 sm:flex-none">
             <Plus className="h-4 w-4 shrink-0" />
-            <span>Record payment</span>
-          </Button>
-        )}
+            <span>{t("Record payment")}</span>
+          </Button>)}
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>Record payment</SheetTitle>
+          <SheetTitle>{t("Record payment")}</SheetTitle>
         </SheetHeader>
         <div>
           <PaymentForm

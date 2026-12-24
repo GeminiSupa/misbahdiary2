@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { CalendarDays, CalendarPlus, Check, FileCheck2, FileUp, Loader2, MapPin } from "lucide-react";
-import { markHearingCompleted } from "@/app/(app)/calendar/actions";
+import { markHearingCompleted } from "@/app/[locale]/(app)/calendar/actions";
 import { HearingEditDialog } from "@/components/calendar/hearing-edit-dialog";
 import { MatterDocumentUploader } from "@/components/cases/matter-document-uploader";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,8 @@ import { hearingStatusOptions } from "@/lib/constants/hearings";
 import { useToast } from "@/hooks/use-toast";
 import { formatDate, formatDay, formatTime, pakistanDate } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
+import type { Translator } from "@/lib/i18n/translate";
 
 type HearingRecord = {
   id: string;
@@ -43,6 +45,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const statusLabel = new Map<string, string>(hearingStatusOptions.map((option) => [option.value, option.label]));
 
 export function HearingTimeline({ hearings, matters, highlightId }: HearingTimelineProps) {
+  const t = useT();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
   const today = pakistanDate();
@@ -81,8 +84,8 @@ export function HearingTimeline({ hearings, matters, highlightId }: HearingTimel
     return (
       <EmptyState
         icon={<CalendarDays />}
-        title="No hearings yet"
-        description="Schedule a hearing and it appears here, on the dashboard and in the client's portal."
+        title={t("No hearings yet")}
+        description={t("Schedule a hearing and it appears here, on the dashboard and in the client's portal.")}
       />
     );
   }
@@ -93,7 +96,7 @@ export function HearingTimeline({ hearings, matters, highlightId }: HearingTimel
         {groupByDay(items).map(([day, dayHearings]) => (
           <section key={day}>
             <h2 className={cn("mb-2 text-sm font-semibold", day === today ? "text-brand-text" : "text-muted-foreground")}>
-              {dayHeading(day, today)}
+              {dayHeading(day, today, t)}
             </h2>
             <div className="space-y-2.5">
               {dayHearings.map((hearing) => (
@@ -116,28 +119,28 @@ export function HearingTimeline({ hearings, matters, highlightId }: HearingTimel
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         <div className="sap-tile p-3 sm:p-4">
-          <StatBody label="Today" value={counts.today} />
+          <StatBody label={t("Today")} value={counts.today} />
         </div>
         <div className="sap-tile p-3 sm:p-4">
-          <StatBody label="Next 7 days" value={counts.week} />
+          <StatBody label={t("Next 7 days")} value={counts.week} />
         </div>
         <div className="sap-tile p-3 sm:p-4">
-          <StatBody label="Orders due" value={counts.orders} />
+          <StatBody label={t("Orders due")} value={counts.orders} />
         </div>
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <SearchInput value={query} onChange={setQuery} placeholder="Search client, matter, court" />
+        <SearchInput value={query} onChange={setQuery} placeholder={t("Search client, matter, court")} />
         <NativeSelect
-          aria-label="Filter by status"
+          aria-label={t("Filter by status")}
           value={status}
           onChange={(event) => setStatus(event.target.value)}
           className="sm:w-48 sm:shrink-0"
         >
-          <option value="all">All statuses</option>
+          <option value="all">{t("All statuses")}</option>
           {hearingStatusOptions.map((option) => (
             <option key={option.value} value={option.value}>
-              {option.label}
+              {t(option.label)}
             </option>
           ))}
         </NativeSelect>
@@ -145,14 +148,14 @@ export function HearingTimeline({ hearings, matters, highlightId }: HearingTimel
 
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="grid w-full grid-cols-2 sm:w-80">
-          <TabsTrigger value="upcoming">Upcoming ({upcoming.length})</TabsTrigger>
-          <TabsTrigger value="past">Past ({past.length})</TabsTrigger>
+          <TabsTrigger value="upcoming">{t("Upcoming ({0})", [upcoming.length])}</TabsTrigger>
+          <TabsTrigger value="past">{t("Past ({0})", [past.length])}</TabsTrigger>
         </TabsList>
         <TabsContent value="upcoming" className="mt-4">
-          {renderDays(upcoming, "No upcoming hearings to show")}
+          {renderDays(upcoming, t("No upcoming hearings to show"))}
         </TabsContent>
         <TabsContent value="past" className="mt-4">
-          {renderDays(past, "No past hearings to show")}
+          {renderDays(past, t("No past hearings to show"))}
         </TabsContent>
       </Tabs>
     </div>
@@ -168,10 +171,10 @@ function groupByDay(items: HearingRecord[]) {
   return [...days];
 }
 
-function dayHeading(day: string, today: string) {
-  const label = day.slice(0, 4) === today.slice(0, 4) ? formatDay(day) : formatDate(day);
-  if (day === today) return `Today, ${label}`;
-  if (day === pakistanDate(new Date(today).getTime() + DAY_MS)) return `Tomorrow, ${label}`;
+function dayHeading(day: string, today: string, t: Translator) {
+  const label = t.date(day.slice(0, 4) === today.slice(0, 4) ? formatDay(day) : formatDate(day));
+  if (day === today) return t("Today, {0}", [label]);
+  if (day === pakistanDate(new Date(today).getTime() + DAY_MS)) return t("Tomorrow, {0}", [label]);
   return label;
 }
 
@@ -184,6 +187,7 @@ function HearingCard({
   matters: Array<{ id: string; label: string }>;
   highlighted: boolean;
 }) {
+  const t = useT();
   const ref = useRef<HTMLElement>(null);
   const { toast } = useToast();
   const [isCompleting, startTransition] = useTransition();
@@ -211,18 +215,14 @@ function HearingCard({
   return (
     <article ref={ref} className={cn("sap-tile p-4", highlighted && "border-ring ring-2 ring-ring/30")}>
       <div className="flex gap-3 sm:gap-4">
-        <p className="w-[4.6rem] shrink-0 pt-px text-sm font-bold tabular-nums">{formatTime(hearing.scheduledAt)}</p>
+        <p className="w-[4.6rem] shrink-0 pt-px text-sm font-bold tabular-nums">{t.date(formatTime(hearing.scheduledAt))}</p>
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            {hearing.matterId ? (
-              <Link href={`/cases/${hearing.matterId}`} className="min-w-0 truncate font-semibold hover:underline">
+            {hearing.matterId ? (<Link href={`/cases/${hearing.matterId}`} className="min-w-0 truncate font-semibold hover:underline">
                 {hearing.clientName}
-              </Link>
-            ) : (
-              <p className="min-w-0 truncate font-semibold">{hearing.clientName}</p>
-            )}
+              </Link>) : (<p className="min-w-0 truncate font-semibold">{hearing.clientName}</p>)}
             <StatusPill tone={toneForStatus(hearing.status)}>
-              {statusLabel.get(hearing.status) ?? hearing.status}
+              {t(statusLabel.get(hearing.status)) ?? t(hearing.status)}
             </StatusPill>
           </div>
           <p className="mt-0.5 truncate text-sm text-muted-foreground">{hearing.matterSerial}</p>
@@ -231,49 +231,39 @@ function HearingCard({
             <span className="min-w-0 break-words">{hearing.location || hearing.matterCourt}</span>
           </p>
           {hearing.notes ? <p className="mt-2 line-clamp-3 whitespace-pre-line text-sm">{hearing.notes}</p> : null}
-          {hearing.hasOrder ? (
-            <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-success">
+          {hearing.hasOrder ? (<p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-success">
               <FileCheck2 className="h-4 w-4" aria-hidden />
-              Order on file
-            </p>
-          ) : null}
+              {t("Order on file")}
+            </p>) : null}
         </div>
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3 sm:flex sm:flex-wrap">
-        {open ? (
-          <Button variant="secondary" size="sm" disabled={isCompleting} onClick={complete}>
+        {open ? (<Button variant="secondary" size="sm" disabled={isCompleting} onClick={complete}>
             {isCompleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
-            Mark done
-          </Button>
-        ) : null}
+            {t("Mark done")}
+          </Button>) : null}
         <HearingEditDialog hearing={hearing} matters={matters} />
-        {hearing.matterId ? (
-          <Button
+        {hearing.matterId ? (<Button
             variant="ghost"
             size="sm"
             aria-expanded={showUpload}
             onClick={() => setShowUpload((shown) => !shown)}
           >
             <FileUp className="h-4 w-4" />
-            Add order
-          </Button>
-        ) : null}
-        {open ? (
-          <Button variant="ghost" size="sm" asChild className="sm:ml-auto">
+            {t("Add order")}
+          </Button>) : null}
+        {open ? (<Button variant="ghost" size="sm" asChild className="sm:ms-auto">
             <a href={`/api/hearings/${hearing.id}/ics`}>
               <CalendarPlus className="h-4 w-4" />
-              Add to phone
+              {t("Add to phone")}
             </a>
-          </Button>
-        ) : null}
+          </Button>) : null}
       </div>
 
-      {showUpload ? (
-        <div className="mt-3">
+      {showUpload ? (<div className="mt-3">
           <MatterDocumentUploader matterId={hearing.matterId} hearingId={hearing.id} />
-        </div>
-      ) : null}
+        </div>) : null}
     </article>
   );
 }

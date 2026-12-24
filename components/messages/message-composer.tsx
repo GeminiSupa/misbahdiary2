@@ -10,9 +10,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { useToast } from "@/hooks/use-toast";
-import { sendMessage } from "@/app/(app)/messages/actions";
+import { sendMessage } from "@/app/[locale]/(app)/messages/actions";
 import { Loader2, Send } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useT } from "#i18n";
 
 const messageSchema = z.object({
   recipient_id: z.string().optional(),
@@ -46,6 +47,7 @@ export function MessageComposer({
   currentUserId,
   firmId,
 }: MessageComposerProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -155,76 +157,60 @@ export function MessageComposer({
           htmlFor="group-message"
           className="py-2"
         >
-          Send to all team members
+          {t("Send to all team members")}
         </Label>
       </div>
 
-      {!isGroup && (
-        <div className="space-y-2">
-          <Label htmlFor="recipient">Send to</Label>
+      {!isGroup && (<div className="space-y-2">
+          <Label htmlFor="recipient">{t("Send to")}</Label>
           <NativeSelect id="recipient" {...form.register("recipient_id")} disabled={isPending}>
-            <option value="">Choose a person</option>
-            {teamMembers.length > 0 ? (
-              <optgroup label="Team">
+            <option value="">{t("Choose a person")}</option>
+            {teamMembers.length > 0 ? (<optgroup label={t("Team")}>
                 {teamMembers.map((member) => (
                   <option key={member.id} value={`team:${member.id}`}>
-                    {member.full_name || "Unnamed member"}
+                    {member.full_name || t("Unnamed member")}
                   </option>
                 ))}
-              </optgroup>
-            ) : null}
-            {clients.length > 0 ? (
-              <optgroup label="Clients with portal access">
+              </optgroup>) : null}
+            {clients.length > 0 ? (<optgroup label={t("Clients with portal access")}>
                 {clients.map((client) => (
                   <option key={client.id} value={`client:${client.id}`}>
-                    {client.full_name || "Unnamed client"}
+                    {client.full_name || t("Unnamed client")}
                   </option>
                 ))}
-              </optgroup>
-            ) : null}
+              </optgroup>) : null}
           </NativeSelect>
-          {form.formState.errors.recipient_id && (
-            <p className="text-sm text-destructive">
-              {form.formState.errors.recipient_id.message}
-            </p>
-          )}
-        </div>
-      )}
+          {form.formState.errors.recipient_id && (<p className="text-sm text-destructive">
+              {t.msg(form.formState.errors.recipient_id.message)}
+            </p>)}
+        </div>)}
 
       <div className="space-y-2">
-        <Label htmlFor="content">Message</Label>
+        <Label htmlFor="content">{t("Message")}</Label>
         <Textarea
           id="content"
           {...form.register("content")}
-          placeholder="Write your message"
+          placeholder={t("Write your message")}
           rows={4}
           disabled={isPending}
           className="resize-none"
         />
         <div className="flex items-center justify-between">
-          {form.formState.errors.content && (
-            <p className="text-sm text-destructive">
-              {form.formState.errors.content.message}
-            </p>
-          )}
-          {(form.watch("content")?.length || 0) > 4500 ? (
-            <p className="ml-auto text-sm text-muted-foreground">{5000 - (form.watch("content")?.length || 0)} characters left</p>
-          ) : null}
+          {form.formState.errors.content && (<p className="text-sm text-destructive">
+              {t.msg(form.formState.errors.content.message)}
+            </p>)}
+          {(form.watch("content")?.length || 0) > 4500 ? (<p className="ms-auto text-sm text-muted-foreground">{t("{0} characters left", [5000 - (form.watch("content")?.length || 0)])}</p>) : null}
         </div>
       </div>
 
       <Button type="submit" disabled={isPending} className="w-full">
-        {isPending ? (
-          <>
+        {isPending ? (<>
             <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-            <span>Sending…</span>
-          </>
-        ) : (
-          <>
+            <span>{t("Sending…")}</span>
+          </>) : (<>
             <Send className="h-4 w-4 shrink-0" />
-            <span>Send</span>
-          </>
-        )}
+            <span>{t("Send")}</span>
+          </>)}
       </Button>
     </form>
   );

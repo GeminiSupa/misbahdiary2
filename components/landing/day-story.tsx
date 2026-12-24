@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 const STEPS = [
   {
@@ -52,6 +53,7 @@ function Phone({ screen, alt, className }: { screen: string; alt: string; classN
 
 /** Four moments of a court day. On wide screens one phone stays put and changes as you scroll. */
 export function DayStory() {
+  const t = useT();
   const [active, setActive] = useState(0);
   const steps = useRef<(HTMLLIElement | null)[]>([]);
 
@@ -80,11 +82,11 @@ export function DayStory() {
             }}
             className="border-t border-[#c9d2e0] py-10 lg:flex lg:min-h-[62vh] lg:flex-col lg:justify-center lg:py-12"
           >
-            <p className="text-base font-semibold text-brand-text">{step.when}</p>
-            <h3 className="mt-2 max-w-lg text-2xl font-bold leading-tight sm:text-3xl">{step.title}</h3>
-            <p className="mt-3 max-w-lg text-lg leading-relaxed text-muted-foreground">{step.text}</p>
+            <p className="text-base font-semibold text-brand-text">{t(step.when)}</p>
+            <h3 className="mt-2 max-w-lg text-2xl font-bold leading-tight sm:text-3xl">{t(step.title)}</h3>
+            <p className="mt-3 max-w-lg text-lg leading-relaxed text-muted-foreground">{t(step.text)}</p>
             <div className="rise mx-auto mt-8 h-[380px] max-w-[290px] overflow-hidden lg:hidden">
-              <Phone screen={step.screen} alt={step.alt} />
+              <Phone screen={step.screen} alt={t(step.alt)} />
             </div>
           </li>
         ))}
@@ -102,7 +104,7 @@ export function DayStory() {
                   active === index ? "opacity-100" : index < active ? "-translate-y-6 opacity-0" : "translate-y-6 opacity-0",
                 )}
               >
-                <Phone screen={step.screen} alt={step.alt} />
+                <Phone screen={step.screen} alt={t(step.alt)} />
               </div>
             ))}
           </div>

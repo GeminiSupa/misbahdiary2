@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { updateNotificationPreferences } from "@/app/(app)/settings/actions";
+import { updateNotificationPreferences } from "@/app/[locale]/(app)/settings/actions";
 import {
   Form,
   FormControl,
@@ -18,6 +18,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
 import { notificationPreferencesSchema } from "@/lib/validation/settings";
 import type { NotificationPreferencesSchema } from "@/lib/validation/settings";
+import { useT } from "#i18n";
 
 type NotificationSettingsFormProps = {
   initialValues: {
@@ -28,6 +29,7 @@ type NotificationSettingsFormProps = {
 };
 
 export function NotificationSettingsForm({ initialValues }: NotificationSettingsFormProps) {
+  const t = useT();
   const [formError, setFormError] = useState<string | null>(null);
   const [formSuccess, setFormSuccess] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -70,31 +72,27 @@ export function NotificationSettingsForm({ initialValues }: NotificationSettings
   };
 
   const toggleTrackClass =
-    "w-11 h-6 rounded-full border border-border bg-muted transition-colors peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/40 peer-focus:ring-offset-2 peer-focus:ring-offset-background peer-checked:bg-primary peer-checked:border-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-background after:border after:border-border after:rounded-full after:h-5 after:w-5 after:transition-transform after:shadow-sm peer-checked:after:translate-x-5";
+    "w-11 h-6 rounded-full border border-border bg-muted transition-colors peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/40 peer-focus:ring-offset-2 peer-focus:ring-offset-background peer-checked:bg-primary peer-checked:border-primary after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-background after:border after:border-border after:rounded-full after:h-5 after:w-5 after:transition-transform after:shadow-sm peer-checked:after:translate-x-5";
 
   return (
     <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
       <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
         <div>
-          <h2 className="text-base sm:text-lg font-semibold text-foreground">Notification preferences</h2>
+          <h2 className="text-base sm:text-lg font-semibold text-foreground">{t("Notification preferences")}</h2>
           <p className="text-sm text-muted-foreground mt-0.5">
-            Choose which alerts you receive.
+            {t("Choose which alerts you receive.")}
           </p>
         </div>
 
-        {formError && (
-          <Alert variant="destructive">
-            <AlertTitle>Unable to save changes</AlertTitle>
-            <AlertDescription>{formError}</AlertDescription>
-          </Alert>
-        )}
+        {formError && (<Alert variant="destructive">
+            <AlertTitle>{t("Unable to save changes")}</AlertTitle>
+            <AlertDescription>{t.msg(formError)}</AlertDescription>
+          </Alert>)}
 
-        {formSuccess && (
-          <Alert className="border-primary/40 bg-primary/5">
-            <AlertTitle>Preferences updated</AlertTitle>
-            <AlertDescription>{formSuccess}</AlertDescription>
-          </Alert>
-        )}
+        {formSuccess && (<Alert className="border-primary/40 bg-primary/5">
+            <AlertTitle>{t("Preferences updated")}</AlertTitle>
+            <AlertDescription>{t.msg(formSuccess)}</AlertDescription>
+          </Alert>)}
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 sm:space-y-6">
@@ -107,10 +105,10 @@ export function NotificationSettingsForm({ initialValues }: NotificationSettings
                     <div className="flex items-start gap-3 flex-1 min-w-0">
                       <div className="min-w-0">
                         <FormLabel className="text-sm font-medium text-foreground cursor-pointer">
-                          Hearing reminders
+                          {t("Hearing reminders")}
                         </FormLabel>
                         <FormDescription className="text-sm mt-0.5 text-muted-foreground">
-                          A reminder the day before each hearing.
+                          {t("A reminder the day before each hearing.")}
                         </FormDescription>
                       </div>
                     </div>
@@ -137,10 +135,10 @@ export function NotificationSettingsForm({ initialValues }: NotificationSettings
                     <div className="flex items-start gap-3 flex-1 min-w-0">
                       <div className="min-w-0">
                         <FormLabel className="text-sm font-medium text-foreground cursor-pointer">
-                          Invoice reminders
+                          {t("Invoice reminders")}
                         </FormLabel>
                         <FormDescription className="text-sm mt-0.5 text-muted-foreground">
-                          When an invoice is issued, paid or due soon.
+                          {t("When an invoice is issued, paid or due soon.")}
                         </FormDescription>
                       </div>
                     </div>
@@ -167,10 +165,10 @@ export function NotificationSettingsForm({ initialValues }: NotificationSettings
                     <div className="flex items-start gap-3 flex-1 min-w-0">
                       <div className="min-w-0">
                         <FormLabel className="text-sm font-medium text-foreground cursor-pointer">
-                          Product updates
+                          {t("Product updates")}
                         </FormLabel>
                         <FormDescription className="text-sm mt-0.5 text-muted-foreground">
-                          News about new features.
+                          {t("News about new features.")}
                         </FormDescription>
                       </div>
                     </div>
@@ -198,16 +196,12 @@ export function NotificationSettingsForm({ initialValues }: NotificationSettings
                 disabled={isSubmitting}
                 className="w-full sm:w-auto"
               >
-                {isSubmitting ? (
-                  <>
+                {isSubmitting ? (<>
                     <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                    Saving…
-                  </>
-                ) : (
-                  <>
-                    Save preferences
-                  </>
-                )}
+                    {t("Saving…")}
+                  </>) : (<>
+                    {t("Save preferences")}
+                  </>)}
               </Button>
             </div>
           </form>

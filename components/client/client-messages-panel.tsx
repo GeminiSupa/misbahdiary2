@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Loader2 } from "lucide-react";
+import { useT } from "#i18n";
 
 type LawyerOption = { id: string; full_name: string | null; role: string };
 
@@ -25,6 +26,7 @@ type MessageRow = {
 };
 
 export function ClientMessagesPanel() {
+  const t = useT();
   const [lawyers, setLawyers] = useState<LawyerOption[]>([]);
   const [lawyerId, setLawyerId] = useState<string>("");
   const [messages, setMessages] = useState<MessageRow[]>([]);
@@ -120,29 +122,22 @@ export function ClientMessagesPanel() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Messages</h1>
+      <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{t("Messages")}</h1>
 
-      {error ? (
-        <p className="text-sm text-destructive" role="alert">
-          {error}
-        </p>
-      ) : null}
+      {error ? (<p className="text-sm text-destructive" role="alert">
+          {t.msg(error)}
+        </p>) : null}
 
       <Card>
         <CardContent className="space-y-4 pt-5">
-          {loadingLawyers ? (
-            <p className="text-sm text-muted-foreground flex items-center gap-2">
+          {loadingLawyers ? (<p className="text-sm text-muted-foreground flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Loading…
-            </p>
-          ) : lawyers.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No lawyers are available to message yet.</p>
-          ) : (
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Lawyer</label>
+              {t("Loading…")}
+            </p>) : lawyers.length === 0 ? (<p className="text-sm text-muted-foreground">{t("No lawyers are available to message yet.")}</p>) : (<div className="space-y-2">
+              <label className="text-sm font-medium">{t("Lawyer")}</label>
               <Select value={lawyerId} onValueChange={setLawyerId}>
                 <SelectTrigger className="w-full max-w-md">
-                  <SelectValue placeholder="Select lawyer" />
+                  <SelectValue placeholder={t("Select lawyer")} />
                 </SelectTrigger>
                 <SelectContent>
                   {lawyers.map((l) => (
@@ -152,40 +147,33 @@ export function ClientMessagesPanel() {
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-          )}
+            </div>)}
 
           <div className="max-h-[360px] space-y-3 overflow-y-auto rounded-md border border-border bg-muted/20 p-3">
-            {loadingMessages ? (
-              <p className="text-sm text-muted-foreground flex items-center gap-2">
+            {loadingMessages ? (<p className="text-sm text-muted-foreground flex items-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Loading messages…
-              </p>
-            ) : !lawyerId ? null : messages.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No messages yet with {titleForLawyer}.</p>
-            ) : (
-              messages.map((m) => {
+                {t("Loading messages…")}
+              </p>) : !lawyerId ? null : messages.length === 0 ? (<p className="text-sm text-muted-foreground">{t("No messages yet with {0}.", [titleForLawyer])}</p>) : (messages.map((m) => {
                 const mine = currentUserId && m.sender_auth_user_id === currentUserId;
                 return (
                   <div
                     key={m.id}
                     className={`rounded-lg px-3 py-2 text-sm ${
-                      mine ? "ml-8 bg-primary text-primary-foreground" : "mr-8 bg-card border border-border"
+                      mine ? "ms-8 bg-primary text-primary-foreground" : "me-8 bg-card border border-border"
                     }`}
                   >
                     <p className="text-xs opacity-80 mb-1">
-                      {mine ? "You" : "Law firm"} · {formatDateTime(m.created_at)}
+                      {mine ? t("You") : t("Law firm")} · {t.date(formatDateTime(m.created_at))}
                     </p>
                     <p className="whitespace-pre-wrap">{m.content}</p>
                   </div>
                 );
-              })
-            )}
+              }))}
           </div>
 
           <div className="space-y-2">
             <Textarea
-              placeholder="Write your message…"
+              placeholder={t("Write your message…")}
               value={content}
               onChange={(e) => setContent(e.target.value)}
               rows={4}
@@ -193,14 +181,10 @@ export function ClientMessagesPanel() {
               className="resize-none"
             />
             <Button type="button" className="w-full sm:w-auto" onClick={() => void handleSend()} disabled={!lawyerId || sending || !content.trim()}>
-              {sending ? (
-                <>
+              {sending ? (<>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Sending
-                </>
-              ) : (
-                "Send"
-              )}
+                  {t("Sending")}
+                </>) : (t("Send"))}
             </Button>
           </div>
         </CardContent>

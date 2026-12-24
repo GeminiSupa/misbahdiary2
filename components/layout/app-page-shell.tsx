@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 type AppPageShellProps = {
   children: ReactNode;
@@ -19,6 +20,7 @@ type AppPageHeroProps = {
 
 /** Standard page heading: title on the left, main action on the right (full width on phones). */
 export function AppPageHero({ icon, title, description, actions }: AppPageHeroProps) {
+  const t = useT();
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-3">
@@ -26,8 +28,8 @@ export function AppPageHero({ icon, title, description, actions }: AppPageHeroPr
           {icon}
         </div>
         <div className="min-w-0">
-          <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h1>
-          {description ? <p className="mt-0.5 text-sm text-muted-foreground">{description}</p> : null}
+          <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{t(title)}</h1>
+          {description ? <p className="mt-0.5 text-sm text-muted-foreground">{t(description)}</p> : null}
         </div>
       </div>
       {actions ? <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">{actions}</div> : null}

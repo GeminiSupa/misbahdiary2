@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import {
   DndContext,
   closestCenter,
@@ -32,9 +32,10 @@ import { TemplatesWidget } from "./templates-widget";
 import { AiAssistantWidget } from "./ai-assistant-widget";
 import { RevenueChartCard } from "./revenue-chart-card";
 import type { MonthlyDatum } from "@/lib/dashboard/metrics";
-import { saveDashboardPreferences } from "@/app/(app)/dashboard/actions";
+import { saveDashboardPreferences } from "@/app/[locale]/(app)/dashboard/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
+import { useT } from "#i18n";
 
 type CustomizableDashboardProps = {
   initialWidgets: DashboardWidget[];
@@ -65,6 +66,7 @@ export function CustomizableDashboard({
   showHeader = true,
   revenueChartData = [],
 }: CustomizableDashboardProps) {
+  const t = useT();
   const [widgets, setWidgets] = useState<DashboardWidget[]>(initialWidgets);
   const [isCustomizing, setIsCustomizing] = useState(false);
   const { toast } = useToast();
@@ -155,13 +157,11 @@ export function CustomizableDashboard({
     <div className="space-y-4">
 
       {/* Customization Panel */}
-      {isCustomizing && (
-        <DashboardCustomizationPanel
+      {isCustomizing && (<DashboardCustomizationPanel
           widgets={widgets}
           onUpdateWidget={handleWidgetUpdate}
           onToggleVisibility={handleToggleVisibility}
-        />
-      )}
+        />)}
 
       {/* Widgets Grid - Mobile First */}
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
@@ -177,20 +177,17 @@ export function CustomizableDashboard({
                 revenueChartData={revenueChartData}
               />
             ))}
-            {visibleWidgets.length === 0 && (
-              <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center sm:col-span-2 lg:col-span-3">
-                <p className="font-medium text-foreground">Everything is hidden</p>
+            {visibleWidgets.length === 0 && (<div className="rounded-xl border border-dashed border-border bg-card p-8 text-center sm:col-span-2 lg:col-span-3">
+                <p className="font-medium text-foreground">{t("Everything is hidden")}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Choose Customise dashboard below to turn one back on.
+                  {t("Choose Customise dashboard below to turn one back on.")}
                 </p>
-              </div>
-            )}
+              </div>)}
           </div>
         </SortableContext>
       </DndContext>
 
-      {showHeader && (
-        <div className="flex justify-end">
+      {showHeader && (<div className="flex justify-end">
           <Button
             variant={isCustomizing ? "default" : "ghost"}
             size="sm"
@@ -198,10 +195,9 @@ export function CustomizableDashboard({
             onClick={() => setIsCustomizing(!isCustomizing)}
           >
             <Settings2 className="h-4 w-4 shrink-0" />
-            <span className="whitespace-nowrap">{isCustomizing ? "Done" : "Customise dashboard"}</span>
+            <span className="whitespace-nowrap">{isCustomizing ? t("Done") : t("Customise dashboard")}</span>
           </Button>
-        </div>
-      )}
+        </div>)}
     </div>
   );
 }
@@ -221,6 +217,7 @@ function SortableWidget({
   hearingsToday,
   revenueChartData,
 }: SortableWidgetProps) {
+  const t = useT();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: widget.id,
   });
@@ -247,20 +244,18 @@ function SortableWidget({
         isCustomizing && "rounded-xl ring-1 ring-primary/20",
       )}
     >
-      {isCustomizing && (
-        <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-dashed border-primary/30 bg-primary/5 px-2 py-1.5">
+      {isCustomizing && (<div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-dashed border-primary/30 bg-primary/5 px-2 py-1.5">
           <button
             type="button"
             {...attributes}
             {...listeners}
             className="flex min-h-[44px] flex-1 cursor-grab items-center justify-center gap-2 rounded-md text-sm text-muted-foreground hover:bg-muted active:cursor-grabbing sm:min-h-0 sm:flex-none sm:p-1"
-            aria-label="Drag to reorder widget"
+            aria-label={t("Drag to reorder widget")}
           >
             <GripVertical className="h-5 w-5 shrink-0" />
-            <span className="sm:hidden">Drag to reorder</span>
+            <span className="sm:hidden">{t("Drag to reorder")}</span>
           </button>
-        </div>
-      )}
+        </div>)}
       <WidgetRenderer
         widget={widget}
         kpis={kpis}
@@ -279,6 +274,7 @@ type WidgetRendererProps = {
 };
 
 function WidgetRenderer({ widget, kpis, hearingsToday, revenueChartData }: WidgetRendererProps) {
+  const t = useT();
   const style: React.CSSProperties = {
     ...(widget.colorScheme?.background && { backgroundColor: widget.colorScheme.background }),
     ...(widget.colorScheme?.foreground && { color: widget.colorScheme.foreground }),
@@ -323,7 +319,7 @@ function WidgetRenderer({ widget, kpis, hearingsToday, revenueChartData }: Widge
       return (
         <Card style={style}>
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Widget: {widget.type}</p>
+            <p className="text-sm text-muted-foreground">{t("Widget: {0}", [widget.type])}</p>
           </CardContent>
         </Card>
       );
@@ -331,16 +327,16 @@ function WidgetRenderer({ widget, kpis, hearingsToday, revenueChartData }: Widge
 }
 
 function AgendaWidget({ hearings }: { hearings: CustomizableDashboardProps["hearingsToday"] }) {
+  const t = useT();
   return (
     <section className="sap-card">
       <div className="flex items-center justify-between gap-3 px-4 pt-3 sm:px-5 sm:pt-4">
-        <h2 className="text-base font-semibold sm:text-lg">Today&apos;s hearings</h2>
+        <h2 className="text-base font-semibold sm:text-lg">{t("Today's hearings")}</h2>
         <Link href="/calendar" className="py-2 text-sm font-semibold text-primary hover:underline">
-          Calendar
+          {t("Calendar")}
         </Link>
       </div>
-      {hearings.length > 0 ? (
-        <ul className="mt-1.5 divide-y divide-border border-t border-border">
+      {hearings.length > 0 ? (<ul className="mt-1.5 divide-y divide-border border-t border-border">
           {hearings.map((hearing) => (
             <li key={hearing.id}>
               <Link
@@ -348,23 +344,20 @@ function AgendaWidget({ hearings }: { hearings: CustomizableDashboardProps["hear
                 className="flex min-h-14 items-center gap-3 px-4 py-3 hover:bg-muted/60 sm:gap-4 sm:px-5"
               >
                 <span className="w-[4.6rem] shrink-0 text-sm font-bold tabular-nums">
-                  {formatTime(hearing.scheduled_at)}
+                  {t.date(formatTime(hearing.scheduled_at))}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">
-                    {hearing.matter?.client_name || hearing.matter?.serial_number || hearing.matter?.case_number || "Matter"}
+                    {hearing.matter?.client_name || hearing.matter?.serial_number || hearing.matter?.case_number || t("Matter")}
                   </span>
                   <span className="block truncate text-sm text-muted-foreground">
-                    {hearing.matter?.court_name ?? "Court not set"}
+                    {t(hearing.matter?.court_name) ?? t("Court not set")}
                   </span>
                 </span>
               </Link>
             </li>
           ))}
-        </ul>
-      ) : (
-        <p className="px-4 pb-5 pt-1 text-sm text-muted-foreground sm:px-5">No hearings today.</p>
-      )}
+        </ul>) : (<p className="px-4 pb-5 pt-1 text-sm text-muted-foreground sm:px-5">{t("No hearings today.")}</p>)}
     </section>
   );
 }

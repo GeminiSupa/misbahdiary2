@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import {
   DndContext,
   MouseSensor,
@@ -13,12 +13,13 @@ import {
   type DragEndEvent,
 } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
-import { updateMatterStatus } from "@/app/(app)/cases/actions";
+import { updateMatterStatus } from "@/app/[locale]/(app)/cases/actions";
 import { NativeSelect } from "@/components/ui/native-select";
 import type { CaseItem } from "@/components/cases/types";
 import { matterStatusOptions, type MatterStatusOption } from "@/lib/constants/cases";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 type Stage = {
   key: string;
@@ -103,6 +104,7 @@ export function MatterKanbanBoard({ cases }: { cases: CaseItem[] }) {
 }
 
 function Column({ stage, count, children }: { stage: Stage; count: number; children: React.ReactNode }) {
+  const t = useT();
   const { setNodeRef, isOver } = useDroppable({ id: stage.key });
   return (
     <section
@@ -113,17 +115,18 @@ function Column({ stage, count, children }: { stage: Stage; count: number; child
       )}
     >
       <h3 className="flex items-center justify-between px-1.5 pb-2.5 pt-1 text-sm font-semibold">
-        {stage.title}
+        {t(stage.title)}
         <span className="text-muted-foreground tabular-nums">{count}</span>
       </h3>
       <div className="space-y-2">
-        {count > 0 ? children : <p className="px-1.5 py-6 text-center text-sm text-muted-foreground">Nothing here</p>}
+        {count > 0 ? children : <p className="px-1.5 py-6 text-center text-sm text-muted-foreground">{t("Nothing here")}</p>}
       </div>
     </section>
   );
 }
 
 function BoardCard({ item, onStatus }: { item: CaseItem; onStatus: (status: MatterStatusOption) => void }) {
+  const t = useT();
   const { listeners, setNodeRef, transform, isDragging } = useDraggable({ id: item.id });
   return (
     <article
@@ -136,24 +139,24 @@ function BoardCard({ item, onStatus }: { item: CaseItem; onStatus: (status: Matt
     >
       <div {...listeners} className="cursor-grab select-none active:cursor-grabbing">
         <Link href={`/cases/${item.id}`} draggable={false} className="block hover:underline">
-          <span className="block truncate font-semibold">{item.clientName ?? "No client"}</span>
+          <span className="block truncate font-semibold">{item.clientName ?? t("No client")}</span>
         </Link>
         <p className="mt-0.5 truncate text-sm text-muted-foreground">
           {item.serialNumber}
           {item.caseNumber ? ` · ${item.caseNumber}` : ""}
         </p>
-        <p className="mt-1 truncate text-sm text-muted-foreground">{item.courtName ?? "Court not set"}</p>
+        <p className="mt-1 truncate text-sm text-muted-foreground">{t(item.courtName) ?? t("Court not set")}</p>
       </div>
       {/* Works without dragging, for touch and keyboard. */}
       <NativeSelect
-        aria-label={`Status of ${item.serialNumber}`}
+        aria-label={t("Status of {0}", [item.serialNumber])}
         value={item.status}
         onChange={(event) => onStatus(event.target.value as MatterStatusOption)}
         className="mt-2.5"
       >
         {matterStatusOptions.map((option) => (
           <option key={option.value} value={option.value}>
-            {option.label}
+            {t(option.label)}
           </option>
         ))}
       </NativeSelect>

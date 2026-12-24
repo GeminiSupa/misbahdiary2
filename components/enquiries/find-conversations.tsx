@@ -2,13 +2,15 @@
 
 import { useState, useTransition } from "react";
 import { Loader2 } from "lucide-react";
-import { sendMyLinks } from "@/app/conversation/actions";
+import { sendMyLinks } from "@/app/[locale]/conversation/actions";
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/security/turnstile-widget";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useT } from "#i18n";
 
 export function FindConversations() {
+  const t = useT();
   const [email, setEmail] = useState("");
   const [captcha, setCaptcha] = useState<string | null>(null);
   const [captchaKey, setCaptchaKey] = useState(0);
@@ -33,13 +35,13 @@ export function FindConversations() {
       }}
     >
       <div className="space-y-1.5">
-        <Label htmlFor="conversation-email">Email</Label>
+        <Label htmlFor="conversation-email">{t("Email")}</Label>
         <Input id="conversation-email" type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} />
       </div>
       <TurnstileWidget onToken={setCaptcha} resetKey={captchaKey} />
-      {note ? <p role={note.ok ? "status" : "alert"} className={note.ok ? "text-sm" : "text-sm text-destructive"}>{note.text}</p> : null}
+      {note ? <p role={note.ok ? "status" : "alert"} className={note.ok ? "text-sm" : "text-sm text-destructive"}>{t(note.text)}</p> : null}
       <Button type="submit" disabled={pending || (Boolean(TURNSTILE_SITE_KEY) && !captcha)}>
-        {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null} Send me the links
+        {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}{" "}{t("Send me the links")}
       </Button>
     </form>
   );

@@ -10,6 +10,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { useT } from "#i18n";
 
 type ConfirmDialogProps = {
   open: boolean;
@@ -32,21 +33,22 @@ export function ConfirmDialog({
   cancelText = "Cancel",
   variant = "default",
 }: ConfirmDialogProps) {
+  const t = useT();
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className="max-w-md">
         <AlertDialogHeader className="space-y-3">
-          <AlertDialogTitle className="text-lg">{title}</AlertDialogTitle>
-          <AlertDialogDescription className="text-sm leading-relaxed">{description}</AlertDialogDescription>
+          <AlertDialogTitle className="text-lg">{t(title)}</AlertDialogTitle>
+          <AlertDialogDescription className="text-sm leading-relaxed">{t(description)}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className="flex-col sm:flex-row">
-          <AlertDialogCancel className="w-full sm:w-auto order-2 sm:order-1">{cancelText}</AlertDialogCancel>
+          <AlertDialogCancel className="w-full sm:w-auto order-2 sm:order-1">{t(cancelText)}</AlertDialogCancel>
           <AlertDialogAction
             type="button"
             onClick={onConfirm}
             className={variant === "destructive" ? "bg-destructive text-destructive-foreground hover:bg-destructive/90 w-full sm:w-auto order-1 sm:order-2" : "w-full sm:w-auto order-1 sm:order-2"}
           >
-            {confirmText}
+            {t(confirmText)}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

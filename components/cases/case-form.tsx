@@ -17,7 +17,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
-import { createMatter, type MatterFormValues } from "@/app/(app)/cases/actions";
+import { createMatter, type MatterFormValues } from "@/app/[locale]/(app)/cases/actions";
 import {
   matterStatusOptions,
   matterTypeOptions,
@@ -31,6 +31,7 @@ import { Loader2, FileText, CheckCircle2, Sparkles, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
 import { getAiCapabilitiesStatus } from "@/lib/server/ai-status";
+import { useT } from "#i18n";
 
 const formSchema = z
   .object({
@@ -105,6 +106,7 @@ type Props = {
 };
 
 export function CaseForm({ clients, staff, onSuccess }: Props) {
+  const t = useT();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -429,21 +431,19 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
 
   return (
     <div className="space-y-6">
-      {formError && (
-        <Alert variant="destructive">
-          <AlertTitle>Could not create matter</AlertTitle>
-          <AlertDescription>{formError}</AlertDescription>
-        </Alert>
-      )}
+      {formError && (<Alert variant="destructive">
+          <AlertTitle>{t("Could not create matter")}</AlertTitle>
+          <AlertDescription>{t.msg(formError)}</AlertDescription>
+        </Alert>)}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <div>
             <div className="mb-3 flex items-center justify-between gap-2">
               <p className="text-sm text-muted-foreground">
-                Step {currentStep + 1} of {FORM_STEPS.length}
+                {t("Step {0} of {1}", [currentStep + 1, FORM_STEPS.length])}
               </p>
-              <p className="text-sm font-semibold text-foreground">{FORM_STEPS[currentStep].label}</p>
+              <p className="text-sm font-semibold text-foreground">{t(FORM_STEPS[currentStep].label)}</p>
             </div>
             <div className="flex gap-1">
               {FORM_STEPS.map((step, index) => (
@@ -456,7 +456,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                     index <= currentStep ? "bg-primary" : "bg-border",
                     index < currentStep && "cursor-pointer",
                   )}
-                  aria-label={step.label}
+                  aria-label={t(step.label)}
                 />
               ))}
             </div>
@@ -466,16 +466,15 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
           <div className="rounded-lg border border-dashed border-primary/30 bg-primary/5 p-4 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <Sparkles className="h-4 w-4 shrink-0 text-primary" />
-              <h3 className="text-sm font-medium text-foreground">AI draft assist</h3>
+              <h3 className="text-sm font-medium text-foreground">{t("AI draft assist")}</h3>
             </div>
             <p className="text-xs text-muted-foreground">
-              Describe the matter in your own words (parties, court, relief sought). AI can suggest text for several
-              fields—you should always review before saving.
+              {t("Describe the matter in your own words (parties, court, relief sought). AI can suggest text for several fields—you should always review before saving.")}
             </p>
             <Textarea
               value={aiNotes}
               onChange={(e) => setAiNotes(e.target.value)}
-              placeholder="e.g. Civil suit for possession in Karachi; plaintiff is our client; case filed in Sindh High Court..."
+              placeholder={t("e.g. Civil suit for possession in Karachi; plaintiff is our client; case filed in Sindh High Court...")}
               rows={3}
               className="resize-none text-sm"
             />
@@ -485,12 +484,12 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 onChange={(e) => setAiTemplateType(e.target.value as typeof aiTemplateType)}
                 disabled={aiLoading}
               >
-                <option value="generic">Generic (case note + prayer)</option>
-                <option value="civil_plaint">Civil plaint</option>
-                <option value="writ_petition">Writ petition (HC)</option>
-                <option value="bail_application">Bail application</option>
-                <option value="criminal_complaint">Criminal complaint</option>
-                <option value="appeal_memo">Appeal memo / revision</option>
+                <option value="generic">{t("Generic (case note + prayer)")}</option>
+                <option value="civil_plaint">{t("Civil plaint")}</option>
+                <option value="writ_petition">{t("Writ petition (HC)")}</option>
+                <option value="bail_application">{t("Bail application")}</option>
+                <option value="criminal_complaint">{t("Criminal complaint")}</option>
+                <option value="appeal_memo">{t("Appeal memo / revision")}</option>
               </NativeSelect>
               <Button
                 type="button"
@@ -500,17 +499,13 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 onClick={() => void handleAiSuggest()}
                 className="w-full sm:w-auto"
               >
-                {aiLoading ? (
-                  <>
+                {aiLoading ? (<>
                     <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                    Working…
-                  </>
-                ) : (
-                  <>
+                    {t("Working…")}
+                  </>) : (<>
                     <Sparkles className="h-4 w-4 shrink-0" />
-                    Suggest fields
-                  </>
-                )}
+                    {t("Suggest fields")}
+                  </>)}
               </Button>
               <Button
                 type="button"
@@ -520,72 +515,66 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 onClick={() => void handleAiDraft()}
                 className="w-full sm:w-auto"
               >
-                {aiLoading ? (
-                  <>
+                {aiLoading ? (<>
                     <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                    Drafting…
-                  </>
-                ) : (
-                  <>
+                    {t("Drafting…")}
+                  </>) : (<>
                     <FileText className="h-4 w-4 shrink-0" />
-                    Generate draft
-                  </>
-                )}
+                    {t("Generate draft")}
+                  </>)}
               </Button>
             </div>
 
-            {aiMessage ? <p className="text-xs text-muted-foreground">{aiMessage}</p> : null}
+            {aiMessage ? <p className="text-xs text-muted-foreground">{t.msg(aiMessage)}</p> : null}
 
-            {aiDraft?.draft ? (
-              <div className="rounded-lg border border-border bg-background/60 p-3">
+            {aiDraft?.draft ? (<div className="rounded-lg border border-border bg-background/60 p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-xs font-semibold text-foreground">Draft output</h4>
+                  <h4 className="text-xs font-semibold text-foreground">{t("Draft output")}</h4>
                   <Button type="button" variant="ghost" size="sm" onClick={() => void copyDraft()}>
                     <Copy className="h-4 w-4 shrink-0" />
-                    Copy draft
+                    {t("Copy draft")}
                   </Button>
                 </div>
                 <Tabs defaultValue="draft" className="mt-2">
                   <TabsList className="w-full sm:w-auto">
-                    <TabsTrigger value="draft">Draft</TabsTrigger>
-                    <TabsTrigger value="checklist">Checklist</TabsTrigger>
-                    <TabsTrigger value="questions">Questions</TabsTrigger>
-                    <TabsTrigger value="risks">Risks</TabsTrigger>
+                    <TabsTrigger value="draft">{t("Draft")}</TabsTrigger>
+                    <TabsTrigger value="checklist">{t("Checklist")}</TabsTrigger>
+                    <TabsTrigger value="questions">{t("Questions")}</TabsTrigger>
+                    <TabsTrigger value="risks">{t("Risks")}</TabsTrigger>
                   </TabsList>
                   <TabsContent value="draft" className="mt-2">
                     <Textarea value={aiDraft.draft} readOnly rows={10} className="resize-none text-sm" />
                   </TabsContent>
                   <TabsContent value="checklist" className="mt-2">
-                    <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
+                    <ul className="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
                       {(aiDraft.checklist ?? []).map((x, idx) => (
                         <li key={idx}>{x}</li>
                       ))}
                     </ul>
                   </TabsContent>
                   <TabsContent value="questions" className="mt-2">
-                    <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
+                    <ul className="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
                       {(aiDraft.questionsForClient ?? []).map((x, idx) => (
                         <li key={idx}>{x}</li>
                       ))}
                     </ul>
                   </TabsContent>
                   <TabsContent value="risks" className="mt-2">
-                    <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
+                    <ul className="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
                       {(aiDraft.riskNotes ?? []).map((x, idx) => (
                         <li key={idx}>{x}</li>
                       ))}
                     </ul>
                   </TabsContent>
                 </Tabs>
-              </div>
-            ) : null}
+              </div>) : null}
           </div>
           </div>
 
           <div className={cn("space-y-4", stepKey !== "basic" && "hidden")}>
           {/* Basic Information Section */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Basic information</h3>
+            <h3 className="font-semibold">{t("Basic information")}</h3>
 
             <div className="grid gap-4 md:grid-cols-2">
               <FormField
@@ -594,11 +583,11 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Client
+                      {t("Client")}
                     </FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
-                        <option value="">Select a client</option>
+                        <option value="">{t("Select a client")}</option>
                         {clients.map((client) => (
                           <option key={client.id} value={client.id}>
                             {client.name}
@@ -617,7 +606,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Matter Type
+                      {t("Matter Type")}
                     </FormLabel>
                     <FormControl>
                       <div className="flex flex-wrap gap-2">
@@ -633,7 +622,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                                 : "border-border bg-background hover:border-primary/50 hover:bg-accent",
                             )}
                           >
-                            {option.label}
+                            {t(option.label)}
                           </button>
                         ))}
                       </div>
@@ -650,14 +639,11 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    Assigned Attorneys
+                    {t("Assigned Attorneys")}
                   </FormLabel>
                   <FormControl>
                     <div className="space-y-2">
-                      {staff.length === 0 ? (
-                        <p className="text-sm text-muted-foreground py-2">No staff members available</p>
-                      ) : (
-                        <div className="grid grid-cols-1 gap-2 max-h-40 overflow-y-auto p-2 border rounded-lg bg-muted/30 sm:grid-cols-2 sm:max-h-32">
+                      {staff.length === 0 ? (<p className="text-sm text-muted-foreground py-2">{t("No staff members available")}</p>) : (<div className="grid grid-cols-1 gap-2 max-h-40 overflow-y-auto p-2 border rounded-lg bg-muted/30 sm:grid-cols-2 sm:max-h-32">
                           {staff.map((member) => {
                             const isSelected = selectedAttorneys.includes(member.id);
                             return (
@@ -673,20 +659,15 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                                 )}
                               >
                                 <span>{member.name}</span>
-                                {isSelected ? (
-                                  <CheckCircle2 className="h-4 w-4 text-primary" />
-                                ) : (
-                                  <div className="h-4 w-4 rounded-full border-2 border-muted-foreground/30" />
-                                )}
+                                {isSelected ? (<CheckCircle2 className="h-4 w-4 text-primary" />) : (<div className="h-4 w-4 rounded-full border-2 border-muted-foreground/30" />)}
                               </button>
                             );
                           })}
-                        </div>
-                      )}
+                        </div>)}
                     </div>
                   </FormControl>
                   <FormDescription className="text-xs">
-                    Click to select attorneys. Selected attorneys will be highlighted.
+                    {t("Click to select attorneys. Selected attorneys will be highlighted.")}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -698,7 +679,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
           <div className={cn("space-y-4", stepKey !== "court" && "hidden")}>
           {/* Court & Case Details Section */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Court & case details</h3>
+            <h3 className="font-semibold">{t("Court & case details")}</h3>
 
             <div className="grid gap-4 md:grid-cols-2">
               <FormField
@@ -706,15 +687,15 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="courtName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Court Name</FormLabel>
+                    <FormLabel>{t("Court Name")}</FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
                         {pakistanCourtOptions.map((court) => (
                           <option key={court} value={court}>
-                            {court}
+                            {t(court)}
                           </option>
                         ))}
-                        <option value={COURT_NAME_OTHER_VALUE}>Other (type court name)</option>
+                        <option value={COURT_NAME_OTHER_VALUE}>{t("Other (type court name)")}</option>
                       </NativeSelect>
                     </FormControl>
                     <FormMessage />
@@ -727,12 +708,12 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="district"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>District</FormLabel>
+                    <FormLabel>{t("District")}</FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
                         {pakistanDistrictOptions.map((district) => (
                           <option key={district} value={district}>
-                            {district}
+                            {t(district)}
                           </option>
                         ))}
                       </NativeSelect>
@@ -743,22 +724,20 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               />
             </div>
 
-            {selectedCourtName === COURT_NAME_OTHER_VALUE ? (
-              <FormField
+            {selectedCourtName === COURT_NAME_OTHER_VALUE ? (<FormField
                 control={form.control}
                 name="courtNameOther"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Custom court name</FormLabel>
+                    <FormLabel>{t("Custom court name")}</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Full name of court or bench" className="min-h-[44px] sm:min-h-[40px]" />
+                      <Input {...field} placeholder={t("Full name of court or bench")} className="min-h-[44px] sm:min-h-[40px]" />
                     </FormControl>
-                    <FormDescription className="text-xs">Use when your court is not listed above.</FormDescription>
+                    <FormDescription className="text-xs">{t("Use when your court is not listed above.")}</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
-              />
-            ) : null}
+              />) : null}
 
             <div className="grid gap-4 md:grid-cols-3">
               <FormField
@@ -766,12 +745,12 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="matterStatus"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Status</FormLabel>
+                    <FormLabel>{t("Status")}</FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
                         {matterStatusOptions.map((option) => (
                           <option key={option.value} value={option.value}>
-                            {option.label}
+                            {t(option.label)}
                           </option>
                         ))}
                       </NativeSelect>
@@ -786,15 +765,15 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="caseNumber"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Case Number</FormLabel>
+                    <FormLabel>{t("Case Number")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
-                        placeholder="Optional until court allocates"
+                        placeholder={t("Optional until court allocates")}
                        
                       />
                     </FormControl>
-                    <FormDescription className="text-xs">Leave blank if not yet assigned</FormDescription>
+                    <FormDescription className="text-xs">{t("Leave blank if not yet assigned")}</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -806,7 +785,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Case File Date
+                      {t("Case File Date")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} type="date" />
@@ -817,19 +796,18 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               />
             </div>
 
-            {selectedMatterType === "litigation" && (
-              <FormField
+            {selectedMatterType === "litigation" && (<FormField
                 control={form.control}
                 name="caseType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Case Type</FormLabel>
+                    <FormLabel>{t("Case Type")}</FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
-                        <option value="">Select case type</option>
+                        <option value="">{t("Select case type")}</option>
                         {matterCaseTypeOptions.map((option) => (
                           <option key={option.value} value={option.value}>
-                            {option.label}
+                            {t(option.label)}
                           </option>
                         ))}
                       </NativeSelect>
@@ -837,47 +815,44 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                     <FormMessage />
                   </FormItem>
                 )}
-              />
-            )}
+              />)}
 
-            {selectedMatterType === "litigation" && selectedCaseType === "other" && (
-              <FormField
+            {selectedMatterType === "litigation" && selectedCaseType === "other" && (<FormField
                 control={form.control}
                 name="caseTypeOther"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Specify case type</FormLabel>
+                    <FormLabel>{t("Specify case type")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
-                        placeholder="Enter the case type (e.g. Family, Labour, etc.)"
+                        placeholder={t("Enter the case type (e.g. Family, Labour, etc.)")}
                        
                       />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
-              />
-            )}
+              />)}
           </div>
           </div>
 
           <div className={cn("space-y-4", stepKey !== "details" && "hidden")}>
           {/* Case Details Section */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Case details</h3>
+            <h3 className="font-semibold">{t("Case details")}</h3>
 
             <FormField
               control={form.control}
               name="clientBrief"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Client Brief</FormLabel>
+                  <FormLabel>{t("Client Brief")}</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={4}
-                      placeholder="Summarize the facts, relief sought, and mandates provided by the client..."
+                      placeholder={t("Summarize the facts, relief sought, and mandates provided by the client...")}
                       className="resize-none"
                     />
                   </FormControl>
@@ -892,12 +867,12 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="againstParties"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Opposing Parties</FormLabel>
+                    <FormLabel>{t("Opposing Parties")}</FormLabel>
                     <FormControl>
                       <Textarea
                         {...field}
                         rows={3}
-                        placeholder="List parties involved against your client..."
+                        placeholder={t("List parties involved against your client...")}
                         className="resize-none"
                       />
                     </FormControl>
@@ -911,12 +886,12 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="againstPartiesType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Party Type</FormLabel>
+                    <FormLabel>{t("Party Type")}</FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
                         {matterPartyTypeOptions.map((option) => (
                           <option key={option.value} value={option.value}>
-                            {option.label}
+                            {t(option.label)}
                           </option>
                         ))}
                       </NativeSelect>
@@ -932,7 +907,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
           <div className={cn("space-y-4", stepKey !== "documents" && "hidden")}>
           {/* Documents Section */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Documents & evidence</h3>
+            <h3 className="font-semibold">{t("Documents & evidence")}</h3>
 
             <div className="grid gap-4 md:grid-cols-2">
               <FormField
@@ -940,12 +915,12 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="evidenceProvided"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Evidence provided</FormLabel>
+                    <FormLabel>{t("Evidence provided")}</FormLabel>
                     <FormControl>
                       <Textarea
                         {...field}
                         rows={3}
-                        placeholder="One per line"
+                        placeholder={t("One per line")}
                         className="resize-none"
                       />
                     </FormControl>
@@ -959,12 +934,12 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                 name="documentsProvided"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Documents received</FormLabel>
+                    <FormLabel>{t("Documents received")}</FormLabel>
                     <FormControl>
                       <Textarea
                         {...field}
                         rows={3}
-                        placeholder="One per line"
+                        placeholder={t("One per line")}
                         className="resize-none"
                       />
                     </FormControl>
@@ -980,13 +955,13 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    Documents still needed
+                    {t("Documents still needed")}
                   </FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={3}
-                      placeholder="One per line"
+                      placeholder={t("One per line")}
                       className="resize-none"
                     />
                   </FormControl>
@@ -999,50 +974,42 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
 
           <div className={cn("space-y-4", stepKey !== "review" && "hidden")}>
             <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-3">
-              <h3 className="text-sm font-medium text-foreground">Review before saving</h3>
+              <h3 className="text-sm font-medium text-foreground">{t("Review before saving")}</h3>
               <dl className="grid gap-2 text-sm sm:grid-cols-2">
                 <div>
-                  <dt className="text-muted-foreground">Client</dt>
+                  <dt className="text-muted-foreground">{t("Client")}</dt>
                   <dd className="font-medium">
                     {clients.find((c) => c.id === form.getValues("clientId"))?.name || "—"}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-muted-foreground">Matter type</dt>
+                  <dt className="text-muted-foreground">{t("Matter type")}</dt>
                   <dd className="font-medium capitalize">{form.getValues("matterType")}</dd>
                 </div>
                 <div>
-                  <dt className="text-muted-foreground">Court</dt>
+                  <dt className="text-muted-foreground">{t("Court")}</dt>
                   <dd className="font-medium">{form.getValues("courtName")}</dd>
                 </div>
                 <div>
-                  <dt className="text-muted-foreground">District</dt>
+                  <dt className="text-muted-foreground">{t("District")}</dt>
                   <dd className="font-medium">{form.getValues("district")}</dd>
                 </div>
               </dl>
-              {form.getValues("clientBrief") ? (
-                <p className="text-xs text-muted-foreground line-clamp-4">{form.getValues("clientBrief")}</p>
-              ) : null}
+              {form.getValues("clientBrief") ? (<p className="text-xs text-muted-foreground line-clamp-4">{form.getValues("clientBrief")}</p>) : null}
             </div>
           </div>
 
           <div className="sticky bottom-0 z-10 -mx-4 flex gap-3 border-t border-border bg-background px-4 py-3 sm:-mx-6 sm:px-6">
-            {currentStep > 0 ? (
-              <Button type="button" variant="outline" onClick={goBack} disabled={isSubmitting} className="flex-1">
-                Back
-              </Button>
-            ) : null}
+            {currentStep > 0 ? (<Button type="button" variant="outline" onClick={goBack} disabled={isSubmitting} className="flex-1">
+                {t("Back")}
+              </Button>) : null}
             {/* Separate keys, or the tap on "Next" also lands on the submit button that replaces it. */}
-            {isLastStep ? (
-              <Button key="save" type="submit" disabled={isSubmitting} className="flex-1">
+            {isLastStep ? (<Button key="save" type="submit" disabled={isSubmitting} className="flex-1">
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                {isSubmitting ? "Saving…" : "Save matter"}
-              </Button>
-            ) : (
-              <Button key="next" type="button" onClick={() => void goNext()} className="flex-1">
-                Next
-              </Button>
-            )}
+                {isSubmitting ? t("Saving…") : t("Save matter")}
+              </Button>) : (<Button key="next" type="button" onClick={() => void goNext()} className="flex-1">
+                {t("Next")}
+              </Button>)}
           </div>
         </form>
       </Form>

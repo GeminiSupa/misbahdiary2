@@ -4,6 +4,7 @@ import { StartTimerButton, StopTimerButton, type RunningTimer } from "@/componen
 import { StatusPill } from "@/components/ui/status-pill";
 import { formatDate, pakistanDate } from "@/lib/time";
 import { FORGOTTEN_TIMER_MINUTES, formatMinutes } from "@/lib/validation/time-entry";
+import { useT } from "#i18n";
 
 export type MatterTimeEntry = {
   id: string;
@@ -32,6 +33,7 @@ export function MatterTimeCard({
   entries: MatterTimeEntry[];
   defaultRate: number | null;
 }) {
+  const t = useT();
   const today = pakistanDate();
   const minutes = entries.reduce((sum, entry) => sum + (entry.duration_minutes ?? 0), 0);
   const unbilled = entries.reduce((sum, entry) => sum + (entry.invoice_id ? 0 : Number(entry.amount ?? 0)), 0);
@@ -40,62 +42,46 @@ export function MatterTimeCard({
   return (
     <section id="time" className="sap-card scroll-mt-20">
       <div className="sap-card-body md:p-5">
-        <h2 className="text-base font-semibold sm:text-lg">Time</h2>
-        {entries.length > 0 ? (
-          <p className="text-sm text-muted-foreground">
-            {[
-              `${formatMinutes(minutes)} worked.`,
-              unbilled > 0 ? `${pkr(unbilled)} not billed yet.` : null,
-              entries.some((entry) => entry.billable && entry.amount === null) ? "Add a rate to the time marked below to bill it." : null,
-            ]
+        <h2 className="text-base font-semibold sm:text-lg">{t("Time")}</h2>
+        {entries.length > 0 ? (<p className="text-sm text-muted-foreground">
+            {[t("{0} worked.", [t.date(formatMinutes(minutes))]), unbilled > 0 ? t("{0} not billed yet.", [pkr(unbilled)]) : null, entries.some((entry) => entry.billable && entry.amount === null) ? t("Add a rate to the time marked below to bill it.") : null]
               .filter(Boolean)
               .join(" ")}
-          </p>
-        ) : !runningHere ? (
-          <p className="text-sm text-muted-foreground">Time your work on this case, then add it to an invoice.</p>
-        ) : null}
+          </p>) : !runningHere ? (<p className="text-sm text-muted-foreground">{t("Time your work on this case, then add it to an invoice.")}</p>) : null}
 
-        {runningHere ? (
-          <div className="flex items-center justify-between gap-3 rounded-lg bg-brand-soft px-3.5 py-3">
+        {runningHere ? (<div className="flex items-center justify-between gap-3 rounded-lg bg-brand-soft px-3.5 py-3">
             <p className="text-2xl font-bold text-brand-text">
-              <span className="sr-only">Timer running: </span>
+              <span className="sr-only">{t("Timer running:")}{" "}</span>
               <Elapsed since={runningHere.startedAt} />
             </p>
             <StopTimerButton id={runningHere.id} />
-          </div>
-        ) : null}
+          </div>) : null}
         <div className="flex flex-wrap gap-2">
           {!runningHere ? <StartTimerButton matterId={matterId} disabled={Boolean(running)} /> : null}
           <TimeEntrySheet matterId={matterId} today={today} defaultRate={defaultRate} />
         </div>
-        {running && !runningHere ? (
-          <p className="text-sm text-muted-foreground">Your timer is running on another case. Stop it to start one here.</p>
-        ) : null}
+        {running && !runningHere ? (<p className="text-sm text-muted-foreground">{t("Your timer is running on another case. Stop it to start one here.")}</p>) : null}
 
-        {entries.length > 0 ? (
-          <ul className="divide-y divide-border border-t border-border">
+        {entries.length > 0 ? (<ul className="divide-y divide-border border-t border-border">
             {entries.map((entry) => (
               <li key={entry.id} className="flex items-start gap-2 py-3 last:pb-0">
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
-                    {formatMinutes(entry.duration_minutes ?? 0)}
-                    {entry.invoice_id ? <StatusPill tone="success">On an invoice</StatusPill> : null}
-                    {!entry.billable ? <StatusPill tone="neutral">Not charged</StatusPill> : null}
-                    {entry.billable && entry.amount === null ? (
-                      <StatusPill tone="warning">
-                        {(entry.duration_minutes ?? 0) > FORGOTTEN_TIMER_MINUTES ? "Check the time" : "No rate"}
-                      </StatusPill>
-                    ) : null}
+                    {t.date(formatMinutes(entry.duration_minutes ?? 0))}
+                    {entry.invoice_id ? <StatusPill tone="success">{t("On an invoice")}</StatusPill> : null}
+                    {!entry.billable ? <StatusPill tone="neutral">{t("Not charged")}</StatusPill> : null}
+                    {entry.billable && entry.amount === null ? (<StatusPill tone="warning">
+                        {(entry.duration_minutes ?? 0) > FORGOTTEN_TIMER_MINUTES ? t("Check the time") : t("No rate")}
+                      </StatusPill>) : null}
                   </p>
-                  <p className="break-words text-sm">{entry.description ?? "No description"}</p>
+                  <p className="break-words text-sm">{t(entry.description) ?? t("No description")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {[formatDate(entry.started_at), entry.workerName, entry.amount !== null ? pkr(Number(entry.amount)) : null]
+                    {[t.date(formatDate(entry.started_at)), entry.workerName, entry.amount !== null ? pkr(Number(entry.amount)) : null]
                       .filter(Boolean)
                       .join(" · ")}
                   </p>
                 </div>
-                {entry.canEdit && !entry.invoice_id ? (
-                  <TimeEntrySheet
+                {entry.canEdit && !entry.invoice_id ? (<TimeEntrySheet
                     matterId={matterId}
                     today={today}
                     defaultRate={defaultRate}
@@ -107,12 +93,10 @@ export function MatterTimeCard({
                       billable: entry.billable,
                       rate: entry.billing_rate === null ? null : Number(entry.billing_rate),
                     }}
-                  />
-                ) : null}
+                  />) : null}
               </li>
             ))}
-          </ul>
-        ) : null}
+          </ul>) : null}
       </div>
     </section>
   );

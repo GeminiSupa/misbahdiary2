@@ -72,7 +72,7 @@ export const BLOG_POSTS: BlogPost[] = [
     badgeLabel: "Comparison 2026",
     content: `
 <p><strong>For a solo advocate or a small or midsize firm in Pakistan, we think Lawyer Diary is the best place to start.</strong> It is free to use, and it is built around the things you write in your diary every day: the court, the case number, the next date and the fee. MyCase costs at least 50 US dollars per user each month. Odoo and NetSuite are general business systems that you set up to suit a law firm.</p>
-<p>We make Lawyer Diary, so read this knowing that. We checked the other products’ own websites on 24 December 2026, and we also say where each of them is the better choice.</p>
+<p>We make Lawyer Diary, so read this knowing that. We checked the other products’ own websites on 24 December 2026, and we also say what each of them offers.</p>
 
 <h2>Quick Comparison</h2>
 <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Comparison table">
@@ -87,7 +87,8 @@ export const BLOG_POSTS: BlogPost[] = [
     <tr><td><strong>Work timer for billing</strong></td><td>Included</td><td>Included with timesheets</td><td>Included</td><td>Depends on your setup</td></tr>
     <tr><td><strong>Client portal</strong></td><td>Included</td><td>Case files can be shared with clients</td><td>Limited on Basic, full on higher plans</td><td>Depends on your setup</td></tr>
     <tr><td><strong>Public lawyer directory in Pakistan</strong></td><td>Included and optional</td><td>No</td><td>No</td><td>No</td></tr>
-    <tr><td><strong>Full accounting</strong></td><td>No. Invoices and payments only</td><td>Yes</td><td>Paid add-on, US$39 per user a month</td><td>Yes</td></tr>
+    <tr><td><strong>Full accounting</strong></td><td>Included, in rupees</td><td>Yes</td><td>Paid add-on, US$39 per user a month</td><td>Yes</td></tr>
+    <tr><td><strong>Document signing</strong></td><td>Included</td><td>Yes</td><td>Yes</td><td>Depends on your setup</td></tr>
   </tbody>
 </table>
 </div>
@@ -116,25 +117,29 @@ export const BLOG_POSTS: BlogPost[] = [
 <h3>New clients can find you</h3>
 <p>You can add a <a href="/for-lawyers">free public listing</a> with your cities, courts and practice areas. Clients in Pakistan and <a href="/overseas">abroad</a> can call or message you from it. Lawyers whose licence we have checked get a badge. None of the other three runs a lawyer directory for Pakistan.</p>
 
-<h2>Where the Others Are Stronger</h2>
-<p>No software is right for every firm. These are good reasons to choose another one.</p>
-<h3>Odoo: accounting and business tools in one place</h3>
-<p>Odoo includes accounting, HR, a website builder, document signing and automatic timesheets. If you have someone to set it up and want one system for the whole office, it is good value. For a court diary alone, it is more than most chambers need.</p>
-<h3>MyCase: automation for firms that bill by the hour</h3>
-<p>MyCase has online payments, eSignature and automatic workflows as well as time tracking. It follows US trust account rules, so it suits a firm with American clients better than a practice in the district courts.</p>
-<h3>NetSuite: large groups with several companies</h3>
-<p>NetSuite can combine the accounts of several companies, currencies and tax systems. A large multi-office firm with its own finance team may need that. A normal chamber does not.</p>
-<h3>What Lawyer Diary does not do yet</h3>
-<p>It has no full accounting ledger, no payroll and no built-in eSignature. If you need those every day, use separate accounting software next to it, or look at Odoo.</p>
+<h3>Your accounts keep themselves</h3>
+<p>Set up accounts once, and each invoice and payment is posted for you. Add rent, bills and other money, then open the profit and loss, balance sheet or trial balance. Money you hold for a client stays separate, and you cannot use more than that client gave you.</p>
+<h3>Several offices, one report</h3>
+<p>Give each office or company its own accounts. See one office alone, or all of them added together.</p>
+<h3>Payroll is included</h3>
+<p>Record salaries each month and print payslips. Income tax is worked out with the salary rates for July 2026 to June 2027. Ask your accountant to check it.</p>
+<h3>Clients can sign on their phone</h3>
+<p>Send a fee agreement or a PDF as a private link. You both keep a record with the name, time and a fingerprint of the document. Powers of attorney, wills, trusts, property sale contracts, cheques and promissory notes still need paper, because the <a href="https://www.pakistancode.gov.pk/" rel="nofollow noopener">Electronic Transactions Ordinance 2002</a> leaves them out.</p>
+<h3>Clients can pay from a link</h3>
+<p>Send a payment link with your Raast ID, bank account, Easypaisa or JazzCash number. The client pays you directly and sends the transaction number. You confirm it, and the invoice and accounts update.</p>
+<h3>Routine work happens by itself</h3>
+<p>Add a checklist to every new case, tell your team when a case changes, or email a client before a hearing or when an invoice is overdue.</p>
+
+<h2>What Odoo, MyCase and NetSuite Offer</h2>
+<ul>
+  <li><strong>Odoo</strong> has accounting, HR, a website builder, document signing and automatic timesheets. Someone has to set it up for a law firm, and using several apps needs a paid plan.</li>
+  <li><strong>MyCase</strong> has online payments, eSignature and automatic workflows. Its trust accounts follow US rules, and you pay in US dollars.</li>
+  <li><strong>NetSuite</strong> can combine several companies, currencies and tax systems. You ask for a quote and pay a setup fee.</li>
+</ul>
+<p>Two things to know before you choose. Lawyer Diary keeps its accounts in rupees only. It also does not charge cards: clients pay from their own bank or wallet, and you confirm the money arrived.</p>
 
 <h2>Which One Should You Choose?</h2>
-<ul>
-  <li><strong>Solo advocate or small chamber:</strong> Lawyer Diary.</li>
-  <li><strong>Growing firm in Pakistan:</strong> start with Lawyer Diary for cases and fees, and keep your accountant’s software for the books.</li>
-  <li><strong>Firm that wants accounting, HR and cases in one system:</strong> Odoo.</li>
-  <li><strong>Firm that bills US clients by the hour:</strong> MyCase.</li>
-  <li><strong>Large group with several companies:</strong> NetSuite.</li>
-</ul>
+<p>For a law practice in Pakistan, from one advocate to a firm with several offices, start with Lawyer Diary. Cases, hearings, fees, accounts, payroll, signing and payments are in one place, and it is free. If you need accounts in several currencies, or US trust account rules, check that part with the other three first.</p>
 
 <h2>Try It With One Case</h2>
 <p>You do not have to move every file. <a href="/sign-up">Create a free account</a>, add one client and one hearing, and use it for a week. If it does not suit you, you have paid nothing.</p>
@@ -142,7 +147,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Common Questions</h2>
 <h3>What is the difference between an ERP and legal practice management software?</h3>
-<p>An ERP runs the back office of a business: accounts, purchasing, staff and stock. Legal practice management software runs the legal work: cases, hearings, clients, documents and fees. Most small firms need the second one first.</p>
+<p>An ERP runs the back office of a business: accounts, purchasing, staff and stock. Legal practice management software runs the legal work: cases, hearings, clients, documents and fees. Lawyer Diary covers the legal work and also has accounts and payroll.</p>
 <h3>Is Lawyer Diary really free?</h3>
 <p>Yes. It is free to use today, for solo advocates and for firms.</p>
 <h3>Can I use Odoo for free?</h3>

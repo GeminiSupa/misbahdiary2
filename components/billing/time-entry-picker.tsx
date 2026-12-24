@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 export type BillableTime = { id: string; label: string; amount: number; clientId: string | null; matterId: string | null };
 
@@ -16,11 +17,12 @@ export function TimeEntryPicker({
   value: string[];
   onChange: (ids: string[]) => void;
 }) {
+  const t = useT();
   const shown = entries.filter(
     (entry) => value.includes(entry.id) || (entry.clientId === clientId && (!matterId || entry.matterId === matterId)),
   );
-  if (!clientId) return <p className="text-sm text-muted-foreground">Choose a client to see their unbilled time.</p>;
-  if (shown.length === 0) return <p className="text-sm text-muted-foreground">No unbilled time for this client.</p>;
+  if (!clientId) return <p className="text-sm text-muted-foreground">{t("Choose a client to see their unbilled time.")}</p>;
+  if (shown.length === 0) return <p className="text-sm text-muted-foreground">{t("No unbilled time for this client.")}</p>;
 
   return (
     <div className="grid max-h-60 gap-2 overflow-y-auto rounded-lg border bg-muted/30 p-3">
@@ -40,8 +42,8 @@ export function TimeEntryPicker({
               onChange={(event) => onChange(event.target.checked ? [...value, entry.id] : value.filter((id) => id !== entry.id))}
               className="h-5 w-5 shrink-0 accent-primary"
             />
-            <span className="min-w-0 flex-1 break-words">{entry.label}</span>
-            <span className="shrink-0 font-semibold">PKR {entry.amount.toLocaleString("en-PK")}</span>
+            <span className="min-w-0 flex-1 break-words">{t(entry.label)}</span>
+            <span className="shrink-0 font-semibold">{t("PKR {0}", [entry.amount.toLocaleString("en-PK")])}</span>
           </label>
         );
       })}

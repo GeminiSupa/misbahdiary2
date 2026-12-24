@@ -1,7 +1,9 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { Facebook, Linkedin, MessageCircle } from "lucide-react";
 import { LogoTile } from "@/components/brand/logo";
 import { WHATSAPP_URL, WhatsAppFloat } from "@/components/landing/whatsapp-button";
+import { LanguageSwitch } from "@/components/i18n/language-switch";
+import { useT } from "#i18n";
 
 const CONTACT_EMAIL = "info@ux4u.site";
 
@@ -55,6 +57,7 @@ const linkClass = "inline-flex min-h-11 items-center text-[15px] text-white/75 h
 
 /** `whatsapp` is off in the lawyer directory, where our own button could be mistaken for the lawyer's. */
 export function LandingFooter({ whatsapp = true }: { whatsapp?: boolean }) {
+  const t = useT();
   return (
     <footer className="bg-brand-navy text-white">
       {whatsapp ? <WhatsAppFloat /> : null}
@@ -63,16 +66,16 @@ export function LandingFooter({ whatsapp = true }: { whatsapp?: boolean }) {
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-3">
               <LogoTile className="h-12 w-12 ring-white/20" />
-              <span className="text-xl font-bold tracking-tight">Lawyer Diary</span>
+              <span className="text-xl font-bold tracking-tight">{t("Lawyer Diary")}</span>
             </Link>
             <address className="mt-5 space-y-1 text-[15px] not-italic text-white/75">
-              <p>I 16/3 Service Road East, Islamabad</p>
+              <p>{t("I 16/3 Service Road East, Islamabad")}</p>
               <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
                 {CONTACT_EMAIL}
               </a>
               <br />
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                WhatsApp +92 349 0554719
+                {t("WhatsApp +92 349 0554719")}
               </a>
             </address>
             <div className="mt-3 flex gap-1">
@@ -82,8 +85,8 @@ export function LandingFooter({ whatsapp = true }: { whatsapp?: boolean }) {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={label}
-                  className="-ml-3 mr-3 flex h-11 w-11 items-center justify-center rounded-lg text-white/75 hover:text-brand"
+                  aria-label={t(label)}
+                  className="-ms-3 me-3 flex h-11 w-11 items-center justify-center rounded-lg text-white/75 hover:text-brand"
                 >
                   <Icon className="h-5 w-5" />
                 </a>
@@ -91,20 +94,16 @@ export function LandingFooter({ whatsapp = true }: { whatsapp?: boolean }) {
             </div>
           </div>
           {COLUMNS.map((column) => (
-            <nav key={column.title} aria-label={column.title} className="last:col-span-2 lg:last:col-span-1">
-              <h2 className="text-base font-semibold">{column.title}</h2>
+            <nav key={column.title} aria-label={t(column.title)} className="last:col-span-2 lg:last:col-span-1">
+              <h2 className="text-base font-semibold">{t(column.title)}</h2>
               <ul className="mt-2">
                 {column.links.map(({ label, href }) => (
                   <li key={href}>
-                    {href.startsWith("/") ? (
-                      <Link href={href} className={linkClass}>
-                        {label}
-                      </Link>
-                    ) : (
-                      <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                        {label}
-                      </a>
-                    )}
+                    {href.startsWith("/") ? (<Link href={href} className={linkClass}>
+                        {t(label)}
+                      </Link>) : (<a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                        {t(label)}
+                      </a>)}
                   </li>
                 ))}
               </ul>
@@ -112,16 +111,17 @@ export function LandingFooter({ whatsapp = true }: { whatsapp?: boolean }) {
           ))}
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 border-t border-white/15 pt-4 text-[15px] text-white/75">
-          <p>Lawyer Diary by UX4U</p>
-          <div className="flex gap-6">
+          <p>{t("Lawyer Diary by UX4U")}</p>
+          <div className="flex flex-wrap items-center gap-x-6">
+            <LanguageSwitch className="-ms-2.5 text-[15px] hover:text-white" />
             <Link href="/privacy" className={linkClass}>
-              Privacy
+              {t("Privacy")}
             </Link>
             <Link href="/terms" className={linkClass}>
-              Terms
+              {t("Terms")}
             </Link>
             <Link href="/contact" className={linkClass}>
-              Contact
+              {t("Contact")}
             </Link>
           </div>
         </div>

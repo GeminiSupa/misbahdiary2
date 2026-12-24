@@ -15,16 +15,18 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import type { OnboardingPayload } from "@/app/onboarding/actions";
-import { completeOnboarding } from "@/app/onboarding/actions";
+import type { OnboardingPayload } from "@/app/[locale]/onboarding/actions";
+import { completeOnboarding } from "@/app/[locale]/onboarding/actions";
 import { Loader2 } from "lucide-react";
 import { onboardingSchema } from "@/lib/validation/onboarding";
+import { useT } from "#i18n";
 
 type OnboardingFormProps = {
   defaultValues: Partial<OnboardingPayload>;
 };
 
 export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
+  const t = useT();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -84,23 +86,21 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Set up your practice</h1>
-        <p className="mt-1.5 text-muted-foreground">You can change all of this later in Settings.</p>
+        <h1 className="text-2xl font-bold tracking-tight">{t("Set up your practice")}</h1>
+        <p className="mt-1.5 text-muted-foreground">{t("You can change all of this later in Settings.")}</p>
       </div>
 
-      {formError && (
-        <Alert variant="destructive">
-          <AlertTitle>Unable to finish setup</AlertTitle>
-          <AlertDescription>{formError}</AlertDescription>
-        </Alert>
-      )}
+      {formError && (<Alert variant="destructive">
+          <AlertTitle>{t("Unable to finish setup")}</AlertTitle>
+          <AlertDescription>{t.msg(formError)}</AlertDescription>
+        </Alert>)}
 
       <Form {...form}>
         <form onSubmit={submitForm} className="space-y-6">
           {/* Firm Information */}
           <div className="space-y-4">
 
-            <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="How do you practise?">
+            <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t("How do you practise?")}>
               {(
                 [
                   { value: "firm", label: "Law firm / chambers" },
@@ -119,16 +119,14 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
                       : "border-border text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {option.label}
+                  {t(option.label)}
                 </button>
               ))}
             </div>
 
-            {isSolo ? (
-              <p className="text-xs text-muted-foreground">
-                We&apos;ll use your name as your practice name. You can change it later in Settings.
-              </p>
-            ) : null}
+            {isSolo ? (<p className="text-xs text-muted-foreground">
+                {t("We'll use your name as your practice name. You can change it later in Settings.")}
+              </p>) : null}
 
             <FormField
               control={form.control}
@@ -136,12 +134,12 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
               render={({ field }) => (
                 <FormItem className={isSolo ? "hidden" : undefined}>
                   <FormLabel>
-                    Firm name
+                    {t("Firm name")}
                   </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
-                      placeholder="Khan & Associates"
+                      placeholder={t("Khan & Associates")}
                       autoComplete="organization"
                     />
                   </FormControl>
@@ -157,13 +155,13 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Contact email
+                      {t("Contact email")}
                     </FormLabel>
                     <FormControl>
                       <Input
                         {...field}
                         type="email"
-                        placeholder="contact@lawfirm.pk"
+                        placeholder={t("contact@lawfirm.pk")}
                         autoComplete="email"
                       />
                     </FormControl>
@@ -178,7 +176,7 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Contact number
+                      {t("Contact number")}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -205,12 +203,12 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    Your full name
+                    {t("Your full name")}
                   </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
-                      placeholder="Adv. Ayesha Khan"
+                      placeholder={t("Adv. Ayesha Khan")}
                       autoComplete="name"
                     />
                   </FormControl>
@@ -220,23 +218,19 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
             />
 
             <p className="text-sm text-muted-foreground">
-              You will be the firm&apos;s owner. Invite your team from Settings when you are ready.
+              {t("You will be the firm's owner. Invite your team from Settings when you are ready.")}
             </p>
           </div>
 
 
           <div className="flex justify-end gap-3 pt-2">
             <Button type="submit" disabled={isSubmitting} className="w-full">
-              {isSubmitting ? (
-                <>
+              {isSubmitting ? (<>
                   <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                  <span>Setting up...</span>
-                </>
-              ) : (
-                <>
-                  <span>Open my diary</span>
-                </>
-              )}
+                  <span>{t("Setting up...")}</span>
+                </>) : (<>
+                  <span>{t("Open my diary")}</span>
+                </>)}
             </Button>
           </div>
         </form>

@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { Trash2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { deleteClient } from "@/app/(app)/clients/actions";
+import { deleteClient } from "@/app/[locale]/(app)/clients/actions";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { useT } from "#i18n";
 
 type DeleteClientButtonProps = {
   clientId: string;
@@ -25,6 +26,7 @@ export function DeleteClientButton({
   size = "sm",
   className,
 }: DeleteClientButtonProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -75,30 +77,24 @@ export function DeleteClientButton({
         disabled={isPending}
         className={cn("text-destructive hover:bg-destructive-soft hover:text-destructive", className)}
       >
-        {isPending ? (
-          <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-        ) : (
-          <Trash2 className="h-4 w-4 shrink-0" />
-        )}
-        Delete
+        {isPending ? (<Loader2 className="h-4 w-4 shrink-0 animate-spin" />) : (<Trash2 className="h-4 w-4 shrink-0" />)}
+        {t("Delete")}
       </Button>
 
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
         onConfirm={handleDelete}
-        title={`Delete ${clientName}?`}
-        description={"This cannot be undone. A client with matters or invoices cannot be deleted until those are removed."}
-        confirmText="Delete client"
+        title={t("Delete {0}?", [clientName])}
+        description={t("This cannot be undone. A client with matters or invoices cannot be deleted until those are removed.")}
+        confirmText={t("Delete client")}
         cancelText="Cancel"
         variant="destructive"
       />
 
-      {error && (
-        <Alert variant="destructive" className="mt-2">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
+      {error && (<Alert variant="destructive" className="mt-2">
+          <AlertDescription>{t.msg(error)}</AlertDescription>
+        </Alert>)}
     </>
   );
 }

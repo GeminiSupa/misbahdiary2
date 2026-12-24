@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useT } from "#i18n";
 
 type AnalysisState = {
   status: string;
@@ -22,6 +23,7 @@ type DocumentAnalysisCardProps = {
 };
 
 export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisCardProps) {
+  const t = useT();
   const [analysis, setAnalysis] = useState<AnalysisState | null>(null);
   const [loading, setLoading] = useState(true);
   const [ingesting, setIngesting] = useState(false);
@@ -98,9 +100,9 @@ export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisC
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-primary" />
-            <CardTitle className="text-sm">AI document analysis</CardTitle>
+            <CardTitle className="text-sm">{t("AI document analysis")}</CardTitle>
           </div>
-          <Button variant="ghost" size="sm" onClick={() => void loadAnalysis()} disabled={loading} aria-label="Refresh status">
+          <Button variant="ghost" size="sm" onClick={() => void loadAnalysis()} disabled={loading} aria-label={t("Refresh status")}>
             <RefreshCcw className={loading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
           </Button>
         </div>
@@ -110,45 +112,36 @@ export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisC
         </p>
       </CardHeader>
       <CardContent className="space-y-3">
-        {loading ? (
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        {loading ? (<div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Loader2 className="h-4 w-4 animate-spin" />
-            Loading status…
-          </div>
-        ) : (
-          <>
+            {t("Loading status…")}
+          </div>) : (<>
             <div className="flex flex-wrap gap-2">
               <Badge variant={analysis?.processed ? "secondary" : "outline"}>
-                {analysis?.processed ? "Added" : "No text added yet"}
+                {analysis?.processed ? t("Added") : t("No text added yet")}
               </Badge>
-              {analysis?.chunkCount ? (
-                <Badge variant="outline">Searchable</Badge>
-              ) : null}
+              {analysis?.chunkCount ? (<Badge variant="outline">{t("Searchable")}</Badge>) : null}
             </div>
 
-            {analysis?.summary ? (
-              <p className="text-sm text-muted-foreground">{analysis.summary}</p>
-            ) : null}
+            {analysis?.summary ? (<p className="text-sm text-muted-foreground">{t(analysis.summary)}</p>) : null}
 
-            {analysis?.entities && analysis.entities.length > 0 ? (
-              <div className="flex flex-wrap gap-1">
+            {analysis?.entities && analysis.entities.length > 0 ? (<div className="flex flex-wrap gap-1">
                 {analysis.entities.map((entity) => (
                   <Badge key={entity} variant="outline" className="text-[11px]">
                     {entity}
                   </Badge>
                 ))}
-              </div>
-            ) : null}
+              </div>) : null}
 
             <div className="space-y-2 border-t pt-3">
               <p className="text-xs text-muted-foreground">
-                Paste the text of this document so the AI assistant can search it.
+                {t("Paste the text of this document so the AI assistant can search it.")}
               </p>
               <Textarea
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 rows={4}
-                placeholder="Paste plaint, order, or brief text here…"
+                placeholder={t("Paste plaint, order, or brief text here…")}
                 className="resize-none text-sm"
               />
               <Button
@@ -158,18 +151,13 @@ export function DocumentAnalysisCard({ documentId, fileName }: DocumentAnalysisC
                 disabled={ingesting}
                 className="w-full sm:w-auto"
               >
-                {ingesting ? (
-                  <>
+                {ingesting ? (<>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Adding…
-                  </>
-                ) : (
-                  "Add text"
-                )}
+                    {t("Adding…")}
+                  </>) : (t("Add text"))}
               </Button>
             </div>
-          </>
-        )}
+          </>)}
       </CardContent>
     </Card>
   );

@@ -1,0 +1,90 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { AppShell } from "@/components/layout/app-shell";
+import { LanguageSync } from "@/components/i18n/language-sync";
+import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+  },
+};
+
+export default async function AppLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    redirect("/sign-in");
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("firm_id, is_super_admin, language_preference")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  const isSuperAdmin = (profile as { is_super_admin?: boolean } | null)?.is_super_admin === true;
+
+  // Super admins skip onboarding (can access app without a firm)
+  if (!profile?.firm_id && !isSuperAdmin) {
+    // Client-portal users belong in their portal, not in firm onboarding.
+    if (await getLinkedPortalClientId(supabase)) {
+      redirect("/client/dashboard");
+    }
+    redirect("/onboarding");
+  }
+
+  const firmId = profile?.firm_id;
+  const { data: firm } = firmId
+    ? await supabase.from("firms").select("name").eq("id", firmId).maybeSingle()
+    : { data: null };
+
+  const notificationsResult = firmId
+    ? await supabase
+        .from("notifications")
+        .select("id, title, message, link, created_at, read_at, user_id")
+        .eq("firm_id", firmId)
+        .or(`user_id.is.null,user_id.eq.${user.id}`)
+        .order("created_at", { ascending: false })
+        .limit(20)
+    : { data: null };
+
+  const { data: timers } = firmId
+    ? await supabase
+        .from("time_entries")
+        .select("id, started_at, matter_id")
+        .eq("user_id", user.id)
+        .is("ended_at", null)
+        .order("started_at", { ascending: false })
+        .limit(1)
+    : { data: null };
+  const timer = timers?.[0] ? { id: timers[0].id, startedAt: timers[0].started_at, matterId: timers[0].matter_id } : null;
+
+  const notifications = notificationsResult.data ?? [];
+  const notificationSummaries = notifications.map((notification) => ({
+    id: notification.id,
+    title: notification.title,
+    message: notification.message,
+    link: notification.link,
+    createdAt: notification.created_at,
+    readAt: notification.read_at,
+  }));
+
+  return (
+    <AppShell firmName={firm?.name} isSuperAdmin={isSuperAdmin} notifications={notificationSummaries} timer={timer}>
+      <LanguageSync saved={profile?.language_preference ?? null} />
+      {children}
+    </AppShell>
+  );
+}

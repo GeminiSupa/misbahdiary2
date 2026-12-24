@@ -1,6 +1,7 @@
 import { BRAND_COLORS, BRAND_MARK_PATHS, BRAND_MARK_VIEWBOX } from "@/lib/brand-mark";
 import { SITE_NAME } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 type LogoMarkProps = {
   className?: string;
@@ -44,6 +45,7 @@ type LogoProps = {
 
 /** Mark + product name. */
 export function Logo({ className, tone = "auto", subtitle }: LogoProps) {
+  const t = useT();
   return (
     <span className={cn("inline-flex min-w-0 items-center gap-2.5", className)}>
       <LogoTile className="h-9 w-9" />
@@ -51,11 +53,9 @@ export function Logo({ className, tone = "auto", subtitle }: LogoProps) {
         <span className={cn("block truncate text-sm font-bold", tone === "light" ? "text-white" : "text-foreground")}>
           {SITE_NAME}
         </span>
-        {subtitle ? (
-          <span className={cn("block truncate text-xs", tone === "light" ? "text-white/65" : "text-muted-foreground")}>
-            {subtitle}
-          </span>
-        ) : null}
+        {subtitle ? (<span className={cn("block truncate text-xs", tone === "light" ? "text-white/65" : "text-muted-foreground")}>
+            {t(subtitle)}
+          </span>) : null}
       </span>
     </span>
   );

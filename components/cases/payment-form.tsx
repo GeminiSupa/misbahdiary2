@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { recordPayment } from "@/app/(app)/cases/[id]/actions";
+import { recordPayment } from "@/app/[locale]/(app)/cases/[id]/actions";
 import { paymentSchema, type PaymentFormValues } from "@/lib/validation/payments";
 import {
   Form,
@@ -30,6 +30,7 @@ import {
   X,
 } from "lucide-react";
 import { pakistanDate } from "@/lib/time";
+import { useT } from "#i18n";
 
 type PaymentFormProps = {
   matterId: string;
@@ -40,6 +41,7 @@ type PaymentFormProps = {
 };
 
 export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuccess, onCancel }: PaymentFormProps) {
+  const t = useT();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -105,28 +107,26 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
 
   return (
     <div className="space-y-6">
-      {formError && (
-        <Alert variant="destructive">
-          <AlertTitle>Unable to record payment</AlertTitle>
-          <AlertDescription>{formError}</AlertDescription>
-        </Alert>
-      )}
+      {formError && (<Alert variant="destructive">
+          <AlertTitle>{t("Unable to record payment")}</AlertTitle>
+          <AlertDescription>{t.msg(formError)}</AlertDescription>
+        </Alert>)}
 
       {/* Summary Card */}
       <div className="rounded-lg bg-muted p-4">
         <div className="grid gap-3 text-sm">
           <div className="flex items-center justify-between">
-            <span className="text-muted-foreground">Fee Total</span>
-            <span className="font-semibold text-foreground">PKR {currentTotal.toLocaleString()}</span>
+            <span className="text-muted-foreground">{t("Fee Total")}</span>
+            <span className="font-semibold text-foreground">{t("PKR {0}", [currentTotal.toLocaleString()])}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-muted-foreground">Already Paid</span>
-            <span className="font-semibold text-success">PKR {currentPaid.toLocaleString()}</span>
+            <span className="text-muted-foreground">{t("Already Paid")}</span>
+            <span className="font-semibold text-success">{t("PKR {0}", [currentPaid.toLocaleString()])}</span>
           </div>
           <Separator />
           <div className="flex items-center justify-between">
-            <span className="font-medium text-foreground">Outstanding</span>
-            <span className="text-lg font-bold text-warning">PKR {pending.toLocaleString()}</span>
+            <span className="font-medium text-foreground">{t("Outstanding")}</span>
+            <span className="text-lg font-bold text-warning">{t("PKR {0}", [pending.toLocaleString()])}</span>
           </div>
         </div>
       </div>
@@ -137,7 +137,7 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
           <div className="space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-border/40">
               <DollarSign className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Payment Details</h3>
+              <h3 className="text-sm font-semibold text-foreground">{t("Payment Details")}</h3>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
@@ -148,7 +148,7 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
                   <FormItem>
                     <FormLabel className="flex items-center gap-2">
                       <DollarSign className="h-3.5 w-3.5" />
-                      Amount (PKR)
+                      {t("Amount (PKR)")}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -162,7 +162,7 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
                       />
                     </FormControl>
                     <FormDescription className="text-xs">
-                      Outstanding balance: PKR {pending.toLocaleString()}
+                      {t("Outstanding balance: PKR {0}", [pending.toLocaleString()])}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -176,7 +176,7 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
                   <FormItem>
                     <FormLabel className="flex items-center gap-2">
                       <Calendar className="h-3.5 w-3.5" />
-                      Payment Date
+                      {t("Payment Date")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} type="date" className="h-10" />
@@ -194,12 +194,12 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
                 <FormItem>
                   <FormLabel className="flex items-center gap-2">
                     <CreditCard className="h-3.5 w-3.5" />
-                    Payment Method (Optional)
+                    {t("Payment Method (Optional)")}
                   </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
-                      placeholder="e.g., Cash, Bank Transfer, Cheque, Credit Card"
+                      placeholder={t("e.g., Cash, Bank Transfer, Cheque, Credit Card")}
                       className="h-10"
                     />
                   </FormControl>
@@ -215,13 +215,13 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
                 <FormItem>
                   <FormLabel className="flex items-center gap-2">
                     <FileText className="h-3.5 w-3.5" />
-                    Notes (Optional)
+                    {t("Notes (Optional)")}
                   </FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={3}
-                      placeholder="Payment reference, transaction ID, or any additional notes..."
+                      placeholder={t("Payment reference, transaction ID, or any additional notes...")}
                       className="resize-none"
                     />
                   </FormControl>
@@ -235,8 +235,7 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
 
           {/* Submit Buttons */}
           <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
-            {onCancel && (
-              <Button
+            {onCancel && (<Button
                 type="button"
                 variant="outline"
                 onClick={onCancel}
@@ -244,21 +243,16 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
                 className="w-full sm:w-auto"
               >
                 <X className="h-4 w-4 shrink-0" />
-                <span>Cancel</span>
-              </Button>
-            )}
+                <span>{t("Cancel")}</span>
+              </Button>)}
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-              {isSubmitting ? (
-                <>
+              {isSubmitting ? (<>
                   <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                  <span>Recording...</span>
-                </>
-              ) : (
-                <>
+                  <span>{t("Recording...")}</span>
+                </>) : (<>
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span>Record Payment</span>
-                </>
-              )}
+                  <span>{t("Record Payment")}</span>
+                </>)}
             </Button>
           </div>
         </form>

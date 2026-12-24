@@ -5,7 +5,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { ClientForm } from "@/components/clients/client-form";
 import { Button } from "@/components/ui/button";
 import { Pencil } from "lucide-react";
-import type { ClientFormValues } from "@/app/(app)/clients/actions";
+import type { ClientFormValues } from "@/app/[locale]/(app)/clients/actions";
+import { useT } from "#i18n";
 
 type EditClientSheetProps = {
   client: ClientFormValues;
@@ -20,21 +21,20 @@ export function EditClientSheet({
   canSetPortalPassword = false,
   trigger,
 }: EditClientSheetProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        {trigger || (
-          <Button variant="outline" size="sm" className="w-full sm:w-auto">
+        {trigger || (<Button variant="outline" size="sm" className="w-full sm:w-auto">
             <Pencil className="h-4 w-4 shrink-0" />
-            <span>Edit</span>
-          </Button>
-        )}
+            <span>{t("Edit")}</span>
+          </Button>)}
       </SheetTrigger>
       <SheetContent side="right" className="w-full sm:max-w-2xl">
         <SheetHeader>
-          <SheetTitle>Edit client</SheetTitle>
+          <SheetTitle>{t("Edit client")}</SheetTitle>
         </SheetHeader>
         <div className="mt-6">
           <ClientForm

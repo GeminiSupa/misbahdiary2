@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver } from "react-hook-form";
-import { scheduleHearing, type HearingFormValues } from "@/app/(app)/calendar/actions";
+import { scheduleHearing, type HearingFormValues } from "@/app/[locale]/(app)/calendar/actions";
 import { hearingStatusOptions } from "@/lib/constants/hearings";
 import {
   Form,
@@ -23,6 +23,7 @@ import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2, Calendar, Clock, MapPin, FileText, CheckCircle2, Briefcase } from "lucide-react";
 import { scheduleValidationSchema } from "@/lib/validation/hearings";
+import { useT } from "#i18n";
 
 type HearingFormProps = {
   matters: Array<{ id: string; label: string }>;
@@ -30,6 +31,7 @@ type HearingFormProps = {
 };
 
 export function HearingForm({ matters, onSuccess }: HearingFormProps) {
+  const t = useT();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -91,12 +93,10 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
 
   return (
     <div className="space-y-4">
-      {formError && (
-        <Alert variant="destructive">
-          <AlertTitle>Unable to schedule hearing</AlertTitle>
-          <AlertDescription>{formError}</AlertDescription>
-        </Alert>
-      )}
+      {formError && (<Alert variant="destructive">
+          <AlertTitle>{t("Unable to schedule hearing")}</AlertTitle>
+          <AlertDescription>{t.msg(formError)}</AlertDescription>
+        </Alert>)}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -104,7 +104,7 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
           <div className="space-y-3">
             <div className="flex items-center gap-2 border-b border-border/40 pb-2">
               <Calendar className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Hearing Details</h3>
+              <h3 className="text-sm font-semibold text-foreground">{t("Hearing Details")}</h3>
             </div>
 
             <FormField
@@ -114,14 +114,14 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                 <FormItem>
                   <FormLabel className="flex items-center gap-2">
                     <Briefcase className="h-3.5 w-3.5" />
-                    Matter
+                    {t("Matter")}
                   </FormLabel>
                   <FormControl>
                     <NativeSelect {...field}>
-                      <option value="">Select matter</option>
+                      <option value="">{t("Select matter")}</option>
                       {matters.map((item) => (
                         <option key={item.id} value={item.id}>
-                          {item.label}
+                          {t(item.label)}
                         </option>
                       ))}
                     </NativeSelect>
@@ -139,7 +139,7 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                   <FormItem>
                     <FormLabel className="flex items-center gap-2">
                       <Calendar className="h-3.5 w-3.5" />
-                      Date & Time
+                      {t("Date & Time")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} type="datetime-local" />
@@ -156,7 +156,7 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                   <FormItem>
                     <FormLabel className="flex items-center gap-2">
                       <Clock className="h-3.5 w-3.5" />
-                      Duration (minutes)
+                      {t("Duration (minutes)")}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -168,7 +168,7 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                        
                       />
                     </FormControl>
-                    <FormDescription className="text-xs">Minimum 5 minutes, increments of 5</FormDescription>
+                    <FormDescription className="text-xs">{t("Minimum 5 minutes, increments of 5")}</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -182,12 +182,12 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
                 <FormItem>
                   <FormLabel className="flex items-center gap-2">
                     <MapPin className="h-3.5 w-3.5" />
-                    Court
+                    {t("Court")}
                   </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
-                      placeholder="Court name or location"
+                      placeholder={t("Court name or location")}
                      
                     />
                   </FormControl>
@@ -201,12 +201,12 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
               name="status"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Status</FormLabel>
+                  <FormLabel>{t("Status")}</FormLabel>
                   <FormControl>
                     <NativeSelect {...field}>
                       {hearingStatusOptions.map((option) => (
                         <option key={option.value} value={option.value}>
-                          {option.label}
+                          {t(option.label)}
                         </option>
                       ))}
                     </NativeSelect>
@@ -223,7 +223,7 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
           <div className="space-y-3">
             <div className="flex items-center gap-2 border-b border-border/40 pb-2">
               <FileText className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Nature of Proceedings</h3>
+              <h3 className="text-sm font-semibold text-foreground">{t("Nature of Proceedings")}</h3>
             </div>
 
             <FormField
@@ -231,17 +231,17 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
               name="notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nature of Proceedings</FormLabel>
+                  <FormLabel>{t("Nature of Proceedings")}</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={4}
-                      placeholder="Describe the nature of proceedings, prep checklist, evidence reminders..."
+                      placeholder={t("Describe the nature of proceedings, prep checklist, evidence reminders...")}
                       className="resize-none"
                     />
                   </FormControl>
                   <FormDescription className="text-xs">
-                    Describe the type of hearing and any important preparation notes
+                    {t("Describe the type of hearing and any important preparation notes")}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -260,20 +260,16 @@ export function HearingForm({ matters, onSuccess }: HearingFormProps) {
               disabled={isSubmitting}
               className="w-full sm:w-auto h-11 sm:h-10"
             >
-              <span>Reset</span>
+              <span>{t("Reset")}</span>
             </Button>
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto h-11 sm:h-10 text-base sm:text-sm">
-              {isSubmitting ? (
-                <>
+              {isSubmitting ? (<>
                   <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                  <span>Scheduling...</span>
-                </>
-              ) : (
-                <>
+                  <span>{t("Scheduling...")}</span>
+                </>) : (<>
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span>Schedule Hearing</span>
-                </>
-              )}
+                  <span>{t("Schedule Hearing")}</span>
+                </>)}
             </Button>
           </div>
         </form>

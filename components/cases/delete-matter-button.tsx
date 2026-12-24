@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { Trash2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { deleteMatter } from "@/app/(app)/cases/[id]/actions";
+import { deleteMatter } from "@/app/[locale]/(app)/cases/[id]/actions";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { useT } from "#i18n";
 
 type DeleteMatterButtonProps = {
   matterId: string;
@@ -25,6 +26,7 @@ export function DeleteMatterButton({
   size = "sm",
   className,
 }: DeleteMatterButtonProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -75,30 +77,24 @@ export function DeleteMatterButton({
         disabled={isPending}
         className={cn(variant === "outline" && "text-destructive hover:text-destructive", className)}
       >
-        {isPending ? (
-          <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-        ) : (
-          <Trash2 className="h-4 w-4 shrink-0" />
-        )}
-        <span className="whitespace-nowrap">Delete</span>
+        {isPending ? (<Loader2 className="h-4 w-4 shrink-0 animate-spin" />) : (<Trash2 className="h-4 w-4 shrink-0" />)}
+        <span className="whitespace-nowrap">{t("Delete")}</span>
       </Button>
 
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
         onConfirm={handleDelete}
-        title="Delete this matter?"
-        description={`Matter ${matterSerial}, its hearings and its documents will be deleted for good. Its invoices stay in Billing.`}
-        confirmText="Delete"
+        title={t("Delete this matter?")}
+        description={t("Matter {0}, its hearings and its documents will be deleted for good. Its invoices stay in Billing.", [matterSerial])}
+        confirmText={t("Delete")}
         cancelText="Cancel"
         variant="destructive"
       />
 
-      {error && (
-        <Alert variant="destructive" className="mt-2">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
+      {error && (<Alert variant="destructive" className="mt-2">
+          <AlertDescription>{t.msg(error)}</AlertDescription>
+        </Alert>)}
     </>
   );
 }

@@ -3,9 +3,10 @@
 import { Button } from "@/components/ui/button";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { uploadClientDocument, getSignedClientDocumentUrl } from "@/app/(app)/clients/actions";
+import { uploadClientDocument, getSignedClientDocumentUrl } from "@/app/[locale]/(app)/clients/actions";
 import { Loader2, Download, Camera, Upload as UploadIcon } from "lucide-react";
 import { formatDate } from "@/lib/time";
+import { useT } from "#i18n";
 
 export type ClientDocument = {
   id: string;
@@ -21,36 +22,33 @@ type ClientDocumentsCardProps = {
 };
 
 export function ClientDocumentsCard({ clientId, documents }: ClientDocumentsCardProps) {
+  const t = useT();
   return (
     <div className="sap-card">
       <div className="sap-card-body space-y-4">
         <div className="sap-card-header">
           <div>
-            <h2 className="text-lg font-semibold text-foreground">Client documents</h2>
+            <h2 className="text-lg font-semibold text-foreground">{t("Client documents")}</h2>
           </div>
         </div>
 
         <ClientDocumentUploader clientId={clientId} />
 
-        {documents.length === 0 ? (
-          <div className="sap-subtle">
+        {documents.length === 0 ? (<div className="sap-subtle">
             <p className="text-sm text-muted-foreground">
-              No documents yet.
+              {t("No documents yet.")}
             </p>
-          </div>
-        ) : (
-          <div className="space-y-3">
+          </div>) : (<div className="space-y-3">
             {documents.map((doc) => (
               <div key={doc.id} className="flex items-center justify-between gap-3 rounded-lg border border-border px-4 py-3">
                 <div className="min-w-0">
                   <p className="break-words font-medium">{doc.fileName}</p>
-                  <p className="text-sm text-muted-foreground">Added {formatDate(doc.createdAt)}</p>
+                  <p className="text-sm text-muted-foreground">{t("Added {0}", [t.date(formatDate(doc.createdAt))])}</p>
                 </div>
                 <ClientDocumentDownloadButton documentId={doc.id} />
               </div>
             ))}
-          </div>
-        )}
+          </div>)}
       </div>
     </div>
   );
@@ -61,6 +59,7 @@ type ClientDocumentUploaderProps = {
 };
 
 function ClientDocumentUploader({ clientId }: ClientDocumentUploaderProps) {
+  const t = useT();
   const formRef = useRef<HTMLFormElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
@@ -196,7 +195,7 @@ function ClientDocumentUploader({ clientId }: ClientDocumentUploaderProps) {
           className="flex-1"
         >
           <UploadIcon className="h-4 w-4" />
-          Choose file
+          {t("Choose file")}
         </Button>
         <Button
           type="button"
@@ -205,24 +204,22 @@ function ClientDocumentUploader({ clientId }: ClientDocumentUploaderProps) {
           className="flex-1"
         >
           <Camera className="h-4 w-4" />
-          Take photo
+          {t("Take photo")}
         </Button>
       </div>
 
       {/* Selected file display */}
-      {selectedFile && (
-        <div className="rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-sm">
-          <p className="font-medium text-foreground">Selected: {selectedFile.name}</p>
+      {selectedFile && (<div className="rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-sm">
+          <p className="font-medium text-foreground">{t("Selected: {0}", [selectedFile.name])}</p>
           <p className="text-xs text-muted-foreground">
-            {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
+            {t("{0} MB", [(selectedFile.size / 1024 / 1024).toFixed(2)])}
           </p>
-        </div>
-      )}
+        </div>)}
 
       {/* Upload button and info */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
         <p className="flex-1 text-sm text-muted-foreground">
-          CNIC, power of attorney, engagement letter. PDF or photo, up to 10 MB.
+          {t("CNIC, power of attorney, engagement letter. PDF or photo, up to 10 MB.")}
         </p>
         <Button 
           type="submit" 
@@ -230,20 +227,16 @@ function ClientDocumentUploader({ clientId }: ClientDocumentUploaderProps) {
           disabled={isPending || !selectedFile}
           className="w-full sm:w-auto"
         >
-          {isPending ? (
-            <>
+          {isPending ? (<>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Uploading...
-            </>
-          ) : (
-            <>
+              {t("Uploading...")}
+            </>) : (<>
               <UploadIcon className="h-4 w-4" />
-              Upload
-            </>
-          )}
+              {t("Upload")}
+            </>)}
         </Button>
       </div>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {error ? <p className="text-sm text-destructive">{t.msg(error)}</p> : null}
     </form>
   );
 }
@@ -253,6 +246,7 @@ type ClientDocumentDownloadButtonProps = {
 };
 
 function ClientDocumentDownloadButton({ documentId }: ClientDocumentDownloadButtonProps) {
+  const t = useT();
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -278,14 +272,10 @@ function ClientDocumentDownloadButton({ documentId }: ClientDocumentDownloadButt
         }}
         disabled={isPending}
       >
-        {isPending ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
-        ) : (
-          <Download className="h-4 w-4" />
-        )}
-        Download
+        {isPending ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<Download className="h-4 w-4" />)}
+        {t("Download")}
       </Button>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {error ? <p className="text-sm text-destructive">{t.msg(error)}</p> : null}
     </div>
   );
 }

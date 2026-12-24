@@ -1,9 +1,11 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
+import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 const links = [
   { href: "/client/dashboard", label: "My case" },
@@ -11,10 +13,11 @@ const links = [
 ];
 
 export function ClientPortalNav() {
+  const t = useT();
   const pathname = usePathname();
 
   return (
-    <nav className="flex items-center gap-1 text-sm" aria-label="Client portal">
+    <nav className="flex items-center gap-1 text-sm" aria-label={t("Client portal")}>
       {links.map((link) => {
         const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
         return (
@@ -27,10 +30,11 @@ export function ClientPortalNav() {
               active ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            {link.label}
+            {t(link.label)}
           </Link>
         );
       })}
+      <LanguageSwitch signedIn className="text-muted-foreground hover:text-foreground" />
       <SignOutButton
         variant="ghost"
         size="sm"

@@ -1,16 +1,17 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { useRouter } from "next/navigation";
 import { formatDistanceToNow } from "date-fns";
 import { Bell, Check, CheckCheck, Loader2 } from "lucide-react";
-import { markAllNotificationsRead, markNotificationRead } from "@/app/(app)/notifications/actions";
+import { markAllNotificationsRead, markNotificationRead } from "@/app/[locale]/(app)/notifications/actions";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 type NotificationRecord = {
   id: string;
@@ -22,6 +23,7 @@ type NotificationRecord = {
 };
 
 export function NotificationBell({ notifications }: { notifications: NotificationRecord[] }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
@@ -53,34 +55,29 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
           variant="ghost"
           size="icon"
           className="relative"
-          aria-label={unread.length > 0 ? `Notifications (${unread.length} unread)` : "Notifications"}
+          aria-label={unread.length > 0 ? t("Notifications ({0} unread)", [unread.length]) : t("Notifications")}
         >
           <Bell className="h-5 w-5" />
-          {unread.length > 0 ? (
-            <span
-              className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[11px] font-bold text-destructive-foreground"
+          {unread.length > 0 ? (<span
+              className="absolute end-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[11px] font-bold text-destructive-foreground"
               aria-hidden
             >
               {unread.length > 99 ? "99+" : unread.length}
-            </span>
-          ) : null}
+            </span>) : null}
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="w-full sm:max-w-md">
         <SheetHeader>
-          <SheetTitle>Notifications</SheetTitle>
+          <SheetTitle>{t("Notifications")}</SheetTitle>
         </SheetHeader>
 
-        {unread.length === 0 ? (
-          <div className="mt-4">
+        {unread.length === 0 ? (<div className="mt-4">
             <EmptyState
               icon={<Bell />}
-              title="You're all caught up"
-              description="Hearing reminders, invoices and case updates appear here."
+              title={t("You're all caught up")}
+              description={t("Hearing reminders, invoices and case updates appear here.")}
             />
-          </div>
-        ) : (
-          <>
+          </div>) : (<>
             <Button
               variant="outline"
               size="sm"
@@ -94,33 +91,30 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
               }
             >
               {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCheck className="h-4 w-4" />}
-              Mark all read
+              {t("Mark all read")}
             </Button>
             <ul className="mt-2 divide-y divide-border">
               {unread.map((item) => {
                 const body = (
                   <>
-                    <span className="block font-medium">{item.title}</span>
-                    {item.message ? (
-                      <span
+                    <span className="block font-medium">{t(item.title)}</span>
+                    {item.message ? (<span
                         className={cn(
                           "mt-0.5 block text-sm text-muted-foreground",
                           // Without a page to open, this is the only place to read it all.
                           item.link ? "line-clamp-2" : "whitespace-pre-line break-words",
                         )}
                       >
-                        {item.message}
-                      </span>
-                    ) : null}
+                        {t.msg(item.message)}
+                      </span>) : null}
                     <span className="mt-1 block text-xs text-muted-foreground">
-                      {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}
+                      {t.date(formatDistanceToNow(new Date(item.createdAt), { addSuffix: true }))}
                     </span>
                   </>
                 );
                 return (
                   <li key={item.id} className="flex items-start gap-1">
-                    {item.link ? (
-                      <Link
+                    {item.link ? (<Link
                         href={item.link}
                         className="min-w-0 flex-1 rounded-lg py-3 hover:text-primary"
                         onClick={() => {
@@ -129,15 +123,12 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
                         }}
                       >
                         {body}
-                      </Link>
-                    ) : (
-                      <div className="min-w-0 flex-1 py-3">{body}</div>
-                    )}
+                      </Link>) : (<div className="min-w-0 flex-1 py-3">{body}</div>)}
                     <Button
                       variant="ghost"
                       size="icon"
                       className="mt-1.5 shrink-0"
-                      aria-label={`Mark "${item.title}" as read`}
+                      aria-label={t("Mark \"{0}\" as read", [t(item.title)])}
                       onClick={() => markOne(item.id)}
                     >
                       <Check className="h-5 w-5" />
@@ -146,8 +137,7 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
                 );
               })}
             </ul>
-          </>
-        )}
+          </>)}
       </SheetContent>
     </Sheet>
   );

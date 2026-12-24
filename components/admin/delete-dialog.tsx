@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useT } from "#i18n";
 
 /** Permanent deletion: the admin has to type `phrase` first. The server checks it again. */
 export function DeleteDialog({
@@ -21,6 +22,7 @@ export function DeleteDialog({
   onDelete: (typed: string) => Promise<{ success: boolean; message?: string }>;
   onClose: () => void;
 }) {
+  const t = useT();
   const id = useId();
   const [typed, setTyped] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -30,8 +32,8 @@ export function DeleteDialog({
     <Dialog open onOpenChange={(open) => !open && !pending && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
+          <DialogTitle>{t(title)}</DialogTitle>
+          <DialogDescription>{t(description)}</DialogDescription>
         </DialogHeader>
         <form
           className="space-y-4"
@@ -45,14 +47,14 @@ export function DeleteDialog({
           }}
         >
           <div className="space-y-1.5">
-            <Label htmlFor={id}>Type &ldquo;{phrase}&rdquo; to confirm</Label>
+            <Label htmlFor={id}>{t("Type “{0}” to confirm", [phrase])}</Label>
             <Input id={id} value={typed} autoComplete="off" onChange={(event) => setTyped(event.target.value)} />
           </div>
-          {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+          {error ? <p role="alert" className="text-sm text-destructive">{t.msg(error)}</p> : null}
           <DialogFooter>
-            <Button type="button" variant="outline" disabled={pending} onClick={onClose}>Cancel</Button>
+            <Button type="button" variant="outline" disabled={pending} onClick={onClose}>{t("Cancel")}</Button>
             <Button type="submit" variant="destructive" disabled={pending || typed.trim() !== phrase.trim()}>
-              {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null} Delete for good
+              {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}{" "}{t("Delete for good")}
             </Button>
           </DialogFooter>
         </form>

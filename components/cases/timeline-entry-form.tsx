@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { addCaseHistoryEntry } from "@/app/(app)/cases/[id]/actions";
+import { addCaseHistoryEntry } from "@/app/[locale]/(app)/cases/[id]/actions";
 import { caseHistorySchema, type CaseHistoryFormValues } from "@/lib/validation/case-histories";
 import {
   Form,
@@ -30,6 +30,7 @@ import {
   X,
 } from "lucide-react";
 import { pakistanDate } from "@/lib/time";
+import { useT } from "#i18n";
 
 type TimelineEntryFormProps = {
   matterId: string;
@@ -38,6 +39,7 @@ type TimelineEntryFormProps = {
 };
 
 export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEntryFormProps) {
+  const t = useT();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -110,12 +112,10 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
 
   return (
     <div className="space-y-6">
-      {formError && (
-        <Alert variant="destructive">
-          <AlertTitle>Unable to add timeline entry</AlertTitle>
-          <AlertDescription>{formError}</AlertDescription>
-        </Alert>
-      )}
+      {formError && (<Alert variant="destructive">
+          <AlertTitle>{t("Unable to add timeline entry")}</AlertTitle>
+          <AlertDescription>{t.msg(formError)}</AlertDescription>
+        </Alert>)}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -123,7 +123,7 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
           <div className="space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-border/40">
               <Calendar className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Entry Details</h3>
+              <h3 className="text-sm font-semibold text-foreground">{t("Entry Details")}</h3>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
@@ -134,7 +134,7 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
                   <FormItem>
                     <FormLabel className="flex items-center gap-2">
                       <Calendar className="h-3.5 w-3.5" />
-                      Entry Date
+                      {t("Entry Date")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} type="date" className="h-10" />
@@ -149,11 +149,11 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
                 name="stage"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Stage (Optional)</FormLabel>
+                    <FormLabel>{t("Stage (Optional)")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
-                        placeholder="e.g., Intake, Filing, Hearing"
+                        placeholder={t("e.g., Intake, Filing, Hearing")}
                         className="h-10"
                       />
                     </FormControl>
@@ -170,18 +170,18 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
                 <FormItem>
                   <FormLabel className="flex items-center gap-2">
                     <FileText className="h-3.5 w-3.5" />
-                    Details
+                    {t("Details")}
                   </FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={4}
-                      placeholder="Describe what happened, what was filed, or any important updates..."
+                      placeholder={t("Describe what happened, what was filed, or any important updates...")}
                       className="resize-none"
                     />
                   </FormControl>
                   <FormDescription className="text-xs">
-                    Provide a clear description of the timeline entry
+                    {t("Provide a clear description of the timeline entry")}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -195,7 +195,7 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
           <div className="space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-border/40">
               <MapPin className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold text-foreground">Court & Hearing Information</h3>
+              <h3 className="text-sm font-semibold text-foreground">{t("Court & Hearing Information")}</h3>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
@@ -206,10 +206,10 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
                   <FormItem>
                     <FormLabel className="flex items-center gap-2">
                       <MapPin className="h-3.5 w-3.5" />
-                      Court Name (Optional)
+                      {t("Court Name (Optional)")}
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="e.g., Islamabad High Court" className="h-10" />
+                      <Input {...field} placeholder={t("e.g., Islamabad High Court")} className="h-10" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -221,7 +221,7 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
                 name="caseNumber"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Case Number (Optional)</FormLabel>
+                    <FormLabel>{t("Case Number (Optional)")}</FormLabel>
                     <FormControl>
                       <Input {...field} placeholder="e.g., 23/25" className="h-10" />
                     </FormControl>
@@ -239,7 +239,7 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
                   <FormItem>
                     <FormLabel className="flex items-center gap-2">
                       <Clock className="h-3.5 w-3.5" />
-                      Next Hearing Date (Optional)
+                      {t("Next Hearing Date (Optional)")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} type="date" className="h-10" />
@@ -254,11 +254,11 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
                 name="nextHearingReason"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Hearing Reason (Optional)</FormLabel>
+                    <FormLabel>{t("Hearing Reason (Optional)")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
-                        placeholder="e.g., Arguments, Evidence, Judgment"
+                        placeholder={t("e.g., Arguments, Evidence, Judgment")}
                         className="h-10"
                       />
                     </FormControl>
@@ -273,29 +273,23 @@ export function TimelineEntryForm({ matterId, onSuccess, onCancel }: TimelineEnt
 
           {/* Submit Buttons */}
           <div className="flex justify-end gap-3 pt-2">
-            {onCancel && (
-              <Button
+            {onCancel && (<Button
                 type="button"
                 variant="outline"
                 onClick={onCancel}
                 disabled={isSubmitting}
               >
                 <X className="h-4 w-4" />
-                Cancel
-              </Button>
-            )}
+                {t("Cancel")}
+              </Button>)}
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-              {isSubmitting ? (
-                <>
+              {isSubmitting ? (<>
                   <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                  <span>Adding...</span>
-                </>
-              ) : (
-                <>
+                  <span>{t("Adding...")}</span>
+                </>) : (<>
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span>Add Entry</span>
-                </>
-              )}
+                  <span>{t("Add Entry")}</span>
+                </>)}
             </Button>
           </div>
         </form>

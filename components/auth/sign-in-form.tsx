@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,6 +22,7 @@ import { Eye, EyeOff, Loader2, Mail } from "lucide-react";
 import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
 import { safeInternalPath } from "@/lib/auth/safe-redirect";
 import { authErrorMessage } from "@/lib/auth/error-messages";
+import { useT } from "#i18n";
 
 const credentialsSchema = z.object({
   email: z.string().email("Please enter a valid email address."),
@@ -44,6 +45,7 @@ function getAuthCallbackUrl(nextPath: string): string {
 }
 
 export function SignInForm() {
+  const t = useT();
   const router = useRouter();
   const params = useSearchParams();
   const { supabase } = useSupabase();
@@ -235,21 +237,17 @@ export function SignInForm() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold tracking-tight">Sign in</h1>
+      <h1 className="text-2xl font-bold tracking-tight">{t("Sign in")}</h1>
 
-      {error ? (
-        <Alert variant="destructive">
-          <AlertTitle>Unable to sign in</AlertTitle>
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      ) : null}
+      {error ? (<Alert variant="destructive">
+          <AlertTitle>{t("Unable to sign in")}</AlertTitle>
+          <AlertDescription>{t.msg(error)}</AlertDescription>
+        </Alert>) : null}
 
-      {info ? (
-        <Alert>
-          <AlertTitle>Check your email</AlertTitle>
+      {info ? (<Alert>
+          <AlertTitle>{t("Check your email")}</AlertTitle>
           <AlertDescription>{info}</AlertDescription>
-        </Alert>
-      ) : null}
+        </Alert>) : null}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handlePasswordSignIn)} className="space-y-4">
@@ -258,9 +256,9 @@ export function SignInForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>{t("Email")}</FormLabel>
                 <FormControl>
-                  <Input {...field} type="email" inputMode="email" placeholder="you@lawfirm.pk" autoComplete="email" />
+                  <Input {...field} type="email" inputMode="email" placeholder={t("you@lawfirm.pk")} autoComplete="email" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -273,9 +271,9 @@ export function SignInForm() {
             render={({ field }) => (
               <FormItem>
                 <div className="flex items-center justify-between">
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t("Password")}</FormLabel>
                   <Link href="/forgot-password" className="-my-2 py-2 text-sm font-medium text-primary hover:underline">
-                    Forgot password?
+                    {t("Forgot password?")}
                   </Link>
                 </div>
                 <div className="relative">
@@ -284,14 +282,14 @@ export function SignInForm() {
                       {...field}
                       type={showPassword ? "text" : "password"}
                       autoComplete="current-password"
-                      className="pr-12"
+                      className="pe-12"
                     />
                   </FormControl>
                   <button
                     type="button"
                     onClick={() => setShowPassword((shown) => !shown)}
-                    className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-muted-foreground hover:text-foreground"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute inset-y-0 end-0 flex w-12 items-center justify-center text-muted-foreground hover:text-foreground"
+                    aria-label={showPassword ? t("Hide password") : t("Show password")}
                   >
                     {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                   </button>
@@ -303,41 +301,35 @@ export function SignInForm() {
 
           <Button type="submit" className="w-full" disabled={busy}>
             {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-            {isSubmitting ? "Signing in…" : "Sign in"}
+            {isSubmitting ? t("Signing in…") : t("Sign in")}
           </Button>
         </form>
       </Form>
 
       <div className="flex items-center gap-3 text-sm text-muted-foreground">
         <span className="h-px flex-1 bg-border" aria-hidden />
-        or
+        {t("or")}
         <span className="h-px flex-1 bg-border" aria-hidden />
       </div>
 
       <div className="space-y-2.5">
         <Button type="button" variant="outline" onClick={handleGoogleSignIn} disabled={busy} className="w-full">
           {isOAuthLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <GoogleIcon />}
-          Continue with Google
+          {t("Continue with Google")}
         </Button>
         {/* Uses the email typed above. */}
         <Button type="button" variant="outline" onClick={handleMagicLink} disabled={busy} className="w-full">
           {isSendingLink ? <Loader2 className="h-5 w-5 animate-spin" /> : <Mail className="h-5 w-5" />}
-          Email me a sign-in link
+          {t("Email me a sign-in link")}
         </Button>
       </div>
 
       <div className="border-t border-border pt-3 text-center text-sm text-muted-foreground">
         <p>
-          New here?{" "}
-          <Link href="/sign-up" className="inline-block py-2 font-semibold text-primary hover:underline">
-            Create a free account
-          </Link>
+          {t.rich("New here? <0>Create a free account</0>", [(children) => <Link href="/sign-up" className="inline-block py-2 font-semibold text-primary hover:underline">{children}</Link>])}
         </p>
         <p>
-          Client of a law firm?{" "}
-          <Link href="/client-login" className="inline-block py-2 font-semibold text-primary hover:underline">
-            Open the client portal
-          </Link>
+          {t.rich("Client of a law firm? <0>Open the client portal</0>", [(children) => <Link href="/client-login" className="inline-block py-2 font-semibold text-primary hover:underline">{children}</Link>])}
         </p>
       </div>
     </div>

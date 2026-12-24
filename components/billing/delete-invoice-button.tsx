@@ -5,9 +5,10 @@ import { useRouter } from "next/navigation";
 import { Trash2, Loader2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { deleteInvoice, voidInvoice } from "@/app/(app)/billing/actions";
+import { deleteInvoice, voidInvoice } from "@/app/[locale]/(app)/billing/actions";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
+import { useT } from "#i18n";
 
 type DeleteInvoiceButtonProps = {
   invoiceId: string;
@@ -26,6 +27,7 @@ export function DeleteInvoiceButton({
   size = "sm",
   className,
 }: DeleteInvoiceButtonProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -80,30 +82,24 @@ export function DeleteInvoiceButton({
         disabled={isPending}
         className={className}
       >
-        {isPending ? (
-          <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-        ) : (
-          <Trash2 className="h-4 w-4 shrink-0" />
-        )}
-        <span className="whitespace-nowrap">Delete</span>
+        {isPending ? (<Loader2 className="h-4 w-4 shrink-0 animate-spin" />) : (<Trash2 className="h-4 w-4 shrink-0" />)}
+        <span className="whitespace-nowrap">{t("Delete")}</span>
       </Button>
 
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
         onConfirm={handleDelete}
-        title="Delete this invoice?"
-        description={`Draft ${invoiceNumber} will be deleted for good. Its time entries become unbilled again.`}
-        confirmText="Delete"
+        title={t("Delete this invoice?")}
+        description={t("Draft {0} will be deleted for good. Its time entries become unbilled again.", [invoiceNumber])}
+        confirmText={t("Delete")}
         cancelText="Cancel"
         variant="destructive"
       />
 
-      {error && (
-        <Alert variant="destructive" className="mt-2">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
+      {error && (<Alert variant="destructive" className="mt-2">
+          <AlertDescription>{t.msg(error)}</AlertDescription>
+        </Alert>)}
     </>
   );
 }
@@ -116,6 +112,7 @@ export function VoidInvoiceButton({
   size = "sm",
   className,
 }: DeleteInvoiceButtonProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -170,30 +167,24 @@ export function VoidInvoiceButton({
         disabled={isPending}
         className={className}
       >
-        {isPending ? (
-          <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-        ) : (
-          <XCircle className="h-4 w-4 shrink-0" />
-        )}
-        <span className="whitespace-nowrap">Void</span>
+        {isPending ? (<Loader2 className="h-4 w-4 shrink-0 animate-spin" />) : (<XCircle className="h-4 w-4 shrink-0" />)}
+        <span className="whitespace-nowrap">{t("Void")}</span>
       </Button>
 
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
         onConfirm={handleVoid}
-        title="Void this invoice?"
-        description={`Invoice ${invoiceNumber} will no longer count as money owed. It stays in your records, and this cannot be undone.`}
-        confirmText="Void Invoice"
+        title={t("Void this invoice?")}
+        description={t("Invoice {0} will no longer count as money owed. It stays in your records, and this cannot be undone.", [invoiceNumber])}
+        confirmText={t("Void Invoice")}
         cancelText="Cancel"
         variant="destructive"
       />
 
-      {error && (
-        <Alert variant="destructive" className="mt-2">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
+      {error && (<Alert variant="destructive" className="mt-2">
+          <AlertDescription>{t.msg(error)}</AlertDescription>
+        </Alert>)}
     </>
   );
 }

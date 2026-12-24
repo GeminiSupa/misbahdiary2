@@ -2,12 +2,14 @@ import {
   Activity,
   Banknote,
   BookOpen,
+  BookText,
   Briefcase,
   CalendarDays,
   Calculator,
   IdCard,
   Inbox,
   LayoutDashboard,
+  ListChecks,
   MessageCircle,
   MessageSquare,
   Search,
@@ -15,6 +17,7 @@ import {
   ShieldCheck,
   Sparkles,
   Users,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -30,6 +33,9 @@ export const mainNav: NavItem[] = [
 
 export const workNav: NavItem[] = [
   { href: "/billing", label: "Billing", icon: Banknote },
+  { href: "/accounts", label: "Accounts", icon: BookText },
+  { href: "/payroll", label: "Payroll", icon: Wallet },
+  { href: "/tasks", label: "Tasks", icon: ListChecks },
   { href: "/messages", label: "Messages", icon: MessageSquare },
   { href: "/ai-assistant", label: "AI Assistant", icon: Sparkles },
   { href: "/search", label: "Search", icon: Search },

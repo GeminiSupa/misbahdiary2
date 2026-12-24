@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
 import { adminNav, isNavActive, mainNav, supportNav, workNav } from "@/components/layout/nav-items";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 const groups = [
   { label: "Practice", items: mainNav },
@@ -12,13 +13,14 @@ const groups = [
 ];
 
 export function SidebarNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
+  const t = useT();
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main navigation" className="space-y-5 px-3 py-4">
+    <nav aria-label={t("Main navigation")} className="space-y-5 px-3 py-4">
       {(isSuperAdmin ? [{ label: "Platform", items: adminNav }, ...groups] : groups).map((group) => (
         <div key={group.label}>
-          <p className="mb-1.5 px-3 text-xs font-medium text-sidebar-foreground/60">{group.label}</p>
+          <p className="mb-1.5 px-3 text-xs font-medium text-sidebar-foreground/60">{t(group.label)}</p>
           <ul className="space-y-0.5">
             {group.items.map((item) => {
               const Icon = item.icon;
@@ -36,7 +38,7 @@ export function SidebarNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
                     )}
                   >
                     <Icon className={cn("h-[18px] w-[18px] shrink-0", active && "text-sidebar-primary")} aria-hidden />
-                    <span className="truncate">{item.label}</span>
+                    <span className="truncate">{t(item.label)}</span>
                   </Link>
                 </li>
               );

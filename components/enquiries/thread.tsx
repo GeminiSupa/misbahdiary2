@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { formatDateTime } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { MAX_MESSAGE } from "@/lib/validation/enquiry";
+import { useT } from "#i18n";
 
 type Result = { success: boolean; message?: string };
 
@@ -29,6 +30,7 @@ export function Thread({
   onDelete: () => Promise<Result>;
   afterDelete: string;
 }) {
+  const t = useT();
   const id = useId();
   const router = useRouter();
   const [text, setText] = useState("");
@@ -46,16 +48,16 @@ export function Thread({
 
   return (
     <div className="space-y-5">
-      <ol className="space-y-3" aria-label="Messages">
+      <ol className="space-y-3" aria-label={t("Messages")}>
         {messages.map((message) => {
           const mine = message.sender === me;
           return (
             <li key={message.id} className={cn("flex", mine && "justify-end")}>
               <div className={cn("max-w-[85%] rounded-xl px-4 py-3", mine ? "bg-primary text-primary-foreground" : "border border-border bg-card")}>
-                <p className="text-sm font-semibold">{mine ? "You" : otherName}</p>
-                <p className="mt-0.5 whitespace-pre-line break-words">{message.body}</p>
+                <p className="text-sm font-semibold">{mine ? t("You") : otherName}</p>
+                <p className="mt-0.5 whitespace-pre-line break-words">{t(message.body)}</p>
                 <p className={cn("mt-1 text-xs", mine ? "text-primary-foreground/80" : "text-muted-foreground")}>
-                  {formatDateTime(message.created_at)}
+                  {t.date(formatDateTime(message.created_at))}
                 </p>
               </div>
             </li>
@@ -76,15 +78,15 @@ export function Thread({
           );
         }}
       >
-        <Label htmlFor={id}>Your message</Label>
+        <Label htmlFor={id}>{t("Your message")}</Label>
         <Textarea id={id} rows={4} required maxLength={MAX_MESSAGE} value={text} onChange={(event) => setText(event.target.value)} />
-        {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+        {error ? <p role="alert" className="text-sm text-destructive">{t.msg(error)}</p> : null}
         <div className="flex flex-wrap justify-between gap-2">
           <Button type="submit" disabled={pending || !text.trim()}>
-            {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Send
+            {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{" "}{t("Send")}
           </Button>
           <Button type="button" variant="ghost" className="text-destructive" disabled={pending} onClick={() => setConfirming(true)}>
-            <Trash2 className="h-4 w-4" /> Delete conversation
+            <Trash2 className="h-4 w-4" />{" "}{t("Delete conversation")}
           </Button>
         </div>
       </form>
@@ -93,9 +95,9 @@ export function Thread({
         open={confirming}
         onOpenChange={setConfirming}
         onConfirm={() => run(onDelete, () => router.replace(afterDelete))}
-        title="Delete this conversation?"
-        description={`It is deleted for you and for ${otherName}. This cannot be undone.`}
-        confirmText="Delete"
+        title={t("Delete this conversation?")}
+        description={t("It is deleted for you and for {0}. This cannot be undone.", [otherName])}
+        confirmText={t("Delete")}
         variant="destructive"
       />
     </div>

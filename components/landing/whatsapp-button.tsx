@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 export const WHATSAPP_URL = "https://wa.me/923490554719";
 
@@ -17,16 +18,17 @@ export function WhatsAppIcon({ className }: { className?: string }) {
 
 /** Stays in the corner of the public pages: the round icon on phones, with words from 640px up. */
 export function WhatsAppFloat() {
+  const t = useT();
   return (
     <a
       href={WHATSAPP_CUSTOM_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Contact us on WhatsApp for customisation"
-      className="no-print fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex h-14 min-w-14 items-center justify-center gap-2.5 rounded-full bg-[#0b6b3a] text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(11,26,51,0.35)] ring-2 ring-white transition-colors hover:bg-[#095a31] sm:px-5"
+      aria-label={t("Contact us on WhatsApp for customisation")}
+      className="no-print fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] end-4 z-40 inline-flex h-14 min-w-14 items-center justify-center gap-2.5 rounded-full bg-[#0b6b3a] text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(11,26,51,0.35)] ring-2 ring-white transition-colors hover:bg-[#095a31] sm:px-5"
     >
       <WhatsAppIcon />
-      <span className="hidden sm:inline">Need it customised?</span>
+      <span className="hidden sm:inline">{t("Need it customised?")}</span>
     </a>
   );
 }

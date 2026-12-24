@@ -6,6 +6,7 @@ import { Loader2, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSupabase } from "@/components/providers/supabase-provider";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 type SignOutButtonProps = {
   variant?: ComponentProps<typeof Button>["variant"];
@@ -21,6 +22,7 @@ export function SignOutButton({
   className,
   collapseLabelInSidebar = false,
 }: SignOutButtonProps) {
+  const t = useT();
   const router = useRouter();
   const { supabase } = useSupabase();
   const [isLoading, setIsLoading] = useState(false);
@@ -47,15 +49,11 @@ export function SignOutButton({
       className={cn("min-h-[44px] sm:min-h-[40px]", className)}
       onClick={handleSignOut}
       disabled={isLoading}
-      aria-label="Sign out"
-      title="Sign out"
+      aria-label={t("Sign out")}
+      title={t("Sign out")}
     >
-      {isLoading ? (
-        <Loader2 className={cn("animate-spin shrink-0", isIconOnly ? "h-4 w-4" : "h-4 w-4")} />
-      ) : (
-        <LogOut className={cn("shrink-0", isIconOnly ? "h-4 w-4" : "h-4 w-4")} />
-      )}
-      {!isIconOnly && <span className="whitespace-nowrap">Sign out</span>}
+      {isLoading ? (<Loader2 className={cn("animate-spin shrink-0", isIconOnly ? "h-4 w-4" : "h-4 w-4")} />) : (<LogOut className={cn("shrink-0", isIconOnly ? "h-4 w-4" : "h-4 w-4")} />)}
+      {!isIconOnly && <span className="whitespace-nowrap">{t("Sign out")}</span>}
     </Button>
   );
 }

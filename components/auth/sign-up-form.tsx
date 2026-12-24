@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Loader2, MailCheck } from "lucide-react";
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/security/turnstile-widget";
+import { useT } from "#i18n";
 
 const signUpSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address"),
@@ -27,6 +28,7 @@ const signUpSchema = z.object({
 type SignUpValues = z.infer<typeof signUpSchema>;
 
 export function SignUpForm() {
+  const t = useT();
   const [error, setError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -79,14 +81,12 @@ export function SignUpForm() {
           <MailCheck className="h-7 w-7 text-success" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Check your email</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t("Check your email")}</h1>
           <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-            We sent a link to <span className="font-semibold text-foreground">{sentTo}</span>. Open it to confirm your
-            email and choose your password.
+            {t.rich("We sent a link to <0>{1}</0>. Open it to confirm your email and choose your password.", [(children) => <span className="font-semibold text-foreground">{children}</span>, sentTo])}
           </p>
           <p className="mt-3 text-sm text-muted-foreground">
-            Not there after a few minutes? Check your spam folder, or submit the form again with the same email to
-            get a fresh link.
+            {t("Not there after a few minutes? Check your spam folder, or submit the form again with the same email to get a fresh link.")}
           </p>
         </div>
         <Button
@@ -98,7 +98,7 @@ export function SignUpForm() {
             setError(null);
           }}
         >
-          Use a different email
+          {t("Use a different email")}
         </Button>
       </div>
     );
@@ -107,18 +107,16 @@ export function SignUpForm() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Create account</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t("Create account")}</h1>
         <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-          Start managing cases, clients, and hearings. Lawyer Diary is free to use.
+          {t("Start managing cases, clients, and hearings. Lawyer Diary is free to use.")}
         </p>
       </div>
 
-      {error ? (
-        <Alert variant="destructive">
-          <AlertTitle>Unable to sign up</AlertTitle>
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      ) : null}
+      {error ? (<Alert variant="destructive">
+          <AlertTitle>{t("Unable to sign up")}</AlertTitle>
+          <AlertDescription>{t.msg(error)}</AlertDescription>
+        </Alert>) : null}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleSignUp)} className="space-y-5">
@@ -127,9 +125,9 @@ export function SignUpForm() {
             name="fullName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Full name</FormLabel>
+                <FormLabel>{t("Full name")}</FormLabel>
                 <FormControl>
-                  <Input {...field} placeholder="Adv. Ayesha Khan" autoComplete="name" />
+                  <Input {...field} placeholder={t("Adv. Ayesha Khan")} autoComplete="name" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -141,13 +139,13 @@ export function SignUpForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>{t("Email")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     type="email"
                     inputMode="email"
-                    placeholder="you@lawfirm.pk"
+                    placeholder={t("you@lawfirm.pk")}
                     autoComplete="email"
                    
                   />
@@ -158,7 +156,7 @@ export function SignUpForm() {
           />
 
           <p className="text-sm text-muted-foreground">
-            You&apos;ll choose your password after confirming your email.
+            {t("You'll choose your password after confirming your email.")}
           </p>
 
           <TurnstileWidget onToken={setCaptchaToken} resetKey={captchaResetKey} className="min-h-[65px] w-full" />
@@ -168,35 +166,20 @@ export function SignUpForm() {
             className="w-full"
             disabled={isSubmitting || (captchaRequired && !captchaToken)}
           >
-            {isSubmitting ? (
-              <>
+            {isSubmitting ? (<>
                 <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                <span>Sending link...</span>
-              </>
-            ) : (
-              <span>Create free account</span>
-            )}
+                <span>{t("Sending link...")}</span>
+              </>) : (<span>{t("Create free account")}</span>)}
           </Button>
 
           <p className="text-center text-xs leading-relaxed text-muted-foreground">
-            By creating an account you agree to our{" "}
-            <Link href="/terms" className="inline-block py-1 text-muted-foreground underline underline-offset-4">
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link href="/privacy" className="inline-block py-1 text-muted-foreground underline underline-offset-4">
-              Privacy Policy
-            </Link>
-            .
+            {t.rich("By creating an account you agree to our <0>Terms</0> and <1>Privacy Policy</1>.", [(children) => <Link href="/terms" className="inline-block py-1 text-muted-foreground underline underline-offset-4">{children}</Link>, (children) => <Link href="/privacy" className="inline-block py-1 text-muted-foreground underline underline-offset-4">{children}</Link>])}
           </p>
         </form>
       </Form>
 
       <div className="text-center text-sm text-muted-foreground">
-        Already have an account?{" "}
-        <Link href="/sign-in" className="inline-block px-1 py-3 text-foreground underline underline-offset-4">
-          Sign in
-        </Link>
+        {t.rich("Already have an account? <0>Sign in</0>", [(children) => <Link href="/sign-in" className="inline-block px-1 py-3 text-foreground underline underline-offset-4">{children}</Link>])}
       </div>
     </div>
   );

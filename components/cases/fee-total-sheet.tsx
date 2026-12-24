@@ -5,6 +5,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { FeeTotalForm } from "@/components/cases/fee-total-form";
 import { Button } from "@/components/ui/button";
 import { Settings } from "lucide-react";
+import { useT } from "#i18n";
 
 type FeeTotalSheetProps = {
   matterId: string;
@@ -19,21 +20,20 @@ export function FeeTotalSheet({
   currentPaid = 0,
   trigger,
 }: FeeTotalSheetProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        {trigger || (
-          <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
+        {trigger || (<Button variant="outline" size="sm" className="flex-1 sm:flex-none">
             <Settings className="h-4 w-4 shrink-0" />
-            <span className="whitespace-nowrap">Set total fee</span>
-          </Button>
-        )}
+            <span className="whitespace-nowrap">{t("Set total fee")}</span>
+          </Button>)}
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>Set total fee</SheetTitle>
+          <SheetTitle>{t("Set total fee")}</SheetTitle>
         </SheetHeader>
         <div>
           <FeeTotalForm

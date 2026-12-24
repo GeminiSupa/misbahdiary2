@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { AppScreenshot } from "@/components/landing/app-screenshot";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 const SCREENS = [
   { name: "dashboard", label: "Dashboard", text: "Hearings, open matters and money owed, for the whole firm." },
@@ -12,6 +13,7 @@ const SCREENS = [
 ];
 
 export function FirmTour() {
+  const t = useT();
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const screen = SCREENS[active];
@@ -27,7 +29,7 @@ export function FirmTour() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Screens for firms" onKeyDown={onKeyDown} className="grid grid-cols-2 gap-2 sm:flex">
+      <div role="tablist" aria-label={t("Screens for firms")} onKeyDown={onKeyDown} className="grid grid-cols-2 gap-2 sm:flex">
         {SCREENS.map((item, index) => (
           <button
             key={item.name}
@@ -46,14 +48,14 @@ export function FirmTour() {
               active === index ? "bg-brand text-brand-navy" : "bg-white/10 text-white hover:bg-white/15",
             )}
           >
-            {item.label}
+            {t(item.label)}
           </button>
         ))}
       </div>
       <div id="firm-panel" role="tabpanel" aria-labelledby={`firm-tab-${screen.name}`}>
-        <p className="mt-5 min-h-14 text-lg text-white/80 sm:min-h-0">{screen.text}</p>
+        <p className="mt-5 min-h-14 text-lg text-white/80 sm:min-h-0">{t(screen.text)}</p>
         <div key={screen.name} className="screen-in mx-auto mt-6 max-h-[460px] max-w-[300px] overflow-hidden rounded-t-[1.75rem] sm:max-h-none sm:max-w-none sm:rounded-xl sm:ring-1 sm:ring-white/20">
-          <AppScreenshot name={screen.name} alt={`${screen.label} screen in Lawyer Diary`} />
+          <AppScreenshot name={screen.name} alt={t("{0} screen in Lawyer Diary", [t(screen.label)])} />
         </div>
       </div>
     </div>

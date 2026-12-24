@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { updateProfileSettings, changePassword } from "@/app/(app)/settings/actions";
+import { updateProfileSettings, changePassword } from "@/app/[locale]/(app)/settings/actions";
 import {
   Form,
   FormControl,
@@ -22,6 +22,7 @@ import { Loader2, Phone, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { profileFormSchema, changePasswordSchema, type ProfileFormSchema } from "@/lib/validation/settings";
 import { useToast } from "@/hooks/use-toast";
 import type { z } from "zod";
+import { useT } from "#i18n";
 
 type ProfileSettingsFormProps = {
   initialValues: {
@@ -32,6 +33,7 @@ type ProfileSettingsFormProps = {
 };
 
 export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [formError, setFormError] = useState<string | null>(null);
@@ -151,30 +153,26 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
     <div className="sap-card">
       <div className="sap-card-body space-y-4 sm:space-y-6">
         <div className="flex items-start justify-between gap-3">
-          <h2 className="font-semibold">Your profile</h2>
+          <h2 className="font-semibold">{t("Your profile")}</h2>
         </div>
 
-        {formError && (
-          <Alert variant="destructive">
-            <AlertTitle>Unable to update profile</AlertTitle>
-            <AlertDescription>{formError}</AlertDescription>
-          </Alert>
-        )}
+        {formError && (<Alert variant="destructive">
+            <AlertTitle>{t("Unable to update profile")}</AlertTitle>
+            <AlertDescription>{t.msg(formError)}</AlertDescription>
+          </Alert>)}
 
-        {formSuccess && (
-          <Alert className="border-success/40 bg-success-soft">
+        {formSuccess && (<Alert className="border-success/40 bg-success-soft">
             <CheckCircle2 className="h-4 w-4 text-success" />
             <AlertDescription className="text-success">
-              {formSuccess}
+              {t(formSuccess)}
             </AlertDescription>
-          </Alert>
-        )}
+          </Alert>)}
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
             {/* Your details - Compact SAP Fiori style */}
             <div className="space-y-3 sm:space-y-4">
-              <h3 className="font-semibold">Personal Information</h3>
+              <h3 className="font-semibold">{t("Personal Information")}</h3>
 
               <FormField
                 control={form.control}
@@ -182,7 +180,7 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Full name
+                      {t("Full name")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} />
@@ -198,7 +196,7 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Phone
+                      {t("Phone")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} placeholder="+92 300 1234567" />
@@ -212,16 +210,12 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
             {/* SAP Fiori-style action bar - Mobile optimized */}
             <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-border/60">
               <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-                {isSubmitting ? (
-                  <>
+                {isSubmitting ? (<>
                     <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                    <span>Saving…</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Save changes</span>
-                  </>
-                )}
+                    <span>{t("Saving…")}</span>
+                  </>) : (<>
+                    <span>{t("Save changes")}</span>
+                  </>)}
               </Button>
             </div>
           </form>
@@ -231,14 +225,12 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
 
         {/* Password Change Section - Compact */}
         <div className="space-y-3 sm:space-y-4">
-          <h3 className="font-semibold">Change password</h3>
+          <h3 className="font-semibold">{t("Change password")}</h3>
 
-          {passwordError && (
-            <Alert variant="destructive">
-              <AlertTitle>Unable to change password</AlertTitle>
-              <AlertDescription>{passwordError}</AlertDescription>
-            </Alert>
-          )}
+          {passwordError && (<Alert variant="destructive">
+              <AlertTitle>{t("Unable to change password")}</AlertTitle>
+              <AlertDescription>{t.msg(passwordError)}</AlertDescription>
+            </Alert>)}
 
           <Form {...passwordForm}>
             <form onSubmit={passwordForm.handleSubmit(onPasswordSubmit)} className="space-y-4">
@@ -248,28 +240,24 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>
-                          Current password
+                          {t("Current password")}
                         </FormLabel>
                         <FormControl>
                           <div className="relative">
                             <Input
                               type={showCurrentPassword ? "text" : "password"}
                               {...field}
-                              className="pr-12"
+                              className="pe-12"
                             />
                             <Button
                               type="button"
                               variant="ghost"
                               size="icon"
-                              aria-label="Show or hide password"
-                              className="absolute right-0 top-1/2 -translate-y-1/2"
+                              aria-label={t("Show or hide password")}
+                              className="absolute end-0 top-1/2 -translate-y-1/2"
                               onClick={() => setShowCurrentPassword(!showCurrentPassword)}
                             >
-                              {showCurrentPassword ? (
-                                <EyeOff className="h-4 w-4" />
-                              ) : (
-                                <Eye className="h-4 w-4" />
-                              )}
+                              {showCurrentPassword ? (<EyeOff className="h-4 w-4" />) : (<Eye className="h-4 w-4" />)}
                             </Button>
                           </div>
                         </FormControl>
@@ -285,33 +273,29 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>
-                            New password
+                            {t("New password")}
                           </FormLabel>
                           <FormControl>
                             <div className="relative">
                               <Input
                                 type={showNewPassword ? "text" : "password"}
                                 {...field}
-                                className="pr-12"
+                                className="pe-12"
                               />
                               <Button
                                 type="button"
                                 variant="ghost"
                                 size="icon"
-                                aria-label="Show or hide password"
-                                className="absolute right-0 top-1/2 -translate-y-1/2"
+                                aria-label={t("Show or hide password")}
+                                className="absolute end-0 top-1/2 -translate-y-1/2"
                                 onClick={() => setShowNewPassword(!showNewPassword)}
                               >
-                                {showNewPassword ? (
-                                  <EyeOff className="h-4 w-4" />
-                                ) : (
-                                  <Eye className="h-4 w-4" />
-                                )}
+                                {showNewPassword ? (<EyeOff className="h-4 w-4" />) : (<Eye className="h-4 w-4" />)}
                               </Button>
                             </div>
                           </FormControl>
                           <FormDescription className="text-sm">
-                            Must be at least 8 characters with uppercase, lowercase, and number.
+                            {t("Must be at least 8 characters with uppercase, lowercase, and number.")}
                           </FormDescription>
                           <FormMessage />
                         </FormItem>
@@ -324,28 +308,24 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>
-                            Repeat new password
+                            {t("Repeat new password")}
                           </FormLabel>
                           <FormControl>
                             <div className="relative">
                               <Input
                                 type={showConfirmPassword ? "text" : "password"}
                                 {...field}
-                                className="pr-12"
+                                className="pe-12"
                               />
                               <Button
                                 type="button"
                                 variant="ghost"
                                 size="icon"
-                                aria-label="Show or hide password"
-                                className="absolute right-0 top-1/2 -translate-y-1/2"
+                                aria-label={t("Show or hide password")}
+                                className="absolute end-0 top-1/2 -translate-y-1/2"
                                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                               >
-                                {showConfirmPassword ? (
-                                  <EyeOff className="h-4 w-4" />
-                                ) : (
-                                  <Eye className="h-4 w-4" />
-                                )}
+                                {showConfirmPassword ? (<EyeOff className="h-4 w-4" />) : (<Eye className="h-4 w-4" />)}
                               </Button>
                             </div>
                           </FormControl>
@@ -362,16 +342,12 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                       variant="outline"
                       className="w-full sm:w-auto"
                     >
-                      {isChangingPassword ? (
-                        <>
+                      {isChangingPassword ? (<>
                           <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                          <span>Changing…</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Change password</span>
-                        </>
-                      )}
+                          <span>{t("Changing…")}</span>
+                        </>) : (<>
+                          <span>{t("Change password")}</span>
+                        </>)}
                     </Button>
                   </div>
                 </form>

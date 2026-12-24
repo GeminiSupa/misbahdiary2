@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Loader2, KeyRound } from "lucide-react";
+import { useT } from "#i18n";
 
 type ClientPortalAccessSheetProps = {
   clientId: string;
@@ -22,6 +23,7 @@ export function ClientPortalAccessSheet({
   clientEmail,
   canSetPortalPassword,
 }: ClientPortalAccessSheetProps) {
+  const t = useT();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [password, setPassword] = useState("");
@@ -95,26 +97,25 @@ export function ClientPortalAccessSheet({
       <SheetTrigger asChild>
         <Button type="button" variant="outline" size="sm" className="w-full sm:w-auto">
           <KeyRound className="h-4 w-4 shrink-0" />
-          <span>Portal access</span>
+          <span>{t("Portal access")}</span>
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md">
         <SheetHeader>
-          <SheetTitle>Client portal access</SheetTitle>
-          <p className="text-sm text-muted-foreground text-left font-normal">
-            The client only sees their own matters and hearings. Share the login email and password securely, or send a
-            one-time login email.
+          <SheetTitle>{t("Client portal access")}</SheetTitle>
+          <p className="text-sm text-muted-foreground text-start font-normal">
+            {t("The client only sees their own matters and hearings. Share the login email and password securely, or send a one-time login email.")}
           </p>
         </SheetHeader>
         <div className="mt-6 space-y-4">
           <div className="space-y-1">
-            <p className="text-sm text-muted-foreground">Login email</p>
-            <p className="text-sm font-medium">{emailOk ? clientEmail : "No email yet. Add one with Edit first."}</p>
+            <p className="text-sm text-muted-foreground">{t("Login email")}</p>
+            <p className="text-sm font-medium">{emailOk ? clientEmail : t("No email yet. Add one with Edit first.")}</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1">
               <label className="text-sm text-muted-foreground" htmlFor="portal-sheet-pw">
-                Portal password
+                {t("Portal password")}
               </label>
               <Input
                 id="portal-sheet-pw"
@@ -122,12 +123,12 @@ export function ClientPortalAccessSheet({
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Min. 8 characters"
+                placeholder={t("Min. 8 characters")}
               />
             </div>
             <div className="space-y-1">
               <label className="text-sm text-muted-foreground" htmlFor="portal-sheet-pw2">
-                Confirm
+                {t("Confirm")}
               </label>
               <Input
                 id="portal-sheet-pw2"
@@ -135,27 +136,23 @@ export function ClientPortalAccessSheet({
                 autoComplete="new-password"
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
-                placeholder="Repeat"
+                placeholder={t("Repeat")}
               />
             </div>
           </div>
           <div className="flex items-center gap-2">
             <Checkbox id="portal-sheet-ml" checked={sendMagicLink} onCheckedChange={(v) => setSendMagicLink(v === true)} />
             <label htmlFor="portal-sheet-ml" className="text-sm text-muted-foreground cursor-pointer">
-              Email a sign-in link as well
+              {t("Email a sign-in link as well")}
             </label>
           </div>
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
-          {message ? <p className="text-sm text-success">{message}</p> : null}
+          {error ? <p className="text-sm text-destructive">{t.msg(error)}</p> : null}
+          {message ? <p className="text-sm text-success">{t.msg(message)}</p> : null}
           <Button type="button" className="w-full" disabled={loading || !emailOk} onClick={() => void handleEnable()}>
-            {loading ? (
-              <>
+            {loading ? (<>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Enabling…
-              </>
-            ) : (
-              "Enable portal"
-            )}
+                {t("Enabling…")}
+              </>) : (t("Enable portal"))}
           </Button>
         </div>
       </SheetContent>

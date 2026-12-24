@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard" },
@@ -24,6 +25,7 @@ const navItems = [
 ];
 
 export function AppNav() {
+  const t = useT();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -42,13 +44,12 @@ export function AppNav() {
         variant="ghost"
         size="icon-sm"
         onClick={() => setMobileOpen((prev) => !prev)}
-        aria-label="Toggle navigation"
+        aria-label={t("Toggle navigation")}
       >
         {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
       </Button>
 
-      {mobileOpen ? (
-        <div className="fixed inset-x-0 top-[60px] z-50 max-h-[calc(100vh-60px)] overflow-y-auto border-b border-border/80 bg-card/98 backdrop-blur-sm px-4 py-4 shadow-xl">
+      {mobileOpen ? (<div className="fixed inset-x-0 top-[60px] z-50 max-h-[calc(100vh-60px)] overflow-y-auto border-b border-border/80 bg-card/98 backdrop-blur-sm px-4 py-4 shadow-xl">
           <nav className="space-y-1.5">
             {navItems.map((item) => (
               <Link
@@ -62,7 +63,7 @@ export function AppNav() {
                     : "text-muted-foreground active:bg-accent",
                 )}
               >
-                {item.label}
+                {t(item.label)}
               </Link>
             ))}
             <div className="mt-4 pt-4 border-t border-border">
@@ -73,8 +74,7 @@ export function AppNav() {
               />
             </div>
           </nav>
-        </div>
-      ) : null}
+        </div>) : null}
     </div>
   );
 }

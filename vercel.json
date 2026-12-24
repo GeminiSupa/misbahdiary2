@@ -7,7 +7,11 @@
     "app/api/**/*.ts": {
       "maxDuration": 60
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/workflows",
+      "schedule": "0 2 * * *"
+    }
+  ]
 }
-
-

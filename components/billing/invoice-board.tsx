@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Download, ReceiptText } from "lucide-react";
 import { DeleteInvoiceButton, VoidInvoiceButton } from "@/components/billing/delete-invoice-button";
 import { EditInvoiceSheet } from "@/components/billing/edit-invoice-sheet";
+import { PaymentLinkButton } from "@/components/billing/payment-link-button";
 import { RecordPaymentDialog } from "@/components/billing/record-payment-dialog";
 import type { BillableTime } from "@/components/billing/time-entry-picker";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ import { StatusPill, toneForStatus } from "@/components/ui/status-pill";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { invoiceStatusOptions } from "@/lib/constants/invoices";
 import { formatDate } from "@/lib/time";
+import { useT } from "#i18n";
 
 type Option = { id: string; label: string };
 type TimeEntry = BillableTime;
@@ -60,6 +62,7 @@ const statusLabel = new Map<string, string>(invoiceStatusOptions.map((option) =>
 const pkr = (amount: number) => `PKR ${amount.toLocaleString("en-PK")}`;
 
 export function InvoiceBoard({ invoices, ...shared }: InvoiceBoardProps) {
+  const t = useT();
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState("outstanding");
 
@@ -82,8 +85,8 @@ export function InvoiceBoard({ invoices, ...shared }: InvoiceBoardProps) {
     return (
       <EmptyState
         icon={<ReceiptText />}
-        title="No invoices yet"
-        description="Create an invoice to bill a client and follow what is paid and what is still owed."
+        title={t("No invoices yet")}
+        description={t("Create an invoice to bill a client and follow what is paid and what is still owed.")}
       />
     );
   }
@@ -93,14 +96,14 @@ export function InvoiceBoard({ invoices, ...shared }: InvoiceBoardProps) {
       <SearchInput
         value={query}
         onChange={setQuery}
-        placeholder="Search client or invoice number"
+        placeholder={t("Search client or invoice number")}
         className="lg:max-w-sm"
       />
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="grid w-full grid-cols-4 lg:w-[28rem]">
           {TABS.map((item) => (
             <TabsTrigger key={item.key} value={item.key} className="px-1.5">
-              {item.label}
+              {t(item.label)}
             </TabsTrigger>
           ))}
         </TabsList>
@@ -108,11 +111,7 @@ export function InvoiceBoard({ invoices, ...shared }: InvoiceBoardProps) {
           const items = filtered.filter((invoice) => item.statuses.includes(invoice.status));
           return (
             <TabsContent key={item.key} value={item.key} className="mt-3 space-y-2.5">
-              {items.length > 0 ? (
-                items.map((invoice) => <InvoiceCard key={invoice.id} invoice={invoice} {...shared} />)
-              ) : (
-                <EmptyState title={query ? "No invoices match your search" : item.empty} />
-              )}
+              {items.length > 0 ? (items.map((invoice) => <InvoiceCard key={invoice.id} invoice={invoice} {...shared} />)) : (<EmptyState title={query ? t("No invoices match your search") : t(item.empty)} />)}
             </TabsContent>
           );
         })}
@@ -128,6 +127,7 @@ function InvoiceCard({
   unbilledTimeEntries,
   canManage,
 }: { invoice: InvoiceRecord } & Omit<InvoiceBoardProps, "invoices">) {
+  const t = useT();
   const outstanding = Math.max(invoice.totalAmount - invoice.amountPaid, 0);
   const unpaid = invoice.status === "sent" || invoice.status === "overdue";
   const partlyPaid = unpaid && invoice.amountPaid > 0;
@@ -143,42 +143,38 @@ function InvoiceCard({
           </p>
         </div>
         <StatusPill tone={toneForStatus(invoice.displayStatus)}>
-          {statusLabel.get(invoice.displayStatus) ?? invoice.displayStatus}
+          {t(statusLabel.get(invoice.displayStatus)) ?? t.msg(invoice.displayStatus)}
         </StatusPill>
       </div>
 
       <div className="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
         <div>
           <p className="text-lg font-bold tabular-nums">{pkr(partlyPaid ? outstanding : invoice.totalAmount)}</p>
-          {partlyPaid ? (
-            <p className="text-sm text-muted-foreground">
-              left of {pkr(invoice.totalAmount)}, {pkr(invoice.amountPaid)} paid
-            </p>
-          ) : null}
+          {partlyPaid ? (<p className="text-sm text-muted-foreground">
+              {t("left of {0}, {1} paid", [pkr(invoice.totalAmount), pkr(invoice.amountPaid)])}
+            </p>) : null}
         </div>
         <p className="text-sm text-muted-foreground">
-          {unpaid && invoice.dueDate ? `Due ${formatDate(invoice.dueDate)}` : `Issued ${formatDate(invoice.issueDate)}`}
+          {unpaid && invoice.dueDate ? t("Due {0}", [t.date(formatDate(invoice.dueDate))]) : t("Issued {0}", [t.date(formatDate(invoice.issueDate))])}
         </p>
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3 sm:flex sm:flex-wrap">
-        {unpaid ? (
-          <div className="col-span-2 grid sm:contents">
+        {unpaid ? (<div className="col-span-2 grid sm:contents">
             <RecordPaymentDialog
             invoiceId={invoice.id}
             invoiceNumber={invoice.invoiceNumber}
             outstanding={outstanding}
             />
-          </div>
-        ) : null}
+          </div>) : null}
         <Button variant="ghost" size="sm" asChild>
           <a href={`/api/invoices/${invoice.id}/pdf`} target="_blank" rel="noopener noreferrer">
             <Download className="h-4 w-4" />
-            PDF
+            {t("PDF")}
           </a>
         </Button>
-        {canManage ? (
-          <>
+        {unpaid ? <PaymentLinkButton invoiceId={invoice.id} invoiceNumber={invoice.invoiceNumber} /> : null}
+        {canManage ? (<>
             <EditInvoiceSheet
               // A fresh form whenever the saved invoice changes.
               key={JSON.stringify(invoice)}
@@ -204,8 +200,7 @@ function InvoiceCard({
               variant="ghost"
               className="text-destructive hover:text-destructive"
             />
-          </>
-        ) : null}
+          </>) : null}
       </div>
     </article>
   );

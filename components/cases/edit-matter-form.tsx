@@ -19,7 +19,7 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
-import { saveAiDraftToTimeline, updateMatter, type UpdateMatterFormValues } from "@/app/(app)/cases/[id]/actions";
+import { saveAiDraftToTimeline, updateMatter, type UpdateMatterFormValues } from "@/app/[locale]/(app)/cases/[id]/actions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   matterStatusOptions,
@@ -31,6 +31,7 @@ import { COURT_NAME_OTHER_VALUE, pakistanCourtOptions, pakistanDistrictOptions }
 import { Loader2, FileText, X, Sparkles, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
+import { useT } from "#i18n";
 
 const formSchema = z
   .object({
@@ -106,6 +107,7 @@ type EditMatterFormProps = {
 };
 
 export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, aiReady = false }: EditMatterFormProps) {
+  const t = useT();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -322,28 +324,25 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
 
   return (
     <div className="space-y-6">
-      {formError && (
-        <Alert variant="destructive">
-          <AlertTitle>Unable to update matter</AlertTitle>
-          <AlertDescription>{formError}</AlertDescription>
-        </Alert>
-      )}
+      {formError && (<Alert variant="destructive">
+          <AlertTitle>{t("Unable to update matter")}</AlertTitle>
+          <AlertDescription>{t.msg(formError)}</AlertDescription>
+        </Alert>)}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          {aiReady ? (
-            <div className="rounded-lg border border-dashed border-primary/30 bg-primary/5 p-4 space-y-3">
+          {aiReady ? (<div className="rounded-lg border border-dashed border-primary/30 bg-primary/5 p-4 space-y-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-primary shrink-0" />
-                <h3 className="text-sm font-medium text-foreground">AI drafting assistant</h3>
+                <h3 className="text-sm font-medium text-foreground">{t("AI drafting assistant")}</h3>
               </div>
               <p className="text-xs text-muted-foreground">
-                Draft a pleading template and get field suggestions from your notes. Always review before filing.
+                {t("Draft a pleading template and get field suggestions from your notes. Always review before filing.")}
               </p>
               <Textarea
                 value={aiNotes}
                 onChange={(e) => setAiNotes(e.target.value)}
-                placeholder="Add facts, parties, dates, forum, relief sought…"
+                placeholder={t("Add facts, parties, dates, forum, relief sought…")}
                 rows={3}
                 className="resize-none text-sm"
                 disabled={aiLoading}
@@ -354,12 +353,12 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                   onChange={(e) => setAiTemplateType(e.target.value as any)}
                   disabled={aiLoading}
                 >
-                  <option value="generic">Generic (case note + prayer)</option>
-                  <option value="civil_plaint">Civil plaint</option>
-                  <option value="writ_petition">Writ petition (HC)</option>
-                  <option value="bail_application">Bail application</option>
-                  <option value="criminal_complaint">Criminal complaint</option>
-                  <option value="appeal_memo">Appeal memo / revision</option>
+                  <option value="generic">{t("Generic (case note + prayer)")}</option>
+                  <option value="civil_plaint">{t("Civil plaint")}</option>
+                  <option value="writ_petition">{t("Writ petition (HC)")}</option>
+                  <option value="bail_application">{t("Bail application")}</option>
+                  <option value="criminal_complaint">{t("Criminal complaint")}</option>
+                  <option value="appeal_memo">{t("Appeal memo / revision")}</option>
                 </NativeSelect>
   
                 <Button
@@ -370,17 +369,13 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                   onClick={() => void handleAiDraft()}
                   className="w-full sm:w-auto"
                 >
-                  {aiLoading ? (
-                    <>
+                  {aiLoading ? (<>
                       <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                      Drafting…
-                    </>
-                  ) : (
-                    <>
+                      {t("Drafting…")}
+                    </>) : (<>
                       <FileText className="h-4 w-4 shrink-0" />
-                      Generate draft
-                    </>
-                  )}
+                      {t("Generate draft")}
+                    </>)}
                 </Button>
   
                 <Button
@@ -391,61 +386,58 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                   onClick={() => void saveDraft()}
                   className="w-full sm:w-auto"
                 >
-                  Save to timeline
+                  {t("Save to timeline")}
                 </Button>
               </div>
   
-              {aiMessage ? <p className="text-xs text-muted-foreground">{aiMessage}</p> : null}
+              {aiMessage ? <p className="text-xs text-muted-foreground">{t.msg(aiMessage)}</p> : null}
   
-              {aiDraft?.draft ? (
-                <div className="rounded-lg border border-border bg-background/60 p-3">
+              {aiDraft?.draft ? (<div className="rounded-lg border border-border bg-background/60 p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h4 className="text-xs font-semibold text-foreground">Draft output</h4>
+                    <h4 className="text-xs font-semibold text-foreground">{t("Draft output")}</h4>
                     <Button type="button" variant="ghost" size="sm" onClick={() => void copyDraft()}>
                       <Copy className="h-4 w-4 shrink-0" />
-                      Copy draft
+                      {t("Copy draft")}
                     </Button>
                   </div>
                   <Tabs defaultValue="draft" className="mt-2">
                     <TabsList className="w-full sm:w-auto">
-                      <TabsTrigger value="draft">Draft</TabsTrigger>
-                      <TabsTrigger value="checklist">Checklist</TabsTrigger>
-                      <TabsTrigger value="questions">Questions</TabsTrigger>
-                      <TabsTrigger value="risks">Risks</TabsTrigger>
+                      <TabsTrigger value="draft">{t("Draft")}</TabsTrigger>
+                      <TabsTrigger value="checklist">{t("Checklist")}</TabsTrigger>
+                      <TabsTrigger value="questions">{t("Questions")}</TabsTrigger>
+                      <TabsTrigger value="risks">{t("Risks")}</TabsTrigger>
                     </TabsList>
                     <TabsContent value="draft" className="mt-2">
                       <Textarea value={aiDraft.draft} readOnly rows={10} className="resize-none text-sm" />
                     </TabsContent>
                     <TabsContent value="checklist" className="mt-2">
-                      <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
+                      <ul className="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
                         {(aiDraft.checklist ?? []).map((x, idx) => (
                           <li key={idx}>{x}</li>
                         ))}
                       </ul>
                     </TabsContent>
                     <TabsContent value="questions" className="mt-2">
-                      <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
+                      <ul className="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
                         {(aiDraft.questionsForClient ?? []).map((x, idx) => (
                           <li key={idx}>{x}</li>
                         ))}
                       </ul>
                     </TabsContent>
                     <TabsContent value="risks" className="mt-2">
-                      <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
+                      <ul className="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
                         {(aiDraft.riskNotes ?? []).map((x, idx) => (
                           <li key={idx}>{x}</li>
                         ))}
                       </ul>
                     </TabsContent>
                   </Tabs>
-                </div>
-              ) : null}
-            </div>
-          ) : null}
+                </div>) : null}
+            </div>) : null}
 
           {/* Basic Information */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Basic Information</h3>
+            <h3 className="font-semibold">{t("Basic Information")}</h3>
 
             <FormField
               control={form.control}
@@ -453,14 +445,14 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    Client
+                    {t("Client")}
                   </FormLabel>
                   <FormControl>
                     <NativeSelect {...field}>
-                      <option value="">Select client</option>
+                      <option value="">{t("Select client")}</option>
                       {clients.map((client) => (
                         <option key={client.id} value={client.id}>
-                          {client.label}
+                          {t(client.label)}
                         </option>
                       ))}
                     </NativeSelect>
@@ -476,12 +468,12 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                 name="matterType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Matter Type</FormLabel>
+                    <FormLabel>{t("Matter Type")}</FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
                         {matterTypeOptions.map((option) => (
                           <option key={option.value} value={option.value}>
-                            {option.label}
+                            {t(option.label)}
                           </option>
                         ))}
                       </NativeSelect>
@@ -496,12 +488,12 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                 name="matterStatus"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Status</FormLabel>
+                    <FormLabel>{t("Status")}</FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
                         {matterStatusOptions.map((option) => (
                           <option key={option.value} value={option.value}>
-                            {option.label}
+                            {t(option.label)}
                           </option>
                         ))}
                       </NativeSelect>
@@ -517,7 +509,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
 
           {/* Court Information */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Court Information</h3>
+            <h3 className="font-semibold">{t("Court Information")}</h3>
 
             <div className="grid gap-4 md:grid-cols-2">
               <FormField
@@ -526,17 +518,17 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Court Name
+                      {t("Court Name")}
                     </FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
-                        <option value="">Select court</option>
+                        <option value="">{t("Select court")}</option>
                         {pakistanCourtOptions.map((court) => (
                           <option key={court} value={court}>
-                            {court}
+                            {t(court)}
                           </option>
                         ))}
-                        <option value={COURT_NAME_OTHER_VALUE}>Other (type court name)</option>
+                        <option value={COURT_NAME_OTHER_VALUE}>{t("Other (type court name)")}</option>
                       </NativeSelect>
                     </FormControl>
                     <FormMessage />
@@ -550,14 +542,14 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      District
+                      {t("District")}
                     </FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
-                        <option value="">Select district</option>
+                        <option value="">{t("Select district")}</option>
                         {pakistanDistrictOptions.map((district) => (
                           <option key={district} value={district}>
-                            {district}
+                            {t(district)}
                           </option>
                         ))}
                       </NativeSelect>
@@ -568,31 +560,28 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
               />
             </div>
 
-            {selectedCourtName === COURT_NAME_OTHER_VALUE ? (
-              <FormField
+            {selectedCourtName === COURT_NAME_OTHER_VALUE ? (<FormField
                 control={form.control}
                 name="courtNameOther"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Custom court name</FormLabel>
+                    <FormLabel>{t("Custom court name")}</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Full name of court or bench" />
+                      <Input {...field} placeholder={t("Full name of court or bench")} />
                     </FormControl>
-                    <FormDescription className="text-xs">Use when your court is not listed above.</FormDescription>
+                    <FormDescription className="text-xs">{t("Use when your court is not listed above.")}</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
-              />
-            ) : null}
+              />) : null}
 
-            {isLitigation && (
-              <div className="grid gap-4 md:grid-cols-3">
+            {isLitigation && (<div className="grid gap-4 md:grid-cols-3">
                 <FormField
                   control={form.control}
                   name="caseNumber"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Case Number</FormLabel>
+                      <FormLabel>{t("Case Number")}</FormLabel>
                       <FormControl>
                         <Input {...field} placeholder="23/25" />
                       </FormControl>
@@ -607,7 +596,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>
-                        Filing Date
+                        {t("Filing Date")}
                       </FormLabel>
                       <FormControl>
                         <Input {...field} type="date" />
@@ -622,13 +611,13 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                   name="caseType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Case Type</FormLabel>
+                      <FormLabel>{t("Case Type")}</FormLabel>
                       <FormControl>
                         <NativeSelect {...field}>
-                          <option value="">Select type</option>
+                          <option value="">{t("Select type")}</option>
                           {matterCaseTypeOptions.map((option) => (
                             <option key={option.value} value={option.value}>
-                              {option.label}
+                              {t(option.label)}
                             </option>
                           ))}
                         </NativeSelect>
@@ -638,51 +627,48 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                   )}
                 />
 
-                {caseType === "other" && (
-                  <FormField
+                {caseType === "other" && (<FormField
                     control={form.control}
                     name="caseTypeOther"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Specify case type</FormLabel>
+                        <FormLabel>{t("Specify case type")}</FormLabel>
                         <FormControl>
                           <Input
                             {...field}
-                            placeholder="Enter the case type (e.g. Family, Labour, etc.)"
+                            placeholder={t("Enter the case type (e.g. Family, Labour, etc.)")}
                            
                           />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
-                  />
-                )}
-              </div>
-            )}
+                  />)}
+              </div>)}
           </div>
 
           <Separator />
 
           {/* Client Brief */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Client Brief</h3>
+            <h3 className="font-semibold">{t("Client Brief")}</h3>
 
             <FormField
               control={form.control}
               name="clientBrief"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Brief Description</FormLabel>
+                  <FormLabel>{t("Brief Description")}</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={4}
-                      placeholder="Describe the matter, client's situation, and key facts..."
+                      placeholder={t("Describe the matter, client's situation, and key facts...")}
                       className="resize-none"
                     />
                   </FormControl>
                   <FormDescription className="text-xs">
-                    Provide a clear overview of the matter and client's requirements
+                    {t("Provide a clear overview of the matter and client's requirements")}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -694,14 +680,14 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
 
           {/* Team Assignment */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Team Assignment</h3>
+            <h3 className="font-semibold">{t("Team Assignment")}</h3>
 
             <FormField
               control={form.control}
               name="assignedAttorneys"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Assigned Attorneys</FormLabel>
+                  <FormLabel>{t("Assigned Attorneys")}</FormLabel>
                   <FormControl>
                     <div className="grid gap-2 max-h-48 overflow-y-auto p-3 border rounded-lg bg-muted/30">
                       {staff.map((member) => {
@@ -716,7 +702,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                                 : "border-border bg-background hover:border-primary/50",
                             )}
                           >
-                            <span className="flex-1">{member.label}</span>
+                            <span className="flex-1">{t(member.label)}</span>
                             <input
                               type="checkbox"
                               checked={checked}
@@ -736,7 +722,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                     </div>
                   </FormControl>
                   <FormDescription className="text-xs">
-                    Select team members to assign to this matter
+                    {t("Select team members to assign to this matter")}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -748,8 +734,7 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
 
           {/* Submit Buttons */}
           <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
-            {onCancel && (
-              <Button
+            {onCancel && (<Button
                 type="button"
                 variant="outline"
                 onClick={onCancel}
@@ -757,20 +742,15 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                 className="w-full sm:w-auto"
               >
                 <X className="h-4 w-4 shrink-0" />
-                <span className="whitespace-nowrap">Cancel</span>
-              </Button>
-            )}
+                <span className="whitespace-nowrap">{t("Cancel")}</span>
+              </Button>)}
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-              {isSubmitting ? (
-                <>
+              {isSubmitting ? (<>
                   <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                  <span className="whitespace-nowrap">Updating…</span>
-                </>
-              ) : (
-                <>
-                  <span className="whitespace-nowrap">Save changes</span>
-                </>
-              )}
+                  <span className="whitespace-nowrap">{t("Updating…")}</span>
+                </>) : (<>
+                  <span className="whitespace-nowrap">{t("Save changes")}</span>
+                </>)}
             </Button>
           </div>
         </form>

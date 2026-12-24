@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useState, useTransition, type ChangeEvent } from "react";
-import { upsertStaffMember, removeStaffMember } from "@/app/(app)/settings/actions";
+import { upsertStaffMember, removeStaffMember } from "@/app/[locale]/(app)/settings/actions";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Loader2, Trash2 } from "lucide-react";
+import { useT } from "#i18n";
 
 type StaffMember = {
   userId: string;
@@ -45,6 +46,7 @@ type StaffManagerProps = {
 };
 
 export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps) {
+  const t = useT();
   const [selectedUserId, setSelectedUserId] = useState<string>(() => staff[0]?.userId ?? "");
   const [role, setRole] = useState<string>(staff[0]?.role ?? "junior");
   const [courtsInput, setCourtsInput] = useState<string>(
@@ -129,16 +131,15 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
         <div className="sap-card-header">
           <div>
             <h2 className="font-semibold">
-              Court coverage
+              {t("Court coverage")}
             </h2>
             <p className="text-sm text-muted-foreground">
-              Note which courts and districts each person covers.
+              {t("Note which courts and districts each person covers.")}
             </p>
           </div>
         </div>
 
-        {staff.length > 0 ? (
-          <div className="grid gap-2">
+        {staff.length > 0 ? (<div className="grid gap-2">
             {staff.map((member) => (
               <div
                 key={member.userId}
@@ -149,57 +150,45 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
                   <p className="text-muted-foreground text-xs">{member.email}</p>
                   <div className="flex flex-wrap gap-2">
                     <Badge variant="outline" className="capitalize">
-                      {member.role}
+                      {t(member.role)}
                     </Badge>
                     {member.assignedCourts.slice(0, 3).map((court) => (
                       <Badge key={court} variant="secondary">
-                        {court}
+                        {t(court)}
                       </Badge>
                     ))}
-                    {member.assignedCourts.length > 3 ? (
-                      <Badge variant="secondary">+{member.assignedCourts.length - 3}</Badge>
-                    ) : null}
+                    {member.assignedCourts.length > 3 ? (<Badge variant="secondary">+{member.assignedCourts.length - 3}</Badge>) : null}
                   </div>
                 </div>
-                {canEdit ? (
-                  <Button
+                {canEdit ? (<Button
                     variant="ghost"
                     size="icon-sm"
                     onClick={() => handleRemove(member.userId)}
                     disabled={isPending}
-                    aria-label={`Remove ${member.name}`}
+                    aria-label={t("Remove {0}", [member.name])}
                   >
-                    {isPending ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Trash2 className="h-4 w-4 text-destructive" />
-                    )}
-                  </Button>
-                ) : null}
+                    {isPending ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<Trash2 className="h-4 w-4 text-destructive" />)}
+                  </Button>) : null}
               </div>
             ))}
-          </div>
-        ) : (
-          <div className="sap-subtle">
+          </div>) : (<div className="sap-subtle">
             <p className="text-sm text-muted-foreground">
-              Nobody assigned yet.
+              {t("Nobody assigned yet.")}
             </p>
-          </div>
-        )}
+          </div>)}
 
-        {canEdit ? (
-          <>
+        {canEdit ? (<>
             <Separator />
             <div className="space-y-3">
-              <h3 className="text-sm font-semibold text-foreground">Assign teammate</h3>
+              <h3 className="text-sm font-semibold text-foreground">{t("Assign teammate")}</h3>
               <div className="grid gap-3 md:grid-cols-2">
                 <label className="flex flex-col gap-1 text-sm text-muted-foreground">
-                  Teammate
+                  {t("Teammate")}
                   <NativeSelect
                     value={selectedUserId}
                     onChange={handleSelectChange}
                     >
-                    <option value="">Select teammate</option>
+                    <option value="">{t("Select teammate")}</option>
                     {availableMembers.map((member) => (
                       <option key={member.id} value={member.id}>
                         {member.name} {member.email ? `(${member.email})` : ""}
@@ -209,14 +198,14 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
                 </label>
 
                 <label className="flex flex-col gap-1 text-sm text-muted-foreground">
-                  Role
+                  {t("Role")}
                   <NativeSelect
                     value={role}
                     onChange={(event) => setRole(event.target.value)}
                     >
                     {STAFF_ROLE_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
-                        {option.label}
+                        {t(option.label)}
                       </option>
                     ))}
                   </NativeSelect>
@@ -224,33 +213,31 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
               </div>
 
               <label className="flex flex-col gap-1 text-sm text-muted-foreground">
-                Assigned courts (separate with commas)
+                {t("Assigned courts (separate with commas)")}
                 <Textarea
                   value={courtsInput}
                   onChange={(event) => setCourtsInput(event.target.value)}
                   rows={2}
-                  placeholder="Islamabad High Court, Supreme Court of Pakistan"
+                  placeholder={t("Islamabad High Court, Supreme Court of Pakistan")}
                 />
               </label>
 
               <label className="flex flex-col gap-1 text-sm text-muted-foreground">
-                Assigned districts (separate with commas)
+                {t("Assigned districts (separate with commas)")}
                 <Textarea
                   value={districtsInput}
                   onChange={(event) => setDistrictsInput(event.target.value)}
                   rows={2}
-                  placeholder="Islamabad, Lahore, Rawalpindi"
+                  placeholder={t("Islamabad, Lahore, Rawalpindi")}
                 />
               </label>
 
-              {message ? (
-                <p className="text-sm text-muted-foreground">{message}</p>
-              ) : null}
+              {message ? (<p className="text-sm text-muted-foreground">{t.msg(message)}</p>) : null}
 
               <div className="flex gap-2">
                 <Button onClick={handleSubmit} disabled={isPending}>
                   {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                  Save assignment
+                  {t("Save assignment")}
                 </Button>
                 <Button
                   type="button"
@@ -263,12 +250,11 @@ export function StaffManager({ staff, teamMembers, canEdit }: StaffManagerProps)
                     setMessage(null);
                   }}
                 >
-                  Clear
+                  {t("Clear")}
                 </Button>
               </div>
             </div>
-          </>
-        ) : null}
+          </>) : null}
       </div>
     </div>
   );

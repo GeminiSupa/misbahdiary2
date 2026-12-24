@@ -1,8 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import localFont from "next/font/local";
 import {
-  ArrowRight, BadgeCheck, CalendarPlus, Inbox, LockKeyhole, MapPin, Pencil, Plus, ReceiptText, Search, Smartphone, Timer, UserRoundCheck,
+  ArrowRight, BadgeCheck, BookOpenCheck, CalendarPlus, Inbox, Link2, LockKeyhole, MapPin, Pencil, PenLine, Plus, ReceiptText, Search, Smartphone, Timer, UserRoundCheck,
 } from "lucide-react";
 import "@/components/landing/landing.css";
 import { AppScreenshot } from "@/components/landing/app-screenshot";
@@ -14,6 +14,7 @@ import { WHATSAPP_CUSTOM_URL, WhatsAppIcon } from "@/components/landing/whatsapp
 import { BRAND_COLORS, BRAND_MARK_PATHS, BRAND_MARK_VIEWBOX } from "@/lib/brand-mark";
 import { MAX_OTHER_CITIES, directoryCities, practiceAreaOptions } from "@/lib/constants/directory";
 import { cn } from "@/lib/utils";
+import { useT } from "#i18n";
 
 const landingFont = localFont({
   src: "../../app/fonts/schibsted-grotesk-latin-wght-normal.woff2",
@@ -25,6 +26,9 @@ const landingFont = localFont({
 const FACTS = [
   { icon: ReceiptText, title: "Invoices in PKR", text: "Numbered invoices as PDF, part payments, and a clear overdue list." },
   { icon: Timer, title: "A timer for your work", text: "Start it on a case, stop it when you finish, and add the time to an invoice." },
+  { icon: BookOpenCheck, title: "Accounts and payroll", text: "Invoices and payments post themselves. See profit and loss, separate client money, and print payslips." },
+  { icon: PenLine, title: "Signed on a phone", text: "Send a fee agreement as a private link and keep a record of who signed and when." },
+  { icon: Link2, title: "Get paid from a link", text: "Clients see your Raast, bank or wallet details and send you the transaction number." },
   { icon: UserRoundCheck, title: "A portal for your clients", text: "Clients sign in to follow their own matter and message you, instead of calling for every date." },
   { icon: LockKeyhole, title: "Your firm’s records stay yours", text: "Each firm sees only its own files, and a client sees only their own matters." },
   { icon: CalendarPlus, title: "Dates in your own calendar", text: "Send a hearing to the calendar already on your phone." },
@@ -63,7 +67,7 @@ type LandingPageProps = {
 };
 
 const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
-const heading = "text-balance text-3xl font-bold leading-[1.08] sm:text-5xl";
+const heading = "text-balance text-3xl font-bold leading-[1.08] sm:text-5xl rtl:text-2xl rtl:sm:text-4xl";
 
 function HeroMark() {
   return (
@@ -77,14 +81,15 @@ function HeroMark() {
 }
 
 function FactList({ facts }: { facts: typeof FACTS }) {
+  const t = useT();
   return (
     <ul>
       {facts.map(({ icon: Icon, title, text }) => (
         <li key={title} className="rise flex gap-5 border-t border-border py-6 first:border-0 first:pt-0">
           <Icon className="mt-0.5 h-7 w-7 shrink-0 text-brand-text" aria-hidden="true" />
           <div>
-            <h3 className="text-xl font-bold">{title}</h3>
-            <p className="mt-1 text-lg leading-relaxed text-muted-foreground">{text}</p>
+            <h3 className="text-xl font-bold">{t(title)}</h3>
+            <p className="mt-1 text-lg leading-relaxed text-muted-foreground">{t(text)}</p>
           </div>
         </li>
       ))}
@@ -93,6 +98,7 @@ function FactList({ facts }: { facts: typeof FACTS }) {
 }
 
 export function LandingPage({ faqs, articles }: LandingPageProps) {
+  const t = useT();
   return (
     <div className={cn(landingFont.variable, "landing min-h-dvh text-base")}>
       <LandingHeader />
@@ -100,32 +106,28 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
         <section className="overflow-hidden bg-brand-navy text-white">
           <div className={cn(wrap, "grid items-center gap-10 pb-12 pt-12 sm:pt-16 lg:grid-cols-[1.45fr_1fr] lg:gap-16 lg:pb-16")}>
             <div>
-              <h1 className="text-balance text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">
-                Every case, hearing and fee in one diary.
+              <h1 className="text-balance text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl rtl:text-4xl rtl:sm:text-5xl rtl:lg:text-6xl">
+                {t("Every case, hearing and fee in one diary.")}
               </h1>
               <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-white/80 sm:text-xl">
-                Lawyer Diary is free case management software for advocates and law firms in Pakistan. Keep court dates,
-                clients and PKR invoices together, on your phone and your desktop.
+                {t("Lawyer Diary is free case management software for advocates and law firms in Pakistan. Keep court dates, clients and PKR invoices together, on your phone and your desktop.")}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/sign-up"
                   className="press inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand px-7 text-lg font-semibold text-brand-navy hover:bg-[#ffa02e]"
                 >
-                  Create free account <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                  {t("Create free account")}{" "}<ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </Link>
                 <Link
                   href="#day"
                   className="press inline-flex min-h-14 items-center justify-center rounded-xl border border-white/30 px-7 text-lg font-semibold text-white hover:border-white/70"
                 >
-                  See how it works
+                  {t("See how it works")}
                 </Link>
               </div>
               <p className="mt-4 text-white/80">
-                Need a lawyer?{" "}
-                <Link href="#lawyers" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4">
-                  Search the directory
-                </Link>
+                {t.rich("Need a lawyer? <0>Search the directory</0>", [(children) => <Link href="#lawyers" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4">{children}</Link>])}
               </p>
             </div>
             <div className="mx-auto hidden w-full max-w-[380px] lg:block">
@@ -137,14 +139,14 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
             <div className="hero-screen mx-auto max-h-[420px] max-w-[300px] overflow-hidden rounded-t-[1.75rem] bg-white shadow-[0_-10px_80px_rgba(255,138,0,0.22)] sm:max-h-[520px] sm:max-w-[1080px] sm:rounded-t-2xl">
               <AppScreenshot
                 name="dashboard"
-                alt="Lawyer Diary dashboard showing today’s hearings, active matters and PKR invoices"
+                alt={t("Lawyer Diary dashboard showing today’s hearings, active matters and PKR invoices")}
                 priority
               />
             </div>
-            <div className="hero-phone absolute bottom-0 right-4 hidden w-[210px] translate-y-6 overflow-hidden rounded-t-[1.9rem] bg-[#1a3157] p-1.5 pb-0 shadow-2xl md:block lg:right-8 lg:w-[240px]">
+            <div className="hero-phone absolute bottom-0 end-4 hidden w-[210px] translate-y-6 overflow-hidden rounded-t-[1.9rem] bg-[#1a3157] p-1.5 pb-0 shadow-2xl md:block lg:end-8 lg:w-[240px]">
               <Image
                 src="/screenshots/app/calendar-phone.webp"
-                alt="The same hearings on a phone"
+                alt={t("The same hearings on a phone")}
                 width={780}
                 height={1560}
                 sizes="240px"
@@ -157,7 +159,7 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
         <section id="day" className="bg-[#eef2f8] pb-10 pt-16 sm:pt-24">
           <div className={wrap}>
             <div className="mx-auto mb-10 max-w-6xl">
-              <h2 className={cn(heading, "max-w-2xl")}>It follows your day in court.</h2>
+              <h2 className={cn(heading, "max-w-2xl")}>{t("It follows your day in court.")}</h2>
             </div>
             <DayStory />
           </div>
@@ -166,10 +168,9 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
         <section className="py-16 sm:py-24">
           <div className={cn(wrap, "grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20")}>
             <div>
-              <h2 className={heading}>Made for practice in Pakistan.</h2>
+              <h2 className={heading}>{t("Made for practice in Pakistan.")}</h2>
               <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
-                Not a foreign system with the currency changed. Courts, case numbers, stages and fees work the way you
-                already write them.
+                {t("Not a foreign system with the currency changed. Courts, case numbers, stages and fees work the way you already write them.")}
               </p>
             </div>
             <FactList facts={FACTS} />
@@ -178,7 +179,7 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
 
         <section id="firm" className="overflow-hidden bg-brand-navy pt-16 text-white sm:pb-24 sm:pt-24">
           <div className={wrap}>
-            <h2 className={cn(heading, "mb-8 max-w-3xl")}>Solo today, a full chamber tomorrow.</h2>
+            <h2 className={cn(heading, "mb-8 max-w-3xl")}>{t("Solo today, a full chamber tomorrow.")}</h2>
             <FirmTour />
           </div>
         </section>
@@ -186,15 +187,15 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
         <section id="get-listed" className="py-16 sm:py-24">
           <div className={cn(wrap, "grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20")}>
             <div>
-              <h2 className={heading}>Let clients find you too.</h2>
+              <h2 className={heading}>{t("Let clients find you too.")}</h2>
               <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
-                Every advocate can add a free public listing. It is optional, and your cases and clients are never shown on it.
+                {t("Every advocate can add a free public listing. It is optional, and your cases and clients are never shown on it.")}
               </p>
               <Link
                 href="/for-lawyers"
                 className="press mt-6 inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand-navy px-7 text-lg font-semibold text-white hover:bg-[#1a3157]"
               >
-                Add your listing <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                {t("Add your listing")}{" "}<ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             </div>
             <FactList facts={LISTING_FACTS} />
@@ -203,24 +204,23 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
 
         <section id="lawyers" className="bg-[#eef2f8] py-16 sm:py-24">
           <div className={wrap}>
-            <h2 className={heading}>Looking for a lawyer?</h2>
+            <h2 className={heading}>{t("Looking for a lawyer?")}</h2>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Search by city and practice area, then call or message the lawyer yourself. Searching and messaging are free, and
-              you do not need an account.
+              {t("Search by city and practice area, then call or message the lawyer yourself. Searching and messaging are free, and you do not need an account.")}
             </p>
             <form action="/lawyers" className="mt-8 grid items-end gap-4 rounded-xl bg-white p-5 sm:grid-cols-[1fr_1fr_auto] sm:p-6">
               {SEARCH_FIELDS.map(({ name, label, any, options }) => (
                 <div key={name} className="min-w-0">
-                  <label htmlFor={`home-${name}`} className="mb-1.5 block font-semibold">{label}</label>
+                  <label htmlFor={`home-${name}`} className="mb-1.5 block font-semibold">{t(label)}</label>
                   <select
                     id={`home-${name}`}
                     name={name}
                     defaultValue=""
                     className="h-14 w-full rounded-xl border border-[#8492a8] bg-white px-4 text-lg"
                   >
-                    <option value="">{any}</option>
+                    <option value="">{t(any)}</option>
                     {options.map((option) => (
-                      <option key={option}>{option}</option>
+                      <option key={option}>{t(option)}</option>
                     ))}
                   </select>
                 </div>
@@ -229,21 +229,17 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                 type="submit"
                 className="press inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand px-7 text-lg font-semibold text-brand-navy hover:bg-[#ffa02e]"
               >
-                <Search className="h-5 w-5" aria-hidden="true" /> Search
+                <Search className="h-5 w-5" aria-hidden="true" />{" "}{t("Search")}
               </button>
             </form>
 
             <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
               <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
                 <p>
-                  <strong className="text-foreground">Look for the badge.</strong> “Licence checked” means we compared the
-                  lawyer’s bar card with the bar council record. It is not a recommendation.
+                  {t.rich("<0>Look for the badge.</0> “Licence checked” means we compared the lawyer’s bar card with the bar council record. It is not a recommendation.", [(children) => <strong className="text-foreground">{children}</strong>])}
                 </p>
                 <p>
-                  <strong className="text-foreground">Living abroad?</strong> You can use a phone number from any country.{" "}
-                  <Link href="/overseas" className="font-semibold text-brand-text underline">
-                    How to hire a lawyer in Pakistan from another country
-                  </Link>
+                  {t.rich("<0>Living abroad?</0> You can use a phone number from any country. <1>How to hire a lawyer in Pakistan from another country</1>", [(children) => <strong className="text-foreground">{children}</strong>, (children) => <Link href="/overseas" className="font-semibold text-brand-text underline">{children}</Link>])}
                 </p>
               </div>
               <ul>
@@ -251,8 +247,8 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                   <li key={slug} className="border-t border-[#c9d2e0] last:border-b">
                     <Link href={`/lawyers-in-${slug}`} className="group flex min-h-20 items-center justify-between gap-4 py-4">
                       <span>
-                        <span className="block text-2xl font-bold tracking-tight">Lawyers in {city}</span>
-                        <span className="block text-muted-foreground">{court}</span>
+                        <span className="block text-2xl font-bold tracking-tight">{t("Lawyers in {0}", [t(city)])}</span>
+                        <span className="block text-muted-foreground">{t(court)}</span>
                       </span>
                       <ArrowRight className="h-6 w-6 shrink-0 text-brand-text transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </Link>
@@ -266,9 +262,9 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
         <section id="articles" className="py-16 sm:py-24">
           <div className={wrap}>
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className={heading}>Know the law, in plain words.</h2>
+              <h2 className={heading}>{t("Know the law, in plain words.")}</h2>
               <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
-                All articles <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                {t("All articles")}{" "}<ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             </div>
             <ul className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-3">
@@ -288,8 +284,8 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                         )}
                       />
                     </div>
-                    <h3 className="mt-4 text-xl font-bold leading-snug group-hover:underline">{article.title}</h3>
-                    <p className="mt-2 line-clamp-2 text-muted-foreground">{article.description}</p>
+                    <h3 className="mt-4 text-xl font-bold leading-snug group-hover:underline">{t(article.title)}</h3>
+                    <p className="mt-2 line-clamp-2 text-muted-foreground">{t(article.description)}</p>
                   </Link>
                 </li>
               ))}
@@ -299,15 +295,15 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
 
         <section id="questions" className="py-16 sm:py-24">
           <div className={cn(wrap, "grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-20")}>
-            <h2 className={heading}>Common questions</h2>
+            <h2 className={heading}>{t("Common questions")}</h2>
             <div>
               {faqs.map(({ question, answer }) => (
                 <details key={question} className="border-t border-border last:border-b">
                   <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4">
-                    <h3 className="text-lg font-semibold sm:text-xl">{question}</h3>
+                    <h3 className="text-lg font-semibold sm:text-xl">{t(question)}</h3>
                     <Plus className="faq-plus h-6 w-6 shrink-0 text-brand-text transition-transform duration-200" aria-hidden="true" />
                   </summary>
-                  <p className="max-w-2xl pb-6 text-lg leading-relaxed text-muted-foreground">{answer}</p>
+                  <p className="max-w-2xl pb-6 text-lg leading-relaxed text-muted-foreground">{t(answer)}</p>
                 </details>
               ))}
             </div>
@@ -317,10 +313,9 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
         <section id="free" className="bg-brand text-brand-navy">
           <div className={cn(wrap, "grid items-center gap-8 py-16 sm:py-20 lg:grid-cols-[1.5fr_1fr]")}>
             <div>
-              <h2 className={heading}>Start with your next hearing.</h2>
+              <h2 className={heading}>{t("Start with your next hearing.")}</h2>
               <p className="mt-4 max-w-xl text-lg sm:text-xl">
-                Add one client and one date today. The rest of the files can follow. Lawyer Diary is free to use, and if your firm needs something
-                changed or added, message us on WhatsApp.
+                {t("Add one client and one date today. The rest of the files can follow. Lawyer Diary is free to use, and if your firm needs something changed or added, message us on WhatsApp.")}
               </p>
             </div>
             <div className="flex flex-col gap-3">
@@ -328,7 +323,7 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                 href="/sign-up"
                 className="press inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand-navy px-7 text-lg font-semibold text-white hover:bg-[#1a3157]"
               >
-                Create free account <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                {t("Create free account")}{" "}<ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
               <a
                 href={WHATSAPP_CUSTOM_URL}
@@ -336,7 +331,7 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                 rel="noopener noreferrer"
                 className="press inline-flex min-h-14 items-center justify-center gap-2.5 rounded-xl border-2 border-brand-navy px-7 text-lg font-semibold hover:bg-[#ffa02e]"
               >
-                <WhatsAppIcon /> Get it customised
+                <WhatsAppIcon />{" "}{t("Get it customised")}
               </a>
             </div>
           </div>

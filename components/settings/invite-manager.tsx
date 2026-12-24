@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { createInvitation, revokeInvitation } from "@/app/(app)/settings/actions";
+import { createInvitation, revokeInvitation } from "@/app/[locale]/(app)/settings/actions";
 import {
   Form,
   FormControl,
@@ -22,6 +22,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { invitationFormSchema, type InvitationFormSchema } from "@/lib/validation/settings";
 import { useToast } from "@/hooks/use-toast";
 import { formatDate } from "@/lib/time";
+import { useT } from "#i18n";
 
 type Invitation = {
   id: string;
@@ -39,6 +40,7 @@ type InviteManagerProps = {
 };
 
 export function InviteManager({ invitations, canInvite = true }: InviteManagerProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [formError, setFormError] = useState<string | null>(null);
@@ -114,37 +116,32 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
     <div className="sap-card">
       <div className="sap-card-body space-y-3 sm:space-y-4">
         <div>
-          <h2 className="text-base sm:text-lg font-semibold text-foreground">Invite people</h2>
+          <h2 className="text-base sm:text-lg font-semibold text-foreground">{t("Invite people")}</h2>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            They get an email with a link to join your firm.
+            {t("They get an email with a link to join your firm.")}
           </p>
         </div>
 
-        {formError ? (
-          <Alert variant="destructive">
-            <AlertTitle>Unable to send invitation</AlertTitle>
-            <AlertDescription>{formError}</AlertDescription>
-          </Alert>
-        ) : null}
+        {formError ? (<Alert variant="destructive">
+            <AlertTitle>{t("Unable to send invitation")}</AlertTitle>
+            <AlertDescription>{t.msg(formError)}</AlertDescription>
+          </Alert>) : null}
 
-        {!canInvite ? (
-          <Alert>
-            <AlertTitle>Permission Required</AlertTitle>
+        {!canInvite ? (<Alert>
+            <AlertTitle>{t("Permission Required")}</AlertTitle>
             <AlertDescription>
-              Only Firm Owners and Principal Partners can send invitations to add new team members. Contact the Firm Owner to request access.
+              {t("Only Firm Owners and Principal Partners can send invitations to add new team members. Contact the Firm Owner to request access.")}
             </AlertDescription>
-          </Alert>
-        ) : (
-          <Form {...form}>
+          </Alert>) : (<Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 sm:grid-cols-[2fr_1fr] md:grid-cols-[2fr_1fr_auto]">
               <FormField
                 control={form.control}
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t("Email")}</FormLabel>
                     <FormControl>
-                      <Input {...field} type="email" inputMode="email" placeholder="colleague@lawfirm.pk" />
+                      <Input {...field} type="email" inputMode="email" placeholder={t("colleague@lawfirm.pk")} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -156,15 +153,15 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
                 name="role"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Role</FormLabel>
+                    <FormLabel>{t("Role")}</FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
-                        <option value="principal_partner">Principal / Partner</option>
-                        <option value="associate">Associate</option>
-                        <option value="paralegal">Paralegal</option>
-                        <option value="of_counsel">Of Counsel</option>
-                        <option value="staff">Staff</option>
-                        <option value="client">Client</option>
+                        <option value="principal_partner">{t("Principal / Partner")}</option>
+                        <option value="associate">{t("Associate")}</option>
+                        <option value="paralegal">{t("Paralegal")}</option>
+                        <option value="of_counsel">{t("Of Counsel")}</option>
+                        <option value="staff">{t("Staff")}</option>
+                        <option value="client">{t("Client")}</option>
                       </NativeSelect>
                     </FormControl>
                     <FormMessage />
@@ -175,12 +172,11 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
               <div className="flex items-end sm:col-span-2 md:col-span-1">
                 <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
                   {isSubmitting ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : null}
-                  <span>Send invite</span>
+                  <span>{t("Send invite")}</span>
                 </Button>
               </div>
             </form>
-          </Form>
-        )}
+          </Form>)}
 
         <div className="rounded-2xl border border-border/60 bg-background/70 overflow-hidden">
           {/* Desktop Table View */}
@@ -188,86 +184,72 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Sent</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead>{t("Email")}</TableHead>
+                  <TableHead>{t("Role")}</TableHead>
+                  <TableHead>{t("Status")}</TableHead>
+                  <TableHead>{t("Sent")}</TableHead>
+                  <TableHead>{t("Actions")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {invitations.length > 0 ? (
-                  invitations.map((invite) => (
+                {invitations.length > 0 ? (invitations.map((invite) => (
                     <TableRow key={invite.id}>
                       <TableCell>{invite.email}</TableCell>
-                      <TableCell className="capitalize">{invite.role.replace("_", " ")}</TableCell>
-                      <TableCell className="capitalize">{invite.status}</TableCell>
-                      <TableCell>{formatDate(invite.createdAt)}</TableCell>
+                      <TableCell className="capitalize">{t(invite.role.replace("_", " "))}</TableCell>
+                      <TableCell className="capitalize">{t(invite.status)}</TableCell>
+                      <TableCell>{t.date(formatDate(invite.createdAt))}</TableCell>
                       <TableCell>
-                        {invite.status === "pending" ? (
-                          <Button
+                        {invite.status === "pending" ? (<Button
                             variant="ghost"
                             size="sm"
                             onClick={() => handleRevoke(invite.id)}
                            
                           >
-                            Revoke
-                          </Button>
-                        ) : (
-                          <span className="text-xs text-muted-foreground">—</span>
-                        )}
+                            {t("Revoke")}
+                          </Button>) : (<span className="text-xs text-muted-foreground">—</span>)}
                       </TableCell>
                     </TableRow>
-                  ))
-                ) : (
-                  <TableRow>
+                  ))) : (<TableRow>
                     <TableCell colSpan={5} className="py-6 text-center text-sm text-muted-foreground">
-                      No invitations sent yet.
+                      {t("No invitations sent yet.")}
                     </TableCell>
-                  </TableRow>
-                )}
+                  </TableRow>)}
               </TableBody>
             </Table>
           </div>
 
           {/* Mobile Card View */}
           <div className="md:hidden space-y-3 p-4">
-            {invitations.length > 0 ? (
-              invitations.map((invite) => (
+            {invitations.length > 0 ? (invitations.map((invite) => (
                 <div key={invite.id} className="rounded-lg border border-border/60 bg-card p-4 space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <p className="font-medium text-sm text-foreground truncate">{invite.email}</p>
                       <p className="text-xs text-muted-foreground capitalize mt-0.5">
-                        {invite.role.replace("_", " ")}
+                        {t(invite.role.replace("_", " "))}
                       </p>
                     </div>
                     <span className="text-xs font-medium capitalize px-2 py-1 rounded bg-muted text-muted-foreground shrink-0">
-                      {invite.status}
+                      {t(invite.status)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between pt-2 border-t border-border/40">
                     <span className="text-xs text-muted-foreground">
-                      Sent: {formatDate(invite.createdAt)}
+                      {t("Sent: {0}", [t.date(formatDate(invite.createdAt))])}
                     </span>
-                    {invite.status === "pending" ? (
-                      <Button
+                    {invite.status === "pending" ? (<Button
                         variant="ghost"
                         size="sm"
                         onClick={() => handleRevoke(invite.id)}
                         className="min-h-[44px] text-xs"
                       >
-                        Revoke
-                      </Button>
-                    ) : null}
+                        {t("Revoke")}
+                      </Button>) : null}
                   </div>
                 </div>
-              ))
-            ) : (
-              <div className="py-6 text-center text-sm text-muted-foreground">
-                No invitations sent yet.
-              </div>
-            )}
+              ))) : (<div className="py-6 text-center text-sm text-muted-foreground">
+                {t("No invitations sent yet.")}
+              </div>)}
           </div>
         </div>
       </div>

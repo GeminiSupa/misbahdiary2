@@ -7,13 +7,15 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useSupabase } from "@/components/providers/supabase-provider";
 import { useToast } from "@/hooks/use-toast";
-import { leaveFirm } from "@/app/(app)/settings/actions";
+import { leaveFirm } from "@/app/[locale]/(app)/settings/actions";
+import { useT } from "#i18n";
 
 const rowClass =
   "flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between";
 
 /** "Sign out everywhere" and "Leave firm" controls for the Account tab. */
 export function AccountActions({ isFirmOwner }: { isFirmOwner: boolean }) {
+  const t = useT();
   const router = useRouter();
   const { supabase } = useSupabase();
   const { toast } = useToast();
@@ -56,9 +58,9 @@ export function AccountActions({ isFirmOwner }: { isFirmOwner: boolean }) {
     <>
       <div className={rowClass}>
                   <div>
-            <p className="font-medium">Sign out on all devices</p>
+            <p className="font-medium">{t("Sign out on all devices")}</p>
             <p className="text-sm text-muted-foreground">
-              Use this if you lost a phone or signed in on a shared computer.
+              {t("Use this if you lost a phone or signed in on a shared computer.")}
             </p>
           </div>
         <Button
@@ -68,16 +70,15 @@ export function AccountActions({ isFirmOwner }: { isFirmOwner: boolean }) {
           onClick={() => setConfirmSignOutAll(true)}
         >
           {isSigningOut ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-          Sign out everywhere
+          {t("Sign out everywhere")}
         </Button>
       </div>
 
-      {isFirmOwner ? null : (
-        <div className={rowClass}>
+      {isFirmOwner ? null : (<div className={rowClass}>
                       <div>
-              <p className="font-medium">Leave firm</p>
+              <p className="font-medium">{t("Leave firm")}</p>
               <p className="text-sm text-muted-foreground">
-                You will lose access to this firm&apos;s cases and clients.
+                {t("You will lose access to this firm's cases and clients.")}
               </p>
             </div>
           <Button
@@ -87,26 +88,25 @@ export function AccountActions({ isFirmOwner }: { isFirmOwner: boolean }) {
             onClick={() => setConfirmLeave(true)}
           >
             {isLeaving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-            Leave firm
+            {t("Leave firm")}
           </Button>
-        </div>
-      )}
+        </div>)}
 
       <ConfirmDialog
         open={confirmSignOutAll}
         onOpenChange={setConfirmSignOutAll}
         onConfirm={signOutEverywhere}
-        title="Sign out on all devices?"
-        description="You'll be signed out here and on every other phone or computer using your account."
-        confirmText="Sign out everywhere"
+        title={t("Sign out on all devices?")}
+        description={t("You'll be signed out here and on every other phone or computer using your account.")}
+        confirmText={t("Sign out everywhere")}
       />
       <ConfirmDialog
         open={confirmLeave}
         onOpenChange={setConfirmLeave}
         onConfirm={handleLeave}
-        title="Leave this firm?"
-        description="You'll immediately lose access to the firm's cases, clients and documents. A partner would need to invite you again to rejoin."
-        confirmText="Leave firm"
+        title={t("Leave this firm?")}
+        description={t("You'll immediately lose access to the firm's cases, clients and documents. A partner would need to invite you again to rejoin.")}
+        confirmText={t("Leave firm")}
         variant="destructive"
       />
     </>

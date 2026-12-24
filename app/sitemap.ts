@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { CITY_DATA } from "@/lib/city-data";
 import { OVERSEAS_CHECKED_ON, OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
+import { hasUrduAddress, localizeHref } from "@/lib/i18n/config";
 import { getSiteUrl } from "@/lib/seo";
 import { getListingSitemapEntries } from "@/lib/server/lawyer-listings";
 import { BLOG_AUTHOR_PROFILES, getBlogAuthorPath } from "@/lib/blog-authors";
@@ -103,7 +104,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           })),
         ];
 
-  return [...staticPages, ...listingUrls, ...blogUrls, ...authorUrls];
+  return [...staticPages, ...listingUrls, ...blogUrls, ...authorUrls].flatMap(inBothLanguages);
+}
+
+/** Lists the Urdu address of a page next to the English one, and links the two. */
+function inBothLanguages(entry: MetadataRoute.Sitemap[number]): MetadataRoute.Sitemap {
+  const path = entry.url.slice(baseUrl.length) || "/";
+  if (!hasUrduAddress(path)) return [entry];
+  const urdu = `${baseUrl}${localizeHref(path, "ur")}`;
+  const alternates = { languages: { "en-PK": entry.url, "ur-PK": urdu } };
+  return [{ ...entry, alternates }, { ...entry, url: urdu, alternates }];
 }
 
 function latestAuthorPostUpdate(authorName: string): Date {

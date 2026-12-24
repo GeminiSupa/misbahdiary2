@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Send, MessageCircle } from "lucide-react";
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/security/turnstile-widget";
+import { useT } from "#i18n";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -23,6 +24,7 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 export function ContactForm() {
+  const t = useT();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
@@ -91,65 +93,57 @@ export function ContactForm() {
         className="hidden"
       />
       <div className="space-y-2">
-        <Label htmlFor="name">Name</Label>
+        <Label htmlFor="name">{t("Name")}</Label>
         <Input
           id="name"
           {...form.register("name")}
-          placeholder="Your name"
+          placeholder={t("Your name")}
           disabled={isPending}
         />
-        {form.formState.errors.name && (
-          <p className="text-sm text-destructive">
-            {form.formState.errors.name.message}
-          </p>
-        )}
+        {form.formState.errors.name && (<p className="text-sm text-destructive">
+            {t.msg(form.formState.errors.name.message)}
+          </p>)}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email">{t("Email")}</Label>
         <Input
           id="email"
           type="email"
           {...form.register("email")}
-          placeholder="your.email@example.com"
+          placeholder={t("your.email@example.com")}
           disabled={isPending}
         />
-        {form.formState.errors.email && (
-          <p className="text-sm text-destructive">
-            {form.formState.errors.email.message}
-          </p>
-        )}
+        {form.formState.errors.email && (<p className="text-sm text-destructive">
+            {t.msg(form.formState.errors.email.message)}
+          </p>)}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="subject">Subject</Label>
+        <Label htmlFor="subject">{t("Subject")}</Label>
         <Input
           id="subject"
           {...form.register("subject")}
-          placeholder="What is this regarding?"
+          placeholder={t("What is this regarding?")}
           disabled={isPending}
         />
-        {form.formState.errors.subject && (
-          <p className="text-sm text-destructive">
-            {form.formState.errors.subject.message}
-          </p>
-        )}
+        {form.formState.errors.subject && (<p className="text-sm text-destructive">
+            {t.msg(form.formState.errors.subject.message)}
+          </p>)}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="message">Message</Label>
+        <Label htmlFor="message">{t("Message")}</Label>
         <Textarea
           id="message"
           {...form.register("message")}
-          placeholder="Your message..."
+          placeholder={t("Your message...")}
           rows={5}
           disabled={isPending}
         />
-        {form.formState.errors.message && (
-          <p className="text-sm text-destructive">
-            {form.formState.errors.message.message}
-          </p>
-        )}
+        {form.formState.errors.message && (<p className="text-sm text-destructive">
+            {t.msg(form.formState.errors.message.message)}
+          </p>)}
       </div>
 
       <TurnstileWidget onToken={setCaptchaToken} resetKey={captchaResetKey} className="min-h-[65px] w-full" />
@@ -160,17 +154,13 @@ export function ContactForm() {
           disabled={isPending || (captchaRequired && !captchaToken)}
           className="w-full sm:w-auto flex-1"
         >
-          {isPending ? (
-            <>
+          {isPending ? (<>
               <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-              <span>Sending...</span>
-            </>
-          ) : (
-            <>
+              <span>{t("Sending...")}</span>
+            </>) : (<>
               <Send className="h-4 w-4" />
-              Send via Email
-            </>
-          )}
+              {t("Send via Email")}
+            </>)}
         </Button>
 
         <Button
@@ -182,24 +172,17 @@ export function ContactForm() {
           className="flex-1"
         >
           <MessageCircle className="h-4 w-4" />
-          WhatsApp
+          {t("WhatsApp")}
         </Button>
       </div>
 
       <p className="text-xs text-muted-foreground text-center">
-        Or contact us directly:{" "}
-        <a href="mailto:info@ux4u.site" className="text-primary hover:underline">
-          info@ux4u.site
-        </a>{" "}
-        |{" "}
-        <a
+        {t.rich("Or contact us directly: <0>info@ux4u.site</0> | <1>+92 349 0554719</1>", [(children) => <a href="mailto:info@ux4u.site" className="text-primary hover:underline">{children}</a>, (children) => <a
           href="https://wa.me/923490554719"
           target="_blank"
           rel="noopener noreferrer"
           className="text-primary hover:underline"
-        >
-          +92 349 0554719
-        </a>
+        >{children}</a>])}
       </p>
     </form>
   );

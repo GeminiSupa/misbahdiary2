@@ -9,8 +9,9 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import { generateGeminiResponse } from "@/app/(app)/dashboard/ai-actions";
+import { generateGeminiResponse } from "@/app/[locale]/(app)/dashboard/ai-actions";
 import { getAiCapabilitiesStatus } from "@/lib/server/ai-status";
+import { useT } from "#i18n";
 
 type Message = {
   id: string;
@@ -19,6 +20,7 @@ type Message = {
 };
 
 export function AiAssistantWidget() {
+  const t = useT();
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
@@ -98,24 +100,18 @@ export function AiAssistantWidget() {
       <div className="flex items-center justify-between border-b bg-muted/40 p-3 sm:p-4">
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-primary" />
-          <h3 className="text-sm font-semibold sm:text-base">AI Assistant</h3>
+          <h3 className="text-sm font-semibold sm:text-base">{t("AI Assistant")}</h3>
         </div>
-        {geminiReady === null ? (
-          <Badge variant="outline" className="text-xs">
-            Checking…
-          </Badge>
-        ) : geminiReady ? (
-          <Badge variant="secondary" className="text-xs">
-            Connected
-          </Badge>
-        ) : (
-          <Badge variant="destructive" className="text-xs">
-            Not configured
-          </Badge>
-        )}
+        {geminiReady === null ? (<Badge variant="outline" className="text-xs">
+            {t("Checking…")}
+          </Badge>) : geminiReady ? (<Badge variant="secondary" className="text-xs">
+            {t("Connected")}
+          </Badge>) : (<Badge variant="destructive" className="text-xs">
+            {t("Not configured")}
+          </Badge>)}
       </div>
       <p className="border-b border-border bg-warning-soft px-3 py-2 text-xs text-warning">
-        AI can be wrong. External processing may apply; verify answers before use.
+        {t("AI can be wrong. External processing may apply; verify answers before use.")}
       </p>
 
       <ScrollArea className="flex-1 p-3 sm:p-4">
@@ -126,27 +122,25 @@ export function AiAssistantWidget() {
               className={cn(
                 "flex w-max max-w-[85%] flex-col gap-2 rounded-2xl px-3 py-2 text-sm sm:max-w-[75%]",
                 msg.role === "user"
-                  ? "ml-auto bg-primary text-primary-foreground"
+                  ? "ms-auto bg-primary text-primary-foreground"
                   : "bg-muted",
               )}
             >
               <div className="mb-1 flex items-center gap-1.5 opacity-70">
                 {msg.role === "user" ? <User className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />}
                 <span className="text-[11px] font-semibold uppercase">
-                  {msg.role === "user" ? "You" : "Assistant"}
+                  {msg.role === "user" ? t("You") : t("Assistant")}
                 </span>
               </div>
-              <div className="whitespace-pre-wrap">{msg.content}</div>
+              <div className="whitespace-pre-wrap">{msg.id === "welcome" ? t(msg.content) : msg.content}</div>
             </div>
           ))}
-          {isLoading && (
-            <div className="flex w-max max-w-[85%] flex-col gap-2 rounded-2xl bg-muted px-3 py-2 text-sm">
+          {isLoading && (<div className="flex w-max max-w-[85%] flex-col gap-2 rounded-2xl bg-muted px-3 py-2 text-sm">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-3 w-3 opacity-70" />
                 <Loader2 className="h-3 w-3 animate-spin opacity-70" />
               </div>
-            </div>
-          )}
+            </div>)}
           <div ref={bottomRef} />
         </div>
       </ScrollArea>
@@ -156,12 +150,12 @@ export function AiAssistantWidget() {
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask a question"
-            aria-label="Ask the assistant"
+            placeholder={t("Ask a question")}
+            aria-label={t("Ask the assistant")}
             disabled={isLoading || geminiReady === false}
             className="flex-1 bg-background"
           />
-          <Button type="submit" size="icon" aria-label="Send" disabled={isLoading || !input.trim() || geminiReady === false}>
+          <Button type="submit" size="icon" aria-label={t("Send")} disabled={isLoading || !input.trim() || geminiReady === false}>
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           </Button>
         </form>

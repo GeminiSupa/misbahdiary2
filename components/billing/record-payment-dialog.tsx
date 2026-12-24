@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { Banknote, Loader2 } from "lucide-react";
-import { recordInvoicePayment } from "@/app/(app)/billing/actions";
+import { recordInvoicePayment } from "@/app/[locale]/(app)/billing/actions";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -15,6 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { useT } from "#i18n";
 
 const pkr = (amount: number) => `PKR ${amount.toLocaleString("en-PK")}`;
 
@@ -27,6 +28,7 @@ export function RecordPaymentDialog({
   invoiceNumber: string;
   outstanding: number;
 }) {
+  const t = useT();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState(String(outstanding));
@@ -68,19 +70,19 @@ export function RecordPaymentDialog({
       <DialogTrigger asChild>
         <Button variant="secondary" size="sm" className="flex-1 sm:flex-none">
           <Banknote className="h-4 w-4" />
-          Record payment
+          {t("Record payment")}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Record payment</DialogTitle>
+          <DialogTitle>{t("Record payment")}</DialogTitle>
           <DialogDescription>
-            {pkr(outstanding)} is outstanding on {invoiceNumber}. The client is told when you save.
+            {t("{0} is outstanding on {1}. The client is told when you save.", [pkr(outstanding), invoiceNumber])}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor={`payment-${invoiceId}`}>Amount received (PKR)</Label>
+            <Label htmlFor={`payment-${invoiceId}`}>{t("Amount received (PKR)")}</Label>
             <Input
               id={`payment-${invoiceId}`}
               type="number"
@@ -91,15 +93,13 @@ export function RecordPaymentDialog({
               onChange={(event) => setAmount(event.target.value)}
               aria-invalid={Boolean(error)}
             />
-            {error ? (
-              <p role="alert" className="text-sm text-destructive">
-                {error}
-              </p>
-            ) : null}
+            {error ? (<p role="alert" className="text-sm text-destructive">
+                {t.msg(error)}
+              </p>) : null}
           </div>
           <Button type="submit" disabled={isPending} className="w-full">
             {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-            Save payment
+            {t("Save payment")}
           </Button>
         </form>
       </DialogContent>

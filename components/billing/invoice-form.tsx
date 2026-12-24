@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch, type Resolver } from "react-hook-form";
-import { createInvoice, type InvoiceFormValues } from "@/app/(app)/billing/actions";
+import { createInvoice, type InvoiceFormValues } from "@/app/[locale]/(app)/billing/actions";
 import { invoiceStatusOptions } from "@/lib/constants/invoices";
 import { invoiceFormSchema } from "@/lib/validation/invoices";
 import {
@@ -24,6 +24,7 @@ import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
 import { pakistanDate } from "@/lib/time";
+import { useT } from "#i18n";
 
 type InvoiceFormProps = {
   clients: Array<{ id: string; label: string }>;
@@ -33,6 +34,7 @@ type InvoiceFormProps = {
 };
 
 export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }: InvoiceFormProps) {
+  const t = useT();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -126,18 +128,16 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
 
   return (
     <div className="space-y-6">
-      {formError && (
-        <Alert variant="destructive">
-          <AlertTitle>Unable to create invoice</AlertTitle>
-          <AlertDescription>{formError}</AlertDescription>
-        </Alert>
-      )}
+      {formError && (<Alert variant="destructive">
+          <AlertTitle>{t("Unable to create invoice")}</AlertTitle>
+          <AlertDescription>{t.msg(formError)}</AlertDescription>
+        </Alert>)}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           {/* Basic Information */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Invoice</h3>
+            <h3 className="font-semibold">{t("Invoice")}</h3>
 
             <FormField
               control={form.control}
@@ -145,10 +145,10 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    Invoice number
+                    {t("Invoice number")}
                   </FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="INV-2025-001" />
+                    <Input {...field} placeholder={t("INV-2025-001")} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -162,14 +162,14 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Client
+                      {t("Client")}
                     </FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
-                        <option value="">Select client</option>
+                        <option value="">{t("Select client")}</option>
                         {clients.map((client) => (
                           <option key={client.id} value={client.id}>
-                            {client.label}
+                            {t(client.label)}
                           </option>
                         ))}
                       </NativeSelect>
@@ -185,14 +185,14 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Matter (optional)
+                      {t("Matter (optional)")}
                     </FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
-                        <option value="">No matter</option>
+                        <option value="">{t("No matter")}</option>
                         {matters.map((matter) => (
                           <option key={matter.id} value={matter.id}>
-                            {matter.label}
+                            {t(matter.label)}
                           </option>
                         ))}
                       </NativeSelect>
@@ -210,7 +210,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Issue date
+                      {t("Issue date")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} type="date" />
@@ -226,7 +226,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Due date
+                      {t("Due date")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} type="date" />
@@ -241,12 +241,12 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 name="status"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Status</FormLabel>
+                    <FormLabel>{t("Status")}</FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
                         {invoiceStatusOptions.map((option) => (
                           <option key={option.value} value={option.value}>
-                            {option.label}
+                            {t(option.label)}
                           </option>
                         ))}
                       </NativeSelect>
@@ -262,7 +262,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
 
           {/* Amounts */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Amounts</h3>
+            <h3 className="font-semibold">{t("Amounts")}</h3>
 
             <div className="grid gap-4 md:grid-cols-3">
               <FormField
@@ -270,7 +270,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 name="subtotal"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Fixed fee (PKR)</FormLabel>
+                    <FormLabel>{t("Fixed fee (PKR)")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
@@ -291,7 +291,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 name="taxAmount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Tax (PKR)</FormLabel>
+                    <FormLabel>{t("Tax (PKR)")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
@@ -312,7 +312,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 name="discountAmount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Discount (PKR)</FormLabel>
+                    <FormLabel>{t("Discount (PKR)")}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
@@ -334,31 +334,30 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
             <div className="rounded-lg bg-muted p-4 space-y-2">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">
-                  Time worked
+                  {t("Time worked")}
                 </span>
                 <span className="font-semibold">
-                  PKR {timeEntryTotal.toLocaleString()}
+                  {t("PKR {0}", [timeEntryTotal.toLocaleString()])}
                 </span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Fixed fee</span>
+                <span className="text-muted-foreground">{t("Fixed fee")}</span>
                 <span className="font-semibold">
-                  PKR {subtotal.toLocaleString()}
+                  {t("PKR {0}", [subtotal.toLocaleString()])}
                 </span>
               </div>
               <Separator />
               <div className="flex items-center justify-between text-base font-bold text-foreground">
-                <span>Total</span>
-                <span className="text-lg">PKR {totalAmount.toLocaleString()}</span>
+                <span>{t("Total")}</span>
+                <span className="text-lg">{t("PKR {0}", [totalAmount.toLocaleString()])}</span>
               </div>
             </div>
           </div>
 
-          {unbilledTimeEntries.length > 0 && (
-            <>
+          {unbilledTimeEntries.length > 0 && (<>
               <Separator />
               <div className="space-y-4">
-                <h3 className="font-semibold">Time worked</h3>
+                <h3 className="font-semibold">{t("Time worked")}</h3>
                 <FormField
                   control={form.control}
                   name="timeEntryIds"
@@ -377,8 +376,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                   )}
                 />
               </div>
-            </>
-          )}
+            </>)}
 
           <Separator />
 
@@ -389,12 +387,12 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
               name="notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Notes</FormLabel>
+                  <FormLabel>{t("Notes")}</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={3}
-                      placeholder="Payment instructions, retainer adjustments, or case references..."
+                      placeholder={t("Payment instructions, retainer adjustments, or case references...")}
                       className="resize-none"
                     />
                   </FormControl>
@@ -415,19 +413,15 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
               disabled={isSubmitting}
               className="w-full sm:w-auto"
             >
-              <span>Reset</span>
+              <span>{t("Reset")}</span>
             </Button>
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-              {isSubmitting ? (
-                <>
+              {isSubmitting ? (<>
                   <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                  <span>Creating…</span>
-                </>
-              ) : (
-                <>
-                  <span>Create invoice</span>
-                </>
-              )}
+                  <span>{t("Creating…")}</span>
+                </>) : (<>
+                  <span>{t("Create invoice")}</span>
+                </>)}
             </Button>
           </div>
         </form>

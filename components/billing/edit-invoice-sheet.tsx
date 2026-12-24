@@ -6,7 +6,8 @@ import { EditInvoiceForm } from "@/components/billing/edit-invoice-form";
 import { Pencil } from "lucide-react";
 import type { BillableTime } from "@/components/billing/time-entry-picker";
 import { Button } from "@/components/ui/button";
-import type { InvoiceFormValues } from "@/app/(app)/billing/actions";
+import type { InvoiceFormValues } from "@/app/[locale]/(app)/billing/actions";
+import { useT } from "#i18n";
 
 type EditInvoiceSheetProps = {
   invoiceId: string;
@@ -31,21 +32,20 @@ export function EditInvoiceSheet({
   variant = "outline",
   size = "sm",
 }: EditInvoiceSheetProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        {trigger || (
-          <Button variant={variant} size={size}>
+        {trigger || (<Button variant={variant} size={size}>
             <Pencil className="h-4 w-4 shrink-0" />
-            <span>Edit</span>
-          </Button>
-        )}
+            <span>{t("Edit")}</span>
+          </Button>)}
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>Edit invoice</SheetTitle>
+          <SheetTitle>{t("Edit invoice")}</SheetTitle>
         </SheetHeader>
         <div>
           <EditInvoiceForm

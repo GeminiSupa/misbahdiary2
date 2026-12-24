@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { saveClient } from "@/app/(app)/clients/actions";
-import type { ClientFormValues } from "@/app/(app)/clients/actions";
+import { saveClient } from "@/app/[locale]/(app)/clients/actions";
+import type { ClientFormValues } from "@/app/[locale]/(app)/clients/actions";
 import {
   clientTypeOptions,
   clientRepresentationOptions,
@@ -28,6 +28,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { clientSchemaForForm, type ClientSchemaForForm } from "@/lib/validation/clients";
+import { useT } from "#i18n";
 
 type ClientFormProps = {
   initialClient?: ClientFormValues | null;
@@ -44,6 +45,7 @@ export function ClientForm({
   onReset,
   onSuccess,
 }: ClientFormProps) {
+  const tr = useT();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -360,12 +362,10 @@ export function ClientForm({
 
   return (
     <div className="space-y-6">
-      {formError && (
-        <Alert variant="destructive">
-          <AlertTitle>Could not save client</AlertTitle>
-          <AlertDescription>{formError}</AlertDescription>
-        </Alert>
-      )}
+      {formError && (<Alert variant="destructive">
+          <AlertTitle>{tr("Could not save client")}</AlertTitle>
+          <AlertDescription>{tr.msg(formError)}</AlertDescription>
+        </Alert>)}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
@@ -377,7 +377,7 @@ export function ClientForm({
               name="type"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Client type</FormLabel>
+                  <FormLabel>{tr("Client type")}</FormLabel>
                   <FormControl>
                     <div className="flex flex-wrap gap-2">
                       {clientTypeOptions.map((option) => (
@@ -392,7 +392,7 @@ export function ClientForm({
                               : "border-input hover:bg-muted",
                           )}
                         >
-                          {option.label}
+                          {tr(option.label)}
                         </button>
                       ))}
                     </div>
@@ -405,7 +405,7 @@ export function ClientForm({
 
           {/* Basic Information */}
           <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
-            <h3 className="font-semibold">Basic information</h3>
+            <h3 className="font-semibold">{tr("Basic information")}</h3>
 
             <FormField
               control={form.control}
@@ -413,54 +413,50 @@ export function ClientForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    Full name
+                    {tr("Full name")}
                   </FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="Zara Ahmed" />
+                    <Input {...field} placeholder={tr("Zara Ahmed")} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
 
-            {clientType === "individual" && (
-              <FormField
+            {clientType === "individual" && (<FormField
                 control={form.control}
                 name="fatherName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Father / guardian name</FormLabel>
+                    <FormLabel>{tr("Father / guardian name")}</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Malik Riaz" />
+                      <Input {...field} placeholder={tr("Malik Riaz")} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
-              />
-            )}
+              />)}
 
-            {clientType === "organization" && (
-              <FormField
+            {clientType === "organization" && (<FormField
                 control={form.control}
                 name="organizationName"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Organization name
+                      {tr("Organization name")}
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Khan & Co. Pvt Ltd" />
+                      <Input {...field} placeholder={tr("Khan & Co. Pvt Ltd")} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
-              />
-            )}
+              />)}
           </div>
 
           {/* Contact Information */}
           <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
-                <h3 className="font-semibold">Contact</h3>
+                <h3 className="font-semibold">{tr("Contact")}</h3>
 
             <div className="grid gap-4 md:grid-cols-2">
               <FormField
@@ -469,10 +465,10 @@ export function ClientForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Email
+                      {tr("Email")}
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} type="email" inputMode="email" placeholder="client@example.com" />
+                      <Input {...field} type="email" inputMode="email" placeholder={tr("client@example.com")} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -485,7 +481,7 @@ export function ClientForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Phone
+                      {tr("Phone")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} type="tel" inputMode="tel" placeholder="+92 300 1234567" />
@@ -499,14 +495,14 @@ export function ClientForm({
 
           {/* Representation */}
           <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
-            <h3 className="font-semibold">Representation</h3>
+            <h3 className="font-semibold">{tr("Representation")}</h3>
 
             <FormField
               control={form.control}
               name="representation"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Representation type</FormLabel>
+                  <FormLabel>{tr("Representation type")}</FormLabel>
                   <FormControl>
                     <div className="flex flex-wrap gap-2">
                       {clientRepresentationOptions.map((option) => (
@@ -521,7 +517,7 @@ export function ClientForm({
                               : "border-input hover:bg-muted",
                           )}
                         >
-                          {option.label}
+                          {tr(option.label)}
                         </button>
                       ))}
                     </div>
@@ -531,16 +527,15 @@ export function ClientForm({
               )}
             />
 
-            {representation === "representative" && (
-              <div className="grid gap-4 md:grid-cols-2">
+            {representation === "representative" && (<div className="grid gap-4 md:grid-cols-2">
                 <FormField
                   control={form.control}
                   name="representativeToWhom"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Represents</FormLabel>
+                      <FormLabel>{tr("Represents")}</FormLabel>
                       <FormControl>
-                        <Input {...field} placeholder="ABC Holdings" />
+                        <Input {...field} placeholder={tr("ABC Holdings")} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -552,13 +547,13 @@ export function ClientForm({
                   name="representativeCapacity"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Capacity</FormLabel>
+                      <FormLabel>{tr("Capacity")}</FormLabel>
                       <FormControl>
                         <NativeSelect {...field}>
-                          <option value="">Select capacity</option>
+                          <option value="">{tr("Select capacity")}</option>
                           {representativeCapacityOptions.map((option) => (
                             <option key={option.value} value={option.value}>
-                              {option.label}
+                              {tr(option.label)}
                             </option>
                           ))}
                         </NativeSelect>
@@ -567,13 +562,12 @@ export function ClientForm({
                     </FormItem>
                   )}
                 />
-              </div>
-            )}
+              </div>)}
           </div>
 
           {/* Identification & Location */}
           <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
-            <h3 className="font-semibold">Identification & location</h3>
+            <h3 className="font-semibold">{tr("Identification & location")}</h3>
 
             <div className="grid gap-4 md:grid-cols-3">
               <FormField
@@ -582,7 +576,7 @@ export function ClientForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      CNIC / ID
+                      {tr("CNIC / ID")}
                     </FormLabel>
                     <FormControl>
                       <Input {...field} inputMode="numeric" placeholder="3520212345678" maxLength={13} />
@@ -597,9 +591,9 @@ export function ClientForm({
                 name="city"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>City</FormLabel>
+                    <FormLabel>{tr("City")}</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Lahore" />
+                      <Input {...field} placeholder={tr("Lahore")} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -611,9 +605,9 @@ export function ClientForm({
                 name="province"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Province</FormLabel>
+                    <FormLabel>{tr("Province")}</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Punjab" />
+                      <Input {...field} placeholder={tr("Punjab")} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -626,9 +620,9 @@ export function ClientForm({
               name="country"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Country</FormLabel>
+                  <FormLabel>{tr("Country")}</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="Pakistan" />
+                    <Input {...field} placeholder={tr("Pakistan")} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -640,12 +634,12 @@ export function ClientForm({
               name="address"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Address</FormLabel>
+                  <FormLabel>{tr("Address")}</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={2}
-                      placeholder="Office #12, Jinnah Avenue, Islamabad"
+                      placeholder={tr("Office #12, Jinnah Avenue, Islamabad")}
                       className="resize-none"
                     />
                   </FormControl>
@@ -657,19 +651,19 @@ export function ClientForm({
 
           {/* Additional Notes */}
           <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
-            <h3 className="font-semibold">Additional information</h3>
+            <h3 className="font-semibold">{tr("Additional information")}</h3>
 
             <FormField
               control={form.control}
               name="notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Notes</FormLabel>
+                  <FormLabel>{tr("Notes")}</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={3}
-                      placeholder="Key preferences, recent communication, billing instructions..."
+                      placeholder={tr("Key preferences, recent communication, billing instructions...")}
                       className="resize-none"
                     />
                   </FormControl>
@@ -679,8 +673,7 @@ export function ClientForm({
             />
           </div>
 
-          {!isEditing && canSetPortalPassword ? (
-            <>
+          {!isEditing && canSetPortalPassword ? (<>
               <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
                 <div className="flex items-start gap-3">
                   <Checkbox
@@ -690,22 +683,21 @@ export function ClientForm({
                   />
                   <div className="space-y-1">
                     <label htmlFor="enable-portal-on-create" className="text-sm font-medium text-foreground cursor-pointer">
-                      Enable client portal when saving
+                      {tr("Enable client portal when saving")}
                     </label>
                     <p className="text-sm text-muted-foreground">
-                      Set a login email above, then choose a password to share with the client (or send a login email). They only see their own matters and hearings.
+                      {tr("Set a login email above, then choose a password to share with the client (or send a login email). They only see their own matters and hearings.")}
                     </p>
                   </div>
                 </div>
-                {enablePortalOnCreate ? (
-                  <div className="space-y-4 rounded-lg bg-muted p-4">
+                {enablePortalOnCreate ? (<div className="space-y-4 rounded-lg bg-muted p-4">
                     <p className="text-sm text-muted-foreground">
-                      The client signs in with the <strong>email</strong> on this form and the password below (or the link we email, if you enable it).
+                      {tr.rich("The client signs in with the <0>email</0> on this form and the password below (or the link we email, if you enable it).", [(children) => <strong>{children}</strong>])}
                     </p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-1">
                         <label className="text-sm text-muted-foreground" htmlFor="portal-password-new">
-                          Portal password
+                          {tr("Portal password")}
                         </label>
                         <Input
                           id="portal-password-new"
@@ -713,12 +705,12 @@ export function ClientForm({
                           autoComplete="new-password"
                           value={portalPassword}
                           onChange={(e) => setPortalPassword(e.target.value)}
-                          placeholder="Min. 8 characters"
+                          placeholder={tr("Min. 8 characters")}
                         />
                       </div>
                       <div className="space-y-1">
                         <label className="text-sm text-muted-foreground" htmlFor="portal-confirm-new">
-                          Confirm password
+                          {tr("Confirm password")}
                         </label>
                         <Input
                           id="portal-confirm-new"
@@ -726,7 +718,7 @@ export function ClientForm({
                           autoComplete="new-password"
                           value={portalConfirm}
                           onChange={(e) => setPortalConfirm(e.target.value)}
-                          placeholder="Repeat password"
+                          placeholder={tr("Repeat password")}
                         />
                       </div>
                     </div>
@@ -737,23 +729,20 @@ export function ClientForm({
                         onCheckedChange={(v) => setPortalSendMagicLink(v === true)}
                       />
                       <label htmlFor="portal-send-magic-new" className="text-sm text-muted-foreground cursor-pointer">
-                        Email a sign-in link as well
+                        {tr("Email a sign-in link as well")}
                       </label>
                     </div>
-                  </div>
-                ) : null}
+                  </div>) : null}
               </div>
-            </>
-          ) : null}
+            </>) : null}
 
-          {isEditing ? (
-            <>
+          {isEditing ? (<>
               <div className="space-y-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <h3 className="font-semibold">Client portal {portalEnabled ? "(on)" : "(off)"}</h3>
+                    <h3 className="font-semibold">{tr("Client portal {0}", [portalEnabled ? tr("(on)") : tr("(off)")])}</h3>
                     <p className="text-sm text-muted-foreground">
-                      Allow this client to log in and view their case details.
+                      {tr("Allow this client to log in and view their case details.")}
                     </p>
                   </div>
                   <Button
@@ -765,19 +754,18 @@ export function ClientForm({
                     className="min-w-[90px]"
                   >
                     {isPortalUpdating ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                    {portalEnabled ? "Turn off" : "Turn on"}
+                    {portalEnabled ? tr("Turn off") : tr("Turn on")}
                   </Button>
                 </div>
-                {!portalEnabled && canSetPortalPassword ? (
-                  <div className="space-y-4 rounded-lg bg-muted p-4">
-                    <p className="text-sm font-medium text-foreground">Portal password (recommended)</p>
+                {!portalEnabled && canSetPortalPassword ? (<div className="space-y-4 rounded-lg bg-muted p-4">
+                    <p className="text-sm font-medium text-foreground">{tr("Portal password (recommended)")}</p>
                     <p className="text-sm text-muted-foreground">
-                      Set a password and share it securely with the client — they sign in at <strong>/client-login</strong> with this email and password. Or enable &quot;Email a sign-in link as well&quot; to use email sign-in instead of (or in addition to) a password.
+                      {tr.rich("Set a password and share it securely with the client — they sign in at <0>/client-login</0> with this email and password. Or enable \"Email a sign-in link as well\" to use email sign-in instead of (or in addition to) a password.", [(children) => <strong>{children}</strong>])}
                     </p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-1">
                         <label className="text-sm text-muted-foreground" htmlFor="portal-password">
-                          Password
+                          {tr("Password")}
                         </label>
                         <Input
                           id="portal-password"
@@ -785,12 +773,12 @@ export function ClientForm({
                           autoComplete="new-password"
                           value={portalPassword}
                           onChange={(e) => setPortalPassword(e.target.value)}
-                          placeholder="Min. 8 characters"
+                          placeholder={tr("Min. 8 characters")}
                         />
                       </div>
                       <div className="space-y-1">
                         <label className="text-sm text-muted-foreground" htmlFor="portal-confirm">
-                          Confirm password
+                          {tr("Confirm password")}
                         </label>
                         <Input
                           id="portal-confirm"
@@ -798,7 +786,7 @@ export function ClientForm({
                           autoComplete="new-password"
                           value={portalConfirm}
                           onChange={(e) => setPortalConfirm(e.target.value)}
-                          placeholder="Repeat password"
+                          placeholder={tr("Repeat password")}
                         />
                       </div>
                     </div>
@@ -809,18 +797,16 @@ export function ClientForm({
                         onCheckedChange={(v) => setPortalSendMagicLink(v === true)}
                       />
                       <label htmlFor="portal-send-magic" className="text-sm text-muted-foreground cursor-pointer">
-                        Email a sign-in link as well
+                        {tr("Email a sign-in link as well")}
                       </label>
                     </div>
-                  </div>
-                ) : null}
-                {portalEnabled && canSetPortalPassword ? (
-                  <div className="space-y-4 rounded-lg bg-muted p-4">
-                    <p className="text-sm font-medium text-foreground">Update portal password</p>
+                  </div>) : null}
+                {portalEnabled && canSetPortalPassword ? (<div className="space-y-4 rounded-lg bg-muted p-4">
+                    <p className="text-sm font-medium text-foreground">{tr("Update portal password")}</p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-1">
                         <label className="text-sm text-muted-foreground" htmlFor="update-portal-pw">
-                          New password
+                          {tr("New password")}
                         </label>
                         <Input
                           id="update-portal-pw"
@@ -832,7 +818,7 @@ export function ClientForm({
                       </div>
                       <div className="space-y-1">
                         <label className="text-sm text-muted-foreground" htmlFor="update-portal-pw2">
-                          Confirm
+                          {tr("Confirm")}
                         </label>
                         <Input
                           id="update-portal-pw2"
@@ -850,36 +836,26 @@ export function ClientForm({
                       disabled={isPortalPasswordUpdating}
                       onClick={() => void handleUpdatePortalPassword()}
                     >
-                      {isPortalPasswordUpdating ? (
-                        <>
+                      {isPortalPasswordUpdating ? (<>
                           <Loader2 className="h-4 w-4 animate-spin" />
-                          Updating
-                        </>
-                      ) : (
-                        "Update password"
-                      )}
+                          {tr("Updating")}
+                        </>) : (tr("Update password"))}
                     </Button>
-                  </div>
-                ) : null}
-                {portalMessage ? <p className="text-sm text-success">{portalMessage}</p> : null}
-                {portalError ? <p className="text-sm text-destructive">{portalError}</p> : null}
+                  </div>) : null}
+                {portalMessage ? <p className="text-sm text-success">{tr.msg(portalMessage)}</p> : null}
+                {portalError ? <p className="text-sm text-destructive">{tr.msg(portalError)}</p> : null}
               </div>
-            </>
-          ) : null}
+            </>) : null}
 
           {/* Submit Button */}
           <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-              {isSubmitting ? (
-                <>
+              {isSubmitting ? (<>
                   <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                  <span>{isEditing ? "Saving…" : "Adding…"}</span>
-                </>
-              ) : (
-                <>
-                  <span>{isEditing ? "Save changes" : "Add client"}</span>
-                </>
-              )}
+                  <span>{isEditing ? tr("Saving…") : tr("Adding…")}</span>
+                </>) : (<>
+                  <span>{isEditing ? tr("Save changes") : tr("Add client")}</span>
+                </>)}
             </Button>
           </div>
         </form>

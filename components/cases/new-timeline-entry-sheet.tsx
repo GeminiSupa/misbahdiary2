@@ -5,6 +5,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { TimelineEntryForm } from "@/components/cases/timeline-entry-form";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
+import { useT } from "#i18n";
 
 type NewTimelineEntrySheetProps = {
   matterId: string;
@@ -12,21 +13,20 @@ type NewTimelineEntrySheetProps = {
 };
 
 export function NewTimelineEntrySheet({ matterId, trigger }: NewTimelineEntrySheetProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        {trigger || (
-          <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
+        {trigger || (<Button variant="outline" size="sm" className="flex-1 sm:flex-none">
             <Plus className="h-4 w-4 shrink-0" />
-            <span>Add update</span>
-          </Button>
-        )}
+            <span>{t("Add update")}</span>
+          </Button>)}
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>Add update</SheetTitle>
+          <SheetTitle>{t("Add update")}</SheetTitle>
         </SheetHeader>
         <div>
           <TimelineEntryForm
