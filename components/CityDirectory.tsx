@@ -76,7 +76,7 @@ export function CityDirectory({ cityKey }: CityDirectoryProps) {
               href={`/lawyers?city=${data.city}`}
               className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg transition-all hover:bg-primary/90 active:scale-95"
             >
-              Find a licence-checked lawyer
+              Search the lawyer directory
             </Link>
             <Link
               href="#listings"

@@ -29,6 +29,7 @@ function readFilters(params: Awaited<SearchParams>): { filters: ListingFilters; 
       practice: oneOf(practiceAreaOptions, params.practice),
       language: oneOf(languageOptions, params.language),
       whatsapp: params.whatsapp === "1" ? "1" : undefined,
+      checked: params.checked === "1" ? "1" : undefined,
       area: typeof params.area === "string" ? params.area.trim().slice(0, 80) || undefined : undefined,
     },
     page: Number.isInteger(page) && page > 0 && page <= 50 ? page : 1,
@@ -43,7 +44,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   return {
     title: "Find a Lawyer in Pakistan by City, Court and Practice Area",
     description:
-      "Search advocates in Pakistan by city, area, court and practice area. Every listed advocate's licence details are checked before the listing is published.",
+      "Search advocates in Pakistan by city, area, court and practice area. A badge shows whose licence we have checked. Call, WhatsApp or message them directly.",
     alternates: { canonical: "/lawyers" },
     ...(index ? {} : { robots: { index: false, follow: true } }),
   };
@@ -114,10 +115,16 @@ export default async function LawyersPage({ searchParams }: { searchParams: Sear
           <Input id="filter-area" name="area" maxLength={80} defaultValue={filters.area ?? ""} placeholder="Blue Area" />
         </div>
         {select("language", "Language", "Any language", languageOptions)}
-        <label className="flex min-h-11 items-center gap-3 text-sm font-medium sm:col-span-2 lg:col-span-2">
-          <input type="checkbox" name="whatsapp" value="1" defaultChecked={Boolean(filters.whatsapp)} className="h-5 w-5 accent-primary" />
-          Takes WhatsApp (useful if you are abroad)
-        </label>
+        <div className="flex flex-col sm:col-span-2 sm:flex-row sm:gap-6">
+          <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
+            <input type="checkbox" name="checked" value="1" defaultChecked={Boolean(filters.checked)} className="h-5 w-5 accent-primary" />
+            Licence checked only
+          </label>
+          <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
+            <input type="checkbox" name="whatsapp" value="1" defaultChecked={Boolean(filters.whatsapp)} className="h-5 w-5 accent-primary" />
+            Takes WhatsApp
+          </label>
+        </div>
         <div className="flex gap-2">
           <Button type="submit" className="flex-1">
             <Search className="h-4 w-4" /> Search
@@ -147,12 +154,17 @@ export default async function LawyersPage({ searchParams }: { searchParams: Sear
                     <p className="text-sm text-muted-foreground">
                       {lawyer.enrolled_as}, {[lawyer.area, lawyer.city].filter(Boolean).join(", ")}
                     </p>
+                    {lawyer.other_cities.length > 0 ? (
+                      <p className="text-sm text-muted-foreground">Also in {lawyer.other_cities.join(", ")}</p>
+                    ) : null}
                     <p className="mt-2 text-sm">{lawyer.practice_areas.join(" · ")}</p>
                     {lawyer.licence_checked_at ? (
                       <p className="mt-2 flex items-center gap-1.5 text-sm text-success">
                         <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden /> Licence checked {formatDate(lawyer.licence_checked_at)}
                       </p>
-                    ) : null}
+                    ) : (
+                      <p className="mt-2 text-sm text-muted-foreground">Licence not checked by us</p>
+                    )}
                   </div>
                   <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
                 </Link>
@@ -197,7 +209,7 @@ export default async function LawyersPage({ searchParams }: { searchParams: Sear
           <h2 className="font-semibold">What &ldquo;licence checked&rdquo; means</h2>
           <p className="mt-1 text-muted-foreground">
             We compared the advocate&apos;s details with their bar card and bar council record on the date shown. It is not a
-            recommendation. Ask the bar council if you need to confirm that a licence is active today.
+            recommendation. If there is no badge, we have not checked the licence. Ask the bar council before you hire anyone.
           </p>
         </section>
         <section>

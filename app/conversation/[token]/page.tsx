@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { deleteAsClient, replyAsClient } from "@/app/conversation/actions";
+import { Thread } from "@/components/enquiries/thread";
+import { getEnquiryByToken, getMessages } from "@/lib/server/enquiries";
+
+export const metadata: Metadata = { title: "Conversation" };
+
+export default async function ConversationPage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params;
+  const enquiry = await getEnquiryByToken(token);
+  if (!enquiry) notFound();
+  const messages = await getMessages(enquiry.id);
+
+  return (
+    <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
+      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{enquiry.lawyer_name}</h1>
+      <p className="mb-6 mt-2 rounded-lg bg-brand-soft p-3 text-sm">
+        This page is private to you. Save its address to come back, and do not share it. Times are in Pakistan time.
+      </p>
+      <Thread
+        me="client"
+        otherName={enquiry.lawyer_name}
+        messages={messages}
+        onSend={replyAsClient.bind(null, token)}
+        onDelete={deleteAsClient.bind(null, token)}
+        afterDelete="/lawyers"
+      />
+      <p className="mt-8 text-sm text-muted-foreground">
+        Agree the fee in writing before you pay. If something is wrong, <Link href="/contact" className="text-primary underline">tell us</Link>.
+      </p>
+    </main>
+  );
+}

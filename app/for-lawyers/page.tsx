@@ -3,12 +3,12 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { Crumbs, FaqList, PageHero, Section, Steps, heroPrimary, heroSecondary } from "@/components/marketing/blocks";
 import { JsonLd } from "@/components/seo/json-ld";
-import { MAX_PRACTICE_AREAS, directoryCities, practiceAreaOptions } from "@/lib/constants/directory";
+import { MAX_OTHER_CITIES, MAX_PRACTICE_AREAS, directoryCities, practiceAreaOptions } from "@/lib/constants/directory";
 import { breadcrumbs, faqPage, getSiteUrl, type Faq } from "@/lib/seo";
 
 const title = "Register as a Lawyer in Pakistan: Free Public Listing";
 const description =
-  "Advocates in Pakistan can register free, show a licence-checked public listing by city, court and practice area, and run their case diary in one place.";
+  "Advocates in Pakistan can register free, show a public listing by city, court and practice area, and run their case diary in one place.";
 
 export const metadata: Metadata = {
   title,
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 };
 
 const CHECKLIST = [
-  ["Is the licence checked?", "We compare every listing with the bar card and bar council record before it goes public, and show the date."],
+  ["Is the licence checked?", "Only lawyers whose bar card we have compared with the bar council record get the licence badge, with the date. Listings without a check say so."],
   ["Can someone pay to rank higher?", "No. The order changes every day and nobody can buy a place."],
-  ["Does it take a share of your fee?", "No. Clients call or message you directly and you agree the fee between you."],
+  ["Does it take a share of your fee?", "No. Clients call, WhatsApp or message you directly and you agree the fee between you."],
   ["Does it help after the client hires you?", "Yes. The same account has your cases, hearing dates, documents and PKR invoices."],
   ["Does it work on a phone?", "Yes. It opens in the browser on a phone or a computer."],
 ] as const;
@@ -30,7 +30,7 @@ const faqs: Faq[] = [
   {
     question: "Who can have a public listing?",
     answer:
-      "Advocates enrolled with a bar council in Pakistan, Azad Jammu and Kashmir or Gilgit-Baltistan. We check the bar card before a listing is shown.",
+      "Advocates enrolled with a bar council in Pakistan, Azad Jammu and Kashmir or Gilgit-Baltistan. We read every listing before it is shown. The licence badge needs a bar card check.",
   },
   {
     question: "Is a public listing allowed under the Pakistan Bar Council rules?",
@@ -39,6 +39,8 @@ const faqs: Faq[] = [
   },
   { question: "What happens to my bar card photo?", answer: "Only our reviewer sees it. We delete the file once the review is done. Your licence number is never shown to visitors." },
   { question: "Can clients outside Pakistan contact me?", answer: "Yes. Your number is shown in international format. Say that you use WhatsApp, because clients abroad can filter for it." },
+  { question: "Can I practise in more than one city?", answer: `Yes. Choose a main city and up to ${MAX_OTHER_CITIES} others. Clients searching in any of them will find you.` },
+  { question: "Can I edit my listing later?", answer: "Yes. Open Public Listing and change it. City, court, practice area, language and phone changes are live at once. We read changes to your name, licence, area or qualifications first." },
   { question: "Can I remove my listing?", answer: "Yes. Open Public Listing in your account and remove it. Your cases and clients are not affected." },
 ];
 
@@ -59,7 +61,7 @@ export default function ForLawyersPage() {
       <main className="pt-5">
         <PageHero
           title="Register as a lawyer and let clients find you"
-          intro="Add a free public listing with your city, courts and practice areas. Clients in Pakistan and abroad call or WhatsApp you directly."
+          intro="Add a free public listing with your city, courts and practice areas. Clients in Pakistan and abroad call, WhatsApp or message you directly."
         >
           <Link href="/sign-up" className={heroPrimary}>Create free account</Link>
           <Link href="/lawyers" className={heroSecondary}>See the directory</Link>
@@ -73,9 +75,9 @@ export default function ForLawyersPage() {
                 { title: "Name your practice", text: "A solo advocate can use their own name. You can add colleagues later." },
                 {
                   title: "Fill in Public Listing",
-                  text: `Open Public Listing in the menu. Choose your city, courts, languages and up to ${MAX_PRACTICE_AREAS} practice areas, and add your phone number.`,
+                  text: `Open Public Listing in the menu. Choose your cities, courts, languages and up to ${MAX_PRACTICE_AREAS} practice areas, and add your phone number.`,
                 },
-                { title: "Send your bar card", text: "Upload a photo or PDF of your bar council card. Visitors never see it." },
+                { title: "Add your bar card for the badge", text: "Upload a photo or PDF of your bar council card. Visitors never see it. Without it your listing has no licence badge." },
                 { title: "We check it, then you are live", text: "Your listing gets its own page that you can share, and it appears in search by city, court and practice area." },
               ]}
             />
@@ -111,7 +113,7 @@ export default function ForLawyersPage() {
 
           <div className="rounded-xl bg-brand-soft p-6 sm:p-8">
             <h2 className="text-2xl font-bold">Add your listing today</h2>
-            <p className="mt-2 text-muted-foreground">Keep your bar card near you. You will need a photo of it.</p>
+            <p className="mt-2 text-muted-foreground">Keep your bar card near you. A photo of it gets you the licence badge.</p>
             <Link href="/sign-up" className={`${heroPrimary} mt-5`}>Create free account</Link>
           </div>
         </div>

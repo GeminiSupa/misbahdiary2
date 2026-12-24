@@ -79,5 +79,6 @@ export const languageOptions = [
 
 export const MAX_PRACTICE_AREAS = 6;
 export const MAX_COURTS = 12;
+export const MAX_OTHER_CITIES = 5;
 
 export type ListingStatus = "pending" | "approved" | "changes_requested" | "suspended";

@@ -17,7 +17,7 @@ export function ContactSteps() {
               </>
             ),
           },
-          { title: "Send a short first message", text: "The WhatsApp button opens a message to complete: your name, where you live, what the matter is about, and the city in Pakistan." },
+          { title: "Send a short first message", text: "Use WhatsApp, or Send a message on the lawyer's page with your email address or phone number. Say where you live, what the matter is about, and the city in Pakistan." },
           { title: "Agree a call time and fee", text: "Give times in Pakistan time. Ask for the fee, court costs and what is included, in writing." },
           { title: "Then send documents", text: "Send copies after you have checked who you are dealing with. Keep the originals until you are told exactly why they are needed." },
         ]}

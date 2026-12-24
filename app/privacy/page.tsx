@@ -66,6 +66,14 @@ export default function PrivacyPolicyPage() {
           Removing the listing deletes these details.
         </li>
         <li>
+          <strong>Messages to listed lawyers:</strong> When you message a lawyer
+          from their listing, we store your name, email address or phone number,
+          location and messages, and show them to that lawyer. We email you a
+          private link to the conversation. Anyone with the link can read it, so
+          do not share it. You or the lawyer can delete the conversation at any
+          time.
+        </li>
+        <li>
           <strong>Technical and usage data:</strong> IP address, device type,
           browser information, and logs for security, operations, and product
           improvement.

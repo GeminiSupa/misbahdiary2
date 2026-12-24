@@ -29,10 +29,13 @@ export default async function AdminLawyersPage({ searchParams }: { searchParams:
   const requested = (await searchParams).status;
   const status = TABS.find((tab) => tab.status === requested)?.status ?? "pending";
 
-  const { data, error } = await supabaseAdminClient
-    .from("lawyer_listings")
-    .select("*")
-    .eq("status", status)
+  const all = supabaseAdminClient.from("lawyer_listings").select("*");
+  // Live lawyers who sent a bar card later are waiting for a check as well.
+  const { data, error } = await (
+    status === "pending"
+      ? all.or("status.eq.pending,and(status.eq.approved,card_path.not.is.null)")
+      : all.eq("status", status)
+  )
     // Longest wait first.
     .order("submitted_at", { ascending: true })
     .limit(100);
@@ -49,7 +52,7 @@ export default async function AdminLawyersPage({ searchParams }: { searchParams:
       <AppPageHero
         icon={<IdCard />}
         title="Lawyer listings"
-        description="Check each licence with the bar council before a listing goes live."
+        description="Give the badge only after checking the licence with the bar council."
         actions={
           <Button asChild variant="outline">
             <Link href="/admin">

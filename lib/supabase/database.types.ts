@@ -1140,11 +1140,78 @@ export type Database = {
           },
         ]
       }
+      listing_enquiries: {
+        Row: {
+          access_token: string
+          client_email: string | null
+          client_location: string | null
+          client_name: string
+          client_phone: string | null
+          created_at: string
+          id: string
+          last_message_at: string
+          lawyer_id: string
+          lawyer_name: string
+          lawyer_read_at: string | null
+        }
+        Insert: {
+          access_token: string
+          client_email?: string | null
+          client_location?: string | null
+          client_name: string
+          client_phone?: string | null
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          lawyer_id: string
+          lawyer_name: string
+          lawyer_read_at?: string | null
+        }
+        Update: {
+          access_token?: string
+          client_email?: string | null
+          client_location?: string | null
+          client_name?: string
+          client_phone?: string | null
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          lawyer_id?: string
+          lawyer_name?: string
+          lawyer_read_at?: string | null
+        }
+        Relationships: []
+      }
+      listing_enquiry_messages: {
+        Row: {
+          body: string
+          created_at: string
+          enquiry_id: string
+          id: string
+          sender: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          enquiry_id: string
+          id?: string
+          sender: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          enquiry_id?: string
+          id?: string
+          sender?: string
+        }
+        Relationships: []
+      }
       lawyer_listings: {
         Row: {
           area: string | null
           bar_council: string
           card_path: string | null
+          cities: string[]
           city: string
           consent_at: string
           courts: string[]
@@ -1156,6 +1223,7 @@ export type Database = {
           languages: string[]
           licence_checked_at: string | null
           licence_number: string
+          other_cities: string[]
           phone: string
           phone_on_whatsapp: boolean
           practice_areas: string[]
@@ -1186,6 +1254,7 @@ export type Database = {
           languages?: string[]
           licence_checked_at?: string | null
           licence_number: string
+          other_cities?: string[]
           phone: string
           phone_on_whatsapp?: boolean
           practice_areas?: string[]
@@ -1216,6 +1285,7 @@ export type Database = {
           languages?: string[]
           licence_checked_at?: string | null
           licence_number?: string
+          other_cities?: string[]
           phone?: string
           phone_on_whatsapp?: boolean
           practice_areas?: string[]

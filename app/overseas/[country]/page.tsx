@@ -35,7 +35,7 @@ export default async function OverseasCountryPage({ params }: Props) {
   const faqs: Faq[] = [
     {
       question: `How do I contact a lawyer in Pakistan from ${country.inText}?`,
-      answer: `Open a lawyer's page in the Lawyer Diary directory and use the Call or WhatsApp button. In ${times[0].name}, 5 pm in Pakistan is ${times[0].fivePm}.`,
+      answer: `Open a lawyer's page in the Lawyer Diary directory and use Call, WhatsApp or Send a message. In ${times[0].name}, 5 pm in Pakistan is ${times[0].fivePm}.`,
     },
     { question: `I live in ${country.inText} and have no Pakistani ID. Can I still give a power of attorney?`, answer: country.foreignNationals },
     { question: `Will Pakistan accept a public document issued in ${country.inText}?`, answer: country.localDocuments },

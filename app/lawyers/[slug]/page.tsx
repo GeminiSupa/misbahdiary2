@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, ChevronLeft, MessageCircle, Phone } from "lucide-react";
+import { BadgeCheck, ChevronLeft, Mail, MessageCircle, Phone } from "lucide-react";
+import { EnquiryForm } from "@/components/directory/enquiry-form";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { getPublicListing } from "@/lib/server/lawyer-listings";
@@ -32,6 +33,7 @@ export default async function LawyerPage({ params }: Props) {
     ["Enrolled", `${lawyer.enrolment_year}, ${lawyer.bar_council}`],
     ["Qualifications", lawyer.qualifications],
     ["Public office", lawyer.public_office],
+    ["Also practises in", lawyer.other_cities.join(", ")],
     ["Practice areas", lawyer.practice_areas.join(", ")],
     ["Courts", lawyer.courts.join("; ")],
     ["Languages", lawyer.languages.join(", ")],
@@ -75,7 +77,11 @@ export default async function LawyerPage({ params }: Props) {
           <p className="mt-3 flex items-center gap-1.5 text-sm font-medium text-success">
             <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden /> Licence checked {formatDate(lawyer.licence_checked_at)}
           </p>
-        ) : null}
+        ) : (
+          <p className="mt-3 text-sm text-muted-foreground">
+            We have not checked this licence. Confirm it with the {lawyer.bar_council} before you pay or share documents.
+          </p>
+        )}
 
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <Button asChild>
@@ -90,6 +96,11 @@ export default async function LawyerPage({ params }: Props) {
               </a>
             </Button>
           ) : null}
+          <Button asChild variant="outline">
+            <a href="#message">
+              <Mail className="h-4 w-4" /> Send a message
+            </a>
+          </Button>
         </div>
 
         <p className="mt-4 text-sm text-muted-foreground">
@@ -109,10 +120,15 @@ export default async function LawyerPage({ params }: Props) {
         </dl>
       </div>
 
+      <EnquiryForm slug={lawyer.slug} lawyerName={lawyer.full_name} />
+
       <div className="mt-6 space-y-3 text-sm text-muted-foreground">
         <p>
-          The advocate wrote these details. We compared the licence with their bar card and bar council record on the date
-          shown. This is not a recommendation. Agree the fee in writing before you hire anyone.
+          The advocate wrote these details.{" "}
+          {lawyer.licence_checked_at
+            ? "We compared the licence with their bar card and bar council record on the date shown. "
+            : ""}
+          This is not a recommendation. Agree the fee in writing before you hire anyone.
         </p>
         <p>
           Something wrong here?{" "}

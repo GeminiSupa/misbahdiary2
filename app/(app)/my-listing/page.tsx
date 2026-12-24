@@ -29,7 +29,7 @@ export default async function MyListingPage() {
     <AppPageHero
       icon={<IdCard />}
       title="Public listing"
-      description="Let people find you by city, court and practice area. Free, and only shown after we check your licence."
+      description="Let people find you by city, court and practice area. Free. Add your bar card to get the licence badge."
     />
   );
 
@@ -82,6 +82,7 @@ export default async function MyListingPage() {
           licenceNumber: row?.licence_number ?? "",
           enrolmentYear: row ? String(row.enrolment_year) : "",
           city: row?.city ?? "",
+          otherCities: row?.other_cities ?? [],
           area: row?.area ?? "",
           courts: row?.courts ?? [],
           practiceAreas: row?.practice_areas ?? [],

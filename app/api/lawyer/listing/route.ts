@@ -89,13 +89,14 @@ export async function POST(request: Request) {
   const changed = (fields: Record<string, string | number | null>) =>
     !existing || Object.entries(fields).some(([key, value]) => existing[key as keyof typeof existing] !== value);
 
-  // A new name, licence or card has to be checked against the card again.
-  const licenceStillChecked = Boolean(existing?.licence_checked_at) && !changed(identity) && !card;
-  const hasWaitingCard = Boolean(existing?.card_path) && !changed(identity);
-  if (!licenceStillChecked && !card && !hasWaitingCard) {
-    return fail("Add a photo of your bar card so we can check your licence.", 400);
-  }
-  const staysLive = existing?.status === "approved" && licenceStillChecked && !changed(reviewedText);
+  // The badge belongs to the exact name and licence that were checked. The card
+  // is optional: without a check the listing simply has no badge.
+  const sameIdentity = !changed(identity);
+  const licenceStillChecked = Boolean(existing?.licence_checked_at) && sameIdentity;
+  // Sending a card does not take a live listing down; it waits in the admin's queue.
+  const staysLive = existing?.status === "approved" && sameIdentity && !changed(reviewedText);
+  // An old card must not vouch for a new name or licence.
+  const dropOldCard = Boolean(existing?.card_path) && (Boolean(card) || !sameIdentity);
 
   let newCardPath: string | null = null;
   if (cardBytes && cardType) {
@@ -111,15 +112,18 @@ export async function POST(request: Request) {
     ...identity,
     ...reviewedText,
     city: input.city,
+    other_cities: input.otherCities,
     courts: input.courts,
     practice_areas: input.practiceAreas,
     languages: input.languages,
     phone: normalizePakistaniPhone(input.phone)!,
     phone_on_whatsapp: input.phoneOnWhatsapp,
     consent_at: now,
-    ...(newCardPath ? { card_path: newCardPath } : {}),
+    ...(newCardPath || dropOldCard ? { card_path: newCardPath } : {}),
     ...(staysLive
-      ? {}
+      ? newCardPath
+        ? { submitted_at: now }
+        : {}
       : {
           status: "pending",
           submitted_at: now,
@@ -147,7 +151,7 @@ export async function POST(request: Request) {
     if (saveError) return fail(publicError("Could not save your listing", saveError), 500);
     return fail("Your listing changed while you were editing. Reload the page and try again.", 409);
   }
-  if (newCardPath) await deleteCard(existing?.card_path);
+  if (dropOldCard) await deleteCard(existing?.card_path);
 
   revalidatePath("/sitemap.xml");
   return NextResponse.json({ success: true, status: saved.status });

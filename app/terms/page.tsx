@@ -117,7 +117,8 @@ export default function TermsOfServicePage() {
         </li>
         <li>
           &quot;Licence checked&quot; means we compared the details with the bar
-          card and bar council record on the date shown. It is not a
+          card and bar council record on the date shown. A listing without this
+          badge has not been checked. The badge is not a
           recommendation, and we are not a party to any agreement between a
           client and an advocate.
         </li>

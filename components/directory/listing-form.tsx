@@ -14,6 +14,7 @@ import { StatusPill, type Tone } from "@/components/ui/status-pill";
 import { useToast } from "@/hooks/use-toast";
 import {
   MAX_COURTS,
+  MAX_OTHER_CITIES,
   MAX_PRACTICE_AREAS,
   barCouncils,
   directoryCities,
@@ -34,6 +35,7 @@ type Values = {
   licenceNumber: string;
   enrolmentYear: string;
   city: string;
+  otherCities: string[];
   area: string;
   courts: string[];
   practiceAreas: string[];
@@ -54,7 +56,7 @@ export type ExistingListing = {
 };
 
 const STATUS: Record<ListingStatus, { label: string; tone: Tone; text: string }> = {
-  pending: { label: "Being checked", tone: "warning", text: "We are checking your licence. Your listing is not public yet." },
+  pending: { label: "Being checked", tone: "warning", text: "We are reading your listing. It is not public yet." },
   approved: { label: "Live", tone: "success", text: "People can find you in the directory." },
   changes_requested: { label: "Changes needed", tone: "danger", text: "Please correct the listing and send it again." },
   suspended: { label: "Suspended", tone: "danger", text: "Your listing is hidden and cannot be edited. Please contact us." },
@@ -163,11 +165,10 @@ export function ListingForm({ existing, initial }: { existing: ExistingListing |
   const identityChanged = (["fullName", "enrolledAs", "barCouncil", "licenceNumber", "enrolmentYear"] as const).some(
     (key) => values[key].trim() !== initial[key],
   );
-  const cardNeeded = identityChanged || !(existing?.licenceChecked || existing?.hasCard);
+  const cardKept = !identityChanged && Boolean(existing?.licenceChecked || existing?.hasCard);
   const goesOffline =
     existing?.status === "approved" &&
     (identityChanged ||
-      Boolean(card) ||
       (["area", "qualifications", "publicOffice"] as const).some((key) => values[key].trim() !== initial[key]));
 
   function showErrors(message: string, fieldErrors: FieldErrors = {}) {
@@ -186,8 +187,7 @@ export function ListingForm({ existing, initial }: { existing: ExistingListing |
     const payload = { ...values, enrolmentYear: values.enrolmentYear.trim() ? Number(values.enrolmentYear) : undefined };
     const parsed = lawyerListingSchema.safeParse(payload);
     const fieldErrors: FieldErrors = parsed.success ? {} : parsed.error.flatten().fieldErrors;
-    if (cardNeeded && !card) fieldErrors.card = ["Add a photo of your bar card so we can check your licence."];
-    else if (card && card.size > MAX_CARD_BYTES) fieldErrors.card = ["The file must be under 4 MB."];
+    if (card && card.size > MAX_CARD_BYTES) fieldErrors.card = ["The file must be under 4 MB."];
     if (Object.keys(fieldErrors).length > 0) {
       showErrors("Please check the highlighted fields.", fieldErrors);
       return;
@@ -206,7 +206,12 @@ export function ListingForm({ existing, initial }: { existing: ExistingListing |
       }
       toast({
         title: result.status === "approved" ? "Listing updated" : "Sent for checking",
-        description: result.status === "approved" ? "Your changes are live." : "We will notify you when your licence is checked.",
+        description:
+          result.status !== "approved"
+            ? "We will notify you when it is checked."
+            : card
+              ? "Your changes are live. We will notify you when your bar card is checked."
+              : "Your changes are live.",
         variant: "success",
       });
       router.refresh();
@@ -254,6 +259,13 @@ export function ListingForm({ existing, initial }: { existing: ExistingListing |
             <StatusPill tone={status.tone}>{status.label}</StatusPill>
             <p className="text-sm text-muted-foreground">{status.text}</p>
           </div>
+          {existing.status === "approved" && !existing.licenceChecked ? (
+            <p className="text-sm">
+              {existing.hasCard
+                ? "We are checking your bar card. The badge appears after that."
+                : "Your listing has no licence badge. Add your bar card below to get one."}
+            </p>
+          ) : null}
           {existing.reviewNote ? (
             <p className="rounded-lg bg-muted p-3 text-sm">
               <span className="font-semibold">Note from us:</span> {existing.reviewNote}
@@ -323,8 +335,8 @@ export function ListingForm({ existing, initial }: { existing: ExistingListing |
                 {(props) => <Input {...props} {...text("enrolmentYear")} inputMode="numeric" maxLength={4} placeholder="2015" />}
               </Field>
               <Field
-                label={cardNeeded ? "Bar card" : "Bar card (already received)"}
-                hint="JPG, PNG or PDF under 4 MB. Cover your CNIC number. We delete the file after checking it."
+                label={cardKept ? "Bar card (already received)" : "Bar card (needed for the badge)"}
+                hint="Without it your listing has no licence badge. JPG, PNG or PDF under 4 MB. Cover your CNIC number. We delete the file after checking it."
                 error={errors.card?.[0]}
               >
                 {(props) => (
@@ -345,7 +357,7 @@ export function ListingForm({ existing, initial }: { existing: ExistingListing |
 
           <Section title="Where you practise">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="City" error={errors.city?.[0]}>
+              <Field label="Main city" error={errors.city?.[0]}>
                 {(props) => (
                   <NativeSelect {...props} {...choice("city")}>
                     <option value="" disabled>Choose</option>
@@ -357,6 +369,14 @@ export function ListingForm({ existing, initial }: { existing: ExistingListing |
                 {(props) => <Input {...props} {...text("area")} />}
               </Field>
             </div>
+            <CheckGroup
+              legend="Other cities where you practise (optional)"
+              hint={`Up to ${MAX_OTHER_CITIES}. Clients searching in these cities will find you too.`}
+              error={errors.otherCities?.[0]}
+              options={directoryCities.filter((city) => city !== values.city || values.otherCities.includes(city))}
+              selected={values.otherCities}
+              onChange={(next) => set("otherCities", next)}
+            />
             <CheckGroup
               legend="Courts"
               hint={`Up to ${MAX_COURTS}. High courts and the Supreme Court need that enrolment.`}
@@ -430,8 +450,8 @@ export function ListingForm({ existing, initial }: { existing: ExistingListing |
                 onChange={(event) => set("consent", event.target.checked)}
               />
               <span>
-                These details are true, and I agree to show them publicly, except my licence number and bar card. I can remove
-                the listing at any time. See the{" "}
+                These details are true, and I agree to show them publicly, except my licence number and bar card. Visitors can
+                send me messages from the listing. I can remove it at any time. See the{" "}
                 <Link href="/terms#lawyer-listings" target="_blank" className="font-medium text-primary underline">
                   listing terms
                 </Link>

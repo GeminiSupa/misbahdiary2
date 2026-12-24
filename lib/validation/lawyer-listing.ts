@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   MAX_COURTS,
+  MAX_OTHER_CITIES,
   MAX_PRACTICE_AREAS,
   barCouncils,
   directoryCities,
@@ -52,6 +53,10 @@ export const lawyerListingSchema = z
       .min(1940, "Enter a valid year")
       .refine((year) => year <= new Date().getFullYear(), "The year cannot be in the future"),
     city: z.enum(directoryCities, "Choose your city"),
+    otherCities: z
+      .array(z.enum(directoryCities))
+      .max(MAX_OTHER_CITIES, `Choose up to ${MAX_OTHER_CITIES} other cities`)
+      .refine(unique),
     area: factualText(80),
     courts: z.array(z.enum(directoryCourts)).min(1, "Choose at least one court").max(MAX_COURTS, `Choose up to ${MAX_COURTS} courts`).refine(unique),
     practiceAreas: z
@@ -67,6 +72,9 @@ export const lawyerListingSchema = z
     consent: z.literal(true, "Tick this box so we can publish your listing"),
   })
   .superRefine((values, ctx) => {
+    if (values.otherCities.includes(values.city)) {
+      ctx.addIssue({ code: "custom", path: ["otherCities"], message: "Your main city is already included. Untick it here." });
+    }
     const has = (courts: readonly string[]) => values.courts.some((court) => courts.includes(court));
     if (has(topCourts) && values.enrolledAs !== "Advocate Supreme Court") {
       ctx.addIssue({ code: "custom", path: ["courts"], message: "The Supreme Court needs Supreme Court enrolment." });

@@ -22,6 +22,7 @@ export type ReviewListing = {
   licence_number: string;
   enrolment_year: number;
   city: string;
+  other_cities: string[];
   area: string | null;
   courts: string[];
   practice_areas: string[];
@@ -71,11 +72,15 @@ export function ListingReviewCard({ listing }: { listing: ReviewListing }) {
     });
   };
 
+  const live = listing.status === "approved";
+  const canGiveBadge = (listing.status === "pending" && (listing.has_card || Boolean(listing.licence_checked_at))) || (live && listing.has_card);
+
   const facts: [string, string | null][] = [
     ["Bar council", listing.bar_council],
     ["Licence number", listing.licence_number],
     ["Enrolled as", `${listing.enrolled_as}, ${listing.enrolment_year}`],
     ["Place", [listing.area, listing.city].filter(Boolean).join(", ")],
+    ["Also practises in", listing.other_cities.join(", ")],
     ["Phone", listing.phone],
     ["Courts", listing.courts.join("; ")],
     ["Practice areas", listing.practice_areas.join("; ")],
@@ -98,7 +103,7 @@ export function ListingReviewCard({ listing }: { listing: ReviewListing }) {
             Open bar card
           </Button>
         ) : null}
-        {listing.status === "approved" ? (
+        {live ? (
           <Button asChild variant="outline">
             <Link href={`/lawyers/${listing.slug}`} target="_blank">View listing</Link>
           </Button>
@@ -120,7 +125,10 @@ export function ListingReviewCard({ listing }: { listing: ReviewListing }) {
         <Label htmlFor={noteId}>Note to the lawyer</Label>
         <Textarea id={noteId} value={note} maxLength={500} onChange={(event) => setNote(event.target.value)} />
       </div>
-      {listing.status === "pending" ? (
+      {listing.status === "pending" && !canGiveBadge ? (
+        <p className="text-sm text-muted-foreground">No bar card was sent, so this listing cannot get a badge yet.</p>
+      ) : null}
+      {canGiveBadge ? (
         <label className="flex cursor-pointer items-start gap-3 text-sm">
           <input
             type="checkbox"
@@ -134,15 +142,20 @@ export function ListingReviewCard({ listing }: { listing: ReviewListing }) {
       {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
 
       <div className="flex flex-col gap-2 sm:flex-row">
+        {canGiveBadge ? (
+          <Button type="button" disabled={pending || !licenceConfirmed} onClick={() => decide("approve")}>
+            {live ? "Give badge" : "Publish with badge"}
+          </Button>
+        ) : null}
+        {listing.status === "pending" || (live && (listing.has_card || listing.licence_checked_at)) ? (
+          <Button type="button" variant="outline" disabled={pending} onClick={() => decide("publish_unchecked")}>
+            {!live ? "Publish without badge" : listing.licence_checked_at ? "Remove badge" : "Refuse badge"}
+          </Button>
+        ) : null}
         {listing.status === "pending" ? (
-          <>
-            <Button type="button" disabled={pending || !licenceConfirmed} onClick={() => decide("approve")}>
-              Approve and publish
-            </Button>
-            <Button type="button" variant="outline" disabled={pending} onClick={() => decide("request_changes")}>
-              Ask for changes
-            </Button>
-          </>
+          <Button type="button" variant="outline" disabled={pending} onClick={() => decide("request_changes")}>
+            Ask for changes
+          </Button>
         ) : null}
         {listing.status === "suspended" ? (
           <Button type="button" variant="outline" disabled={pending} onClick={() => decide("lift_suspension")}>

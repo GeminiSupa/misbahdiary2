@@ -30,7 +30,7 @@ export default async function AdminPage() {
     supabaseAdminClient.from("profiles").select("id", { count: "exact", head: true }),
     supabaseAdminClient.from("matters").select("id", { count: "exact", head: true }),
     supabaseAdminClient.from("clients").select("id", { count: "exact", head: true }),
-    supabaseAdminClient.from("lawyer_listings").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    supabaseAdminClient.from("lawyer_listings").select("id", { count: "exact", head: true }).or("status.eq.pending,and(status.eq.approved,card_path.not.is.null)"),
   ]);
 
   return (
@@ -147,7 +147,7 @@ export default async function AdminPage() {
         <Card>
           <CardHeader>
             <CardTitle>Lawyer Listings</CardTitle>
-            <CardDescription>{waitingListings.count ?? 0} waiting for a licence check</CardDescription>
+            <CardDescription>{waitingListings.count ?? 0} waiting to be checked</CardDescription>
           </CardHeader>
           <CardContent>
             <Button asChild variant="outline" className="w-full">

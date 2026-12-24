@@ -28,7 +28,7 @@ const faqs: Faq[] = [
   {
     question: "How do I contact a lawyer from another country?",
     answer:
-      "Open the lawyer's page in our directory and use the Call or WhatsApp button. The number includes Pakistan's country code, +92. The conversation is between you and the lawyer.",
+      "Open the lawyer's page in our directory and use Call, WhatsApp or Send a message. To send a message you give your name and an email address or phone number from any country. The conversation is between you and the lawyer.",
   },
   {
     question: "Can I make a power of attorney online?",

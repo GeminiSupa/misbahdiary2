@@ -16,7 +16,7 @@ const reviewSchema = z
     id: z.uuid(),
     /** The version the admin was looking at. */
     revision: z.number().int(),
-    decision: z.enum(["approve", "request_changes", "suspend", "lift_suspension"]),
+    decision: z.enum(["approve", "publish_unchecked", "request_changes", "suspend", "lift_suspension"]),
     note: z.string().trim().max(500),
     licenceConfirmed: z.boolean(),
   })
@@ -33,9 +33,14 @@ async function requireSuperAdmin(): Promise<string | null> {
   return user && (await isSuperAdmin(user.id)) ? user.id : null;
 }
 
+/** Letters and digits only, as in the database index on live licences. */
+const plainLicence = (value: string) => value.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+
 /** Which statuses each decision may start from. */
 const FROM: Record<ReviewInput["decision"], string[]> = {
-  approve: ["pending"],
+  // "approved" too: a live lawyer may send a card later, or lose the badge.
+  approve: ["pending", "approved"],
+  publish_unchecked: ["pending", "approved"],
   request_changes: ["pending"],
   suspend: ["pending", "approved", "changes_requested"],
   lift_suspension: ["suspended"],
@@ -51,7 +56,7 @@ export async function reviewListing(input: ReviewInput): Promise<Result> {
 
   const { data: listing, error: loadError } = await supabaseAdminClient
     .from("lawyer_listings")
-    .select("user_id, status, card_path, licence_checked_at, revision")
+    .select("user_id, status, card_path, licence_checked_at, revision, bar_council, licence_number")
     .eq("id", id)
     .maybeSingle();
   if (loadError) return { success: false, message: publicError("Could not load the listing", loadError) };
@@ -62,9 +67,25 @@ export async function reviewListing(input: ReviewInput): Promise<Result> {
     return { success: false, message: "There is no bar card to check. Ask the lawyer to send one." };
   }
 
+  if (decision === "publish_unchecked") {
+    // Two people cannot hold one licence, so the unchecked one is likely wrong or false.
+    const { data: checked, error: checkedError } = await supabaseAdminClient
+      .from("lawyer_listings")
+      .select("licence_number")
+      .eq("bar_council", listing.bar_council)
+      .eq("status", "approved")
+      .not("licence_checked_at", "is", null)
+      .neq("id", id);
+    if (checkedError) return { success: false, message: publicError("Could not compare licences", checkedError) };
+    if (checked.some((other) => plainLicence(other.licence_number) === plainLicence(listing.licence_number))) {
+      return { success: false, message: "A lawyer with a badge already uses this licence number. Check who the licence belongs to." };
+    }
+  }
+
   const now = new Date().toISOString();
   const changes = {
     approve: { status: "approved", licence_checked_at: listing.card_path ? now : listing.licence_checked_at, review_note: null },
+    publish_unchecked: { status: "approved", licence_checked_at: null, review_note: note || null },
     request_changes: { status: "changes_requested", review_note: note },
     // After a suspension the licence has to be proved again.
     suspend: { status: "suspended", licence_checked_at: null, review_note: note },
@@ -96,7 +117,8 @@ export async function reviewListing(input: ReviewInput): Promise<Result> {
       firmId: profile.firm_id,
       userId: listing.user_id,
       title: {
-        approve: "Your public listing is live",
+        approve: "Your public listing is live with a licence badge",
+        publish_unchecked: "Your public listing is live without a licence badge",
         request_changes: "Your public listing needs changes",
         suspend: "Your public listing was suspended",
         lift_suspension: "You can send your public listing again",

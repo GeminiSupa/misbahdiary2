@@ -9,7 +9,7 @@ export const LISTINGS_PER_PAGE = 20;
 
 /** The only columns that may leave the server for visitors. Never add licence_number, card_path or review fields. */
 const PUBLIC_COLUMNS =
-  "slug, full_name, enrolled_as, bar_council, enrolment_year, city, area, courts, practice_areas, languages, qualifications, public_office, phone, phone_on_whatsapp, licence_checked_at" as const;
+  "slug, full_name, enrolled_as, bar_council, enrolment_year, city, other_cities, area, courts, practice_areas, languages, qualifications, public_office, phone, phone_on_whatsapp, licence_checked_at" as const;
 
 export type PublicListing = {
   slug: string;
@@ -18,6 +18,7 @@ export type PublicListing = {
   bar_council: string;
   enrolment_year: number;
   city: string;
+  other_cities: string[];
   area: string | null;
   courts: string[];
   practice_areas: string[];
@@ -37,6 +38,8 @@ export type ListingFilters = {
   language?: string;
   /** "1" keeps only lawyers who take WhatsApp, which suits clients abroad. */
   whatsapp?: string;
+  /** "1" keeps only lawyers with the licence badge. */
+  checked?: string;
 };
 
 /**
@@ -45,10 +48,11 @@ export type ListingFilters = {
  */
 export async function searchListings(filters: ListingFilters, page: number) {
   let query = supabaseAdminClient.from("lawyer_listings").select(PUBLIC_COLUMNS).eq("status", "approved");
-  if (filters.city) query = query.eq("city", filters.city);
+  if (filters.city) query = query.contains("cities", [filters.city]);
   if (filters.court) query = query.contains("courts", [filters.court]);
   if (filters.practice) query = query.contains("practice_areas", [filters.practice]);
   if (filters.language) query = query.contains("languages", [filters.language]);
+  if (filters.checked) query = query.not("licence_checked_at", "is", null);
   if (filters.whatsapp) query = query.eq("phone_on_whatsapp", true);
   if (filters.area) query = query.ilike("area", `%${filters.area.replace(/[\\%_*]/g, "")}%`);
 
