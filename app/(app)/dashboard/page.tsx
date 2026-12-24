@@ -11,6 +11,7 @@ import type { DashboardWidget } from "@/lib/types/dashboard";
 import { LayoutDashboard } from "lucide-react";
 import { invoiceDisplayStatus } from "@/lib/constants/invoices";
 import { formatDay, pakistanDate } from "@/lib/time";
+import { canBeListed } from "@/lib/server/lawyer-listings";
 import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
 
 type KpiRow = {
@@ -300,9 +301,16 @@ export default async function DashboardPage() {
             <p className="text-muted-foreground">
               Then open a matter for them, and its hearings and invoices will show up here.
             </p>
-            <Button asChild className="w-full sm:w-fit">
-              <Link href="/clients">Add a client</Link>
-            </Button>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Button asChild>
+                <Link href="/clients">Add a client</Link>
+              </Button>
+              {canBeListed(profile) ? (
+                <Button asChild variant="outline">
+                  <Link href="/my-listing">Add your public listing</Link>
+                </Button>
+              ) : null}
+            </div>
           </div>
         </section>
       ) : (

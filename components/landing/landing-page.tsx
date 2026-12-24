@@ -197,6 +197,18 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
               <Link href="/lawyers" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-text hover:underline">
                 Search by court and practice area <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
+              <p className="mt-6 text-muted-foreground">
+                Living abroad?{" "}
+                <Link href="/overseas" className="font-semibold text-brand-text underline">
+                  How to hire a lawyer in Pakistan from another country
+                </Link>
+              </p>
+              <p className="mt-3 text-muted-foreground">
+                Are you an advocate?{" "}
+                <Link href="/for-lawyers" className="font-semibold text-brand-text underline">
+                  Add your free public listing
+                </Link>
+              </p>
             </div>
             <ul>
               {CITIES.map(({ city, court, slug }) => (

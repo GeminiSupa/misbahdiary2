@@ -6,6 +6,8 @@ const PUBLIC_ROUTES = [
   "/guides",
   "/zakat-calculator",
   "/lawyers",
+  "/for-lawyers",
+  "/overseas",
   "/lawyers-in-islamabad",
   "/lawyers-in-lahore",
   "/lawyers-in-karachi",
@@ -70,6 +72,7 @@ export async function proxy(request: NextRequest) {
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
     pathname === "/ads.txt" ||
+    pathname === "/llms.txt" ||
     pathname === "/manifest.webmanifest" ||
     lowerPath === "/" ||
     PUBLIC_ROUTES.some((route) => matchesRoute(lowerPath, route.toLowerCase()))

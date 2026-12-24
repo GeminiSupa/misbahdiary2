@@ -13,6 +13,8 @@ const COLUMNS = [
       { label: "Sign in", href: "/sign-in" },
       { label: "Client portal", href: "/client-login" },
       { label: "Find a lawyer", href: "/lawyers" },
+      { label: "Clients abroad", href: "/overseas" },
+      { label: "Get listed as a lawyer", href: "/for-lawyers" },
       { label: "Islamabad advocates", href: "/islamabad" },
       { label: "Lahore advocates", href: "/lahore" },
       { label: "Karachi advocates", href: "/karachi" },

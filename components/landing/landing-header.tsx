@@ -10,7 +10,8 @@ const NAV_LINKS = [
   { href: "/#firm", label: "For firms" },
   { href: "/guides", label: "Legal guides" },
   { href: "/blog", label: "Blog" },
-  { href: "/#lawyers", label: "Find a lawyer" },
+  { href: "/lawyers", label: "Find a lawyer" },
+  { href: "/for-lawyers", label: "Get listed" },
 ];
 
 export function LandingHeader() {

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { CITY_DATA } from "@/lib/city-data";
+import { OVERSEAS_CHECKED_ON, OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
 import { getSiteUrl } from "@/lib/seo";
 import { getListingSitemapEntries } from "@/lib/server/lawyer-listings";
 import { BLOG_AUTHOR_PROFILES, getBlogAuthorPath } from "@/lib/blog-authors";
@@ -53,6 +54,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${baseUrl}/services/secp-registration`,
     },
+    {
+      url: `${baseUrl}/for-lawyers`,
+    },
+    {
+      url: `${baseUrl}/overseas`,
+      lastModified: new Date(OVERSEAS_CHECKED_ON),
+    },
+    ...OVERSEAS_COUNTRIES.map((country) => ({
+      url: `${baseUrl}/overseas/${country.slug}`,
+      lastModified: new Date(OVERSEAS_CHECKED_ON),
+    })),
     {
       url: `${baseUrl}/guides`,
     },

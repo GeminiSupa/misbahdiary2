@@ -38,3 +38,29 @@ export function getSiteUrl(): string {
     "http://localhost:3000"
   ).replace(/\/$/, "");
 }
+
+/** Breadcrumb markup for a public page. Home is added for you. */
+export function breadcrumbs(...trail: [name: string, path: string][]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [["Home", ""], ...trail].map(([name, path], index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: `${getSiteUrl()}${path}`,
+    })),
+  };
+}
+
+export type Faq = { question: string; answer: string };
+
+export function faqPage(faqs: Faq[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}

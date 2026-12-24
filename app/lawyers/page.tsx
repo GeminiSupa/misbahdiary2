@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BadgeCheck, ChevronRight, Search } from "lucide-react";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -11,6 +12,7 @@ import {
   practiceAreaOptions,
 } from "@/lib/constants/directory";
 import { LISTINGS_PER_PAGE, searchListings, type ListingFilters } from "@/lib/server/lawyer-listings";
+import { getSiteUrl } from "@/lib/seo";
 import { formatDate } from "@/lib/time";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -26,6 +28,7 @@ function readFilters(params: Awaited<SearchParams>): { filters: ListingFilters; 
       court: oneOf(directoryCourts, params.court),
       practice: oneOf(practiceAreaOptions, params.practice),
       language: oneOf(languageOptions, params.language),
+      whatsapp: params.whatsapp === "1" ? "1" : undefined,
       area: typeof params.area === "string" ? params.area.trim().slice(0, 80) || undefined : undefined,
     },
     page: Number.isInteger(page) && page > 0 && page <= 50 ? page : 1,
@@ -71,6 +74,27 @@ export default async function LawyersPage({ searchParams }: { searchParams: Sear
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      {listings.length > 0 && !filtered && page === 1 ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: "Find a lawyer in Pakistan",
+            url: `${getSiteUrl()}/lawyers`,
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: total,
+              itemListOrder: "https://schema.org/ItemListUnordered",
+              itemListElement: listings.map((lawyer, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: lawyer.full_name,
+                url: `${getSiteUrl()}/lawyers/${lawyer.slug}`,
+              })),
+            },
+          }}
+        />
+      ) : null}
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Find a lawyer</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
         Search by city, court and practice area, then contact the advocate yourself. Searching is free and needs no account.
@@ -90,6 +114,10 @@ export default async function LawyersPage({ searchParams }: { searchParams: Sear
           <Input id="filter-area" name="area" maxLength={80} defaultValue={filters.area ?? ""} placeholder="Blue Area" />
         </div>
         {select("language", "Language", "Any language", languageOptions)}
+        <label className="flex min-h-11 items-center gap-3 text-sm font-medium sm:col-span-2 lg:col-span-2">
+          <input type="checkbox" name="whatsapp" value="1" defaultChecked={Boolean(filters.whatsapp)} className="h-5 w-5 accent-primary" />
+          Takes WhatsApp (useful if you are abroad)
+        </label>
         <div className="flex gap-2">
           <Button type="submit" className="flex-1">
             <Search className="h-4 w-4" /> Search
@@ -175,8 +203,15 @@ export default async function LawyersPage({ searchParams }: { searchParams: Sear
         <section>
           <h2 className="font-semibold">Are you an advocate?</h2>
           <p className="mt-1 text-muted-foreground">
-            Create a free account, then open Public Listing.{" "}
-            <Link href="/sign-up" className="font-medium text-primary underline">Create free account</Link>
+            A listing is free.{" "}
+            <Link href="/for-lawyers" className="font-medium text-primary underline">See how to get listed</Link>
+          </p>
+        </section>
+        <section>
+          <h2 className="font-semibold">Are you outside Pakistan?</h2>
+          <p className="mt-1 text-muted-foreground">
+            You can contact a lawyer by phone or WhatsApp and act through a power of attorney.{" "}
+            <Link href="/overseas" className="font-medium text-primary underline">Read the steps for your country</Link>
           </p>
         </section>
       </div>

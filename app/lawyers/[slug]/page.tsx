@@ -5,8 +5,12 @@ import { BadgeCheck, ChevronLeft, MessageCircle, Phone } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { getPublicListing } from "@/lib/server/lawyer-listings";
-import { getSiteUrl } from "@/lib/seo";
+import { breadcrumbs, getSiteUrl } from "@/lib/seo";
 import { formatDate } from "@/lib/time";
+
+/** Typed into WhatsApp for the client, who completes it. Asks for no private details. */
+const FIRST_MESSAGE =
+  "Assalam o alaikum. I found your listing on Lawyer Diary.\nMy name:\nI am in (city, country):\nThe matter is about:\nCity in Pakistan:\nPlease tell me your consultation fee and a good time to talk.";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -38,13 +42,24 @@ export default async function LawyerPage({ params }: Props) {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "Person",
-          name: lawyer.full_name,
-          jobTitle: lawyer.enrolled_as,
-          url: `${getSiteUrl()}/lawyers/${lawyer.slug}`,
-          memberOf: { "@type": "Organization", name: lawyer.bar_council },
-          knowsLanguage: lawyer.languages,
-          address: { "@type": "PostalAddress", addressLocality: lawyer.city, addressCountry: "PK" },
+          "@graph": [
+            {
+              "@type": "ProfilePage",
+              url: `${getSiteUrl()}/lawyers/${lawyer.slug}`,
+              mainEntity: {
+                "@type": "Person",
+                name: lawyer.full_name,
+                jobTitle: lawyer.enrolled_as,
+                telephone: lawyer.phone,
+                url: `${getSiteUrl()}/lawyers/${lawyer.slug}`,
+                memberOf: { "@type": "Organization", name: lawyer.bar_council },
+                knowsAbout: lawyer.practice_areas,
+                knowsLanguage: lawyer.languages,
+                address: { "@type": "PostalAddress", addressLocality: lawyer.city, addressCountry: "PK" },
+              },
+            },
+            breadcrumbs(["Find a lawyer", "/lawyers"], [lawyer.full_name, `/lawyers/${lawyer.slug}`]),
+          ],
         }}
       />
       <Link href="/lawyers" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline">
@@ -70,12 +85,17 @@ export default async function LawyerPage({ params }: Props) {
           </Button>
           {lawyer.phone_on_whatsapp ? (
             <Button asChild variant="outline">
-              <a href={`https://wa.me/${lawyer.phone.slice(1)}`} target="_blank" rel="noopener noreferrer">
+              <a href={`https://wa.me/${lawyer.phone.slice(1)}?text=${encodeURIComponent(FIRST_MESSAGE)}`} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-4 w-4" /> WhatsApp
               </a>
             </Button>
           ) : null}
         </div>
+
+        <p className="mt-4 text-sm text-muted-foreground">
+          Calling from abroad? The number above works from any country. Pakistan time is UTC+5 all year.{" "}
+          <Link href="/overseas" className="font-medium text-primary underline">Advice for clients abroad</Link>
+        </p>
 
         <dl className="mt-8 divide-y divide-border border-y border-border">
           {facts.map(([label, value]) =>

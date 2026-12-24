@@ -35,6 +35,8 @@ export type ListingFilters = {
   court?: string;
   practice?: string;
   language?: string;
+  /** "1" keeps only lawyers who take WhatsApp, which suits clients abroad. */
+  whatsapp?: string;
 };
 
 /**
@@ -47,6 +49,7 @@ export async function searchListings(filters: ListingFilters, page: number) {
   if (filters.court) query = query.contains("courts", [filters.court]);
   if (filters.practice) query = query.contains("practice_areas", [filters.practice]);
   if (filters.language) query = query.contains("languages", [filters.language]);
+  if (filters.whatsapp) query = query.eq("phone_on_whatsapp", true);
   if (filters.area) query = query.ilike("area", `%${filters.area.replace(/[\\%_*]/g, "")}%`);
 
   const { data, error } = await query.limit(1000);
