@@ -18,6 +18,8 @@ type Props = {
   toc: BlogTocItem[];
   contentHtml: string;
   postUrl: string;
+  /** The same article in the other language. */
+  translationHref?: string;
   dir?: "ltr" | "rtl";
   lang?: "en-PK" | "ur-PK";
   children?: React.ReactNode;
@@ -49,6 +51,7 @@ function PremiumBlogProse({
         "[&_a]:font-semibold [&_a]:text-teal-700 [&_a]:underline-offset-2 [&_a]:no-underline hover:[&_a]:underline",
         "[&_blockquote]:my-8 [&_blockquote]:rounded-4xl [&_blockquote]:border [&_blockquote]:border-teal-500/15 [&_blockquote]:bg-teal-500/5 [&_blockquote]:p-6 sm:[&_blockquote]:p-8",
         "[&_blockquote_p]:mb-0 [&_blockquote_p]:text-slate-800",
+        "[&_img]:my-6 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-xl [&_img]:border [&_img]:border-slate-200",
         "[&_hr]:my-10 [&_hr]:border-slate-200",
         "[&_table]:my-6 [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:leading-relaxed sm:[&_table]:text-base",
         "[&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-100 [&_th]:p-2 [&_th]:text-start [&_th]:align-bottom [&_th]:font-bold [&_th]:text-slate-900 sm:[&_th]:p-3",
@@ -84,6 +87,7 @@ export function PremiumBlogArticle({
   toc,
   contentHtml,
   postUrl,
+  translationHref,
   dir = "ltr",
   lang = "en-PK",
   children,
@@ -171,7 +175,7 @@ export function PremiumBlogArticle({
             <div className="flex flex-col items-center justify-center gap-4 border-y border-white/10 py-6 text-xs font-bold uppercase tracking-widest text-slate-200/80 sm:flex-row sm:gap-6">
               <div className="flex items-center gap-2 italic">
                 <Calendar className="h-4 w-4 text-teal-400" />
-                <time dateTime={publishedAt}>{formattedDate}</time>
+                <time dateTime={publishedAt} dir="ltr">{formattedDate}</time>
               </div>
               <div className="hidden h-4 w-px bg-white/10 sm:block" />
               <div className="flex items-center gap-2 italic">
@@ -221,6 +225,12 @@ export function PremiumBlogArticle({
                 {description}
               </p>
             </section>
+
+            {translationHref ? (
+              <Link href={translationHref} hrefLang={lang === "ur-PK" ? "en" : "ur"} lang={lang === "ur-PK" ? "en" : "ur"} dir={lang === "ur-PK" ? "ltr" : "rtl"} className="inline-flex min-h-11 items-center rounded-xl border border-teal-600/30 bg-white px-5 py-2 font-bold text-teal-800 hover:bg-teal-50">
+                {lang === "ur-PK" ? "Read this in English" : "یہ مضمون اردو میں پڑھیں"}
+              </Link>
+            ) : null}
 
             <PremiumBlogProse contentHtml={contentHtml} dir={dir} lang={lang} />
 

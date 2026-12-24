@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { LandingPage } from "@/components/landing/landing-page";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BLOG_POSTS, inferBlogLanguage } from "@/lib/blog-posts";
+import { BLOG_POSTS, getBlogPost, inferBlogLanguage } from "@/lib/blog-posts";
 import { BRAND_COLORS } from "@/lib/brand-mark";
 import { BRAND_ALIASES, BRAND_SEARCH_TERMS, SITE_NAME, SITE_PUBLISHER, getSiteUrl } from "@/lib/seo";
+import { useLocale } from "#i18n";
 import { pageMetadata } from "@/lib/i18n/metadata";
 
 const baseUrl = getSiteUrl();
@@ -156,8 +157,10 @@ const structuredData = {
 };
 
 export default function Home() {
+  const locale = useLocale();
   const articles = BLOG_POSTS.filter((post) => inferBlogLanguage(post) !== "ur")
     .slice(0, 3)
+    .map((post) => (locale === "ur" && post.translation && getBlogPost(post.translation)) || post)
     .map(({ slug, title: articleTitle, description: summary, image, imageAlt }) => ({
       slug,
       title: articleTitle,

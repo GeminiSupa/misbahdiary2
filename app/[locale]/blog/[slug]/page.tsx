@@ -189,6 +189,14 @@ export async function generateMetadata({ params }: Props) {
       : [{ name: "Lawyer Diary", url: baseUrl }],
     alternates: {
       canonical: `${baseUrl}/blog/${post.slug}`,
+      ...(post.translation
+        ? {
+            languages: {
+              [language === "ur" ? "ur-PK" : "en-PK"]: `${baseUrl}/blog/${post.slug}`,
+              [language === "ur" ? "en-PK" : "ur-PK"]: `${baseUrl}/blog/${post.translation}`,
+            },
+          }
+        : {}),
     },
     robots: { index: true, follow: true },
     openGraph: {
@@ -291,7 +299,7 @@ export default async function BlogPostPage({ params }: Props) {
   const currentBlog = allBlogs.find((blog) => blog.slug === slug);
   const language = currentBlog?.language ?? inferBlogLanguage(post);
   const relatedBlogs = getLanguageRelatedBlogs(slug, 3, 5);
-  const crossLanguageBlogs = getCrossLanguageBlogs(slug, 2);
+  const crossLanguageBlogs = getCrossLanguageBlogs(slug, 2).filter((blog) => blog.slug !== post.translation);
   const linkedContent = injectContextualLinks(post.content.trim(), 5);
   const { html: premiumHtml, toc } = preparePremiumBlogHtml(linkedContent);
   const faqs = extractBlogFaqs(post.content);
@@ -388,6 +396,7 @@ export default async function BlogPostPage({ params }: Props) {
           toc={toc}
           contentHtml={premiumHtml}
           postUrl={postUrl}
+          translationHref={post.translation ? `/blog/${post.translation}` : undefined}
           dir={language === "ur" ? "rtl" : "ltr"}
           lang={language === "ur" ? "ur-PK" : "en-PK"}
         >

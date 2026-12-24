@@ -1,4 +1,4 @@
-import { BLOG_POSTS, COMPARISON_PATH } from "@/lib/blog-posts";
+import { BLOG_POSTS, COMPARISON_PATH, HOW_TO_PATH } from "@/lib/blog-posts";
 import { OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
 import { BRAND_ALIASES, SITE_NAME, getSiteUrl } from "@/lib/seo";
 
@@ -32,6 +32,8 @@ export function GET() {
     link("Register as a lawyer", "/for-lawyers", "how to get a free public listing"),
     link("Case diary", "/", "what the software does"),
     link("Why choose it", COMPARISON_PATH, "price and features next to Odoo, MyCase and NetSuite"),
+    link("How to use it", HOW_TO_PATH, "step-by-step guide for lawyers"),
+    link("Urdu guide", `${HOW_TO_PATH}-urdu`, "the same guide in Urdu"),
     link("Urdu website", "/ur", "the same site in Urdu"),
     "- Price: free for solo advocates and firms, with no charge per user.",
     "- Accounts: double entry in PKR, profit and loss, balance sheet, separate client money, several offices.",
@@ -43,7 +45,7 @@ export function GET() {
     link("Legal guides", "/guides", "procedures in Pakistan"),
     link("Divorce", "/guides/how-to-file-divorce-pakistan", "talaq and khula steps"),
     link("Bail", "/guides/criminal-bail-application-pakistan", "bail before and after arrest"),
-    ...BLOG_POSTS.slice(1, 15).map((post) => link(post.title, `/blog/${post.slug}`, post.description)),
+    ...BLOG_POSTS.slice(4, 18).map((post) => link(post.title, `/blog/${post.slug}`, post.description)),
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BLOG_POSTS } from "@/lib/blog-posts";
+import { BLOG_POSTS, inferBlogLanguage } from "@/lib/blog-posts";
 import { CITY_DATA } from "@/lib/city-data";
 import { OVERSEAS_CHECKED_ON, OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
 import { hasUrduAddress, localizeHref } from "@/lib/i18n/config";
@@ -15,6 +15,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogUrls: MetadataRoute.Sitemap = BLOG_POSTS.map((p) => ({
     url: `${baseUrl}/blog/${p.slug}`,
     lastModified: new Date(p.updatedAt ?? p.publishedAt),
+    ...(p.translation
+      ? {
+          alternates: {
+            languages: {
+              [inferBlogLanguage(p) === "ur" ? "ur-PK" : "en-PK"]: `${baseUrl}/blog/${p.slug}`,
+              [inferBlogLanguage(p) === "ur" ? "en-PK" : "ur-PK"]: `${baseUrl}/blog/${p.translation}`,
+            },
+          },
+        }
+      : {}),
   }));
   const authorUrls: MetadataRoute.Sitemap = BLOG_AUTHOR_PROFILES.map(
     (author) => ({

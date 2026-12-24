@@ -1,11 +1,20 @@
 /** The comparison linked from the home page, footer and lawyer pages. */
 export const COMPARISON_PATH = "/blog/best-law-firm-software-pakistan-odoo-mycase-netsuite";
+export const HOW_TO_PATH = "/blog/how-to-use-vakeel-diary";
+
+/** The same article in the reader's language, when we have it. */
+export function blogPathIn(locale: string, path: string): string {
+  const post = getBlogPost(path.replace("/blog/", ""));
+  return post?.translation && inferBlogLanguage(post) !== locale ? `/blog/${post.translation}` : path;
+}
 
 export type BlogPost = {
   slug: string;
   title: string;
   description: string;
   publishedAt: string;
+  /** Slug of the same article in the other language. */
+  translation?: string;
   /** Date of the last substantial editorial or legal update. */
   updatedAt?: string;
   /** Focused topics used in metadata and structured data, not visible keyword stuffing. */
@@ -58,6 +67,7 @@ export type BlogTopic =
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "best-law-firm-software-pakistan-odoo-mycase-netsuite",
+    translation: "best-law-firm-software-pakistan-urdu",
     image: "/screenshots/app/dashboard-desktop.webp",
     imageAlt: "Vakeel Diary dashboard with today’s hearings, active matters and PKR invoices",
     title: "Why Vakeel Diary Is the Best Law Firm Software in Pakistan",
@@ -147,6 +157,7 @@ export const BLOG_POSTS: BlogPost[] = [
   <li>Save the next hearing date.</li>
   <li>Use it for a week next to your paper register, then move the rest of your files.</li>
 </ol>
+<p>Each step is explained in <a href="/blog/how-to-use-vakeel-diary">how to use Vakeel Diary</a>.</p>
 
 <h2>Common Questions</h2>
 <h3>What is the best law firm software in Pakistan?</h3>
@@ -171,6 +182,386 @@ export const BLOG_POSTS: BlogPost[] = [
   <li><a href="https://www.netsuite.com/portal/products/erp.shtml" rel="nofollow noopener">NetSuite ERP and how it is priced</a></li>
 </ul>
 <p>Prices and features change. If something here is out of date, <a href="/contact">tell us</a> and we will correct it. Odoo, MyCase and NetSuite are trademarks of their owners, who are not connected with us.</p>
+`,
+  },
+  {
+    slug: "how-to-use-vakeel-diary",
+    translation: "how-to-use-vakeel-diary-urdu",
+    image: "/screenshots/app/calendar-desktop.webp",
+    imageAlt: "Vakeel Diary calendar with today’s hearings and the next dates",
+    title: "How to Use Vakeel Diary: Step-by-Step Guide for Lawyers",
+    description:
+      "Create a free account, add a client, open a case and save the next hearing date. This guide shows each step, then invoices, payment links, signing, accounts and your team.",
+    publishedAt: "2026-12-24",
+    keywords: [
+      "how to use Vakeel Diary",
+      "how to use Lawyer Diary",
+      "lawyer diary app guide",
+      "case diary for lawyers Pakistan",
+      "court hearing diary app",
+      "law firm software tutorial",
+    ],
+    badgeLabel: "Guide 2026",
+    content: `
+<p>You can set up Vakeel Diary, also called Lawyer Diary, in one sitting: create an account, add a client, open a case and save the next hearing date. The rest of this guide covers fees, accounts, signing and your team. Read it when you need it. Everything works on a phone or a computer, and it is free.</p>
+
+<h2>1. Create Your Account</h2>
+<ol>
+  <li>Open <a href="/sign-up">Create free account</a>. Enter your full name and email.</li>
+  <li>Open the link we email you and choose a password. Look in your spam folder if it does not arrive. You can also continue with Google.</li>
+  <li>Choose <strong>Solo advocate</strong> or <strong>Law firm / chambers</strong>, add your contact number and press <strong>Open my diary</strong>.</li>
+</ol>
+<p><strong>For Urdu:</strong> press <strong>اردو</strong> at the top of the page. Press <strong>English</strong> to change back.</p>
+<p><strong>On your phone:</strong> open the site in your browser and add it to your home screen from the browser menu. It then opens like an app.</p>
+
+<h2>2. Add a Client</h2>
+<ol>
+  <li>Open <strong>Clients</strong> and press <strong>New client</strong>.</li>
+  <li>Enter the name and phone number. Add an email address if you want to send invoices or give the client a login.</li>
+  <li>Save. You can now choose this client when you open a case or make an invoice.</li>
+</ol>
+
+<h2>3. Open a Case</h2>
+<ol>
+  <li>Open <strong>Cases</strong> and press <strong>New matter</strong>.</li>
+  <li>Choose the client, then the court, case number and case type. Leave the case number empty if the court has not given one yet.</li>
+  <li>Check the details and press <strong>Save matter</strong>.</li>
+</ol>
+<p>The case page keeps the history, documents, fees, time and tasks of that case together.</p>
+<picture><source media="(max-width: 640px)" srcset="/screenshots/app/matters-phone.webp" /><img src="/screenshots/app/matters-desktop.webp" alt="List of cases in Vakeel Diary with client, court and status" loading="lazy" /></picture>
+
+<h2>4. Save Your Hearings</h2>
+<ol>
+  <li>Open <strong>Calendar</strong> and press <strong>Schedule hearing</strong>.</li>
+  <li>Choose the case, date, time and court, then save.</li>
+  <li>After the hearing, press <strong>Mark done</strong>, then <strong>Add order</strong> to write what the court ordered and set the next date.</li>
+</ol>
+<p>Your dashboard shows today’s hearings first. Press <strong>Add to phone</strong> to put a hearing in your phone’s own calendar.</p>
+<picture><source media="(max-width: 640px)" srcset="/screenshots/app/calendar-phone.webp" /><img src="/screenshots/app/calendar-desktop.webp" alt="Hearing calendar in Vakeel Diary with today’s dates and the next dates" loading="lazy" /></picture>
+
+<h2>5. Record Fees and Send Invoices</h2>
+<ol>
+  <li>On the case page, press <strong>Set total fee</strong> to write down the fee you agreed.</li>
+  <li>Open <strong>Billing</strong> and press <strong>New invoice</strong>. Choose the client, add a fixed fee or the time you worked, and set the due date.</li>
+  <li>Download the PDF, or send a payment link.</li>
+  <li>When money arrives, press <strong>Record payment</strong>. Part payments are fine.</li>
+</ol>
+<p><strong>To bill by the hour:</strong> press <strong>Start timer</strong> on the case page and stop it when you finish. You can then add that time to an invoice.</p>
+<picture><source media="(max-width: 640px)" srcset="/screenshots/app/billing-phone.webp" /><img src="/screenshots/app/billing-desktop.webp" alt="Invoices in PKR in Vakeel Diary with paid and overdue amounts" loading="lazy" /></picture>
+
+<h2>6. Get Paid from a Link</h2>
+<ol>
+  <li>In <strong>Billing</strong>, press <strong>Add how clients pay</strong>. Enter your Raast ID, bank account, Easypaisa or JazzCash number.</li>
+  <li>Press <strong>Payment link</strong> on an invoice and send it on WhatsApp.</li>
+  <li>The client pays from their own bank or wallet and sends you the transaction number on the same page.</li>
+  <li>Check your bank first, then press <strong>Money received</strong>. The invoice is updated.</li>
+</ol>
+
+<h2>7. Send a Document to Sign</h2>
+<ol>
+  <li>Open the case and press <strong>Send to sign</strong>.</li>
+  <li>Write the text or choose a PDF from the case, then enter the signer’s name.</li>
+  <li>Send the private link by email or WhatsApp. The client reads the document and signs on their phone.</li>
+</ol>
+<p>Use this for fee agreements, undertakings and consent letters. Sign powers of attorney, wills, trusts, property sale contracts, cheques and promissory notes on paper.</p>
+
+<h2>8. Let Clients Follow Their Case</h2>
+<ol>
+  <li>Open the client, make sure an email address is saved, and press <strong>Portal access</strong>.</li>
+  <li>Set a password and press <strong>Enable portal</strong>.</li>
+  <li>The client signs in from the <a href="/client-login">client login page</a>. They see only their own cases, hearing dates and payments, and can write to you there.</li>
+</ol>
+
+<h2>9. Add Your Team</h2>
+<ol>
+  <li>Open <strong>Settings</strong> and find <strong>Invite people</strong>.</li>
+  <li>Enter their email, choose their role and press <strong>Send invite</strong>.</li>
+  <li>Use <strong>Tasks</strong> to give someone work with a due date.</li>
+</ol>
+<p>The firm owner and principal partners can also set <strong>Automatic steps</strong> under Tasks: a checklist for each new case, or an email to the client before a hearing.</p>
+
+<h2>10. Keep Accounts and Pay Salaries</h2>
+<ol>
+  <li>Open <strong>Accounts</strong> and press <strong>Set up accounts</strong> once. Your invoices and payments then post themselves.</li>
+  <li>Use <strong>Money out</strong> for rent, bills and court fees, and <strong>Money in</strong> for other income.</li>
+  <li>Open <strong>Reports</strong> for your profit and loss and balance sheet.</li>
+  <li>Open <strong>Payroll</strong>, add your staff, record the salaries each month and print payslips.</li>
+</ol>
+<p>Only the firm owner and principal partners can open these two pages. Ask your accountant to check the tax.</p>
+
+<h2>11. Help New Clients Find You</h2>
+<ol>
+  <li>Open <strong>Public Listing</strong> and add your cities, courts and practice areas.</li>
+  <li>Upload your bar card if you want the licence badge. We check it with the bar council and then delete the file.</li>
+  <li>Messages from new clients arrive in <strong>Client Enquiries</strong>.</li>
+</ol>
+<p>A listing is optional. Your cases and clients are never shown on it. Read more about <a href="/for-lawyers">free listings for lawyers</a>.</p>
+
+<h2>A Simple Daily Routine</h2>
+<ul>
+  <li><strong>Morning:</strong> open the dashboard and check today’s hearings.</li>
+  <li><strong>After court:</strong> mark each hearing done and save the next date.</li>
+  <li><strong>Evening:</strong> record any fees you received and tick off your tasks.</li>
+</ul>
+
+<h2>Common Questions</h2>
+<h3>How do I start using Vakeel Diary?</h3>
+<p>Create a free account with your email, add one client, open one case and save its next hearing date. You can add the rest of your files later.</p>
+<h3>Can I use Vakeel Diary in Urdu?</h3>
+<p>Yes. Press اردو at the top of the page. The website, the lawyer’s app and the client portal change to Urdu. Invoice PDFs and emails stay in English.</p>
+<h3>Can my munshi or junior use it too?</h3>
+<p>Yes. Invite them from Settings and choose their role. They cannot open the firm’s accounts or payroll unless they are a principal partner.</p>
+<h3>Can my clients see my other clients’ cases?</h3>
+<p>No. A client who signs in sees only their own cases, hearing dates, payments and messages.</p>
+<h3>Do I have to move all my old files?</h3>
+<p>No. Start with the cases that have a hearing this week. Add the others when their next date comes.</p>
+<h3>What if I forget my password?</h3>
+<p>Press Forgot password on the sign in page, or ask for a sign-in link by email.</p>
+
+<p>Not sure if it suits you? See <a href="/blog/best-law-firm-software-pakistan-odoo-mycase-netsuite">how Vakeel Diary compares with Odoo, MyCase and NetSuite</a>. If you get stuck, <a href="/contact">write to us</a>.</p>
+`,
+  },
+  {
+    slug: "how-to-use-vakeel-diary-urdu",
+    translation: "how-to-use-vakeel-diary",
+    image: "/screenshots/app/calendar-desktop.webp",
+    imageAlt: "وکیل ڈائری کا کیلنڈر جس میں آج کی اور اگلی پیشیاں نظر آ رہی ہیں",
+    title: "وکیل ڈائری کیسے استعمال کریں: وکلا کے لیے مکمل طریقہ",
+    description:
+      "مفت اکاؤنٹ بنائیں، کلائنٹ شامل کریں، مقدمہ درج کریں اور اگلی پیشی لکھیں۔ اس کے بعد انوائس، ادائیگی لنک، دستخط، حسابات اور ٹیم کا طریقہ بھی یہاں موجود ہے۔",
+    publishedAt: "2026-12-24",
+    keywords: [
+      "وکیل ڈائری",
+      "وکیل ڈائری استعمال کرنے کا طریقہ",
+      "وکلا کے لیے ایپ",
+      "پیشی ڈائری",
+      "Vakeel Diary Urdu",
+    ],
+    badgeLabel: "رہنمائی 2026",
+    content: `
+<p>وکیل ڈائری، یعنی Lawyer Diary، ایک ہی نشست میں شروع ہو جاتی ہے: اکاؤنٹ بنائیں، کلائنٹ شامل کریں، مقدمہ درج کریں اور اگلی پیشی کی تاریخ لکھ دیں۔ فیس، حسابات، دستخط اور ٹیم کا طریقہ بھی نیچے موجود ہے، جب ضرورت ہو پڑھ لیں۔ سب کچھ فون اور کمپیوٹر دونوں پر چلتا ہے اور مفت ہے۔</p>
+
+<h2>1. اکاؤنٹ بنائیں</h2>
+<ol>
+  <li><a href="/sign-up">مفت اکاؤنٹ بنائیں</a> کھولیں، اپنا پورا نام اور ای میل لکھیں۔</li>
+  <li>ہماری بھیجی ہوئی ای میل میں لنک کھول کر پاس ورڈ منتخب کریں۔ ای میل نہ ملے تو اسپیم فولڈر دیکھ لیں۔ آپ Google سے بھی داخل ہو سکتے ہیں۔</li>
+  <li><strong>اکیلا وکیل</strong> یا <strong>لا فرم / چیمبر</strong> منتخب کریں، رابطہ نمبر لکھیں اور <strong>میری ڈائری کھولیں</strong> دبائیں۔</li>
+</ol>
+<p><strong>اردو کے لیے:</strong> صفحے کے اوپر <strong>اردو</strong> کا بٹن دبائیں۔ واپس انگریزی کے لیے English دبائیں۔</p>
+<p><strong>فون پر:</strong> براؤزر میں ویب سائٹ کھولیں اور براؤزر کے مینو سے اسے ہوم اسکرین پر شامل کر لیں۔ پھر یہ ایپ کی طرح کھلتی ہے۔</p>
+
+<h2>2. کلائنٹ شامل کریں</h2>
+<ol>
+  <li><strong>کلائنٹس</strong> کھول کر <strong>نیا کلائنٹ</strong> دبائیں۔</li>
+  <li>نام اور فون نمبر لکھیں۔ اگر انوائس بھیجنی ہو یا کلائنٹ کو لاگ اِن دینا ہو تو ای میل بھی لکھیں۔</li>
+  <li>محفوظ کریں۔ اب مقدمہ یا انوائس بناتے وقت یہ کلائنٹ منتخب ہو سکتا ہے۔</li>
+</ol>
+
+<h2>3. مقدمہ درج کریں</h2>
+<ol>
+  <li><strong>مقدمات</strong> کھول کر <strong>نیا مقدمہ</strong> دبائیں۔</li>
+  <li>کلائنٹ منتخب کریں، پھر عدالت، مقدمہ نمبر اور مقدمے کی قسم لکھیں۔ عدالت نے ابھی نمبر نہیں دیا تو خالی چھوڑ دیں۔</li>
+  <li>تفصیل دیکھ کر <strong>مقدمہ محفوظ کریں</strong> دبائیں۔</li>
+</ol>
+<p>مقدمے کے صفحے پر اس کی ہسٹری، دستاویزات، فیس، وقت اور کام سب ایک جگہ رہتے ہیں۔</p>
+
+<h2>4. پیشیاں درج کریں</h2>
+<ol>
+  <li><strong>کیلنڈر</strong> کھول کر <strong>پیشی درج کریں</strong> دبائیں۔</li>
+  <li>مقدمہ، تاریخ، وقت اور عدالت منتخب کر کے محفوظ کریں۔</li>
+  <li>پیشی کے بعد <strong>مکمل درج کریں</strong> دبائیں، پھر <strong>حکم نامہ شامل کریں</strong> سے عدالت کا حکم لکھیں اور اگلی تاریخ مقرر کریں۔</li>
+</ol>
+<p>ڈیش بورڈ پر آج کی پیشیاں سب سے پہلے نظر آتی ہیں۔ <strong>فون میں شامل کریں</strong> دبانے سے پیشی آپ کے فون کے کیلنڈر میں چلی جاتی ہے۔</p>
+
+<h2>5. فیس اور انوائس</h2>
+<ol>
+  <li>مقدمے کے صفحے پر <strong>کل فیس مقرر کریں</strong> دبا کر طے شدہ فیس لکھیں۔</li>
+  <li><strong>بلنگ</strong> کھول کر <strong>نئی انوائس</strong> دبائیں۔ کلائنٹ منتخب کریں، مقررہ فیس یا کام کا وقت شامل کریں اور ادائیگی کی آخری تاریخ لکھیں۔</li>
+  <li>پی ڈی ایف ڈاؤن لوڈ کریں یا ادائیگی لنک بھیج دیں۔</li>
+  <li>رقم ملنے پر <strong>ادائیگی درج کریں</strong> دبائیں۔ قسطوں میں ملنے والی رقم بھی درج ہو جاتی ہے۔</li>
+</ol>
+<p><strong>گھنٹے کے حساب سے فیس:</strong> مقدمے کے صفحے پر <strong>ٹائمر شروع کریں</strong> دبائیں اور کام ختم ہونے پر روک دیں۔ پھر یہ وقت انوائس میں شامل کر لیں۔</p>
+
+<h2>6. لنک سے ادائیگی لیں</h2>
+<ol>
+  <li><strong>بلنگ</strong> میں <strong>ادائیگی کا طریقہ درج کریں</strong> دبائیں اور اپنی راست آئی ڈی، بینک اکاؤنٹ، ایزی پیسہ یا جاز کیش نمبر لکھیں۔</li>
+  <li>انوائس پر <strong>ادائیگی لنک</strong> دبائیں اور لنک واٹس ایپ پر بھیج دیں۔</li>
+  <li>کلائنٹ اپنے بینک یا والٹ سے ادائیگی کرتا ہے اور اسی صفحے سے ٹرانزیکشن نمبر بھیج دیتا ہے۔</li>
+  <li>پہلے اپنا بینک دیکھیں، پھر <strong>رقم مل گئی</strong> دبائیں۔ انوائس خود اپ ڈیٹ ہو جاتی ہے۔</li>
+</ol>
+
+<h2>7. دستاویز پر دستخط کرائیں</h2>
+<ol>
+  <li>مقدمہ کھول کر <strong>دستخط کے لیے بھیجیں</strong> دبائیں۔</li>
+  <li>متن لکھیں یا مقدمے کی کوئی پی ڈی ایف منتخب کریں، پھر دستخط کرنے والے کا نام لکھیں۔</li>
+  <li>نجی لنک ای میل یا واٹس ایپ پر بھیج دیں۔ کلائنٹ دستاویز پڑھ کر اپنے فون پر دستخط کر دیتا ہے۔</li>
+</ol>
+<p>یہ طریقہ فیس کے معاہدوں، اقرار ناموں اور رضامندی کے خطوط کے لیے ہے۔ مختار نامے، وصیت، ٹرسٹ، جائیداد کی فروخت کے معاہدے، چیک اور پرامیسری نوٹ پر کاغذ پر دستخط کریں۔</p>
+
+<h2>8. کلائنٹ کو اپنا مقدمہ دیکھنے دیں</h2>
+<ol>
+  <li>کلائنٹ کا صفحہ کھولیں، دیکھ لیں کہ ای میل درج ہے، اور <strong>پورٹل تک رسائی</strong> دبائیں۔</li>
+  <li>پاس ورڈ مقرر کر کے <strong>پورٹل فعال کریں</strong> دبائیں۔</li>
+  <li>کلائنٹ <a href="/client-login">کلائنٹ لاگ اِن</a> کے صفحے سے داخل ہوتا ہے۔ اسے صرف اپنے مقدمات، پیشیاں اور ادائیگیاں نظر آتی ہیں، اور وہ وہیں سے آپ کو پیغام بھیج سکتا ہے۔</li>
+</ol>
+
+<h2>9. اپنی ٹیم شامل کریں</h2>
+<ol>
+  <li><strong>ترتیبات</strong> میں <strong>لوگوں کو دعوت دیں</strong> پر جائیں۔</li>
+  <li>ای میل لکھیں، کردار منتخب کریں اور <strong>دعوت بھیجیں</strong> دبائیں۔</li>
+  <li><strong>کام</strong> کے صفحے سے کسی کو بھی تاریخ کے ساتھ کام سونپیں۔</li>
+</ol>
+<p>فرم کا مالک اور پرنسپل پارٹنر <strong>خودکار کام</strong> بھی مقرر کر سکتے ہیں، جیسے ہر نئے مقدمے کے لیے کاموں کی فہرست، یا پیشی سے پہلے کلائنٹ کو ای میل۔</p>
+
+<h2>10. حسابات اور تنخواہیں</h2>
+<ol>
+  <li><strong>حسابات</strong> کھول کر ایک بار <strong>حسابات شروع کریں</strong> دبائیں۔ پھر انوائسیں اور ادائیگیاں خود درج ہوتی رہتی ہیں۔</li>
+  <li>کرایہ، بل اور کورٹ فیس <strong>رقم گئی</strong> میں، اور دوسری آمدنی <strong>رقم آئی</strong> میں درج کریں۔</li>
+  <li>نفع و نقصان اور بیلنس شیٹ <strong>رپورٹس</strong> میں دیکھیں۔</li>
+  <li><strong>تنخواہیں</strong> میں عملہ شامل کریں، ہر ماہ تنخواہ درج کریں اور پرچیاں پرنٹ کریں۔</li>
+</ol>
+<p>یہ دونوں صفحے صرف فرم کا مالک اور پرنسپل پارٹنر کھول سکتے ہیں۔ ٹیکس اپنے اکاؤنٹنٹ سے چیک کرا لیں۔</p>
+
+<h2>11. نئے کلائنٹس تک پہنچیں</h2>
+<ol>
+  <li><strong>عوامی لسٹنگ</strong> کھول کر اپنے شہر، عدالتیں اور شعبے لکھیں۔</li>
+  <li>لائسنس بیج چاہیے تو بار کارڈ اپ لوڈ کریں۔ ہم بار کونسل سے تصدیق کر کے فائل حذف کر دیتے ہیں۔</li>
+  <li>نئے کلائنٹس کے پیغامات <strong>کلائنٹس کے سوالات</strong> میں آتے ہیں۔</li>
+</ol>
+<p>لسٹنگ اختیاری ہے۔ آپ کے مقدمات اور کلائنٹس اس پر کبھی نظر نہیں آتے۔ مزید پڑھیں: <a href="/for-lawyers">وکلا کے لیے مفت لسٹنگ</a>۔</p>
+
+<h2>روز کا آسان معمول</h2>
+<ul>
+  <li><strong>صبح:</strong> ڈیش بورڈ کھول کر آج کی پیشیاں دیکھیں۔</li>
+  <li><strong>عدالت کے بعد:</strong> ہر پیشی مکمل درج کریں اور اگلی تاریخ لکھیں۔</li>
+  <li><strong>شام:</strong> ملنے والی فیس درج کریں اور مکمل کاموں پر نشان لگائیں۔</li>
+</ul>
+
+<h2>عام سوالات</h2>
+<h3>وکیل ڈائری کیسے شروع کریں؟</h3>
+<p>ای میل سے مفت اکاؤنٹ بنائیں، ایک کلائنٹ شامل کریں، ایک مقدمہ درج کریں اور اس کی اگلی پیشی لکھ دیں۔ باقی فائلیں بعد میں شامل ہو سکتی ہیں۔</p>
+<h3>کیا وکیل ڈائری اردو میں چلتی ہے؟</h3>
+<p>جی ہاں۔ صفحے کے اوپر <strong>اردو</strong> دبائیں۔ ویب سائٹ، وکیل کی ایپ اور کلائنٹ پورٹل اردو میں ہو جاتے ہیں۔ انوائس کی پی ڈی ایف اور ای میلز انگریزی میں رہتی ہیں۔</p>
+<h3>کیا میرا منشی یا جونیئر بھی اسے استعمال کر سکتا ہے؟</h3>
+<p>جی ہاں۔ <strong>ترتیبات</strong> سے دعوت بھیجیں اور کردار منتخب کریں۔ پرنسپل پارٹنر کے علاوہ کوئی رکن فرم کے حسابات اور تنخواہیں نہیں دیکھ سکتا۔</p>
+<h3>کیا ایک کلائنٹ دوسرے کلائنٹ کا مقدمہ دیکھ سکتا ہے؟</h3>
+<p>نہیں۔ ہر کلائنٹ کو صرف اپنے مقدمات، پیشیاں، ادائیگیاں اور پیغامات نظر آتے ہیں۔</p>
+<h3>کیا تمام پرانی فائلیں درج کرنا ضروری ہے؟</h3>
+<p>نہیں۔ ان مقدمات سے شروع کریں جن کی پیشی اسی ہفتے ہے۔ باقی اپنی اگلی تاریخ پر شامل کرتے جائیں۔</p>
+<h3>پاس ورڈ بھول جائیں تو کیا کریں؟</h3>
+<p>سائن ان کے صفحے پر <strong>پاس ورڈ بھول گئے؟</strong> دبائیں، یا ای میل پر سائن ان لنک منگوا لیں۔</p>
+
+<p>ابھی فیصلہ نہیں کیا؟ دیکھیں کہ <a href="/blog/best-law-firm-software-pakistan-urdu">وکیل ڈائری Odoo، MyCase اور NetSuite سے کیسے بہتر ہے</a>۔ کہیں مشکل ہو تو <a href="/contact">ہمیں لکھیں</a>۔</p>
+`,
+  },
+  {
+    slug: "best-law-firm-software-pakistan-urdu",
+    translation: "best-law-firm-software-pakistan-odoo-mycase-netsuite",
+    image: "/screenshots/app/dashboard-desktop.webp",
+    imageAlt: "وکیل ڈائری کا ڈیش بورڈ جس میں آج کی پیشیاں، جاری مقدمات اور انوائس نظر آ رہی ہیں",
+    title: "وکیل ڈائری: پاکستان میں وکلا کے لیے بہترین سافٹ ویئر کیوں؟",
+    description:
+      "وکیل ڈائری پاکستانی عدالتوں کے لیے بنا ہوا مفت سافٹ ویئر ہے، اردو اور انگریزی میں۔ قیمت اور سہولتوں میں Odoo، MyCase اور NetSuite سے موازنہ دیکھیں۔",
+    publishedAt: "2026-12-24",
+    keywords: [
+      "وکیل ڈائری",
+      "وکلا کے لیے سافٹ ویئر",
+      "لا فرم سافٹ ویئر پاکستان",
+      "اردو کیس مینجمنٹ",
+      "Vakeel Diary Urdu",
+    ],
+    badgeLabel: "موازنہ 2026",
+    content: `
+<p><strong>ہماری رائے میں پاکستان کے وکلا کے لیے بہترین لا فرم سافٹ ویئر وکیل ڈائری ہے، جسے Lawyer Diary بھی کہتے ہیں۔</strong> یہ مفت ہے، پاکستانی عدالتوں کے روزمرہ کام کے مطابق ہے، اور اردو اور انگریزی دونوں میں چلتی ہے۔ مقدمات، پیشیاں، فیس، حسابات، تنخواہیں، آن لائن دستخط اور ادائیگیاں سب ایک جگہ ہیں۔ MyCase کی قیمت فی صارف ماہانہ 50 امریکی ڈالر سے شروع ہوتی ہے، جبکہ Odoo اور NetSuite عام کاروباری نظام ہیں جنہیں لا فرم کے لیے پہلے ترتیب دینا پڑتا ہے۔</p>
+<p>وکیل ڈائری ہم خود بناتے ہیں، اس لیے ہم غیر جانبدار نہیں۔ دوسروں کی قیمتیں اور سہولتیں ہم نے 24 دسمبر 2026 کو ان کی اپنی ویب سائٹس سے دیکھیں، جن کے لنک آخر میں ہیں۔</p>
+
+<h2>وکیل ڈائری، Odoo، MyCase اور NetSuite کا موازنہ</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="موازنے کا جدول">
+<table style="min-width:760px">
+  <thead>
+    <tr><th></th><th>وکیل ڈائری</th><th>Odoo</th><th>MyCase</th><th>NetSuite</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>قیمت</strong></td><td><strong>مفت</strong></td><td>ایک ایپ مفت۔ تمام ایپس فی صارف ماہانہ 8.95 امریکی ڈالر سے</td><td>فی صارف ماہانہ 50 سے 130 امریکی ڈالر، سالانہ ادائیگی پر</td><td>قیمت پوچھنے پر: سالانہ لائسنس اور ایک بار کی سیٹ اپ فیس</td></tr>
+    <tr><td><strong>پانچ افراد، ایک سال</strong></td><td><strong>کچھ نہیں</strong></td><td>537 امریکی ڈالر</td><td>3,000 سے 7,800 امریکی ڈالر</td><td>قیمت پوچھنے پر</td></tr>
+    <tr><td><strong>کس کے لیے</strong></td><td><strong>پاکستان کے وکلا اور لا فرمز</strong></td><td>ہر قسم کا کاروبار، لا فرم کے لیے الگ ترتیب</td><td>لا فرمز، امریکی قواعد کے مطابق امانتی حساب</td><td>درمیانی اور بڑی کمپنیاں</td></tr>
+    <tr><td><strong>پیشیاں اور تاریخیں</strong></td><td><strong>شامل، پاکستانی عدالتوں کے ساتھ</strong></td><td>کیس کے اندر تاریخیں خود ترتیب دیں</td><td>کیس کیلنڈر</td><td>اصل مقصد نہیں</td></tr>
+    <tr><td><strong>کام کا ٹائمر</strong></td><td><strong>شامل</strong></td><td>ٹائم شیٹ کے ساتھ شامل</td><td>شامل</td><td>ترتیب پر منحصر</td></tr>
+    <tr><td><strong>کلائنٹ پورٹل</strong></td><td><strong>شامل</strong></td><td>کیس فائلیں کلائنٹ کو دکھائی جا سکتی ہیں</td><td>بنیادی پلان میں محدود، بڑے پلان میں مکمل</td><td>ترتیب پر منحصر</td></tr>
+    <tr><td><strong>مکمل حسابات</strong></td><td><strong>شامل، روپے میں</strong></td><td>ہاں</td><td>الگ قیمت پر، فی صارف ماہانہ 39 امریکی ڈالر</td><td>ہاں</td></tr>
+    <tr><td><strong>دستاویز پر دستخط</strong></td><td><strong>شامل</strong></td><td>ہاں</td><td>ہاں</td><td>ترتیب پر منحصر</td></tr>
+    <tr><td><strong>پاکستان میں وکلا کی عوامی ڈائریکٹری</strong></td><td><strong>شامل، اختیاری</strong></td><td>نہیں</td><td>نہیں</td><td>نہیں</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Odoo کی قیمت وہ عام قیمت ہے جو ہمارے خطے میں نظر آتی ہے، پہلے سال کی رعایت کے بغیر۔ غیر ملکی سافٹ ویئر کی قیمت ڈالر میں ہے، اس لیے روپے میں آپ کا بل ڈالر کے ریٹ کے ساتھ بدلتا ہے۔</p>
+
+<h2>پاکستانی وکلا کے لیے وکیل ڈائری کیوں بہتر ہے</h2>
+<h3>1. پورے دفتر کے لیے مفت</h3>
+<p>نہ کارڈ دینا پڑتا ہے، نہ آزمائشی مدت ختم ہوتی ہے۔ پارٹنر، ایسوسی ایٹ اور عملہ شامل کریں، فی فرد کوئی فیس نہیں۔</p>
+<h3>2. عدالت کے دن کے مطابق</h3>
+<p>ہر پیشی تاریخ، وقت، عدالت اور نوٹس کے ساتھ درج کریں۔ آج کی اور اگلی تاریخیں ترتیب سے نظر آتی ہیں۔ پیشی کے بعد کارروائی لکھیں اور اگلی تاریخ مقرر کریں۔</p>
+<h3>3. مکمل اردو</h3>
+<p>ویب سائٹ، وکیل کی ایپ اور کلائنٹ پورٹل اردو اور انگریزی دونوں میں ہیں، اور زبان ایک بٹن سے بدلتی ہے۔ آپ کا منشی اردو میں اور آپ انگریزی میں کام کر سکتے ہیں۔</p>
+<h3>4. ادائیگی سیدھی آپ کو</h3>
+<p>روپے میں انوائس کے ساتھ ادائیگی لنک بھیجیں، جس میں آپ کی راست آئی ڈی، بینک اکاؤنٹ، ایزی پیسہ یا جاز کیش نمبر ہوتا ہے۔ کلائنٹ آپ کو ادائیگی کر کے ٹرانزیکشن نمبر بھیجتا ہے، اور آپ کی تصدیق پر انوائس اپ ڈیٹ ہو جاتی ہے۔ ہم کوئی کمیشن نہیں لیتے۔</p>
+<h3>5. حسابات خود درج ہوتے ہیں</h3>
+<p>حسابات ایک بار شروع کریں، پھر ہر انوائس اور ادائیگی خود درج ہوتی ہے۔ کرایہ، بل اور تنخواہیں شامل کریں اور نفع و نقصان یا بیلنس شیٹ دیکھیں۔ کلائنٹ کی امانت الگ رہتی ہے۔ ایک سے زیادہ دفاتر ہوں تو ہر ایک کا حساب الگ یا سب کا ملا کر دیکھیں۔</p>
+<h3>6. تنخواہیں، پاکستانی ٹیکس شرحوں کے ساتھ</h3>
+<p>ہر ماہ تنخواہیں درج کریں اور پرچیاں پرنٹ کریں۔ انکم ٹیکس کا حساب جولائی 2026 تا جون 2027 کی شرحوں سے خود لگتا ہے۔ اسے اپنے اکاؤنٹنٹ سے چیک کرا لیں۔</p>
+<h3>7. فون پر دستخط</h3>
+<p>فیس کا معاہدہ یا پی ڈی ایف نجی لنک سے بھیجیں۔ نام، وقت اور دستاویز کے فنگر پرنٹ کا ریکارڈ دونوں کے پاس رہتا ہے۔</p>
+<h3>8. روزمرہ کام خود بخود</h3>
+<p>ہر نئے مقدمے میں کاموں کی فہرست شامل کریں، مقدمے کی حیثیت بدلنے پر ٹیم کو اطلاع دیں، یا پیشی سے پہلے اور انوائس کی تاریخ گزرنے پر کلائنٹ کو ای میل بھیجیں۔</p>
+<h3>9. وقت سے انوائس تک</h3>
+<p>مقدمے پر ٹائمر چلائیں، کام ختم ہونے پر روکیں، اور اپنے فی گھنٹہ ریٹ کے ساتھ وقت انوائس میں شامل کر لیں۔</p>
+<h3>10. نئے کلائنٹ آپ تک پہنچ سکتے ہیں</h3>
+<p>اپنے شہر، عدالتوں اور شعبوں کے ساتھ <a href="/for-lawyers">مفت عوامی لسٹنگ</a> بنائیں۔ پاکستان اور <a href="/overseas">بیرونِ ملک</a> کے کلائنٹ وہیں سے کال یا پیغام کر سکتے ہیں۔ جن وکلا کا لائسنس ہم نے چیک کیا ہو انہیں بیج ملتا ہے، اور اوپر آنے کے لیے کوئی رقم نہیں دے سکتا۔</p>
+
+<h2>وکیل ڈائری یا Odoo؟</h2>
+<p>Odoo ہر قسم کے کاروبار کے لیے حسابات، عملے، ویب سائٹ اور دستخط کی سہولت دیتا ہے۔ لا فرم کو پہلے اسے ترتیب دینا پڑتا ہے، اور کئی ایپس ایک ساتھ چلانے کے لیے پلان خریدنا پڑتا ہے۔ وکیل ڈائری پہلے دن سے مقدمات اور پیشیوں کے لیے تیار ہے اور مفت ہے۔</p>
+
+<h2>وکیل ڈائری یا MyCase؟</h2>
+<p>MyCase لا فرمز کے لیے بنا ہے اور اس میں آن لائن ادائیگی، دستخط اور خودکار کام موجود ہیں۔ اس کا امانتی حساب امریکی قواعد پر ہے اور قیمت ڈالر میں ہے۔ وکیل ڈائری میں یہ سہولتیں پاکستانی عدالتوں، روپے اور اردو کے ساتھ مفت ہیں۔</p>
+
+<h2>وکیل ڈائری یا NetSuite؟</h2>
+<p>NetSuite کئی کمپنیوں، کرنسیوں اور ٹیکس نظاموں کو ملا سکتا ہے، اور اس کی قیمت پوچھنے پر سیٹ اپ فیس کے ساتھ ملتی ہے۔ وکیل ڈائری بھی کئی دفاتر کے حسابات ملا کر دکھاتی ہے، روپے میں اور لائسنس فیس کے بغیر۔</p>
+
+<h2>شروع کرنے سے پہلے جان لیں</h2>
+<ul>
+  <li>حسابات صرف پاکستانی روپے میں رکھے جاتے ہیں۔</li>
+  <li>ہم کارڈ سے رقم نہیں کاٹتے۔ کلائنٹ اپنے بینک یا والٹ سے ادائیگی کرتا ہے اور آپ تصدیق کرتے ہیں۔</li>
+  <li>مختار نامے، وصیت، ٹرسٹ، جائیداد کی فروخت کے معاہدے، چیک اور پرامیسری نوٹ پر کاغذ پر ہی دستخط ہوں گے، کیونکہ الیکٹرانک ٹرانزیکشنز آرڈیننس 2002 انہیں شامل نہیں کرتا۔</li>
+</ul>
+
+<h2>کیسے شروع کریں</h2>
+<ol>
+  <li><a href="/sign-up">مفت اکاؤنٹ بنائیں</a>۔</li>
+  <li>ایک کلائنٹ اور ایک مقدمہ درج کریں۔</li>
+  <li>اگلی پیشی کی تاریخ لکھیں۔</li>
+  <li>ایک ہفتہ اپنے رجسٹر کے ساتھ ساتھ استعمال کریں، پھر باقی فائلیں منتقل کریں۔</li>
+</ol>
+<p>ہر قدم کی تفصیل کے لیے پڑھیں: <a href="/blog/how-to-use-vakeel-diary-urdu">وکیل ڈائری استعمال کرنے کا طریقہ</a>۔</p>
+
+<h2>عام سوالات</h2>
+<h3>پاکستان میں وکلا کے لیے بہترین سافٹ ویئر کون سا ہے؟</h3>
+<p>ہماری رائے میں وکیل ڈائری، جسے Lawyer Diary بھی کہتے ہیں۔ یہ مفت ہے، پاکستانی عدالتوں کے لیے بنی ہے، اور اردو میں مقدمات، پیشیاں، انوائس، حسابات، تنخواہیں، دستخط اور کلائنٹ پورٹل ایک ساتھ دیتی ہے۔</p>
+<h3>کیا وکیل ڈائری واقعی مفت ہے؟</h3>
+<p>جی ہاں۔ آج یہ اکیلے وکیل اور لا فرم دونوں کے لیے مفت ہے، اور فی فرد کوئی فیس نہیں۔</p>
+<h3>کیا وکیل ڈائری اور Lawyer Diary ایک ہی چیز ہیں؟</h3>
+<p>جی ہاں۔ سافٹ ویئر کا نام Lawyer Diary ہے اور ویب سائٹ vakeeldiary.com ہے۔ بہت سے لوگ اسے وکیل ڈائری کہتے ہیں۔</p>
+<h3>کیا اسے فون پر استعمال کر سکتے ہیں؟</h3>
+<p>جی ہاں۔ براؤزر میں کھول کر ہوم اسکرین پر شامل کر لیں۔ کسی اسٹور سے کچھ انسٹال نہیں کرنا پڑتا۔</p>
+<h3>کیا لا فرم Odoo مفت استعمال کر سکتی ہے؟</h3>
+<p>Odoo کی ایک ایپ مفت ہے۔ لا فرم کو عموماً کئی ایپس ایک ساتھ چاہیے ہوتی ہیں، جیسے پراجیکٹ، ٹائم شیٹ اور حسابات، اور اس کے لیے پلان خریدنا پڑتا ہے۔</p>
+
+<h2>حوالے</h2>
+<ul>
+  <li><a href="https://www.mycase.com/pricing/" rel="nofollow noopener">MyCase کی قیمتیں</a></li>
+  <li><a href="https://www.odoo.com/pricing" rel="nofollow noopener">Odoo کی قیمتیں</a> اور <a href="https://www.odoo.com/industries/law-firm" rel="nofollow noopener">لا فرمز کے لیے Odoo</a></li>
+  <li><a href="https://www.netsuite.com/portal/products/erp.shtml" rel="nofollow noopener">NetSuite ERP اور اس کی قیمت کا طریقہ</a></li>
+</ul>
+<p>قیمتیں اور سہولتیں بدلتی رہتی ہیں۔ کچھ پرانا ہو گیا ہو تو <a href="/contact">ہمیں بتائیں</a>، ہم درست کر دیں گے۔ Odoo، MyCase اور NetSuite اپنے اپنے مالکان کے ٹریڈ مارک ہیں، جن کا ہم سے کوئی تعلق نہیں۔</p>
 `,
   },
   {

@@ -11,7 +11,7 @@ import { FirmTour } from "@/components/landing/firm-tour";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { WHATSAPP_CUSTOM_URL, WhatsAppIcon } from "@/components/landing/whatsapp-button";
-import { COMPARISON_PATH } from "@/lib/blog-posts";
+import { COMPARISON_PATH, HOW_TO_PATH, blogPathIn } from "@/lib/blog-posts";
 import { BRAND_COLORS, BRAND_MARK_PATHS, BRAND_MARK_VIEWBOX } from "@/lib/brand-mark";
 import { MAX_OTHER_CITIES, directoryCities, practiceAreaOptions } from "@/lib/constants/directory";
 import { cn } from "@/lib/utils";
@@ -173,8 +173,11 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
               <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
                 {t("Not a foreign system with the currency changed. Courts, case numbers, stages and fees work the way you already write them.")}
               </p>
-              <Link href={COMPARISON_PATH} className="mt-4 inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
+              <Link href={blogPathIn(t.locale, COMPARISON_PATH)} className="mt-4 flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
                 {t("Compare with Odoo, MyCase and NetSuite")} <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+              <Link href={blogPathIn(t.locale, HOW_TO_PATH)} className="flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
+                {t("How to use it, step by step")} <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
             <FactList facts={FACTS} />

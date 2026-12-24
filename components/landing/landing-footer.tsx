@@ -7,14 +7,16 @@ import { useT } from "#i18n";
 
 const CONTACT_EMAIL = "info@ux4u.site";
 
-const COLUMNS = [
+/** `ur` is the address of the Urdu version, for articles that have one. */
+const COLUMNS: { title: string; links: { label: string; href: string; ur?: string }[] }[] = [
   {
     title: "Lawyer Diary",
     links: [
       { label: "Create free account", href: "/sign-up" },
       { label: "Sign in", href: "/sign-in" },
       { label: "Client portal", href: "/client-login" },
-      { label: "Why Vakeel Diary", href: "/blog/best-law-firm-software-pakistan-odoo-mycase-netsuite" },
+      { label: "Why Vakeel Diary", href: "/blog/best-law-firm-software-pakistan-odoo-mycase-netsuite", ur: "/blog/best-law-firm-software-pakistan-urdu" },
+      { label: "How to use Vakeel Diary", href: "/blog/how-to-use-vakeel-diary", ur: "/blog/how-to-use-vakeel-diary-urdu" },
       { label: "Find a lawyer", href: "/lawyers" },
       { label: "Clients abroad", href: "/overseas" },
       { label: "Get listed as a lawyer", href: "/for-lawyers" },
@@ -98,9 +100,9 @@ export function LandingFooter({ whatsapp = true }: { whatsapp?: boolean }) {
             <nav key={column.title} aria-label={t(column.title)} className="last:col-span-2 lg:last:col-span-1">
               <h2 className="text-base font-semibold">{t(column.title)}</h2>
               <ul className="mt-2">
-                {column.links.map(({ label, href }) => (
+                {column.links.map(({ label, href, ur }) => (
                   <li key={href}>
-                    {href.startsWith("/") ? (<Link href={href} className={linkClass}>
+                    {href.startsWith("/") ? (<Link href={(t.locale === "ur" && ur) || href} className={linkClass}>
                         {t(label)}
                       </Link>) : (<a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                         {t(label)}
