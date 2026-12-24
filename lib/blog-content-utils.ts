@@ -85,3 +85,13 @@ export function splitBlogTitle(title: string): { first: string; accent: string |
     accent: words.slice(mid).join(" "),
   };
 }
+
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " " };
+const plainText = (html: string) =>
+  html.replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot|nbsp);/g, (_, name: string) => ENTITIES[name]).replace(/\s+/g, " ").trim();
+
+/** The questions and answers readers see under "Common Questions", for structured data. */
+export function extractBlogFaqs(html: string): { question: string; answer: string }[] {
+  const section = /<h2[^>]*>Common Questions<\/h2>([\s\S]*?)(?=<h2|$)/i.exec(html)?.[1] ?? "";
+  return [...section.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3|$)/g)].map((match) => ({ question: plainText(match[1]), answer: plainText(match[2]) }));
+}

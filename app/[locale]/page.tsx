@@ -43,6 +43,11 @@ const faqs = [
       "Yes. Create an account and use cases, hearings, clients, documents and invoicing free of charge.",
   },
   {
+    question: "Why choose Lawyer Diary over Odoo, MyCase or NetSuite?",
+    answer:
+      "It is free, made for Pakistani courts, and works in English and Urdu. Cases, hearings, PKR invoices, accounts, payroll, signing and payment links are in one place. MyCase starts at US$50 per user a month, and Odoo and NetSuite need setting up for a law firm. Prices were checked on 24 December 2026.",
+  },
+  {
     question: "Does it work on my phone?",
     answer:
       "Yes. Every screen is made for the phone first and also works on a desktop. Open it in your browser and add it to your home screen to use it like an app.",
@@ -111,7 +116,7 @@ const structuredData = {
       name: SITE_NAME,
       alternateName: [...BRAND_ALIASES],
       url: baseUrl,
-      inLanguage: "en-PK",
+      inLanguage: ["en-PK", "ur-PK"],
       publisher: { "@id": organization["@id"] },
     },
     {
@@ -124,6 +129,18 @@ const structuredData = {
       description,
       image: `${baseUrl}/icons/icon-512.png`,
       screenshot: `${baseUrl}/screenshots/app/dashboard-desktop.webp`,
+      inLanguage: ["en-PK", "ur-PK"],
+      featureList: [
+        "Cases and court hearings",
+        "Invoices in PKR",
+        "Client portal",
+        "A timer for your work",
+        "Accounts and payroll",
+        "Online document signing",
+        "Payment links",
+        "Automatic steps",
+        "Public lawyer listing",
+      ],
       publisher: { "@id": organization["@id"] },
       offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
     },

@@ -1,3 +1,6 @@
+/** The comparison linked from the home page, footer and lawyer pages. */
+export const COMPARISON_PATH = "/blog/best-law-firm-software-pakistan-odoo-mycase-netsuite";
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -56,102 +59,110 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "best-law-firm-software-pakistan-odoo-mycase-netsuite",
     image: "/screenshots/app/dashboard-desktop.webp",
-    imageAlt: "Lawyer Diary dashboard with today’s hearings, active matters and PKR invoices",
-    title: "Best Law Firm Software in Pakistan: Lawyer Diary vs Odoo, MyCase and NetSuite",
+    imageAlt: "Vakeel Diary dashboard with today’s hearings, active matters and PKR invoices",
+    title: "Why Vakeel Diary Is the Best Law Firm Software in Pakistan",
     description:
-      "Compare Lawyer Diary, Odoo, MyCase and NetSuite for law firms in Pakistan: real prices, court diary, client portal, and when each one makes sense.",
+      "Vakeel Diary is free law firm software made for Pakistani courts, in English and Urdu. See how it compares with Odoo, MyCase and NetSuite on price and features.",
     publishedAt: "2026-12-24",
     keywords: [
       "best law firm software Pakistan",
+      "best lawyer software Pakistan",
+      "Vakeel Diary",
+      "Lawyer Diary",
+      "free case management software for lawyers",
       "legal practice management software Pakistan",
-      "free law firm software",
+      "law firm accounting software Pakistan",
+      "Urdu software for lawyers",
       "MyCase alternative Pakistan",
       "Odoo for law firms",
-      "ERP for law firms",
     ],
     badgeLabel: "Comparison 2026",
     content: `
-<p><strong>For a solo advocate or a small or midsize firm in Pakistan, we think Lawyer Diary is the best place to start.</strong> It is free to use, and it is built around the things you write in your diary every day: the court, the case number, the next date and the fee. MyCase costs at least 50 US dollars per user each month. Odoo and NetSuite are general business systems that you set up to suit a law firm.</p>
-<p>We make Lawyer Diary, so read this knowing that. We checked the other products’ own websites on 24 December 2026, and we also say what each of them offers.</p>
+<p><strong>Vakeel Diary, also called Lawyer Diary, is in our view the best law firm software for advocates in Pakistan.</strong> It is free, it follows a Pakistani court day, and it works in English and Urdu. Cases, hearings, fees, accounts, payroll, online signing and client payments are all in one place. MyCase starts at 50 US dollars per user a month, and Odoo and NetSuite are general business systems that you set up to suit a law firm.</p>
+<p>We make Vakeel Diary, so we are not neutral. The prices and features of the others come from their own websites, checked on 24 December 2026, and the links are at the end.</p>
 
-<h2>Quick Comparison</h2>
+<h2>Vakeel Diary vs Odoo, MyCase and NetSuite</h2>
 <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Comparison table">
 <table style="min-width:720px">
   <thead>
-    <tr><th></th><th>Lawyer Diary</th><th>Odoo</th><th>MyCase</th><th>NetSuite</th></tr>
+    <tr><th></th><th>Vakeel Diary</th><th>Odoo</th><th>MyCase</th><th>NetSuite</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Made for</strong></td><td>Advocates and law firms in Pakistan</td><td>Any business, with a setup for law firms</td><td>Law firms, with trust accounting on US rules</td><td>Mid-size and large companies</td></tr>
-    <tr><td><strong>Price</strong></td><td>Free</td><td>One app free. All apps from US$8.95 per user a month</td><td>US$50 to US$130 per user a month, paid yearly</td><td>By quote: a yearly licence plus a one-time setup fee</td></tr>
-    <tr><td><strong>Hearings and court dates</strong></td><td>Built in, with Pakistani courts</td><td>You plan court dates inside a case</td><td>Case calendar</td><td>Not the main purpose</td></tr>
-    <tr><td><strong>Work timer for billing</strong></td><td>Included</td><td>Included with timesheets</td><td>Included</td><td>Depends on your setup</td></tr>
-    <tr><td><strong>Client portal</strong></td><td>Included</td><td>Case files can be shared with clients</td><td>Limited on Basic, full on higher plans</td><td>Depends on your setup</td></tr>
-    <tr><td><strong>Public lawyer directory in Pakistan</strong></td><td>Included and optional</td><td>No</td><td>No</td><td>No</td></tr>
-    <tr><td><strong>Full accounting</strong></td><td>Included, in rupees</td><td>Yes</td><td>Paid add-on, US$39 per user a month</td><td>Yes</td></tr>
-    <tr><td><strong>Document signing</strong></td><td>Included</td><td>Yes</td><td>Yes</td><td>Depends on your setup</td></tr>
+    <tr><td><strong>Price</strong></td><td><strong>Free</strong></td><td>One app free. All apps from US$8.95 per user a month</td><td>US$50 to US$130 per user a month, paid yearly</td><td>By quote: a yearly licence plus a one-time setup fee</td></tr>
+    <tr><td><strong>Five users for a year</strong></td><td><strong>Nothing</strong></td><td>US$537</td><td>US$3,000 to US$7,800</td><td>By quote</td></tr>
+    <tr><td><strong>Made for</strong></td><td><strong>Advocates and law firms in Pakistan</strong></td><td>Any business, with a setup for law firms</td><td>Law firms, with trust accounting on US rules</td><td>Mid-size and large companies</td></tr>
+    <tr><td><strong>Hearings and court dates</strong></td><td><strong>Built in, with Pakistani courts</strong></td><td>You plan court dates inside a case</td><td>Case calendar</td><td>Not the main purpose</td></tr>
+    <tr><td><strong>Work timer for billing</strong></td><td><strong>Included</strong></td><td>Included with timesheets</td><td>Included</td><td>Depends on your setup</td></tr>
+    <tr><td><strong>Client portal</strong></td><td><strong>Included</strong></td><td>Case files can be shared with clients</td><td>Limited on Basic, full on higher plans</td><td>Depends on your setup</td></tr>
+    <tr><td><strong>Full accounting</strong></td><td><strong>Included, in rupees</strong></td><td>Yes</td><td>Paid add-on, US$39 per user a month</td><td>Yes</td></tr>
+    <tr><td><strong>Document signing</strong></td><td><strong>Included</strong></td><td>Yes</td><td>Yes</td><td>Depends on your setup</td></tr>
+    <tr><td><strong>Public lawyer directory in Pakistan</strong></td><td><strong>Included and optional</strong></td><td>No</td><td>No</td><td>No</td></tr>
   </tbody>
 </table>
 </div>
-<p>The Odoo price is the one shown to visitors in our region, before a first-year discount. Odoo changes its prices by country, so check yours.</p>
+<p>The Odoo price is the regular one shown to visitors in our region, before a first-year discount. Foreign plans are priced in US dollars, so your bill in rupees moves with the exchange rate.</p>
 
-<h2>What a Firm of Five Pays in a Year</h2>
-<ul>
-  <li><strong>Lawyer Diary:</strong> nothing.</li>
-  <li><strong>Odoo Standard:</strong> US$537 at the regular price, plus any help you pay for to set it up.</li>
-  <li><strong>MyCase Basic:</strong> US$3,000. The Pro plan is US$6,000.</li>
-  <li><strong>NetSuite:</strong> no public price. You ask for a quote.</li>
-</ul>
-<p>The foreign plans are priced in US dollars, so your bill in rupees moves with the exchange rate.</p>
-
-<h2>Where Lawyer Diary Wins</h2>
-<h3>It is free</h3>
-<p>You can use cases, hearings, clients, documents and invoices without a card or a trial period. You can also add your partners, associates and staff.</p>
-<h3>It follows your day in court</h3>
-<p>You save each hearing with its date, time, court and notes. Today’s dates and the next ones appear in order. After the hearing you record what happened and set the next date.</p>
-<h3>Fees are in rupees</h3>
-<p>Agree a total fee, record part payments, send a numbered PDF invoice in PKR, and see who still owes you.</p>
-<h3>Your time turns into an invoice</h3>
-<p>Start a timer on a case and stop it when you finish. Set your hourly rate, then add the time to an invoice next to any fixed fee.</p>
-<h3>Clients can follow their own case</h3>
-<p>Your client signs in to see their matter, hearing dates and payments, and can write to you there. That means fewer calls asking for the next date.</p>
-<h3>New clients can find you</h3>
-<p>You can add a <a href="/for-lawyers">free public listing</a> with your cities, courts and practice areas. Clients in Pakistan and <a href="/overseas">abroad</a> can call or message you from it. Lawyers whose licence we have checked get a badge. None of the other three runs a lawyer directory for Pakistan.</p>
-
-<h3>Your accounts keep themselves</h3>
-<p>Set up accounts once, and each invoice and payment is posted for you. Add rent, bills and other money, then open the profit and loss, balance sheet or trial balance. Money you hold for a client stays separate, and you cannot use more than that client gave you.</p>
-<h3>Several offices, one report</h3>
-<p>Give each office or company its own accounts. See one office alone, or all of them added together.</p>
-<h3>Payroll is included</h3>
+<h2>Why Vakeel Diary Is Better for Lawyers in Pakistan</h2>
+<h3>1. It is free for the whole office</h3>
+<p>There is no card to enter and no trial that runs out. Add your partners, associates and staff without paying for each one.</p>
+<h3>2. It follows your day in court</h3>
+<p>Save each hearing with its date, time, court and notes. Today’s dates and the next ones appear in order. After the hearing, record what happened and set the next date.</p>
+<h3>3. You can use it in Urdu</h3>
+<p>The website, the lawyer’s app and the client portal are in English and Urdu. Change the language with one button. Your munshi can work in Urdu while you work in English.</p>
+<h3>4. Clients pay you directly</h3>
+<p>Send an invoice in PKR with a payment link that shows your Raast ID, bank account, Easypaisa or JazzCash number. The client pays you and sends the transaction number. You confirm it, and the invoice is updated. We take no commission.</p>
+<h3>5. Your accounts keep themselves</h3>
+<p>Set up accounts once, and each invoice and payment is posted for you. Add rent, bills and salaries, then open the profit and loss or the balance sheet. Money you hold for a client stays separate. If you have several offices, see each one alone or all of them together.</p>
+<h3>6. Payroll knows Pakistani tax rates</h3>
 <p>Record salaries each month and print payslips. Income tax is worked out with the salary rates for July 2026 to June 2027. Ask your accountant to check it.</p>
-<h3>Clients can sign on their phone</h3>
-<p>Send a fee agreement or a PDF as a private link. You both keep a record with the name, time and a fingerprint of the document. Powers of attorney, wills, trusts, property sale contracts, cheques and promissory notes still need paper, because the <a href="https://www.pakistancode.gov.pk/" rel="nofollow noopener">Electronic Transactions Ordinance 2002</a> leaves them out.</p>
-<h3>Clients can pay from a link</h3>
-<p>Send a payment link with your Raast ID, bank account, Easypaisa or JazzCash number. The client pays you directly and sends the transaction number. You confirm it, and the invoice and accounts update.</p>
-<h3>Routine work happens by itself</h3>
+<h3>7. Clients sign on their phone</h3>
+<p>Send a fee agreement or a PDF as a private link. You both keep a record of the name, the time and a fingerprint of the document.</p>
+<h3>8. Routine work happens by itself</h3>
 <p>Add a checklist to every new case, tell your team when a case changes, or email a client before a hearing or when an invoice is overdue.</p>
+<h3>9. Your time turns into an invoice</h3>
+<p>Start a timer on a case and stop it when you finish. Set your hourly rate, then add the time to an invoice next to any fixed fee.</p>
+<h3>10. New clients can find you</h3>
+<p>Add a <a href="/for-lawyers">free public listing</a> with your cities, courts and practice areas. Clients in Pakistan and <a href="/overseas">abroad</a> can call or message you from it. Lawyers whose licence we have checked get a badge, and nobody can pay for a higher place.</p>
 
-<h2>What Odoo, MyCase and NetSuite Offer</h2>
+<h2>Vakeel Diary or Odoo?</h2>
+<p>Odoo covers accounting, HR, a website builder and document signing for any kind of business. A law firm has to set it up first, and using several apps together needs a paid plan. Vakeel Diary is ready for cases and hearings on the first day, and costs nothing.</p>
+
+<h2>Vakeel Diary or MyCase?</h2>
+<p>MyCase is made for law firms and has online payments, eSignature and automatic workflows. Its trust accounts follow US rules and you pay in US dollars. Vakeel Diary has these tools too, with Pakistani courts, rupees and Urdu, for free.</p>
+
+<h2>Vakeel Diary or NetSuite?</h2>
+<p>NetSuite can combine several companies, currencies and tax systems, and it is priced by quote with a setup fee. Vakeel Diary also combines the accounts of several offices, in rupees, without a licence fee.</p>
+
+<h2>Before You Start</h2>
 <ul>
-  <li><strong>Odoo</strong> has accounting, HR, a website builder, document signing and automatic timesheets. Someone has to set it up for a law firm, and using several apps needs a paid plan.</li>
-  <li><strong>MyCase</strong> has online payments, eSignature and automatic workflows. Its trust accounts follow US rules, and you pay in US dollars.</li>
-  <li><strong>NetSuite</strong> can combine several companies, currencies and tax systems. You ask for a quote and pay a setup fee.</li>
+  <li>Accounts are kept in Pakistani rupees only.</li>
+  <li>We do not charge cards. Clients pay from their own bank or wallet, and you confirm the money arrived.</li>
+  <li>Powers of attorney, wills, trusts, property sale contracts, cheques and promissory notes still need a signature on paper, because the Electronic Transactions Ordinance 2002 leaves them out.</li>
 </ul>
-<p>Two things to know before you choose. Lawyer Diary keeps its accounts in rupees only. It also does not charge cards: clients pay from their own bank or wallet, and you confirm the money arrived.</p>
 
-<h2>Which One Should You Choose?</h2>
-<p>For a law practice in Pakistan, from one advocate to a firm with several offices, start with Lawyer Diary. Cases, hearings, fees, accounts, payroll, signing and payments are in one place, and it is free. If you need accounts in several currencies, or US trust account rules, check that part with the other three first.</p>
-
-<h2>Try It With One Case</h2>
-<p>You do not have to move every file. <a href="/sign-up">Create a free account</a>, add one client and one hearing, and use it for a week. If it does not suit you, you have paid nothing.</p>
-<p>Still using a paper register? Read <a href="/blog/lawyer-diary-vs-manual-register-vs-indian-apps">Lawyer Diary compared with a manual register</a>.</p>
+<h2>How to Start</h2>
+<ol>
+  <li><a href="/sign-up">Create a free account</a>.</li>
+  <li>Add one client and one case.</li>
+  <li>Save the next hearing date.</li>
+  <li>Use it for a week next to your paper register, then move the rest of your files.</li>
+</ol>
 
 <h2>Common Questions</h2>
-<h3>What is the difference between an ERP and legal practice management software?</h3>
-<p>An ERP runs the back office of a business: accounts, purchasing, staff and stock. Legal practice management software runs the legal work: cases, hearings, clients, documents and fees. Lawyer Diary covers the legal work and also has accounts and payroll.</p>
-<h3>Is Lawyer Diary really free?</h3>
-<p>Yes. It is free to use today, for solo advocates and for firms.</p>
-<h3>Can I use Odoo for free?</h3>
-<p>Yes, for one app with unlimited users. A law firm usually needs several apps together, such as projects, timesheets and accounting, and that needs a paid plan.</p>
+<h3>What is the best law firm software in Pakistan?</h3>
+<p>We believe it is Vakeel Diary, also called Lawyer Diary. It is free, made for Pakistani courts, works in English and Urdu, and has cases, hearings, PKR invoices, accounts, payroll, signing and a client portal together.</p>
+<h3>Is Vakeel Diary really free?</h3>
+<p>Yes. It is free to use today, for solo advocates and for firms. There is no charge for each user.</p>
+<h3>Is Vakeel Diary the same as Lawyer Diary?</h3>
+<p>Yes. The product is called Lawyer Diary, and its website is vakeeldiary.com. Vakeel is the Urdu word for a lawyer, so many people call it Vakeel Diary.</p>
+<h3>Does Vakeel Diary work in Urdu?</h3>
+<p>Yes. The public website, the lawyer’s app and the client portal can all be used in Urdu. Invoice PDFs and emails are in English.</p>
+<h3>Is there a free alternative to MyCase in Pakistan?</h3>
+<p>Yes. Vakeel Diary has cases, a hearing calendar, a work timer, invoices, a client portal and online signing for free, with fees in rupees.</p>
+<h3>Can a law firm use Odoo for free?</h3>
+<p>Odoo is free for one app with unlimited users. A law firm usually needs several apps together, such as projects, timesheets and accounting, and that needs a paid plan.</p>
+<h3>Can I use it on my phone?</h3>
+<p>Yes. Open it in your browser and add it to your home screen. There is nothing to install from a store.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -159,7 +170,7 @@ export const BLOG_POSTS: BlogPost[] = [
   <li><a href="https://www.odoo.com/pricing" rel="nofollow noopener">Odoo pricing</a> and <a href="https://www.odoo.com/industries/law-firm" rel="nofollow noopener">Odoo for law firms</a></li>
   <li><a href="https://www.netsuite.com/portal/products/erp.shtml" rel="nofollow noopener">NetSuite ERP and how it is priced</a></li>
 </ul>
-<p>Prices and features change. If something here is out of date, <a href="/contact">tell us</a> and we will correct it. Odoo, MyCase and NetSuite are trademarks of their owners, who are not connected with Lawyer Diary.</p>
+<p>Prices and features change. If something here is out of date, <a href="/contact">tell us</a> and we will correct it. Odoo, MyCase and NetSuite are trademarks of their owners, who are not connected with us.</p>
 `,
   },
   {

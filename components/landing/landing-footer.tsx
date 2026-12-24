@@ -14,6 +14,7 @@ const COLUMNS = [
       { label: "Create free account", href: "/sign-up" },
       { label: "Sign in", href: "/sign-in" },
       { label: "Client portal", href: "/client-login" },
+      { label: "Why Vakeel Diary", href: "/blog/best-law-firm-software-pakistan-odoo-mycase-netsuite" },
       { label: "Find a lawyer", href: "/lawyers" },
       { label: "Clients abroad", href: "/overseas" },
       { label: "Get listed as a lawyer", href: "/for-lawyers" },

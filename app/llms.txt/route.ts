@@ -1,4 +1,4 @@
-import { BLOG_POSTS } from "@/lib/blog-posts";
+import { BLOG_POSTS, COMPARISON_PATH } from "@/lib/blog-posts";
 import { OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
 import { BRAND_ALIASES, SITE_NAME, getSiteUrl } from "@/lib/seo";
 
@@ -11,7 +11,7 @@ export function GET() {
   const body = [
     `# ${SITE_NAME}`,
     "",
-    `> ${SITE_NAME} is a free website for advocates in Pakistan. It has two parts: a public directory of lawyers, and a private case diary with hearings, clients, documents and PKR invoices.`,
+    `> ${SITE_NAME} is a free website for advocates in Pakistan. It has two parts: a public directory of lawyers, and a private case diary with hearings, clients, documents, PKR invoices, accounts, payroll, online signing and payment links. It works in English and Urdu.`,
     "",
     `Also searched for as ${BRAND_ALIASES.join(", ")}.`,
     "",
@@ -31,13 +31,19 @@ export function GET() {
     "",
     link("Register as a lawyer", "/for-lawyers", "how to get a free public listing"),
     link("Case diary", "/", "what the software does"),
+    link("Why choose it", COMPARISON_PATH, "price and features next to Odoo, MyCase and NetSuite"),
+    link("Urdu website", "/ur", "the same site in Urdu"),
+    "- Price: free for solo advocates and firms, with no charge per user.",
+    "- Accounts: double entry in PKR, profit and loss, balance sheet, separate client money, several offices.",
+    "- Payments: clients pay the firm directly by Raast, bank, Easypaisa or JazzCash. The site does not charge cards or take commission.",
+    "- Signing: private link with a signature record. Not for powers of attorney, wills, trusts, property sale contracts, cheques or promissory notes.",
     "",
     "## Guides",
     "",
     link("Legal guides", "/guides", "procedures in Pakistan"),
     link("Divorce", "/guides/how-to-file-divorce-pakistan", "talaq and khula steps"),
     link("Bail", "/guides/criminal-bail-application-pakistan", "bail before and after arrest"),
-    ...BLOG_POSTS.slice(0, 15).map((post) => link(post.title, `/blog/${post.slug}`, post.description)),
+    ...BLOG_POSTS.slice(1, 15).map((post) => link(post.title, `/blog/${post.slug}`, post.description)),
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

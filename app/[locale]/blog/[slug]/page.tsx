@@ -14,7 +14,7 @@ import {
   absoluteBlogImageUrl,
   type BlogListItem,
 } from "@/lib/blog-posts";
-import { preparePremiumBlogHtml } from "@/lib/blog-content-utils";
+import { extractBlogFaqs, preparePremiumBlogHtml } from "@/lib/blog-content-utils";
 import { PremiumBlogArticle } from "@/components/blog/premium-blog-article";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { cn } from "@/lib/utils";
@@ -294,6 +294,7 @@ export default async function BlogPostPage({ params }: Props) {
   const crossLanguageBlogs = getCrossLanguageBlogs(slug, 2);
   const linkedContent = injectContextualLinks(post.content.trim(), 5);
   const { html: premiumHtml, toc } = preparePremiumBlogHtml(linkedContent);
+  const faqs = extractBlogFaqs(post.content);
   const badgeLabel =
     post.badgeLabel ?? `Insights ${new Date(post.publishedAt).getFullYear()}`;
   const authorLabel = post.author ?? "Lawyer Diary";
@@ -342,6 +343,15 @@ export default async function BlogPostPage({ params }: Props) {
       "@id": postUrl,
     },
   };
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -364,7 +374,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd translate={false} id={`ld-blog-${post.slug}`} data={[blogPostingLd, breadcrumbLd]} />
+      <JsonLd translate={false} id={`ld-blog-${post.slug}`} data={[blogPostingLd, breadcrumbLd, ...(faqs.length ? [faqLd] : [])]} />
       <main>
         <PremiumBlogArticle
           title={post.title}
