@@ -8,7 +8,7 @@ import { BRAND_ALIASES, BRAND_SEARCH_TERMS, SITE_NAME, SITE_PUBLISHER, getSiteUr
 const baseUrl = getSiteUrl();
 const title = "Lawyer Diary: Free Case Management Software in Pakistan";
 const description =
-  "Free lawyer diary for advocates and law firms in Pakistan. Manage cases, court hearings, clients and PKR invoices on your phone or desktop.";
+  "Free lawyer diary for advocates and law firms in Pakistan. Manage cases, hearings, clients and PKR invoices, or find a lawyer by city and practice area.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -60,6 +60,21 @@ const faqs = [
     question: "Is it for solo lawyers or for law firms?",
     answer:
       "Both. A solo advocate can run everything from one account. A firm can add partners, associates and staff who share matters, messages and hearing dates.",
+  },
+  {
+    question: "Can clients find me through Lawyer Diary?",
+    answer:
+      "Yes, if you add a public listing. It is free and optional. Clients can search by city, court and practice area, then call or message you directly.",
+  },
+  {
+    question: "What does the licence badge mean?",
+    answer:
+      "We compared the lawyer’s bar card with the bar council record on the date shown. A listing without the badge has not been checked. The badge is not a recommendation.",
+  },
+  {
+    question: "How do I message a lawyer?",
+    answer:
+      "Open the lawyer’s page and choose Send a message. Give your name and an email address or phone number. You do not need a password. You get a private link to read the reply and write back.",
   },
   {
     question: "Is Lawyer Diary the same as Vakeel Diary or Wakil Diary?",

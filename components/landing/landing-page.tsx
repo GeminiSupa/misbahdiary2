@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
-import { ArrowRight, CalendarPlus, LockKeyhole, Plus, ReceiptText, Smartphone, UserRoundCheck } from "lucide-react";
+import {
+  ArrowRight, BadgeCheck, CalendarPlus, Inbox, LockKeyhole, MapPin, Pencil, Plus, ReceiptText, Search, Smartphone, UserRoundCheck,
+} from "lucide-react";
 import "@/components/landing/landing.css";
 import { AppScreenshot } from "@/components/landing/app-screenshot";
 import { DayStory } from "@/components/landing/day-story";
@@ -10,6 +12,7 @@ import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { WHATSAPP_CUSTOM_URL, WhatsAppIcon } from "@/components/landing/whatsapp-button";
 import { BRAND_COLORS, BRAND_MARK_PATHS, BRAND_MARK_VIEWBOX } from "@/lib/brand-mark";
+import { MAX_OTHER_CITIES, directoryCities, practiceAreaOptions } from "@/lib/constants/directory";
 import { cn } from "@/lib/utils";
 
 const landingFont = localFont({
@@ -25,6 +28,18 @@ const FACTS = [
   { icon: LockKeyhole, title: "Your firm’s records stay yours", text: "Each firm sees only its own files, and a client sees only their own matters." },
   { icon: CalendarPlus, title: "Dates in your own calendar", text: "Send a hearing to the calendar already on your phone." },
   { icon: Smartphone, title: "Works like an app", text: "Open it in the browser and add it to your home screen. Nothing to install from a store." },
+];
+
+const LISTING_FACTS = [
+  { icon: MapPin, title: "All your cities on one listing", text: `Choose a main city and up to ${MAX_OTHER_CITIES} others, with your courts and practice areas.` },
+  { icon: BadgeCheck, title: "A badge for checked licences", text: "Send your bar card. When we have checked it with the bar council, your listing shows the badge and the date." },
+  { icon: Inbox, title: "Client messages in your diary", text: "People write to you from your listing. You get an email, and you reply from Client Enquiries." },
+  { icon: Pencil, title: "Yours to change", text: "Edit your listing whenever your practice changes, or remove it." },
+];
+
+const SEARCH_FIELDS = [
+  { name: "city", label: "City", any: "Any city", options: directoryCities },
+  { name: "practice", label: "Practice area", any: "Any practice area", options: practiceAreaOptions },
 ];
 
 const CITIES = [
@@ -60,6 +75,22 @@ function HeroMark() {
   );
 }
 
+function FactList({ facts }: { facts: typeof FACTS }) {
+  return (
+    <ul>
+      {facts.map(({ icon: Icon, title, text }) => (
+        <li key={title} className="rise flex gap-5 border-t border-border py-6 first:border-0 first:pt-0">
+          <Icon className="mt-0.5 h-7 w-7 shrink-0 text-brand-text" aria-hidden="true" />
+          <div>
+            <h3 className="text-xl font-bold">{title}</h3>
+            <p className="mt-1 text-lg leading-relaxed text-muted-foreground">{text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function LandingPage({ faqs, articles }: LandingPageProps) {
   return (
     <div className={cn(landingFont.variable, "landing min-h-dvh text-base")}>
@@ -89,6 +120,12 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                   See how it works
                 </Link>
               </div>
+              <p className="mt-4 text-white/80">
+                Need a lawyer?{" "}
+                <Link href="#lawyers" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4">
+                  Search the directory
+                </Link>
+              </p>
             </div>
             <div className="mx-auto hidden w-full max-w-[380px] lg:block">
               <HeroMark />
@@ -134,17 +171,7 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                 already write them.
               </p>
             </div>
-            <ul>
-              {FACTS.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="rise flex gap-5 border-t border-border py-6 first:border-0 first:pt-0">
-                  <Icon className="mt-0.5 h-7 w-7 shrink-0 text-brand-text" aria-hidden="true" />
-                  <div>
-                    <h3 className="text-xl font-bold">{title}</h3>
-                    <p className="mt-1 text-lg leading-relaxed text-muted-foreground">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <FactList facts={FACTS} />
           </div>
         </section>
 
@@ -152,6 +179,86 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
           <div className={wrap}>
             <h2 className={cn(heading, "mb-8 max-w-3xl")}>Solo today, a full chamber tomorrow.</h2>
             <FirmTour />
+          </div>
+        </section>
+
+        <section id="get-listed" className="py-16 sm:py-24">
+          <div className={cn(wrap, "grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20")}>
+            <div>
+              <h2 className={heading}>Let clients find you too.</h2>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
+                Every advocate can add a free public listing. It is optional, and your cases and clients are never shown on it.
+              </p>
+              <Link
+                href="/for-lawyers"
+                className="press mt-6 inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand-navy px-7 text-lg font-semibold text-white hover:bg-[#1a3157]"
+              >
+                Add your listing <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            </div>
+            <FactList facts={LISTING_FACTS} />
+          </div>
+        </section>
+
+        <section id="lawyers" className="bg-[#eef2f8] py-16 sm:py-24">
+          <div className={wrap}>
+            <h2 className={heading}>Looking for a lawyer?</h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              Search by city and practice area, then call or message the lawyer yourself. Searching and messaging are free, and
+              you do not need an account.
+            </p>
+            <form action="/lawyers" className="mt-8 grid items-end gap-4 rounded-xl bg-white p-5 sm:grid-cols-[1fr_1fr_auto] sm:p-6">
+              {SEARCH_FIELDS.map(({ name, label, any, options }) => (
+                <div key={name} className="min-w-0">
+                  <label htmlFor={`home-${name}`} className="mb-1.5 block font-semibold">{label}</label>
+                  <select
+                    id={`home-${name}`}
+                    name={name}
+                    defaultValue=""
+                    className="h-14 w-full rounded-xl border border-[#8492a8] bg-white px-4 text-lg"
+                  >
+                    <option value="">{any}</option>
+                    {options.map((option) => (
+                      <option key={option}>{option}</option>
+                    ))}
+                  </select>
+                </div>
+              ))}
+              <button
+                type="submit"
+                className="press inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand px-7 text-lg font-semibold text-brand-navy hover:bg-[#ffa02e]"
+              >
+                <Search className="h-5 w-5" aria-hidden="true" /> Search
+              </button>
+            </form>
+
+            <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+              <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+                <p>
+                  <strong className="text-foreground">Look for the badge.</strong> “Licence checked” means we compared the
+                  lawyer’s bar card with the bar council record. It is not a recommendation.
+                </p>
+                <p>
+                  <strong className="text-foreground">Living abroad?</strong> You can use a phone number from any country.{" "}
+                  <Link href="/overseas" className="font-semibold text-brand-text underline">
+                    How to hire a lawyer in Pakistan from another country
+                  </Link>
+                </p>
+              </div>
+              <ul>
+                {CITIES.map(({ city, court, slug }) => (
+                  <li key={slug} className="border-t border-[#c9d2e0] last:border-b">
+                    <Link href={`/lawyers-in-${slug}`} className="group flex min-h-20 items-center justify-between gap-4 py-4">
+                      <span>
+                        <span className="block text-2xl font-bold tracking-tight">Lawyers in {city}</span>
+                        <span className="block text-muted-foreground">{court}</span>
+                      </span>
+                      <ArrowRight className="h-6 w-6 shrink-0 text-brand-text transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -189,46 +296,9 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
           </div>
         </section>
 
-        <section id="lawyers" className="bg-[#eef2f8] py-16 sm:py-20">
-          <div className={cn(wrap, "grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-20")}>
-            <div>
-              <h2 className={heading}>Looking for a lawyer?</h2>
-              <p className="mt-4 text-lg text-muted-foreground">Browse listings and practice areas by city.</p>
-              <Link href="/lawyers" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-text hover:underline">
-                Search by court and practice area <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </Link>
-              <p className="mt-6 text-muted-foreground">
-                Living abroad?{" "}
-                <Link href="/overseas" className="font-semibold text-brand-text underline">
-                  How to hire a lawyer in Pakistan from another country
-                </Link>
-              </p>
-              <p className="mt-3 text-muted-foreground">
-                Are you an advocate?{" "}
-                <Link href="/for-lawyers" className="font-semibold text-brand-text underline">
-                  Add your free public listing
-                </Link>
-              </p>
-            </div>
-            <ul>
-              {CITIES.map(({ city, court, slug }) => (
-                <li key={slug} className="border-t border-[#c9d2e0] last:border-b">
-                  <Link href={`/lawyers-in-${slug}`} className="group flex min-h-20 items-center justify-between gap-4 py-4">
-                    <span>
-                      <span className="block text-2xl font-bold tracking-tight">Lawyers in {city}</span>
-                      <span className="block text-muted-foreground">{court}</span>
-                    </span>
-                    <ArrowRight className="h-6 w-6 shrink-0 text-brand-text transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <section id="questions" className="py-16 sm:py-24">
           <div className={cn(wrap, "grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-20")}>
-            <h2 className={heading}>Questions advocates ask</h2>
+            <h2 className={heading}>Common questions</h2>
             <div>
               {faqs.map(({ question, answer }) => (
                 <details key={question} className="border-t border-border last:border-b">

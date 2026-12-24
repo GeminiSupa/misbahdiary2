@@ -39,7 +39,7 @@ export function LandingHeader() {
             <Link
               key={link.label}
               href={link.href}
-              className="inline-flex min-h-11 items-center rounded-lg px-3 text-[15px] text-white/80 transition-colors hover:text-white"
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-[15px] text-white/80 xl:px-3 transition-colors hover:text-white"
             >
               {link.label}
             </Link>
@@ -49,7 +49,7 @@ export function LandingHeader() {
         <div className="flex items-center gap-1 sm:gap-2">
           <Link
             href="/sign-in"
-            className="hidden min-h-11 items-center rounded-lg px-3 text-[15px] font-medium text-white/90 hover:text-white sm:inline-flex"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-[15px] font-medium text-white/90 hover:text-white sm:inline-flex"
           >
             Sign in
           </Link>
