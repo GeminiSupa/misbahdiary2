@@ -15,7 +15,7 @@ export function BlogHeaderActions() {
       <LanguageSwitch className="text-black/80 hover:bg-black/5" />
       <Link
         href="/sign-up"
-        className="hidden min-h-[40px] items-center rounded-lg bg-[#f97316] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#ea580c] sm:inline-flex"
+        className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-[#f97316] px-4 text-sm font-medium text-white transition hover:bg-[#ea580c]"
       >
         {t("Start Free")}
       </Link>

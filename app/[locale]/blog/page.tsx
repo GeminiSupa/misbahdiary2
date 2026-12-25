@@ -51,7 +51,7 @@ export default function BlogPage() {
             {t("Blog & Guides")}
           </h1>
           <p className="mt-2 text-base text-slate-700 sm:text-lg">
-            {t("Practical guides for Pakistani advocates—e-filing, billing, court management, and more.")}
+            {t("Cause lists, time limits, bar council enrolment, fees and court work, in plain words.")}
           </p>
         </header>
 
@@ -99,13 +99,13 @@ export default function BlogPage() {
 
         <div className="mt-12 rounded-xl border border-black/10 bg-linear-to-br from-black/5 to-black/2 p-6 text-center sm:mt-16 sm:p-8">
           <p className="mb-4 text-base font-medium text-black sm:text-lg">
-            {t("Ready to streamline your practice?")}
+            {t("Put your next hearing in it today")}
           </p>
           <Link
             href="/sign-up"
             className="inline-flex min-h-[44px] min-w-[140px] items-center justify-center rounded-lg bg-[#f97316] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#ea580c] active:scale-[0.98]"
           >
-            {t("Start Lawyer Diary Free")}
+            {t("Create free account")}
           </Link>
         </div>
       </main>

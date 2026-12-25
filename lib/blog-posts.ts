@@ -1,6 +1,7 @@
 /** The comparison linked from the home page, footer and lawyer pages. */
 export const COMPARISON_PATH = "/blog/best-law-firm-software-pakistan-odoo-mycase-netsuite";
 export const HOW_TO_PATH = "/blog/how-to-use-vakeel-diary";
+export const CAUSE_LIST_PATH = "/blog/check-cause-list-online-pakistan-high-courts";
 
 /** The same article in the reader's language, when we have it. */
 export function blogPathIn(locale: string, path: string): string {
@@ -562,6 +563,599 @@ export const BLOG_POSTS: BlogPost[] = [
   <li><a href="https://www.netsuite.com/portal/products/erp.shtml" rel="nofollow noopener">NetSuite ERP اور اس کی قیمت کا طریقہ</a></li>
 </ul>
 <p>قیمتیں اور سہولتیں بدلتی رہتی ہیں۔ کچھ پرانا ہو گیا ہو تو <a href="/contact">ہمیں بتائیں</a>، ہم درست کر دیں گے۔ Odoo، MyCase اور NetSuite اپنے اپنے مالکان کے ٹریڈ مارک ہیں، جن کا ہم سے کوئی تعلق نہیں۔</p>
+`,
+  },
+  {
+    slug: "check-cause-list-online-pakistan-high-courts",
+    translation: "check-cause-list-online-pakistan-urdu",
+    image: "/images/blog/calendar.svg",
+    imageAlt: "Calendar illustration for checking court cause lists online",
+    title: "How to Check the Cause List Online in Pakistan: All High Courts",
+    description:
+      "Open the court’s own website and search its cause list by lawyer, party or case number. Here are the official pages for each High Court and the Punjab district courts.",
+    publishedAt: "2026-12-25",
+    keywords: [
+      "cause list Pakistan",
+      "Lahore High Court cause list",
+      "Sindh High Court cause list",
+      "Islamabad High Court cause list",
+      "Peshawar High Court cause list",
+      "Balochistan High Court case status",
+      "district court cause list Punjab",
+    ],
+    badgeLabel: "Guide 2026",
+    content: `
+<p>A cause list is the court’s list of matters fixed for a day, with the court or judge and the serial number. Each High Court in Pakistan publishes its own. Use the official pages below. We opened the Lahore, Islamabad, Sindh, Punjab district and Abbottabad Bench pages on 25 December 2026.</p>
+
+<h2>Official Cause List Pages</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Official cause list pages">
+<table style="min-width:640px">
+  <thead><tr><th>Court</th><th>Official page</th><th>What it offers</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Lahore High Court</strong> and its benches</td><td><a href="https://data.lhc.gov.pk/case_management/regular_cause_list" rel="noopener">Regular cause list</a> and <a href="https://data.lhc.gov.pk/case_management/urgent_cause_list" rel="noopener">urgent cause list</a></td><td>Search by bench, day, case number, party or lawyer</td></tr>
+    <tr><td><strong>Islamabad High Court</strong></td><td><a href="https://mis.ihc.gov.pk/frmCausLst" rel="noopener">Cause list</a> and <a href="https://mis.ihc.gov.pk/frmCseSrch" rel="noopener">case status</a></td><td>Regular, supplementary, urgent and lawyer-wise lists</td></tr>
+    <tr><td><strong>Sindh High Court</strong></td><td><a href="https://sindhhighcourt.gov.pk/causelist.php" rel="noopener">Cause lists</a></td><td>Karachi, Sukkur, Hyderabad, Larkana and Mirpurkhas</td></tr>
+    <tr><td><strong>Peshawar High Court</strong></td><td><a href="https://peshawarhighcourt.gov.pk/" rel="noopener">Principal seat</a> and <a href="https://peshawarhcatd.gov.pk/" rel="noopener">Abbottabad Bench</a></td><td>The Abbottabad site has daily and tentative lists</td></tr>
+    <tr><td><strong>High Court of Balochistan</strong></td><td><a href="https://bhc.gov.pk/resources/cause-lists" rel="noopener">Cause lists</a> and <a href="https://portal.bhc.gov.pk/case-status" rel="noopener">case status</a></td><td>High Court, benches and district courts</td></tr>
+    <tr><td><strong>Punjab district courts</strong></td><td><a href="https://dsj.punjab.gov.pk/" rel="noopener">District judiciary</a></td><td>Choose the district, then the court</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Lahore High Court</h2>
+<ol>
+  <li>Open the regular cause list and press <strong>Show Search Form</strong>.</li>
+  <li>Choose the bench: the principal seat, Rawalpindi, Multan or Bahawalpur.</li>
+  <li>Enter a lawyer’s name, a party’s name or the case number, and search.</li>
+  <li>Open the urgent and supplementary lists too. They are separate, so a matter can be missing from the regular list and still be fixed.</li>
+</ol>
+<p>Four areas changed bench in January 2024: Bhakkar went to Multan, Mianwali and Sarai Alamgir tehsil to Rawalpindi, and Lodhran to Bahawalpur. If your matter comes from one of them, <a href="https://www.dawn.com/news/1802973" rel="nofollow noopener">check that you are looking at the right bench</a>.</p>
+
+<h2>Islamabad High Court and the Islamabad District Courts</h2>
+<p>One website covers them all. On the cause list page you can switch from the Islamabad High Court to the District Court East, the District Court West, or the special courts and tribunals. The lawyer-wise list shows the matters of one advocate.</p>
+<p>On the case status page you can search by case number, party, FIR number or diary number. The court notes there that only dates in the current week are confirmed, and later dates may change.</p>
+
+<h2>Sindh High Court</h2>
+<p>The cause list page has a part for each seat. For Karachi, Sukkur, Hyderabad and Larkana there is also an advocate-wise list.</p>
+<p>The court has an Android app, and an SMS and email alert service called eCAMS. It warns advocates that the alerts can fail, and asks them to confirm each date on the cause list or in the case search.</p>
+
+<h2>Peshawar High Court</h2>
+<p>Start with the website of the seat where your case is. The Abbottabad Bench has its own site with daily and tentative cause lists, a case search and a search by FIR. A tentative list can change, so look at the daily list as well.</p>
+
+<h2>High Court of Balochistan</h2>
+<p>The daily cause list goes on the notice board and on the website. The case status page shows the bench, the last hearing date and the next one. If your name is missing from a list, the court’s own guidance is to contact the Roster Branch.</p>
+
+<h2>District Courts in Punjab</h2>
+<p>Open the district judiciary website and choose your district. You can then choose a court and view its cause list, or search for a case. All the districts are in one menu, from Attock to Vehari.</p>
+
+<h2>If You Cannot Find Your Case</h2>
+<ul>
+  <li>Check that you chose the right bench or seat.</li>
+  <li>Try the case number and year without the case type, then try only one party’s surname.</li>
+  <li>Look in the urgent and supplementary lists.</li>
+  <li>Try again on the evening before the hearing.</li>
+  <li>If it still does not appear, ask the court’s branch or your reader. The website is for information, and the court’s own record decides.</li>
+</ul>
+
+<h2>Turn the List into Your Own Diary</h2>
+<p>A cause list tells you what is fixed. It does not hold your notes, the papers you need or the fee your client still owes. A date you saw on a screen and never wrote down is easy to forget.</p>
+<ol>
+  <li>Check the list in the evening.</li>
+  <li>Save each date in your diary with the court and what is needed.</li>
+  <li>After the hearing, write the order and the next date before you leave.</li>
+</ol>
+<p>You can do this in <a href="/sign-up">Vakeel Diary, which is free</a>. Hearings appear in date order on your phone, and when you move a date, your client and your team are told. See the page for your city: <a href="/lahore">Lahore</a>, <a href="/karachi">Karachi</a>, <a href="/islamabad">Islamabad</a>, <a href="/rawalpindi">Rawalpindi</a>, <a href="/multan">Multan</a>, <a href="/peshawar">Peshawar</a> or <a href="/quetta">Quetta</a>.</p>
+
+<h2>Common Questions</h2>
+<h3>What is a cause list?</h3>
+<p>It is the court’s list of matters fixed for hearing on a day. It shows the case, the parties, the advocates and the court or judge.</p>
+<h3>Can I search the cause list by lawyer name?</h3>
+<p>Yes, for the Lahore High Court and the Islamabad High Court. The Sindh High Court has advocate-wise lists for Karachi, Sukkur, Hyderabad and Larkana.</p>
+<h3>Is it free to check a cause list?</h3>
+<p>Yes. The courts’ own websites do not charge you to view the list.</p>
+<h3>Does Vakeel Diary fetch the cause list for me?</h3>
+<p>No. You check the official list and save the date. Your diary then keeps it with your notes, documents and fees.</p>
+<h3>Why is my case in the list today but not yesterday?</h3>
+<p>Supplementary and urgent lists are separate from the regular one. Check all three on the evening before the hearing.</p>
+`,
+  },
+  {
+    slug: "how-to-become-advocate-pakistan-bar-council-enrolment",
+    translation: "how-to-become-advocate-pakistan-urdu",
+    image: "/images/blog/judge.svg",
+    imageAlt: "Illustration of a judge for a guide to becoming an advocate in Pakistan",
+    title: "How to Become an Advocate in Pakistan: Steps After LLB (2026)",
+    description:
+      "Pass the Law-GAT, train for six months with an advocate of ten years’ standing, pass the bar council exam and interview, then join a bar association. The full steps and papers.",
+    publishedAt: "2026-12-25",
+    keywords: [
+      "how to become an advocate in Pakistan",
+      "Law GAT 2026",
+      "bar council enrolment Pakistan",
+      "pupillage six months Pakistan",
+      "lawyer licence Pakistan",
+      "Punjab Bar Council licence requirements",
+      "advocate high court requirements",
+    ],
+    badgeLabel: "Guide 2026",
+    content: `
+<p>After a recognised law degree you pass the Law-GAT, train for six months in an advocate’s chamber, pass the bar council’s written exam and interview, and pay the fees. You then join a bar association within six months. This guide follows the Legal Practitioners and Bar Councils Act 1973 and the 1976 Rules, in a copy that includes changes up to May 2026.</p>
+
+<h2>Who Can Become an Advocate</h2>
+<p>Section 26 of the Act asks for these things:</p>
+<ul>
+  <li>You are a citizen of Pakistan or a national of the State of Jammu and Kashmir. Some foreign nationals qualify too.</li>
+  <li>You are at least 21 years old.</li>
+  <li>You have a law degree from a university recognised by the Pakistan Bar Council.</li>
+  <li>You have done the training and passed the exam that the Pakistan Bar Council sets.</li>
+  <li>You have paid the enrolment fee.</li>
+</ul>
+
+<h2>Step 1: Pass the Law-GAT</h2>
+<p>The Law-GAT is a multiple-choice test run by the Higher Education Commission. The pass mark is 50 out of 100. You register on the <a href="https://etc.hec.gov.pk/" rel="noopener">HEC testing portal</a>.</p>
+<p>Pass it <strong>before</strong> you start training. Rule 108-C says the test comes first, so months spent in a chamber before it may not count.</p>
+<p>News reports from <a href="https://propakistani.pk/2026/09/15/how-to-apply-for-hec-law-gat/" rel="nofollow noopener">September 2026</a> say the score is valid for two years and you may sit the test up to seven times. The copy of the Rules we read says five times. Check the latest HEC notice.</p>
+
+<h2>Step 2: Join a Senior’s Chamber</h2>
+<ul>
+  <li>Your senior must have at least <strong>ten years</strong> of practice.</li>
+  <li>An advocate may train no more than <strong>three</strong> pupils at one time. Ask before you join.</li>
+  <li>The training is <strong>six months without a break</strong>. You may split it between seniors if it stays continuous.</li>
+  <li>You and your senior both sign a written notice, called an intimation. Send it to the bar council within <strong>one month</strong> of your first day.</li>
+</ul>
+<p>Some foreign qualifications need eighteen months in place of six. This covers a Graduate Diploma in Law with an LLM, and a two-year foreign LLB.</p>
+<p>Since February 2025 the Rules also set a dress code for pupils: a white shirt, black coat and maroon tie for men, and a black coat with a maroon dupatta, shawl or scarf for women.</p>
+
+<h2>Step 3: Keep a Record of Ten Cases</h2>
+<p>You must hand in a list of at least ten cases in which you helped your senior, signed by the senior, with the nature of each case. Start the list in your first week. Write the case title, number, court, date and what you did. Six months later you will not remember it all.</p>
+
+<h2>Step 4: Apply to Your Bar Council</h2>
+<p>Apply in Form A to the bar council of the province where you will practise, or to the Islamabad Bar Council. Rule 108-B lists the papers:</p>
+<ul>
+  <li>proof of your date of birth and your degree</li>
+  <li>two character testimonials from advocates of ten years’ standing</li>
+  <li>an affidavit about any criminal or misconduct proceedings against you</li>
+  <li>receipts for the enrolment fees</li>
+  <li>an undertaking to join a bar association within six months</li>
+  <li>your signed list of at least ten cases</li>
+  <li>six attested passport-size photographs</li>
+  <li>an affidavit explaining any long gap after your exams</li>
+  <li>a character certificate from your employer, if you have had a job</li>
+  <li>your senior’s training certificate in Form B</li>
+  <li>your Law-GAT result</li>
+</ul>
+<p>Fees change and differ between councils, so ask your own council for the current amount.</p>
+
+<h2>Step 5: Pass the Written Exam and Interview</h2>
+<p>The Rules provide for a written exam and an interview, held every three months. The pass mark is 50 percent in each paper. The subjects are:</p>
+<ol>
+  <li>Civil Procedure Code</li>
+  <li>Criminal Procedure Code</li>
+  <li>Qanun-e-Shahadat</li>
+  <li>Constitution of Pakistan</li>
+  <li>Legal Practitioners and Bar Councils Act 1973 and its Rules</li>
+  <li>Professional conduct and etiquette</li>
+</ol>
+<p>Bare Acts are provided in the exam. Learn where things are, not only what they say.</p>
+
+<h2>Step 6: Join a Bar Association</h2>
+<p>When you are enrolled, apply to the bar association of the place where you will practise. If you do not apply within six months, your enrolment certificate is suspended automatically under Rule 108-L.</p>
+
+<h2>Who Does Not Need the Training</h2>
+<p>Rule 108-I exempts some people from the training and the exam. They include people with an LLM from a Pakistani or recognised university, people who held a judicial office for five years, and some lawyers trained or enrolled abroad.</p>
+
+<h2>When You Can Appear in the High Court</h2>
+<p>You can become an advocate of a High Court after <strong>two years</strong> of practice in the lower courts, under section 27. The Supreme Court sets its own conditions for its advocates.</p>
+
+<h2>Start Your Own Diary on Day One</h2>
+<p>The habit you build as a pupil stays with you. Save each case you help with, its next date and what the court ordered. Your ten-case list then writes itself, and you start practice with your records in order.</p>
+<p><a href="/sign-up">Vakeel Diary is free</a> and works on your phone in English and Urdu. When you are enrolled, you can add a <a href="/for-lawyers">free public listing</a> with your city, courts and practice areas, so clients can find you. A listing of plain facts is allowed under Rule 135. Advertising is not.</p>
+
+<h2>Common Questions</h2>
+<h3>How long does it take to become an advocate after LLB?</h3>
+<p>Plan for about a year. The training alone is six months, and you also wait for the Law-GAT, the bar council’s exam and the decision on your application.</p>
+<h3>Can I start pupillage before the Law-GAT?</h3>
+<p>No. Rule 108-C says you must pass the test before the training starts and before you send the intimation.</p>
+<h3>How many cases do I need for enrolment?</h3>
+<p>At least ten cases in which you assisted your senior. The senior signs the list.</p>
+<h3>Do I need the exam if I have an LLM?</h3>
+<p>Rule 108-I exempts applicants with an LLM from a Pakistani or recognised university from the training and the exam. Confirm it with your bar council before you rely on it.</p>
+<h3>When can I become an Advocate High Court?</h3>
+<p>After two years of practice in the lower courts, once you pay the fee and meet the bar council’s other conditions.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.pakistanbarcouncil.org/storage/acts/Bar%20Council%20Rules.pdf" rel="noopener">Pakistan Legal Practitioners and Bar Councils Rules 1976</a>, Rules 108-A to 108-L and 135</li>
+  <li>Legal Practitioners and Bar Councils Act 1973, sections 26 and 27</li>
+  <li><a href="https://propakistani.pk/2026/09/15/how-to-apply-for-hec-law-gat/" rel="nofollow noopener">ProPakistani on the Law-GAT, September 2026</a></li>
+</ul>
+<p>Checked on 25 December 2026. Rules change, so confirm each step with your bar council before you apply.</p>
+`,
+  },
+  {
+    slug: "limitation-periods-pakistan-appeals-suits-table",
+    image: "/images/blog/documents.svg",
+    imageAlt: "Documents illustration for a table of limitation periods in Pakistan",
+    title: "Limitation Periods in Pakistan: Table for Appeals and Suits",
+    description:
+      "A civil appeal to the District Judge has 30 days and to the High Court 90 days. See the common periods in the Limitation Act 1908, and how to count them.",
+    publishedAt: "2026-12-25",
+    keywords: [
+      "limitation period Pakistan",
+      "Limitation Act 1908 Pakistan",
+      "limitation for appeal to High Court",
+      "limitation for civil appeal District Judge",
+      "condonation of delay section 5",
+      "limitation for specific performance Pakistan",
+      "Article 150 Limitation Act 30 days",
+    ],
+    badgeLabel: "Reference 2026",
+    content: `
+<p>These are the periods advocates look up most often in the First Schedule of the Limitation Act 1908. A civil appeal has 30 days to the District Judge and 90 days to the High Court. Use the table as a quick check, then read the Article itself, because a special law may set a shorter time.</p>
+
+<h2>Appeals</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Limitation periods for appeals">
+<table style="min-width:560px">
+  <thead><tr><th style="width:32%">Appeal</th><th style="width:17%">Time</th><th>Counted from</th><th>Article</th></tr></thead>
+  <tbody>
+    <tr><td>Civil appeal to the District Judge</td><td><strong>30 days</strong></td><td>Date of the decree or order</td><td>152</td></tr>
+    <tr><td>Civil appeal to the High Court</td><td><strong>90 days</strong></td><td>Date of the decree or order</td><td>156</td></tr>
+    <tr><td>Appeal from a High Court’s original jurisdiction</td><td><strong>20 days</strong></td><td>Date of the decree or order</td><td>151</td></tr>
+    <tr><td>Criminal appeal to a court other than a High Court</td><td><strong>30 days</strong></td><td>Date of the sentence or order</td><td>154</td></tr>
+    <tr><td>Criminal appeal to the High Court</td><td><strong>60 days</strong></td><td>Date of the sentence or order</td><td>155</td></tr>
+    <tr><td>Appeal against a death sentence</td><td><strong>30 days</strong></td><td>Date of the sentence</td><td>150</td></tr>
+    <tr><td>Appeal against an acquittal</td><td><strong>6 months</strong></td><td>Date of the order</td><td>157</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Old books are wrong on Article 150.</strong> It used to give seven days. The <a href="https://na.gov.pk/uploads/documents/64b10c2dca10b_627.pdf" rel="noopener">Limitation (Amendment) Act 2023</a> changed it to thirty days in June 2023.</p>
+<p>For an acquittal, also read section 417 of the Code of Criminal Procedure. It says who may appeal and has time limits of its own.</p>
+
+<h2>Applications</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Limitation periods for applications">
+<table style="min-width:560px">
+  <thead><tr><th style="width:32%">Application</th><th style="width:17%">Time</th><th>Counted from</th><th>Article</th></tr></thead>
+  <tbody>
+    <tr><td>Leave to defend a summary suit (Order XXXVII)</td><td><strong>10 days</strong></td><td>Service of the summons</td><td>159</td></tr>
+    <tr><td>Set aside a dismissal for default</td><td><strong>30 days</strong></td><td>Date of the dismissal</td><td>163</td></tr>
+    <tr><td>Set aside an ex parte decree</td><td><strong>30 days</strong></td><td>Date of the decree, or the day you learned of it if the summons was not duly served</td><td>164</td></tr>
+    <tr><td>Set aside a sale in execution</td><td><strong>30 days</strong></td><td>Date of the sale</td><td>166</td></tr>
+    <tr><td>Readmit an appeal dismissed for default</td><td><strong>30 days</strong></td><td>Date of the dismissal</td><td>168</td></tr>
+    <tr><td>Review of a judgment, in most courts</td><td><strong>90 days</strong></td><td>Date of the decree or order</td><td>173</td></tr>
+    <tr><td>Review of a High Court judgment in its original jurisdiction</td><td><strong>20 days</strong></td><td>Date of the decree or order</td><td>162</td></tr>
+    <tr><td>Any application with no other period</td><td><strong>3 years</strong></td><td>When the right to apply arises</td><td>181</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Suits</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Limitation periods for suits">
+<table style="min-width:560px">
+  <thead><tr><th style="width:32%">Suit</th><th style="width:17%">Time</th><th>Counted from</th><th>Article</th></tr></thead>
+  <tbody>
+    <tr><td>Set aside an act or order of a government officer</td><td><strong>1 year</strong></td><td>Date of the act or order</td><td>14</td></tr>
+    <tr><td>Compensation for malicious prosecution</td><td><strong>1 year</strong></td><td>Acquittal, or the end of the prosecution</td><td>23</td></tr>
+    <tr><td>Price of goods sold, with no fixed credit</td><td><strong>3 years</strong></td><td>Delivery of the goods</td><td>52</td></tr>
+    <tr><td>Money lent</td><td><strong>3 years</strong></td><td>Date of the loan</td><td>57</td></tr>
+    <tr><td>Cancel a document</td><td><strong>3 years</strong></td><td>When you learned the facts that allow it</td><td>91</td></tr>
+    <tr><td>Specific performance of a contract</td><td><strong>3 years</strong></td><td>The date fixed for it, or the day you learned it was refused</td><td>113</td></tr>
+    <tr><td>Breach of an unregistered contract</td><td><strong>3 years</strong></td><td>Date of the breach</td><td>115</td></tr>
+    <tr><td>Breach of a registered written contract</td><td><strong>6 years</strong></td><td>As for an unregistered one</td><td>116</td></tr>
+    <tr><td>Any suit with no other period</td><td><strong>6 years</strong></td><td>When the right to sue arises</td><td>120</td></tr>
+    <tr><td>Possession of land after you were dispossessed</td><td><strong>12 years</strong></td><td>Date of dispossession</td><td>142</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>How to Count the Days</h2>
+<ul>
+  <li><strong>Leave out the first day.</strong> The day the time starts from is not counted (section 12).</li>
+  <li><strong>Leave out the time for copies.</strong> For an appeal, the time needed to get a copy of the decree or order is not counted (section 12). Keep the receipt that shows when you applied and when the copy was ready.</li>
+  <li><strong>If the court is closed on the last day,</strong> file on the day it opens again (section 4).</li>
+  <li><strong>If you were in the wrong court in good faith,</strong> that time may be left out for a suit or an application (section 14).</li>
+  <li><strong>The court checks the time itself.</strong> It must dismiss a late case even if the other side says nothing (section 3).</li>
+</ul>
+
+<h3>An Example</h3>
+<p>A decree is passed on 5 January 2027 and the appeal goes to the High Court. You count 90 days from 6 January, so the last day is 5 April 2027. If you applied for the copy on 10 January and it was ready on 20 January, that time is added. Do not plan to use it. File early, and keep the extra days for an emergency.</p>
+
+<h2>If You Are Already Late</h2>
+<p>Section 5 lets a court accept a late appeal, review, revision or listed application if you show sufficient cause. File the application for condonation with the appeal, explain the delay day by day, and attach proof. Section 5 does not cover a late suit.</p>
+
+<h2>Laws with Their Own Time Limits</h2>
+<p>Family, rent, banking, tax, service, consumer and pre-emption laws often set their own periods, and some are much shorter. Provinces have also amended the procedure codes. Look at the special law first, then at the Limitation Act.</p>
+
+<h2>Do Not Keep the Last Date in Your Head</h2>
+<p>On the day of a decision, write down three things: the date of the order, the date you applied for the copy, and the last day to file. Then give yourself an earlier date, a week or more before the real one.</p>
+<p>In <a href="/sign-up">Vakeel Diary</a> you can save the order on the case and add a task with a due date for yourself or a junior. It is free and works on your phone.</p>
+
+<h2>Common Questions</h2>
+<h3>What is the limitation period for a civil appeal in Pakistan?</h3>
+<p>It is 30 days to the District Judge under Article 152 and 90 days to the High Court under Article 156, counted from the decree or order.</p>
+<h3>What is the time limit for a criminal appeal?</h3>
+<p>It is 30 days to a court other than a High Court and 60 days to a High Court. An appeal against a death sentence has 30 days since the 2023 amendment.</p>
+<h3>Is the time for getting a certified copy counted?</h3>
+<p>No. Section 12 leaves out the time needed to get the copy. Keep proof of the day you applied and the day it was ready.</p>
+<h3>Can a court forgive the delay?</h3>
+<p>Yes, for appeals and the applications named in section 5, if you show sufficient cause. It cannot do so under section 5 for a suit.</p>
+<h3>What if no Article fits my case?</h3>
+<p>Article 120 gives six years for a suit and Article 181 gives three years for an application, when nothing else applies.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://thelex.live/wp-content/uploads/2023/05/Limitation-Act-1908.pdf" rel="nofollow noopener">Limitation Act 1908</a>, sections 3, 4, 5, 12 and 14 and the First Schedule</li>
+  <li><a href="https://na.gov.pk/uploads/documents/64b10c2dca10b_627.pdf" rel="noopener">Limitation (Amendment) Act 2023</a></li>
+</ul>
+<p>Checked on 25 December 2026. This is general information and not legal advice. Read the current law before you rely on a date.</p>
+`,
+  },
+  {
+    slug: "lawyer-fee-agreement-format-pakistan",
+    image: "/images/blog/contract.svg",
+    imageAlt: "Contract illustration for a lawyer fee agreement format",
+    title: "Lawyer Fee Agreement Format for Pakistan (Free Sample)",
+    description:
+      "Copy a simple fee agreement for advocates in Pakistan. It covers the work, the fee, instalments, court costs and refunds, with the bar council rules you must follow.",
+    publishedAt: "2026-12-25",
+    keywords: [
+      "lawyer fee agreement format Pakistan",
+      "advocate fee agreement sample",
+      "legal fee contract Pakistan",
+      "engagement letter lawyer Pakistan",
+      "advocate fee rules Pakistan Bar Council",
+      "professional fee agreement advocate",
+    ],
+    badgeLabel: "Template 2026",
+    content: `
+<p>A fee dispute is hard to settle when nothing was written down. A one-page agreement protects you and your client. Copy the sample below, change the parts in square brackets, and have both sides sign it before the work starts.</p>
+
+<h2>What the Agreement Should Say</h2>
+<ul>
+  <li><strong>The work:</strong> which case, in which court, and up to what stage.</li>
+  <li><strong>What is not included:</strong> appeals, execution, or a new case that grows out of this one.</li>
+  <li><strong>The fee:</strong> a fixed amount, an amount for each stage, or an hourly rate.</li>
+  <li><strong>The instalments:</strong> how much and on what date.</li>
+  <li><strong>Costs:</strong> court fee, copies, travel and clerk’s expenses, and who pays them.</li>
+  <li><strong>If it ends early:</strong> what is paid for work done, and what is returned.</li>
+</ul>
+
+<h2>Sample Fee Agreement</h2>
+<blockquote>
+<p><strong>PROFESSIONAL FEE AGREEMENT</strong></p>
+<p>This agreement is made on [date] at [city] between [advocate’s full name], Advocate, of [chamber address] (“the Advocate”) and [client’s full name], CNIC [number], of [address] (“the Client”).</p>
+<p><strong>1. Work.</strong> The Advocate will represent the Client in [case title and number] before [court] up to [stage, for example the final decision of the trial court].</p>
+<p><strong>2. Not included.</strong> Appeals, revisions, execution and any other case need a separate agreement.</p>
+<p><strong>3. Fee.</strong> The professional fee is Rs. [amount in figures] (Rupees [amount in words]).</p>
+<p><strong>4. Payment.</strong> The Client will pay Rs. [amount] on signing, Rs. [amount] on [date or stage], and Rs. [amount] on [date or stage]. The Advocate will give a receipt for each payment.</p>
+<p><strong>5. Costs.</strong> Court fee, certified copies, process fee and travel outside [city] are not part of the fee. The Client will pay them at actual cost, and the Advocate will show the amounts.</p>
+<p><strong>6. Client’s duties.</strong> The Client will give true facts and complete documents, and will attend when the court requires it.</p>
+<p><strong>7. No promise of result.</strong> The Advocate will act with care and skill. No one can promise what the court will decide.</p>
+<p><strong>8. Client’s money.</strong> Money received for the Client is kept apart from the Advocate’s own money, and the Client is told about it promptly.</p>
+<p><strong>9. Ending the agreement.</strong> Either side may end this agreement in writing. The Client pays for work done up to that day. Any fee paid for work not done is returned within [number] days, and the file is handed over.</p>
+<p><strong>10. Changes.</strong> Any change must be in writing and agreed by both.</p>
+<p>Signed: ____________ (Advocate) &nbsp;&nbsp; Signed: ____________ (Client)</p>
+<p>Witnesses: 1. ____________ &nbsp;&nbsp; 2. ____________</p>
+</blockquote>
+
+<h2>Bar Council Rules on Fees</h2>
+<p>These come from the Pakistan Legal Practitioners and Bar Councils Rules 1976:</p>
+<ul>
+  <li><strong>No share of the property.</strong> You may not take all or part of the property in dispute as your fee (Rule 149).</li>
+  <li><strong>Keep the client’s money apart.</strong> Do not mix it with your own, and tell the client promptly when you receive it (Rule 150).</li>
+  <li><strong>No commission to touts.</strong> You may divide a fee only with another advocate, for a real division of work (Rule 141). You may not pay a person to bring you cases (Rule 136).</li>
+  <li><strong>A fair fee.</strong> Look at the time and labour, how hard the questions are, the usual charges at the bar, and the amount at stake. A rich client is not a reason to charge more than the work is worth (Rule 154).</li>
+  <li><strong>Avoid suing your client.</strong> The Rules keep that for preventing injustice, imposition or fraud (Rule 155). A clear agreement is the better protection.</li>
+</ul>
+
+<h2>Fixed Fee, Stages or Hours?</h2>
+<ul>
+  <li><strong>Fixed fee</strong> suits work with a clear end, such as a bail application or a legal notice.</li>
+  <li><strong>Fee by stage</strong> suits a civil suit. You might set one amount for filing, one for evidence and one for final arguments, so a long case does not become a loss.</li>
+  <li><strong>Hourly rate</strong> suits companies that want to see the time spent. Record it as you work.</li>
+</ul>
+
+<h2>How to Get It Signed</h2>
+<p>Read it to the client in the language they speak best, then sign two copies. Give one to the client. If the client lives in another city or abroad, you can send it as a link.</p>
+<p>In <a href="/sign-up">Vakeel Diary</a>, open the case, press <strong>Send to sign</strong> and paste your agreement. The client reads and signs on their phone, and you both keep a record of the name and time. You can then set the total fee, send a PKR invoice for each instalment and see what is left. It is free.</p>
+<p>A vakalatnama and a power of attorney are different documents. See our <a href="/blog/vakalatnama-pakistan-format-stamp-paper-common-mistakes">guide to the vakalatnama</a>. Sign a power of attorney on paper.</p>
+
+<h2>Common Questions</h2>
+<h3>Can a lawyer take a percentage of the property as a fee in Pakistan?</h3>
+<p>No. Rule 149 says an advocate may not accept the whole or a part of the property in the case as payment or reward.</p>
+<h3>Does a fee agreement need stamp paper?</h3>
+<p>Stamp duty is set by each province, so ask a local stamp vendor or check your province’s schedule. Many advocates use stamp paper because it makes the date and the parties easier to prove.</p>
+<h3>What if the client stops paying?</h3>
+<p>Send a written reminder with the unpaid instalments and dates. Keep your receipts and the signed agreement. Your duty to the client and the court continues until you are properly discharged.</p>
+<h3>Must I return the fee if the client changes lawyers?</h3>
+<p>Follow what the agreement says. Clause 9 of the sample pays you for work done and returns the part you have not earned.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.pakistanbarcouncil.org/storage/acts/Bar%20Council%20Rules.pdf" rel="noopener">Pakistan Legal Practitioners and Bar Councils Rules 1976</a>, Rules 136, 141, 149, 150, 154 and 155</li>
+</ul>
+<p>Checked on 25 December 2026. The sample is a starting point. Change it to suit the case.</p>
+`,
+  },
+  {
+    slug: "check-cause-list-online-pakistan-urdu",
+    translation: "check-cause-list-online-pakistan-high-courts",
+    image: "/images/blog/calendar.svg",
+    imageAlt: "عدالت کی کاز لسٹ آن لائن دیکھنے کی رہنمائی کے لیے کیلنڈر کی تصویر",
+    title: "کاز لسٹ آن لائن کیسے دیکھیں: تمام ہائی کورٹس کا طریقہ",
+    description:
+      "عدالت کی اپنی ویب سائٹ کھولیں اور وکیل، فریق یا مقدمہ نمبر سے کاز لسٹ تلاش کریں۔ ہر ہائی کورٹ اور پنجاب کی ضلعی عدالتوں کے سرکاری صفحے یہاں موجود ہیں۔",
+    publishedAt: "2026-12-25",
+    keywords: ["کاز لسٹ", "لاہور ہائی کورٹ کاز لسٹ", "سندھ ہائی کورٹ کاز لسٹ", "آج کی پیشی", "مقدمے کی تاریخ معلوم کرنا", "cause list Urdu"],
+    badgeLabel: "رہنمائی 2026",
+    content: `
+<p>کاز لسٹ عدالت کی وہ فہرست ہے جس میں کسی دن کے لیے مقرر مقدمات، عدالت یا جج اور نمبر درج ہوتے ہیں۔ پاکستان کی ہر ہائی کورٹ اپنی فہرست الگ شائع کرتی ہے۔ نیچے دیے گئے سرکاری صفحے استعمال کریں۔ لاہور، اسلام آباد، سندھ، پنجاب کی ضلعی عدالتوں اور ایبٹ آباد بینچ کے صفحے ہم نے 25 دسمبر 2026 کو کھول کر دیکھے۔</p>
+
+<h2>کاز لسٹ کے سرکاری صفحے</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="کاز لسٹ کے سرکاری صفحے">
+<table style="min-width:600px">
+  <thead><tr><th>عدالت</th><th>سرکاری صفحہ</th><th>کیا ملتا ہے</th></tr></thead>
+  <tbody>
+    <tr><td><strong>لاہور ہائی کورٹ</strong> اور اس کے بینچ</td><td><a href="https://data.lhc.gov.pk/case_management/regular_cause_list" rel="noopener">ریگولر لسٹ</a> اور <a href="https://data.lhc.gov.pk/case_management/urgent_cause_list" rel="noopener">ارجنٹ لسٹ</a></td><td>بینچ، دن، مقدمہ نمبر، فریق یا وکیل سے تلاش</td></tr>
+    <tr><td><strong>اسلام آباد ہائی کورٹ</strong></td><td><a href="https://mis.ihc.gov.pk/frmCausLst" rel="noopener">کاز لسٹ</a> اور <a href="https://mis.ihc.gov.pk/frmCseSrch" rel="noopener">مقدمے کی صورتحال</a></td><td>ریگولر، سپلیمنٹری، ارجنٹ اور وکیل کے نام سے لسٹ</td></tr>
+    <tr><td><strong>سندھ ہائی کورٹ</strong></td><td><a href="https://sindhhighcourt.gov.pk/causelist.php" rel="noopener">کاز لسٹ</a></td><td>کراچی، سکھر، حیدرآباد، لاڑکانہ اور میرپور خاص</td></tr>
+    <tr><td><strong>پشاور ہائی کورٹ</strong></td><td><a href="https://peshawarhighcourt.gov.pk/" rel="noopener">مرکزی نشست</a> اور <a href="https://peshawarhcatd.gov.pk/" rel="noopener">ایبٹ آباد بینچ</a></td><td>ایبٹ آباد کی ویب سائٹ پر روزانہ اور عبوری لسٹ</td></tr>
+    <tr><td><strong>بلوچستان ہائی کورٹ</strong></td><td><a href="https://bhc.gov.pk/resources/cause-lists" rel="noopener">کاز لسٹ</a> اور <a href="https://portal.bhc.gov.pk/case-status" rel="noopener">مقدمے کی صورتحال</a></td><td>ہائی کورٹ، بینچ اور ضلعی عدالتیں</td></tr>
+    <tr><td><strong>پنجاب کی ضلعی عدالتیں</strong></td><td><a href="https://dsj.punjab.gov.pk/" rel="noopener">ضلعی عدلیہ</a></td><td>پہلے ضلع، پھر عدالت منتخب کریں</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>لاہور ہائی کورٹ</h2>
+<ol>
+  <li>ریگولر کاز لسٹ کھولیں اور <strong>Show Search Form</strong> دبائیں۔</li>
+  <li>بینچ منتخب کریں: لاہور، راولپنڈی، ملتان یا بہاولپور۔</li>
+  <li>وکیل کا نام، فریق کا نام یا مقدمہ نمبر لکھ کر تلاش کریں۔</li>
+  <li>ارجنٹ اور سپلیمنٹری لسٹ بھی دیکھیں۔ یہ الگ ہوتی ہیں، اس لیے ممکن ہے مقدمہ ریگولر لسٹ میں نہ ہو مگر مقرر ہو۔</li>
+</ol>
+<p>جنوری 2024 میں چار علاقوں کا بینچ بدلا۔ بھکر ملتان بینچ میں، میانوالی اور تحصیل سرائے عالمگیر راولپنڈی بینچ میں، اور لودھراں بہاولپور بینچ میں شامل ہوا۔ آپ کا مقدمہ ان علاقوں کا ہے تو <a href="https://www.dawn.com/news/1802973" rel="nofollow noopener">درست بینچ دیکھ لیں</a>۔</p>
+
+<h2>اسلام آباد ہائی کورٹ اور ضلعی عدالتیں</h2>
+<p>ایک ہی ویب سائٹ سب کے لیے ہے۔ کاز لسٹ کے صفحے پر آپ ہائی کورٹ، ضلعی عدالت ایسٹ، ضلعی عدالت ویسٹ یا خصوصی عدالتیں منتخب کر سکتے ہیں۔ وکیل والی لسٹ میں ایک وکیل کے مقدمات نظر آتے ہیں۔</p>
+<p>مقدمے کی صورتحال والے صفحے پر مقدمہ نمبر، فریق، ایف آئی آر نمبر یا ڈائری نمبر سے تلاش ہوتی ہے۔ عدالت نے وہاں لکھا ہے کہ صرف موجودہ ہفتے کی تاریخیں حتمی ہیں، بعد کی تاریخیں بدل سکتی ہیں۔</p>
+
+<h2>سندھ ہائی کورٹ</h2>
+<p>کاز لسٹ کے صفحے پر ہر شہر کا الگ حصہ ہے۔ کراچی، سکھر، حیدرآباد اور لاڑکانہ کے لیے وکیل کے حساب سے لسٹ بھی موجود ہے۔</p>
+<p>عدالت کی اینڈرائیڈ ایپ ہے، اور ایس ایم ایس اور ای میل پر اطلاع دینے کی سروس eCAMS بھی۔ عدالت خود کہتی ہے کہ یہ اطلاع کبھی رک سکتی ہے، اس لیے ہر تاریخ کاز لسٹ یا کیس سرچ میں ضرور دیکھیں۔</p>
+
+<h2>پشاور ہائی کورٹ</h2>
+<p>اُس نشست کی ویب سائٹ سے شروع کریں جہاں آپ کا مقدمہ ہے۔ ایبٹ آباد بینچ کی اپنی ویب سائٹ ہے جس پر روزانہ اور عبوری کاز لسٹ، کیس سرچ اور ایف آئی آر سے تلاش موجود ہے۔ عبوری لسٹ بدل سکتی ہے، اس لیے روزانہ والی لسٹ بھی دیکھیں۔</p>
+
+<h2>بلوچستان ہائی کورٹ</h2>
+<p>روزانہ کی کاز لسٹ نوٹس بورڈ اور ویب سائٹ پر لگتی ہے۔ مقدمے کی صورتحال والے صفحے پر بینچ، پچھلی پیشی اور اگلی پیشی نظر آتی ہے۔ اگر لسٹ میں آپ کا نام نہ ہو تو عدالت کی ہدایت ہے کہ روسٹر برانچ سے رابطہ کریں۔</p>
+
+<h2>پنجاب کی ضلعی عدالتیں</h2>
+<p>ضلعی عدلیہ کی ویب سائٹ کھول کر اپنا ضلع منتخب کریں۔ پھر عدالت چن کر اس کی کاز لسٹ دیکھیں یا مقدمہ تلاش کریں۔</p>
+
+<h2>مقدمہ نہ ملے تو کیا کریں</h2>
+<ul>
+  <li>دیکھیں کہ بینچ یا شہر درست چنا ہے۔</li>
+  <li>صرف مقدمہ نمبر اور سال سے تلاش کریں، پھر صرف ایک فریق کے نام سے۔</li>
+  <li>ارجنٹ اور سپلیمنٹری لسٹ دیکھیں۔</li>
+  <li>پھر بھی نہ ملے تو عدالت کی برانچ یا ریڈر سے پوچھیں۔ ویب سائٹ معلومات کے لیے ہے، فیصلہ کن عدالت کا اپنا ریکارڈ ہے۔</li>
+</ul>
+
+<h2>لسٹ دیکھ کر تاریخ اپنی ڈائری میں لکھیں</h2>
+<p>کاز لسٹ صرف یہ بتاتی ہے کہ کیا مقرر ہے۔ آپ کے نوٹس، ضروری کاغذات اور کلائنٹ کی باقی فیس اس میں نہیں ہوتی۔</p>
+<ol>
+  <li>شام کو لسٹ دیکھیں۔</li>
+  <li>ہر تاریخ عدالت کے نام کے ساتھ ڈائری میں لکھیں۔</li>
+  <li>پیشی کے بعد عدالت سے نکلنے سے پہلے حکم اور اگلی تاریخ درج کریں۔</li>
+</ol>
+<p>یہ کام آپ <a href="/sign-up">وکیل ڈائری میں مفت</a> کر سکتے ہیں۔ پیشیاں فون پر تاریخ کی ترتیب سے نظر آتی ہیں، اور آپ تاریخ بدلیں تو کلائنٹ اور ٹیم کو اطلاع جاتی ہے۔ اپنے شہر کا صفحہ دیکھیں: <a href="/ur/lahore">لاہور</a>، <a href="/ur/karachi">کراچی</a>، <a href="/ur/islamabad">اسلام آباد</a>، <a href="/ur/rawalpindi">راولپنڈی</a>، <a href="/ur/multan">ملتان</a>، <a href="/ur/peshawar">پشاور</a> یا <a href="/ur/quetta">کوئٹہ</a>۔</p>
+
+<h2>عام سوالات</h2>
+<h3>کاز لسٹ کیا ہوتی ہے؟</h3>
+<p>یہ عدالت کی فہرست ہے جس میں کسی دن سنے جانے والے مقدمات، فریق، وکیل اور عدالت یا جج کا نام ہوتا ہے۔</p>
+<h3>کیا وکیل کے نام سے کاز لسٹ دیکھی جا سکتی ہے؟</h3>
+<p>جی ہاں، لاہور ہائی کورٹ اور اسلام آباد ہائی کورٹ میں۔ سندھ ہائی کورٹ میں کراچی، سکھر، حیدرآباد اور لاڑکانہ کے لیے وکیل کے حساب سے لسٹ موجود ہے۔</p>
+<h3>کیا کاز لسٹ دیکھنے کی کوئی فیس ہے؟</h3>
+<p>نہیں۔ عدالتوں کی اپنی ویب سائٹ پر لسٹ دیکھنا مفت ہے۔</p>
+<h3>کیا وکیل ڈائری خود کاز لسٹ لے آتی ہے؟</h3>
+<p>نہیں۔ آپ سرکاری لسٹ دیکھ کر تاریخ محفوظ کرتے ہیں۔ پھر ڈائری اسے آپ کے نوٹس، کاغذات اور فیس کے ساتھ رکھتی ہے۔</p>
+`,
+  },
+  {
+    slug: "how-to-become-advocate-pakistan-urdu",
+    translation: "how-to-become-advocate-pakistan-bar-council-enrolment",
+    image: "/images/blog/judge.svg",
+    imageAlt: "پاکستان میں وکیل بننے کی رہنمائی کے لیے جج کی تصویر",
+    title: "پاکستان میں وکیل کیسے بنیں: ایل ایل بی کے بعد کے مراحل",
+    description:
+      "لا گیٹ پاس کریں، دس سال تجربہ رکھنے والے وکیل کے ساتھ چھ ماہ تربیت لیں، بار کونسل کا امتحان اور انٹرویو دیں، پھر بار ایسوسی ایشن کے رکن بنیں۔",
+    publishedAt: "2026-12-25",
+    keywords: ["وکیل کیسے بنیں", "لا گیٹ", "بار کونسل لائسنس", "وکالت کا لائسنس", "چھ ماہ کی تربیت", "Law GAT Urdu"],
+    badgeLabel: "رہنمائی 2026",
+    content: `
+<p>قانون کی منظور شدہ ڈگری کے بعد آپ لا گیٹ پاس کرتے ہیں، کسی وکیل کے چیمبر میں چھ ماہ تربیت لیتے ہیں، بار کونسل کا تحریری امتحان اور انٹرویو دیتے ہیں اور فیس جمع کراتے ہیں۔ اس کے بعد چھ ماہ کے اندر بار ایسوسی ایشن کی رکنیت لینی ہوتی ہے۔ یہ رہنمائی لیگل پریکٹیشنرز اینڈ بار کونسلز ایکٹ 1973 اور 1976 کے رولز کے مطابق ہے، جن کی نقل میں مئی 2026 تک کی تبدیلیاں شامل ہیں۔</p>
+
+<h2>کون وکیل بن سکتا ہے</h2>
+<p>ایکٹ کی دفعہ 26 یہ شرائط رکھتی ہے:</p>
+<ul>
+  <li>آپ پاکستان کے شہری ہوں یا ریاست جموں و کشمیر سے قومیت رکھتے ہوں۔ بعض غیر ملکی بھی اہل ہیں۔</li>
+  <li>عمر کم از کم 21 سال ہو۔</li>
+  <li>قانون کی ڈگری ایسی یونیورسٹی سے ہو جسے پاکستان بار کونسل مانتی ہو۔</li>
+  <li>پاکستان بار کونسل کی مقرر کردہ تربیت اور امتحان مکمل ہو۔</li>
+  <li>انرولمنٹ فیس ادا کی ہو۔</li>
+</ul>
+
+<h2>پہلا مرحلہ: لا گیٹ پاس کریں</h2>
+<p>لا گیٹ معروضی سوالات کا امتحان ہے جو ہائر ایجوکیشن کمیشن لیتا ہے۔ پاس ہونے کے لیے 100 میں سے 50 نمبر چاہییں۔ رجسٹریشن <a href="https://etc.hec.gov.pk/" rel="noopener">ایچ ای سی کے پورٹل</a> پر ہوتی ہے۔</p>
+<p>یہ امتحان تربیت شروع کرنے سے <strong>پہلے</strong> پاس کریں۔ رول 108-C کے مطابق پہلے امتحان ہے، اس لیے اس سے پہلے چیمبر میں گزارا وقت شاید شمار نہ ہو۔</p>
+<p><a href="https://propakistani.pk/2026/09/15/how-to-apply-for-hec-law-gat/" rel="nofollow noopener">ستمبر 2026 کی خبر</a> کے مطابق نتیجہ دو سال تک کارآمد ہے اور سات بار امتحان دیا جا سکتا ہے۔ رولز کی جو نقل ہم نے پڑھی اس میں پانچ بار لکھا ہے۔ ایچ ای سی کا تازہ نوٹس ضرور دیکھیں۔</p>
+
+<h2>دوسرا مرحلہ: سینئر وکیل کے ساتھ تربیت</h2>
+<ul>
+  <li>سینئر کی وکالت کم از کم <strong>دس سال</strong> کی ہو۔</li>
+  <li>ایک وکیل ایک وقت میں <strong>تین</strong> سے زیادہ شاگرد نہیں رکھ سکتا۔ شامل ہونے سے پہلے پوچھ لیں۔</li>
+  <li>تربیت <strong>مسلسل چھ ماہ</strong> کی ہے۔ ایک سے زیادہ وکیلوں کے ساتھ بھی ہو سکتی ہے، مگر وقفہ نہ آئے۔</li>
+  <li>آپ اور سینئر دونوں کے دستخط والی اطلاع، جسے انٹیمیشن کہتے ہیں، تربیت شروع ہونے کے <strong>ایک ماہ</strong> کے اندر بار کونسل کو بھیجنی ہوتی ہے۔</li>
+</ul>
+<p>بعض غیر ملکی ڈگریوں پر چھ کے بجائے اٹھارہ ماہ کی تربیت لازم ہے۔</p>
+<p>فروری 2025 سے شاگردوں کا لباس بھی مقرر ہے: مردوں کے لیے سفید قمیض، سیاہ کوٹ اور میرون ٹائی، اور خواتین کے لیے سیاہ کوٹ کے ساتھ میرون دوپٹہ، شال یا اسکارف۔</p>
+
+<h2>تیسرا مرحلہ: دس مقدمات کا ریکارڈ رکھیں</h2>
+<p>آپ کو کم از کم دس ایسے مقدمات کی فہرست دینی ہوتی ہے جن میں آپ نے سینئر کی مدد کی۔ اس پر سینئر کے دستخط ہوں اور ہر مقدمے کی نوعیت لکھی ہو۔ یہ فہرست پہلے ہفتے سے شروع کریں: مقدمے کا نام، نمبر، عدالت، تاریخ اور آپ کا کام۔</p>
+
+<h2>چوتھا مرحلہ: بار کونسل میں درخواست</h2>
+<p>جس صوبے میں وکالت کرنی ہو اس کی بار کونسل یا اسلام آباد بار کونسل میں فارم اے پر درخواست دیں۔ رول 108-B کے مطابق یہ کاغذات چاہییں:</p>
+<ul>
+  <li>تاریخ پیدائش اور ڈگری کا ثبوت</li>
+  <li>دس سال پرانے وکیلوں سے کردار کے دو سرٹیفکیٹ</li>
+  <li>اپنے خلاف کسی فوجداری یا بدعنوانی کی کارروائی کے بارے میں بیان حلفی</li>
+  <li>انرولمنٹ فیس کی رسیدیں</li>
+  <li>چھ ماہ میں بار ایسوسی ایشن کا رکن بننے کا اقرار نامہ</li>
+  <li>دس مقدمات کی دستخط شدہ فہرست</li>
+  <li>پاسپورٹ سائز کی چھ تصدیق شدہ تصویریں</li>
+  <li>تعلیم کے بعد لمبا وقفہ ہو تو اس کا بیان حلفی</li>
+  <li>ملازمت کی ہو تو آجر کا سرٹیفکیٹ</li>
+  <li>فارم بی پر سینئر کا تربیتی سرٹیفکیٹ</li>
+  <li>لا گیٹ کا نتیجہ</li>
+</ul>
+<p>فیس بدلتی رہتی ہے اور ہر کونسل کی الگ ہے، اس لیے موجودہ رقم اپنی کونسل سے پوچھیں۔</p>
+
+<h2>پانچواں مرحلہ: تحریری امتحان اور انٹرویو</h2>
+<p>رولز کے مطابق تحریری امتحان اور انٹرویو ہر تین ماہ بعد ہوتے ہیں۔ ہر پرچے میں 50 فیصد نمبر چاہییں۔ مضامین یہ ہیں:</p>
+<ol>
+  <li>ضابطہ دیوانی</li>
+  <li>ضابطہ فوجداری</li>
+  <li>قانون شہادت</li>
+  <li>آئین پاکستان</li>
+  <li>لیگل پریکٹیشنرز اینڈ بار کونسلز ایکٹ 1973 اور اس کے رولز</li>
+  <li>پیشہ ورانہ آداب</li>
+</ol>
+<p>امتحان میں قوانین کی سادہ کتابیں دی جاتی ہیں، اس لیے یہ بھی سیکھیں کہ کون سی بات کہاں لکھی ہے۔</p>
+
+<h2>چھٹا مرحلہ: بار ایسوسی ایشن کی رکنیت</h2>
+<p>لائسنس ملنے کے بعد اپنے علاقے کی بار ایسوسی ایشن میں درخواست دیں۔ چھ ماہ میں درخواست نہ دی تو رول 108-L کے تحت انرولمنٹ سرٹیفکیٹ خود بخود معطل ہو جاتا ہے۔</p>
+
+<h2>ہائی کورٹ میں کب پیش ہو سکتے ہیں</h2>
+<p>دفعہ 27 کے مطابق ماتحت عدالتوں میں <strong>دو سال</strong> وکالت کے بعد آپ ہائی کورٹ کے وکیل بن سکتے ہیں۔ سپریم کورٹ کی شرائط الگ ہیں۔</p>
+
+<h2>پہلے دن سے اپنی ڈائری رکھیں</h2>
+<p>جس مقدمے میں مدد کریں، اسے اگلی تاریخ اور عدالت کے حکم کے ساتھ محفوظ کرتے جائیں۔ دس مقدمات کی فہرست خود تیار ہو جائے گی اور وکالت شروع کرتے وقت آپ کا ریکارڈ ترتیب میں ہو گا۔</p>
+<p><a href="/sign-up">وکیل ڈائری مفت ہے</a> اور فون پر اردو اور انگریزی دونوں میں چلتی ہے۔ لائسنس ملنے کے بعد آپ شہر، عدالتوں اور شعبوں کے ساتھ <a href="/ur/for-lawyers">مفت لسٹنگ</a> بھی بنا سکتے ہیں تاکہ کلائنٹ آپ کو ڈھونڈ سکیں۔</p>
+
+<h2>عام سوالات</h2>
+<h3>ایل ایل بی کے بعد وکیل بننے میں کتنا وقت لگتا ہے؟</h3>
+<p>تقریباً ایک سال کا منصوبہ بنائیں۔ صرف تربیت چھ ماہ کی ہے، اس کے علاوہ لا گیٹ، بار کونسل کے امتحان اور درخواست کے فیصلے کا انتظار بھی ہوتا ہے۔</p>
+<h3>کیا لا گیٹ سے پہلے تربیت شروع ہو سکتی ہے؟</h3>
+<p>نہیں۔ رول 108-C کے مطابق تربیت اور انٹیمیشن سے پہلے امتحان پاس کرنا لازم ہے۔</p>
+<h3>لائسنس کے لیے کتنے مقدمات چاہییں؟</h3>
+<p>کم از کم دس مقدمات جن میں آپ نے سینئر کی مدد کی ہو۔ فہرست پر سینئر دستخط کرتے ہیں۔</p>
+<h3>کیا ایل ایل ایم والوں کو بھی امتحان دینا ہوتا ہے؟</h3>
+<p>رول 108-I پاکستانی یا منظور شدہ یونیورسٹی کے ایل ایل ایم والوں کو تربیت اور امتحان سے چھوٹ دیتا ہے۔ پہلے اپنی بار کونسل سے تصدیق کر لیں۔</p>
+
+<h2>حوالے</h2>
+<ul>
+  <li><a href="https://www.pakistanbarcouncil.org/storage/acts/Bar%20Council%20Rules.pdf" rel="noopener">پاکستان لیگل پریکٹیشنرز اینڈ بار کونسلز رولز 1976</a>، رول 108-A تا 108-L</li>
+  <li>لیگل پریکٹیشنرز اینڈ بار کونسلز ایکٹ 1973، دفعہ 26 اور 27</li>
+</ul>
+<p>25 دسمبر 2026 کو دیکھا گیا۔ رولز بدلتے رہتے ہیں، اس لیے درخواست سے پہلے ہر مرحلہ اپنی بار کونسل سے معلوم کر لیں۔</p>
 `,
   },
   {

@@ -238,9 +238,9 @@ export function PremiumBlogArticle({
 
             <div className="relative space-y-8 overflow-hidden rounded-[3rem] bg-slate-950 p-10 text-white sm:p-12">
               <div className="relative z-10">
-                <h2 className="mb-4 text-2xl font-black italic sm:text-3xl">{t("Run your firm with clarity")}</h2>
+                <h2 className="mb-4 text-2xl font-black italic sm:text-3xl">{t("Are you an advocate? Keep your cases in one diary")}</h2>
                 <p className="mb-8 text-base leading-relaxed text-slate-300 sm:text-lg">
-                  {t("Lawyer Diary brings matters, clients, billing, and hearings into one workspace built for Pakistani firms.")}
+                  {t("Save court dates, clients, documents and PKR fees on your phone, in Urdu or English.")}{" "}{t("Free for solo advocates and firms. No card needed.")}
                 </p>
                 <Link
                   href="/sign-up"

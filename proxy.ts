@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { CITY_SLUGS } from "@/lib/constants/city-slugs";
 import { LOCALE_COOKIE, hasUrduAddress, isLocale, stripLocale, type Locale } from "@/lib/i18n/config";
 
 const PUBLIC_ROUTES = [
@@ -17,9 +18,7 @@ const PUBLIC_ROUTES = [
   "/lawyers-in-lahore",
   "/lawyers-in-karachi",
   "/lawyers-in-",
-  "/islamabad",
-  "/lahore",
-  "/karachi",
+  ...CITY_SLUGS.map((slug) => `/${slug}`),
   "/secp-company-registration-pakistan",
   "/services/secp-registration",
   "/sign-in",

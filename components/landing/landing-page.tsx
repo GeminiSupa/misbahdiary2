@@ -11,6 +11,7 @@ import { FirmTour } from "@/components/landing/firm-tour";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { WHATSAPP_CUSTOM_URL, WhatsAppIcon } from "@/components/landing/whatsapp-button";
+import { CityLinks, FreeNote } from "@/components/marketing/blocks";
 import { COMPARISON_PATH, HOW_TO_PATH, blogPathIn } from "@/lib/blog-posts";
 import { BRAND_COLORS, BRAND_MARK_PATHS, BRAND_MARK_VIEWBOX } from "@/lib/brand-mark";
 import { MAX_OTHER_CITIES, directoryCities, practiceAreaOptions } from "@/lib/constants/directory";
@@ -133,7 +134,8 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                   {t("See how it works")}
                 </Link>
               </div>
-              <p className="mt-4 text-white/80">
+              <FreeNote className="mt-4 text-white/80" />
+              <p className="text-white/80">
                 {t.rich("Need a lawyer? <0>Search the directory</0>", [(children) => <Link href="#lawyers" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4">{children}</Link>])}
               </p>
             </div>
@@ -185,6 +187,8 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
               <Link href={blogPathIn(t.locale, HOW_TO_PATH)} className="flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
                 {t("How to use it, step by step")} <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
+              <h3 className="mt-8 font-semibold">{t("For advocates in your city")}</h3>
+              <CityLinks className="mt-1 inline-flex min-h-11 items-center text-lg text-brand-text underline underline-offset-4" />
             </div>
             <FactList facts={FACTS} />
           </div>

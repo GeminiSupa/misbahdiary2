@@ -27,7 +27,7 @@ import {
   matterCaseTypeOptions,
   matterPartyTypeOptions,
 } from "@/lib/constants/cases";
-import { COURT_NAME_OTHER_VALUE, pakistanCourtOptions, pakistanDistrictOptions } from "@/lib/constants/geo";
+import { COURT_NAME_OTHER_VALUE, pakistanCourtOptions, pakistanDistrictGroups, pakistanDistrictOptions } from "@/lib/constants/geo";
 import { Loader2, FileText, X, Sparkles, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
@@ -547,10 +547,14 @@ export function EditMatterForm({ matter, clients, staff, onSuccess, onCancel, ai
                     <FormControl>
                       <NativeSelect {...field}>
                         <option value="">{t("Select district")}</option>
-                        {pakistanDistrictOptions.map((district) => (
-                          <option key={district} value={district}>
-                            {t(district)}
-                          </option>
+                        {pakistanDistrictGroups.map((group) => (
+                          <optgroup key={group.province} label={t(group.province)}>
+                            {group.districts.map((district) => (
+                              <option key={district} value={district}>
+                                {t(district)}
+                              </option>
+                            ))}
+                          </optgroup>
                         ))}
                       </NativeSelect>
                     </FormControl>

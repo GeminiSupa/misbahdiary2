@@ -2,6 +2,7 @@ import Link from "@/components/i18n/link";
 import { Facebook, Linkedin, MessageCircle } from "lucide-react";
 import { LogoTile } from "@/components/brand/logo";
 import { WHATSAPP_URL, WhatsAppFloat } from "@/components/landing/whatsapp-button";
+import { CityLinks } from "@/components/marketing/blocks";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { useT } from "#i18n";
 
@@ -20,9 +21,6 @@ const COLUMNS: { title: string; links: { label: string; href: string; ur?: strin
       { label: "Find a lawyer", href: "/lawyers" },
       { label: "Clients abroad", href: "/overseas" },
       { label: "Get listed as a lawyer", href: "/for-lawyers" },
-      { label: "Islamabad advocates", href: "/islamabad" },
-      { label: "Lahore advocates", href: "/lahore" },
-      { label: "Karachi advocates", href: "/karachi" },
     ],
   },
   {
@@ -30,6 +28,10 @@ const COLUMNS: { title: string; links: { label: string; href: string; ur?: strin
     links: [
       { label: "Blog", href: "/blog" },
       { label: "Legal guides", href: "/guides" },
+      { label: "Check the cause list", href: "/blog/check-cause-list-online-pakistan-high-courts", ur: "/blog/check-cause-list-online-pakistan-urdu" },
+      { label: "How to become an advocate", href: "/blog/how-to-become-advocate-pakistan-bar-council-enrolment", ur: "/blog/how-to-become-advocate-pakistan-urdu" },
+      { label: "Limitation periods", href: "/blog/limitation-periods-pakistan-appeals-suits-table" },
+      { label: "Fee agreement sample", href: "/blog/lawyer-fee-agreement-format-pakistan" },
       { label: "Bail guide", href: "/guides/criminal-bail-application-pakistan" },
       { label: "Divorce guide", href: "/guides/how-to-file-divorce-pakistan" },
       { label: "SECP registration", href: "/secp-company-registration-pakistan" },
@@ -113,6 +115,10 @@ export function LandingFooter({ whatsapp = true }: { whatsapp?: boolean }) {
             </nav>
           ))}
         </div>
+        <nav aria-label={t("Case diary for advocates in")} className="mt-10">
+          <h2 className="text-base font-semibold">{t("Case diary for advocates in")}</h2>
+          <CityLinks className={linkClass} />
+        </nav>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 border-t border-white/15 pt-4 text-[15px] text-white/75">
           <p>{t("Lawyer Diary by UX4U")}</p>
           <div className="flex flex-wrap items-center gap-x-6">

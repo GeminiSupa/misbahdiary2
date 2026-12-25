@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "@/components/i18n/link";
 import { ChevronRight } from "lucide-react";
+import { CITY_SLUGS, cityName } from "@/lib/constants/city-slugs";
 import type { Faq } from "@/lib/seo";
 import { useT } from "#i18n";
 
-export function PageHero({ title, intro, children }: { title: string; intro: string; children?: ReactNode }) {
+export function PageHero({ title, intro, note, children }: { title: string; intro: string; note?: ReactNode; children?: ReactNode }) {
   const t = useT();
   return (
     <div className="bg-brand-navy text-white">
@@ -12,8 +13,29 @@ export function PageHero({ title, intro, children }: { title: string; intro: str
         <h1 className="max-w-3xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{t(title)}</h1>
         <p className="mt-4 max-w-2xl text-pretty text-lg text-white/80">{t(intro)}</p>
         {children ? <div className="mt-7 flex flex-col gap-3 sm:flex-row">{children}</div> : null}
+        {note}
       </div>
     </div>
+  );
+}
+
+/** What a visitor wants to know before pressing the button. */
+export function FreeNote({ className = "mt-4 text-white/80" }: { className?: string }) {
+  const t = useT();
+  return <p className={className}>{t("Free for solo advocates and firms. No card needed.")}</p>;
+}
+
+/** Links to the page for advocates in each city. */
+export function CityLinks({ className }: { className: string }) {
+  const t = useT();
+  return (
+    <ul className="flex flex-wrap gap-x-5">
+      {CITY_SLUGS.map((slug) => (
+        <li key={slug}>
+          <Link href={`/${slug}`} className={className}>{t(cityName(slug))}</Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

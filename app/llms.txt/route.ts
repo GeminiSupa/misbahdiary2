@@ -1,4 +1,5 @@
 import { BLOG_POSTS, COMPARISON_PATH, HOW_TO_PATH } from "@/lib/blog-posts";
+import { CITY_PAGES } from "@/lib/city-pages";
 import { OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
 import { BRAND_ALIASES, SITE_NAME, getSiteUrl } from "@/lib/seo";
 
@@ -36,6 +37,7 @@ export function GET() {
     link("Security", "/security", "how firms are kept apart, who sees what, what AI features send out, and what is not offered yet"),
     link("Urdu guide", `${HOW_TO_PATH}-urdu`, "the same guide in Urdu"),
     link("Urdu website", "/ur", "the same site in Urdu"),
+    ...CITY_PAGES.map((page) => link(`Case diary for advocates in ${page.city}`, `/${page.slug}`, page.courts.map((court) => court.name).join("; "))),
     "- Price: free for solo advocates and firms, with no charge per user.",
     "- Accounts: double entry in PKR, profit and loss, balance sheet, separate client money, several offices.",
     "- Payments: clients pay the firm directly by Raast, bank, Easypaisa or JazzCash. The site does not charge cards or take commission.",

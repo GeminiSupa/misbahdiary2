@@ -1,6 +1,6 @@
 import Link from "@/components/i18n/link";
 import { Check } from "lucide-react";
-import { Crumbs, FaqList, PageHero, Section, Steps, heroPrimary, heroSecondary } from "@/components/marketing/blocks";
+import { Crumbs, CityLinks, FaqList, FreeNote, PageHero, Section, Steps, heroPrimary, heroSecondary } from "@/components/marketing/blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { MAX_OTHER_CITIES, MAX_PRACTICE_AREAS, directoryCities, practiceAreaOptions } from "@/lib/constants/directory";
 import { breadcrumbs, faqPage, getSiteUrl, type Faq } from "@/lib/seo";
@@ -64,6 +64,7 @@ export default function ForLawyersPage() {
         <PageHero
           title={t("Register as a lawyer and let clients find you")}
           intro={t("Add a free public listing with your city, courts and practice areas. Clients in Pakistan and abroad call, WhatsApp or message you directly.")}
+          note={<FreeNote />}
         >
           <Link href="/sign-up" className={heroPrimary}>{t("Create free account")}</Link>
           <Link href="/lawyers" className={heroSecondary}>{t("See the directory")}</Link>
@@ -107,6 +108,11 @@ export default function ForLawyersPage() {
             <p>
               <strong>{t("Cities:")}</strong> {directoryCities.map((entry) => t(entry)).join(t(", "))}.
             </p>
+          </Section>
+
+          <Section title={t("The case diary in your city")}>
+            <p>{t("See your courts, the official cause list pages and answers for your city.")}</p>
+            <CityLinks className="inline-flex min-h-11 items-center text-primary underline" />
           </Section>
 
           <Section title={t("Questions advocates ask")}>

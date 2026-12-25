@@ -1,3 +1,5 @@
+import { CITY_SLUGS } from "@/lib/constants/city-slugs";
+
 export const LOCALES = ["en", "ur"] as const;
 export type Locale = (typeof LOCALES)[number];
 
@@ -8,8 +10,9 @@ export const isLocale = (value: unknown): value is Locale => value === "en" || v
  * Public pages have their own Urdu address (/ur/lawyers) so search engines can
  * list both languages. An article exists in one language only, so it has one address. Every other page keeps one address and follows the cookie.
  */
-const URDU_ADDRESS =
-  /^\/(?:lawyers|for-lawyers|overseas|guides|contact|privacy|security|terms|lahore|karachi|islamabad|zakat-calculator|secp-company-registration-pakistan|services\/secp-registration)(?:\/|$)|^\/blog(?:$|\/authors\/)|^\/lawyers-in-[a-z-]+$|^\/$/;
+const URDU_ADDRESS = new RegExp(
+  `^/(?:lawyers|for-lawyers|overseas|guides|contact|privacy|security|terms|${CITY_SLUGS.join("|")}|zakat-calculator|secp-company-registration-pakistan|services/secp-registration)(?:/|$)|^/blog(?:$|/authors/)|^/lawyers-in-[a-z-]+$|^/$`,
+);
 
 export const hasUrduAddress = (pathname: string) => URDU_ADDRESS.test(pathname);
 

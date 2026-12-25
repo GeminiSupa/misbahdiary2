@@ -16,7 +16,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Loader2, MailCheck } from "lucide-react";
+import { GoogleButton } from "@/components/auth/google-button";
+import { Check, Loader2, MailCheck } from "lucide-react";
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from "@/components/security/turnstile-widget";
 import { useT } from "#i18n";
 
@@ -24,6 +25,12 @@ const signUpSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address"),
   fullName: z.string().trim().min(2, "Enter your full name").max(120, "Name is too long"),
 });
+
+const BENEFITS = [
+  "Free for solo advocates and firms. No card needed.",
+  "Works on your phone and your computer, in Urdu and English.",
+  "Your files are private to your firm.",
+];
 
 type SignUpValues = z.infer<typeof signUpSchema>;
 
@@ -107,16 +114,31 @@ export function SignUpForm() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("Create account")}</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t("Create your free account")}</h1>
         <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-          {t("Start managing cases, clients, and hearings. Lawyer Diary is free to use.")}
+          {t("Keep every case, court date and fee in one diary.")}
         </p>
+        <ul className="mt-4 space-y-2 text-sm sm:text-base">
+          {BENEFITS.map((benefit) => (
+            <li key={benefit} className="flex gap-2.5">
+              <Check className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden />
+              {t(benefit)}
+            </li>
+          ))}
+        </ul>
       </div>
 
       {error ? (<Alert variant="destructive">
           <AlertTitle>{t("Unable to sign up")}</AlertTitle>
           <AlertDescription>{t.msg(error)}</AlertDescription>
         </Alert>) : null}
+
+      <GoogleButton disabled={isSubmitting} onError={setError} />
+      <div className="flex items-center gap-3 text-sm text-muted-foreground">
+        <span className="h-px flex-1 bg-border" aria-hidden />
+        {t("or use your email")}
+        <span className="h-px flex-1 bg-border" aria-hidden />
+      </div>
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleSignUp)} className="space-y-5">

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS, inferBlogLanguage } from "@/lib/blog-posts";
+import { CITY_PAGES_CHECKED_ON } from "@/lib/city-pages";
+import { CITY_SLUGS } from "@/lib/constants/city-slugs";
 import { CITY_DATA } from "@/lib/city-data";
 import { OVERSEAS_CHECKED_ON, OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
 import { hasUrduAddress, localizeHref } from "@/lib/i18n/config";
@@ -89,14 +91,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/guides/criminal-bail-application-pakistan`,
     },
     {
-      url: `${baseUrl}/lahore`,
+      url: `${baseUrl}/sign-up`,
     },
-    {
-      url: `${baseUrl}/karachi`,
-    },
-    {
-      url: `${baseUrl}/islamabad`,
-    },
+    ...CITY_SLUGS.map((city) => ({
+      url: `${baseUrl}/${city}`,
+      lastModified: new Date(CITY_PAGES_CHECKED_ON),
+    })),
     {
       url: `${baseUrl}/zakat-calculator`,
     },

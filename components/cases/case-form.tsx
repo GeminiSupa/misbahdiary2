@@ -24,7 +24,7 @@ import {
   matterCaseTypeOptions,
   matterPartyTypeOptions,
 } from "@/lib/constants/cases";
-import { COURT_NAME_OTHER_VALUE, pakistanCourtOptions, pakistanDistrictOptions } from "@/lib/constants/geo";
+import { COURT_NAME_OTHER_VALUE, pakistanCourtOptions, pakistanDistrictGroups, pakistanDistrictOptions } from "@/lib/constants/geo";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, FileText, CheckCircle2, Sparkles, Copy } from "lucide-react";
@@ -138,7 +138,7 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
       caseTypeOther: "",
       courtName: pakistanCourtOptions[0] ?? "",
       courtNameOther: "",
-      district: pakistanDistrictOptions[0] ?? "",
+      district: "",
       clientBrief: "",
       againstParties: "",
       againstPartiesType: "individual",
@@ -711,10 +711,15 @@ export function CaseForm({ clients, staff, onSuccess }: Props) {
                     <FormLabel>{t("District")}</FormLabel>
                     <FormControl>
                       <NativeSelect {...field}>
-                        {pakistanDistrictOptions.map((district) => (
-                          <option key={district} value={district}>
-                            {t(district)}
-                          </option>
+                        <option value="">{t("Select district")}</option>
+                        {pakistanDistrictGroups.map((group) => (
+                          <optgroup key={group.province} label={t(group.province)}>
+                            {group.districts.map((district) => (
+                              <option key={district} value={district}>
+                                {t(district)}
+                              </option>
+                            ))}
+                          </optgroup>
                         ))}
                       </NativeSelect>
                     </FormControl>
