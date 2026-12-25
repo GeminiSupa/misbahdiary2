@@ -25,7 +25,7 @@ export function ActionButton({ action, label, icon, confirm, variant = "outline"
     startTransition(async () => {
       const result = await action().catch(() => ({ success: false, message: "Could not reach the server. Please try again." }));
       if (!result.success) toast({ title: result.message ?? "Could not save. Please try again.", variant: "destructive" });
-      else if (done) toast({ title: done, variant: "success" });
+      else if (done) toast({ title: done, description: result.message, variant: "success" });
     });
   return (
     <>

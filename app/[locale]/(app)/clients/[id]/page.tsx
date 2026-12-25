@@ -16,6 +16,7 @@ import { ChevronLeft, Download, Mail, Phone } from "lucide-react";
 import type { ClientFormValues } from "@/app/[locale]/(app)/clients/actions";
 import { getT, useT } from "#i18n";
 import { pageMetadata } from "@/lib/i18n/metadata";
+import { getFirmAccess } from "@/lib/server/firm-access";
 
 type ClientDetailPageProps = {
   params: Promise<{ id: string }>;
@@ -153,6 +154,7 @@ export default async function ClientDetailPage({ params }: ClientDetailPageProps
   const phone = clientFormValues.phone;
   const email = clientFormValues.email;
   const portalOn = Boolean(clientData.portal_enabled);
+  const portalClosed = (await getFirmAccess(profile.firm_id)).featuresOff.includes("portal");
   const place = [clientFormValues.city, clientFormValues.province, t(clientFormValues.country)].filter(Boolean).join(", ");
 
   return (
@@ -213,7 +215,7 @@ export default async function ClientDetailPage({ params }: ClientDetailPageProps
               {t("PDF")}
             </a>
           </Button>
-          {!portalOn ? (<ClientPortalAccessSheet
+          {!portalOn && !portalClosed ? (<ClientPortalAccessSheet
               clientId={clientData.id}
               clientEmail={email}
               canSetPortalPassword={canSetPortalPassword}

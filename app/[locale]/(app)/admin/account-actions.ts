@@ -2,11 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { logAuditEvent } from "@/lib/audit/logger";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
 import { CARD_BUCKET, deleteCard } from "@/lib/server/lawyer-listings";
 import { publicError } from "@/lib/server/public-error";
-import { deleteFolder, getSuperAdminId } from "@/lib/server/super-admin";
+import { deleteFolder, getSuperAdminId, logAdminAction } from "@/lib/server/super-admin";
 
 type Result = { success: boolean; message?: string };
 const DENIED: Result = { success: false, message: "Access denied." };
@@ -65,13 +64,13 @@ export async function setUserBlocked(userId: string, blocked: boolean): Promise<
     }
   }
 
-  await logAuditEvent({
+  await logAdminAction({
     action: blocked ? "admin_user_blocked" : "admin_user_unblocked",
     entityType: "user",
     entityId: userId,
     details: { full_name: profile.full_name },
   });
-  revalidatePath("/admin/users");
+  revalidatePath("/admin", "layout");
   return { success: true, message };
 }
 
@@ -95,15 +94,42 @@ export async function deleteUserAccount(userId: string, confirmation: string): P
   if (error) return { success: false, message: publicError("Could not delete the account", error) };
 
   const filesGone = await deleteFolder(CARD_BUCKET, userId);
-  await logAuditEvent({
+  await logAdminAction({
     action: "admin_user_deleted",
     entityType: "user",
     entityId: userId,
     details: { full_name: profile.full_name },
   });
-  revalidatePath("/admin/users");
+  revalidatePath("/admin", "layout");
   revalidatePath("/sitemap.xml");
   return { success: true, message: filesGone ? undefined : `Account deleted.${FILES_LEFT}` };
+}
+
+/** Deletes one firm and its files. The caller has checked the admin and the confirmation. */
+async function removeFirm(firm: { id: string; name: string }): Promise<Result & { filesLeft?: boolean; accounts?: number }> {
+  const { data: members, error: memberError } = await supabaseAdminClient.from("profiles").select("id").eq("firm_id", firm.id);
+  if (memberError) return { success: false, message: publicError("Could not load the firm's members", memberError) };
+
+  // One database transaction: either everything goes or nothing does.
+  const { data: accounts, error } = await supabaseAdminClient.rpc("admin_delete_firm", { p_firm_id: firm.id });
+  if (error?.code === "42501") {
+    return { success: false, message: "A super admin belongs to this firm, so it cannot be deleted." };
+  }
+  if (error) return { success: false, message: publicError("Could not delete the firm", error) };
+
+  const filesGone = (
+    await Promise.all([
+      deleteFolder("case_files", firm.id),
+      ...members.map((member) => deleteFolder(CARD_BUCKET, member.id)),
+    ])
+  ).every(Boolean);
+  await logAdminAction({
+    action: "admin_firm_deleted",
+    entityType: "firm",
+    entityId: firm.id,
+    details: { name: firm.name, accounts },
+  });
+  return { success: true, filesLeft: !filesGone, accounts };
 }
 
 export async function deleteFirm(firmId: string, confirmation: string): Promise<Result> {
@@ -112,42 +138,73 @@ export async function deleteFirm(firmId: string, confirmation: string): Promise<
 
   const { data: firm, error: loadError } = await supabaseAdminClient
     .from("firms")
-    .select("name")
+    .select("id, name")
     .eq("id", firmId)
     .maybeSingle();
   if (loadError) return { success: false, message: publicError("Could not load the firm", loadError) };
   if (!firm) return { success: false, message: "Firm not found." };
   if (confirmation.trim() !== firm.name.trim()) return { success: false, message: "The firm name does not match." };
 
-  const { data: members, error: memberError } = await supabaseAdminClient.from("profiles").select("id").eq("firm_id", firmId);
-  if (memberError) return { success: false, message: publicError("Could not load the firm's members", memberError) };
-
-  // One database transaction: either everything goes or nothing does.
-  const { data: accounts, error } = await supabaseAdminClient.rpc("admin_delete_firm", { p_firm_id: firmId });
-  if (error?.code === "42501") {
-    return { success: false, message: "A super admin belongs to this firm, so it cannot be deleted." };
-  }
-  if (error) return { success: false, message: publicError("Could not delete the firm", error) };
-
-  const filesGone = (
-    await Promise.all([
-      deleteFolder("case_files", firmId),
-      ...members.map((member) => deleteFolder(CARD_BUCKET, member.id)),
-    ])
-  ).every(Boolean);
-
-  await logAuditEvent({
-    action: "admin_firm_deleted",
-    entityType: "firm",
-    entityId: firmId,
-    details: { name: firm.name, accounts },
-  });
-  revalidatePath("/admin/firms");
+  const result = await removeFirm(firm);
+  if (!result.success) return result;
+  revalidatePath("/admin", "layout");
   revalidatePath("/sitemap.xml");
   return {
     success: true,
-    message: `Firm and ${accounts} ${accounts === 1 ? "account" : "accounts"} deleted.${filesGone ? "" : FILES_LEFT}`,
+    message: `Firm and ${result.accounts} ${result.accounts === 1 ? "account" : "accounts"} deleted.${result.filesLeft ? FILES_LEFT : ""}`,
   };
+}
+
+const BULK_LIMIT = 50;
+
+/** The ids to work on, or why not. The admin types the number too, so a wrong selection is noticed. */
+function checkBulk(ids: string[], confirmation?: string): string | null {
+  if (!z.array(z.uuid()).min(1).safeParse(ids).success || new Set(ids).size !== ids.length) return "Choose at least one.";
+  if (ids.length > BULK_LIMIT) return `Choose ${BULK_LIMIT} or fewer at a time.`;
+  if (confirmation !== undefined && confirmation.trim() !== `DELETE ${ids.length}`) return `Type DELETE ${ids.length} to confirm.`;
+  return null;
+}
+
+/** One at a time, so one failure does not hide the others. */
+async function forEachId(ids: string[], names: Map<string, string>, work: (id: string) => Promise<Result>, done: string): Promise<Result> {
+  const failed: string[] = [];
+  for (const id of ids) {
+    const result = await work(id);
+    if (!result.success) failed.push(`${names.get(id) ?? "?"}: ${result.message}`);
+  }
+  revalidatePath("/admin", "layout");
+  revalidatePath("/sitemap.xml");
+  const summary = `${done}: ${ids.length - failed.length} of ${ids.length}.`;
+  return { success: failed.length === 0, message: [summary, ...failed].join("\n") };
+}
+
+export async function deleteFirms(ids: string[], confirmation: string): Promise<Result> {
+  if (!(await getSuperAdminId())) return DENIED;
+  const problem = checkBulk(ids, confirmation);
+  if (problem) return { success: false, message: problem };
+  const { data: firms, error } = await supabaseAdminClient.from("firms").select("id, name").in("id", ids);
+  if (error) return { success: false, message: publicError("Could not load the firms", error) };
+  const names = new Map(firms.map((firm) => [firm.id, firm.name]));
+  return forEachId(ids, names, async (id) => (names.has(id) ? removeFirm({ id, name: names.get(id)! }) : { success: false, message: "Firm not found." }), "Deleted");
+}
+
+async function namesOf(ids: string[]) {
+  const { data } = await supabaseAdminClient.from("profiles").select("id, full_name").in("id", ids);
+  return new Map((data ?? []).map((person) => [person.id, person.full_name || "No name"]));
+}
+
+export async function deleteUsers(ids: string[], confirmation: string): Promise<Result> {
+  if (!(await getSuperAdminId())) return DENIED;
+  const problem = checkBulk(ids, confirmation);
+  if (problem) return { success: false, message: problem };
+  return forEachId(ids, await namesOf(ids), (id) => deleteUserAccount(id, "DELETE"), "Deleted");
+}
+
+export async function setUsersBlocked(ids: string[], blocked: boolean): Promise<Result> {
+  if (!(await getSuperAdminId())) return DENIED;
+  const problem = checkBulk(ids);
+  if (problem) return { success: false, message: problem };
+  return forEachId(ids, await namesOf(ids), (id) => setUserBlocked(id, blocked), blocked ? "Blocked" : "Unblocked");
 }
 
 const noticeSchema = z.object({
@@ -202,7 +259,7 @@ export async function sendNotice(input: NoticeInput): Promise<Result> {
     sent += rows.length;
   }
 
-  await logAuditEvent({
+  await logAdminAction({
     action: "admin_notice_sent",
     entityType: "notice",
     entityId: targetId ?? undefined,

@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { whyFeatureOff } from "@/lib/server/firm-access";
 
 export type AuthenticatedFirmUser = {
   userId: string;
@@ -28,6 +29,9 @@ export async function requireFirmUser(): Promise<
   if (!profile?.firm_id) {
     return { ok: false, status: 403, message: "Firm profile required." };
   }
+
+  const off = await whyFeatureOff(profile.firm_id, "ai");
+  if (off) return { ok: false, status: 403, message: off };
 
   return {
     ok: true,

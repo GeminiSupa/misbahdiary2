@@ -6,6 +6,7 @@ import { getSiteUrl } from "@/lib/seo";
 import { createAccessToken } from "@/lib/server/enquiries";
 import { fail, getMember, officeError, type Result, type Values } from "@/lib/server/office";
 import { officeAdmin } from "@/lib/server/signing";
+import { whyMyFeatureOff } from "@/lib/server/firm-access";
 
 /** The check digits catch a mistyped account number before a client pays into it. */
 function validIban(iban: string) {
@@ -15,6 +16,8 @@ function validIban(iban: string) {
 }
 
 export async function savePaymentDetails(v: Values): Promise<Result> {
+  const off = await whyMyFeatureOff("payment_links");
+  if (off) return fail(off);
   const { db, firmId, isPrincipal } = await getMember();
   if (!isPrincipal) return fail("Only the firm owner or a principal partner can do this.");
   const clean = (value?: string) => (value ?? "").replace(/[\s-]/g, "").toUpperCase() || null;
@@ -34,6 +37,8 @@ export async function savePaymentDetails(v: Values): Promise<Result> {
 }
 
 export async function getPaymentLink(invoiceId: string): Promise<Result & { url?: string }> {
+  const off = await whyMyFeatureOff("payment_links");
+  if (off) return fail(off);
   const { db, firmId } = await getMember();
   const [{ data: details }, { data: invoice }, { data: link }] = await Promise.all([
     db.from("firm_payment_details").select("firm_id").eq("firm_id", firmId).maybeSingle(),

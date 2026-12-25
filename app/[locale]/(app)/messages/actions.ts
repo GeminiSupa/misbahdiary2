@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { whyMyFeatureOff } from "@/lib/server/firm-access";
 
 type ActionState = {
   success?: boolean;
@@ -28,6 +29,9 @@ export async function sendMessage({
   if (authError || !user) {
     redirect("/sign-in");
   }
+
+  const off = await whyMyFeatureOff("messages");
+  if (off) return { message: off };
 
   // Verify user belongs to this firm
   const { data: profile } = await supabase

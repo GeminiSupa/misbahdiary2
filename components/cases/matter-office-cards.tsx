@@ -14,6 +14,7 @@ import { getOffices } from "@/lib/server/accounts";
 import { getMember } from "@/lib/server/office";
 import { formatDate } from "@/lib/time";
 import { getT } from "#i18n";
+import { getFirmAccess } from "@/lib/server/firm-access";
 
 const STATUS = { sent: ["Waiting", "warning"], signed: ["Signed", "success"], declined: ["Declined", "danger"], cancelled: ["Cancelled", "neutral"] } as const;
 
@@ -29,18 +30,20 @@ export async function MatterOfficeCards({ matterId }: { matterId: string }) {
     db.from("matters").select("office_id, client:clients(full_name, email)").eq("id", matterId).maybeSingle(),
     getOffices(),
   ]);
+  const { featuresOff } = await getFirmAccess(firmId);
   if (tasks.error || signatures.error) return null;
   const client = matter.data?.client as unknown as { full_name: string | null; email: string | null } | null | undefined;
   const pdfs = (files.data ?? []).map((f) => ({ value: f.id, label: f.file_name }));
 
   return (
     <>
-      <Card title="Tasks" action={<FormSheet trigger="Add task" icon={<Plus />} size="sm" title="Add task" action={addTask.bind(null, matterId)} fields={[
+      {featuresOff.includes("tasks") ? null : <Card title="Tasks" action={<FormSheet trigger="Add task" icon={<Plus />} size="sm" title="Add task" action={addTask.bind(null, matterId)} fields={[
         { name: "title", label: "Task", maxLength: 200 }, { name: "due", label: "Due date", type: "date", optional: true },
         { name: "person", label: "Who does it?", type: "select", defaultValue: userId, options: (people.data ?? []).map((p) => ({ value: p.id, label: p.full_name ?? "Team member" })) }]} />}>
         {tasks.data?.length ? <TaskList tasks={(tasks.data as unknown as Task[]).map((task) => ({ ...task, matter: null }))} /> : <p className="text-sm text-muted-foreground">{t("No tasks for this case.")}</p>}
-      </Card>
-      <Card title="Documents to sign" action={
+      </Card>}
+      {/* Documents sent earlier stay visible when signing is switched off. */}
+      {featuresOff.includes("signing") && !signatures.data?.length ? null : <Card title="Documents to sign" action={featuresOff.includes("signing") ? null :
         <FormSheet trigger="Send to sign" icon={<PenLine />} size="sm" title="Send a document to sign" submit="Send" action={sendForSigning.bind(null, matterId)}
           intro="The signer opens a private link, reads the document and signs on their phone. You both keep a record."
           fields={[
@@ -71,7 +74,7 @@ export async function MatterOfficeCards({ matterId }: { matterId: string }) {
             })}
           </ul>
         ) : <p className="text-sm text-muted-foreground">{t("Fee agreements, undertakings and consent letters can be signed here.")}</p>}
-      </Card>
+      </Card>}
       {isPrincipal && offices.length ? (
         <Card title="Office" action={<FormSheet key={matter.data?.office_id} trigger="Change" size="sm" title="Office" intro="The fees of this case are counted in this office's accounts." action={setMatterOffice.bind(null, matterId)}
           fields={[{ name: "office", label: "Office", type: "select", optional: true, placeholder: "Main office", options: offices.map((o) => ({ value: o.id, label: o.name })), defaultValue: matter.data?.office_id ?? "" }]} />}>

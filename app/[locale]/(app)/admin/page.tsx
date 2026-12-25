@@ -1,167 +1,90 @@
-import { redirect } from "next/navigation";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { isSuperAdmin } from "@/lib/server/access-control";
-import { Building2, IdCard, Megaphone, Users, Briefcase, FileText, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Building2, ChevronRight, ShieldCheck } from "lucide-react";
+import { GrowthCard } from "@/components/admin/growth-card";
+import { NeedsUpdate, Tiles } from "@/components/admin/parts";
 import Link from "@/components/i18n/link";
-import { AppPageHero } from "@/components/layout/app-page-shell";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
+import { Card } from "@/components/office/section";
+import { Button } from "@/components/ui/button";
+import { pkr } from "@/lib/money";
+import { formatSize, isRecent, loadFirms, loadPayments, loadUsers, moneyFigures, type AdminFirm } from "@/lib/server/platform";
+import { requireSuperAdmin } from "@/lib/server/super-admin";
+import { supabaseAdminClient } from "@/lib/supabase/admin";
+import { pakistanDate } from "@/lib/time";
 import { getT } from "#i18n";
 
+/** How many were made in each of the last six months, in Pakistan time. */
+function byMonth(dates: string[]) {
+  const [year, month] = pakistanDate().split("-").map(Number);
+  const counts = new Map<string, number>();
+  for (const date of dates) {
+    const key = pakistanDate(date).slice(0, 7);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return Array.from({ length: 6 }, (_, index) => {
+    const start = new Date(Date.UTC(year, month - 6 + index, 1));
+    return { label: start.toLocaleString("en", { month: "short", timeZone: "UTC" }), amount: counts.get(start.toISOString().slice(0, 7)) ?? 0 };
+  });
+}
+
 export default async function AdminPage() {
-  const t = await getT();
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
-
-  if (error || !user) {
-    redirect("/sign-in");
-  }
-
-  const isAdmin = await isSuperAdmin(user.id);
-  if (!isAdmin) {
-    redirect("/dashboard");
-  }
-
-  // Use admin client to bypass RLS - super admins need accurate platform stats
-  const { supabaseAdminClient } = await import("@/lib/supabase/admin");
-  const [firmsCount, usersCount, mattersCount, clientsCount, waitingListings] = await Promise.all([
-    supabaseAdminClient.from("firms").select("id", { count: "exact", head: true }),
-    supabaseAdminClient.from("profiles").select("id", { count: "exact", head: true }),
-    supabaseAdminClient.from("matters").select("id", { count: "exact", head: true }),
-    supabaseAdminClient.from("clients").select("id", { count: "exact", head: true }),
+  await requireSuperAdmin();
+  const [t, firms, users, payments, listings] = await Promise.all([
+    getT(), loadFirms(), loadUsers(), loadPayments(),
     supabaseAdminClient.from("lawyer_listings").select("id", { count: "exact", head: true }).or("status.eq.pending,and(status.eq.approved,card_path.not.is.null)"),
   ]);
+  if (!firms || !users || !payments) return <NeedsUpdate />;
+
+  const total = (pick: (firm: AdminFirm) => number) => firms.reduce((sum, firm) => sum + pick(firm), 0);
+  const recent = (items: { created_at: string }[]) => items.filter((item) => isRecent(item.created_at)).length;
+  const money = moneyFigures(firms, payments);
+  const todo = [
+    { label: "Lawyer listings to check", count: listings.count ?? 0, href: "/admin/lawyers" },
+    { label: "Firms with a payment due", count: firms.filter((firm) => firm.payment_due).length, href: "/admin/firms?show=payment_due" },
+    { label: "Firms at a limit of their plan", count: firms.filter((firm) => firm.full).length, href: "/admin/firms?show=full" },
+    { label: "Firms nobody used for 30 days", count: firms.filter((firm) => firm.quiet).length, href: "/admin/firms?show=quiet" },
+    { label: "Paused firms", count: firms.filter((firm) => firm.paused).length, href: "/admin/firms?show=paused" },
+    { label: "People who signed up but have no firm", count: users.filter((user) => !user.firm_id && !user.is_portal_client && !user.is_super_admin).length, href: "/admin/users?show=none" },
+  ].filter((item) => item.count > 0);
+  const months = { firms: byMonth(firms.map((firm) => firm.created_at)), users: byMonth(users.map((user) => user.created_at)) };
+  const localMonth = (data: typeof months.firms) => data.map((month) => ({ ...month, label: t.date(month.label) }));
 
   return (
-    <div className="flex flex-col gap-6">
+    <AppPageShell>
       <AppPageHero
-        icon={<Building2 />}
-        title={t("Super admin")}
-        actions={
-          <Button asChild>
-            <Link href="/admin/firms/create">
-              <Building2 className="h-4 w-4" />
-              {t("Create firm")}
-            </Link>
-          </Button>
-        }
+        icon={<ShieldCheck />} title="Super admin"
+        actions={<Button asChild><Link href="/admin/firms/create"><Building2 className="h-4 w-4" />{t("Create firm")}</Link></Button>}
       />
+      <Tiles items={[
+        { label: "Firms", value: firms.length, hint: t("{0} new in 30 days", [recent(firms)]) },
+        { label: "Active firms", value: firms.filter((firm) => firm.active_users > 0).length, hint: "Used in the last 30 days" },
+        { label: "Users", value: users.length, hint: t("{0} new in 30 days", [recent(users)]) },
+        { label: "Active users", value: users.filter((user) => isRecent(user.last_seen)).length, hint: "Used in the last 30 days" },
+        { label: "Cases", value: total((firm) => firm.cases), hint: t("{0} new in 30 days", [total((firm) => firm.new_cases)]) },
+        { label: "Clients", value: total((firm) => firm.clients), hint: t("Invoices: {0}", [total((firm) => firm.invoices)]) },
+        { label: "Files", value: formatSize(total((firm) => firm.storage_bytes)), hint: t("Documents: {0}", [total((firm) => firm.documents)]) },
+        { label: "Received this month", value: pkr(money.thisMonth), hint: t("Expected each month: {0}", [pkr(money.expected)]) },
+      ]} />
 
-      {/* Statistics */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t("Total Firms")}</CardTitle>
-            <Building2 className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{firmsCount.count ?? 0}</div>
-            <p className="text-xs text-muted-foreground">{t("Active firms on platform")}</p>
-          </CardContent>
+      {todo.length ? (
+        <Card title="Needs a look">
+          <ul className="divide-y divide-border">
+            {todo.map((item) => (
+              <li key={item.label}>
+                <Link href={item.href} className="flex min-h-12 items-center gap-3 py-2 hover:bg-muted/50">
+                  <span className="min-w-0 flex-1">{t(item.label)}</span>
+                  <span className="font-bold tabular-nums">{item.count}</span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Card>
+      ) : null}
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t("Total Users")}</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{usersCount.count ?? 0}</div>
-            <p className="text-xs text-muted-foreground">{t("All platform users")}</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t("Total Matters")}</CardTitle>
-            <Briefcase className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{mattersCount.count ?? 0}</div>
-            <p className="text-xs text-muted-foreground">{t("All cases across firms")}</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t("Total Clients")}</CardTitle>
-            <FileText className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{clientsCount.count ?? 0}</div>
-            <p className="text-xs text-muted-foreground">{t("All clients across firms")}</p>
-          </CardContent>
-        </Card>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <GrowthCard title="New firms each month" name="Firms" data={localMonth(months.firms)} />
+        <GrowthCard title="New users each month" name="Users" data={localMonth(months.users)} />
       </div>
-
-      {/* Quick Actions */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("All Users")}</CardTitle>
-            <CardDescription>{t("View all users, roles, and firm ownership")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild variant="outline" className="w-full">
-              <Link href="/admin/users" className="flex items-center justify-center">
-                <Users className="h-4 w-4 shrink-0" />
-                {t("View All Users")}
-                <ArrowRight className="ms-2 h-4 w-4 shrink-0" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("Firm Management")}</CardTitle>
-            <CardDescription>{t("View and manage all firms on the platform")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild variant="outline" className="w-full">
-              <Link href="/admin/firms" className="flex items-center justify-center">
-                {t("View All Firms")}
-                <ArrowRight className="ms-2 h-4 w-4 shrink-0" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("Send a Notice")}</CardTitle>
-            <CardDescription>{t("Message one person, one firm or everyone")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild variant="outline" className="w-full">
-              <Link href="/admin/notices" className="flex items-center justify-center">
-                <Megaphone className="h-4 w-4 shrink-0" />
-                {t("Write a Notice")}
-                <ArrowRight className="ms-2 h-4 w-4 shrink-0" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("Lawyer Listings")}</CardTitle>
-            <CardDescription>{t("{0} waiting to be checked", [waitingListings.count ?? 0])}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild variant="outline" className="w-full">
-              <Link href="/admin/lawyers" className="flex items-center justify-center">
-                <IdCard className="h-4 w-4 shrink-0" />
-                {t("Check Listings")}
-                <ArrowRight className="ms-2 h-4 w-4 shrink-0" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+    </AppPageShell>
   );
 }

@@ -27,10 +27,12 @@ type AppShellProps = {
   isSuperAdmin?: boolean;
   notifications: NotificationSummary[];
   timer?: RunningTimer | null;
+  /** Pages the firm's plan does not include. */
+  hidden?: string[];
   children: ReactNode;
 };
 
-export function AppShell({ firmName, isSuperAdmin = false, notifications, timer, children }: AppShellProps) {
+export function AppShell({ firmName, isSuperAdmin = false, notifications, timer, hidden = [], children }: AppShellProps) {
   const t = useT();
   const practice = firmName ?? "Your practice";
 
@@ -48,7 +50,7 @@ export function AppShell({ firmName, isSuperAdmin = false, notifications, timer,
           <Logo tone="light" subtitle={practice} />
         </Link>
         <div className="min-h-0 flex-1 overflow-y-auto [color-scheme:dark] [scrollbar-width:thin]">
-          <SidebarNav isSuperAdmin={isSuperAdmin} />
+          <SidebarNav isSuperAdmin={isSuperAdmin} hidden={hidden} />
         </div>
         <div className="shrink-0 border-t border-sidebar-border p-3">
           <SignOutButton
@@ -103,7 +105,7 @@ export function AppShell({ firmName, isSuperAdmin = false, notifications, timer,
         </main>
       </div>
 
-      <BottomNav isSuperAdmin={isSuperAdmin} />
+      <BottomNav isSuperAdmin={isSuperAdmin} hidden={hidden} />
     </div>
   );
 }

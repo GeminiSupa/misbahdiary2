@@ -3,10 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { matterStatusOptions } from "@/lib/constants/cases";
 import { fail, getMember, officeError, type Result, type Values } from "@/lib/server/office";
+import { whyMyFeatureOff } from "@/lib/server/firm-access";
 
 const isDate = (value?: string) => !value || /^\d{4}-\d{2}-\d{2}$/.test(value);
 
 export async function addTask(matterId: string | null, v: Values): Promise<Result> {
+  const off = await whyMyFeatureOff("tasks");
+  if (off) return fail(off);
   const { db, firmId, userId } = await getMember();
   const title = (v.title ?? "").trim().slice(0, 200);
   if (!title) return fail("Enter the task.");
@@ -34,6 +37,8 @@ export async function deleteTask(id: string): Promise<Result> {
 }
 
 export async function saveWorkflow(id: string | null, v: Values): Promise<Result> {
+  const off = await whyMyFeatureOff("tasks");
+  if (off) return fail(off);
   const { db, firmId, isPrincipal } = await getMember();
   if (!isPrincipal) return fail("Only the firm owner or a principal partner can do this.");
   const [event, action] = [v.event, v.event === "case_opened" || v.event === "case_status" ? v.caseAction : v.dateAction];
@@ -59,6 +64,8 @@ export async function saveWorkflow(id: string | null, v: Values): Promise<Result
 }
 
 export async function setWorkflowActive(id: string, active: boolean): Promise<Result> {
+  const off = await whyMyFeatureOff("tasks");
+  if (off) return fail(off);
   const { db } = await getMember();
   const { error } = await db.from("workflows").update({ active, ...(active ? { active_since: new Date().toISOString() } : {}) }).eq("id", id);
   if (error) return officeError("Could not save the automatic step", error);

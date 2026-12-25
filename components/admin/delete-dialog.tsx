@@ -50,7 +50,7 @@ export function DeleteDialog({
             <Label htmlFor={id}>{t("Type “{0}” to confirm", [phrase])}</Label>
             <Input id={id} value={typed} autoComplete="off" onChange={(event) => setTyped(event.target.value)} />
           </div>
-          {error ? <p role="alert" className="text-sm text-destructive">{t.msg(error)}</p> : null}
+          {error ? <p role="alert" className="max-h-40 overflow-y-auto whitespace-pre-line text-sm text-destructive">{error.split("\n").map(t.msg).join("\n")}</p> : null}
           <DialogFooter>
             <Button type="button" variant="outline" disabled={pending} onClick={onClose}>{t("Cancel")}</Button>
             <Button type="submit" variant="destructive" disabled={pending || typed.trim() !== phrase.trim()}>

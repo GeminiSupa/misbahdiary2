@@ -3,6 +3,7 @@ import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { generateJson, isGroqConfigured } from "@/lib/server/llm";
 import { legalDraftSystemPrompt } from "@/lib/ai/prompts";
+import { whyMyFeatureOff } from "@/lib/server/firm-access";
 
 const templateTypes = [
   "generic",
@@ -65,6 +66,9 @@ export async function POST(request: NextRequest) {
   if (authError || !user) {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
+
+  const off = await whyMyFeatureOff("ai");
+  if (off) return NextResponse.json({ message: off }, { status: 403 });
 
   let json: unknown;
   try {

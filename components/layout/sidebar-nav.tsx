@@ -12,7 +12,7 @@ const groups = [
   { label: "Support", items: supportNav },
 ];
 
-export function SidebarNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
+export function SidebarNav({ isSuperAdmin, hidden }: { isSuperAdmin: boolean; hidden: string[] }) {
   const t = useT();
   const pathname = usePathname();
 
@@ -22,7 +22,7 @@ export function SidebarNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
         <div key={group.label}>
           <p className="mb-1.5 px-3 text-xs font-medium text-sidebar-foreground/60">{t(group.label)}</p>
           <ul className="space-y-0.5">
-            {group.items.map((item) => {
+            {group.items.filter((item) => !hidden.includes(item.href)).map((item) => {
               const Icon = item.icon;
               const active = isNavActive(pathname, item.href);
               return (

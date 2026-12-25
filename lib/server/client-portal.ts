@@ -1,6 +1,7 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
 import type { User } from "@supabase/supabase-js";
+import { whyFeatureOff } from "@/lib/server/firm-access";
 
 export type ClientRole = "client" | "lawyer_admin";
 
@@ -68,7 +69,7 @@ export async function requireClientPortalAccess(): Promise<{
   }
 
   const client = await getClientFromUser(user.id);
-  if (!client) {
+  if (!client || (await whyFeatureOff(client.firm_id, "portal"))) {
     const forbiddenError = new Error("Forbidden");
     (forbiddenError as Error & { status?: number }).status = 403;
     throw forbiddenError;

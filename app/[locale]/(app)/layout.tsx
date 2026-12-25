@@ -4,6 +4,9 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { AppShell } from "@/components/layout/app-shell";
 import { LanguageSync } from "@/components/i18n/language-sync";
 import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
+import { PausedScreen } from "@/components/layout/paused-screen";
+import { FEATURES, FEATURE_KEYS } from "@/lib/constants/plans";
+import { getFirmAccess } from "@/lib/server/firm-access";
 
 export const metadata: Metadata = {
   robots: {
@@ -81,8 +84,12 @@ export default async function AppLayout({
     readAt: notification.read_at,
   }));
 
+  const access = firmId ? await getFirmAccess(firmId) : null;
+  if (access?.paused && !isSuperAdmin) return <PausedScreen firmName={firm?.name ?? ""} />;
+  const hidden = FEATURE_KEYS.filter((key) => access?.featuresOff.includes(key)).flatMap((key) => FEATURES[key].href ?? []);
+
   return (
-    <AppShell firmName={firm?.name} isSuperAdmin={isSuperAdmin} notifications={notificationSummaries} timer={timer}>
+    <AppShell firmName={firm?.name} isSuperAdmin={isSuperAdmin} notifications={notificationSummaries} timer={timer} hidden={hidden}>
       <LanguageSync saved={profile?.language_preference ?? null} />
       {children}
     </AppShell>

@@ -15,6 +15,7 @@ import { Banknote } from "lucide-react";
 import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
 import { getT } from "#i18n";
 import { pageMetadata } from "@/lib/i18n/metadata";
+import { getFirmAccess } from "@/lib/server/firm-access";
 
 export const generateMetadata = pageMetadata({
   title: "Billing",
@@ -44,6 +45,7 @@ export default async function BillingPage() {
 
   const { data: firm } = await supabase.from("firms").select("owner_id").eq("id", profile.firm_id).maybeSingle();
   const canManage = firm?.owner_id === user.id || profile.role === "principal_partner";
+  const paymentLinks = !(await getFirmAccess(profile.firm_id)).featuresOff.includes("payment_links");
   const today = pakistanDate();
 
   const { data: invoices } = await supabase
@@ -228,6 +230,7 @@ export default async function BillingPage() {
           matters={matterOptions}
           unbilledTimeEntries={unbilledEntries}
           canManage={canManage}
+          paymentLinks={paymentLinks}
         />
       </section>
 

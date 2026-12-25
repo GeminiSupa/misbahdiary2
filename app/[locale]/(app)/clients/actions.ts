@@ -320,7 +320,7 @@ export async function uploadClientDocument(formData: FormData) {
     await supabase.storage.from(DOCUMENT_BUCKET).remove([path]);
     return {
       success: false,
-      message: `Unable to save document metadata: ${insertError.message}`,
+      message: publicError("Unable to save document metadata", insertError),
     };
   }
 

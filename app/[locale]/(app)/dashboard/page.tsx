@@ -15,6 +15,7 @@ import { canBeListed } from "@/lib/server/lawyer-listings";
 import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
 import { getT } from "#i18n";
 import { pageMetadata } from "@/lib/i18n/metadata";
+import { getFirmAccess } from "@/lib/server/firm-access";
 
 type KpiRow = {
   label: string;
@@ -275,6 +276,10 @@ export default async function DashboardPage() {
         isVisible: true,
       },
     ];
+  }
+
+  if ((await getFirmAccess(profile.firm_id)).featuresOff.includes("ai")) {
+    widgets = widgets.map((widget) => (widget.type === "ai_assistant" ? { ...widget, isVisible: false } : widget));
   }
 
   const isNewFirm = totalClientsCount === 0 && activeMattersCount === 0;

@@ -3,8 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { monthlySalaryTax } from "@/lib/payroll-tax";
 import { fail, getMember, money, officeError, type Result, type Values } from "@/lib/server/office";
+import { whyMyFeatureOff } from "@/lib/server/firm-access";
 
 export async function saveEmployee(id: string | null, v: Values): Promise<Result> {
+  const off = await whyMyFeatureOff("payroll");
+  if (off) return fail(off);
   const { db, firmId, isPrincipal } = await getMember();
   if (!isPrincipal) return fail("Only the firm owner or a principal partner can do this.");
   const salary = money(v.salary), allowances = money(v.allowances), eobiEmployee = money(v.eobiEmployee), eobiEmployer = money(v.eobiEmployer);
@@ -24,6 +27,8 @@ export async function saveEmployee(id: string | null, v: Values): Promise<Result
 }
 
 export async function setEmployeeActive(id: string, active: boolean): Promise<Result> {
+  const off = await whyMyFeatureOff("payroll");
+  if (off) return fail(off);
   const { db, firmId } = await getMember();
   const { error } = await db.from("payroll_employees").update({ active }).eq("id", id).eq("firm_id", firmId);
   if (error) return officeError("Could not save the employee", error);
@@ -34,6 +39,8 @@ export async function setEmployeeActive(id: string, active: boolean): Promise<Re
 export type SlipInput = { employee: string; bonus: string; deduction: string };
 
 export async function paySalaries(month: string, paidOn: string, account: string, slips: SlipInput[]): Promise<Result> {
+  const off = await whyMyFeatureOff("payroll");
+  if (off) return fail(off);
   const { db, firmId } = await getMember();
   if (!/^\d{4}-\d{2}$/.test(month)) return fail("Choose a month.");
   if (!slips.length) return fail("Choose at least one person to pay.");

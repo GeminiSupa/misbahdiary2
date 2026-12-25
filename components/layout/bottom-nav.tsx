@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 import { useT } from "#i18n";
 
 /** Thumb-reachable tab bar. The four daily sections, everything else under "More". */
-export function BottomNav({ isSuperAdmin }: { isSuperAdmin: boolean }) {
+export function BottomNav({ isSuperAdmin, hidden }: { isSuperAdmin: boolean; hidden: string[] }) {
   const t = useT();
-  const moreItems = [...(isSuperAdmin ? adminNav : []), ...workNav, ...supportNav];
+  const moreItems = [...(isSuperAdmin ? adminNav : []), ...workNav.filter((item) => !hidden.includes(item.href)), ...supportNav];
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
   const moreActive = moreItems.some((item) => isNavActive(pathname, item.href));

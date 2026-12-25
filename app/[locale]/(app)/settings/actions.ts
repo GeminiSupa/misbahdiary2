@@ -9,6 +9,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { logPasswordChanged, logUserUpdated, logUserDeleted } from "@/lib/audit/logger";
 import { billingSettingsSchema } from "@/lib/validation/settings";
 import { formatDateTime } from "@/lib/time";
+import { getFirmAccess } from "@/lib/server/firm-access";
 
 const profileSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
@@ -349,6 +350,23 @@ export async function createInvitation(values: z.infer<typeof invitationSchema>)
     return {
       message: "Only Firm Owners and Principal Partners can send invitations to add team members.",
     };
+  }
+
+  // The database checks the limit again when the invitation is accepted.
+  const { maxUsers } = await getFirmAccess(profile.firm_id);
+  if (maxUsers > 0) {
+    const [members, invited] = await Promise.all([
+      supabase.from("profiles").select("id", { count: "exact", head: true }).eq("firm_id", profile.firm_id),
+      supabase
+        .from("firm_invitations")
+        .select("id", { count: "exact", head: true })
+        .eq("firm_id", profile.firm_id)
+        .eq("status", "pending")
+        .gt("expires_at", new Date().toISOString()),
+    ]);
+    if ((members.count ?? 0) + (invited.count ?? 0) >= maxUsers) {
+      return { message: `This firm has reached its limit of users (${maxUsers}). Contact us to add more.` };
+    }
   }
 
   const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 7).toISOString();

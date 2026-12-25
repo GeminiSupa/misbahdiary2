@@ -11,6 +11,7 @@ import {
   sendClientPortalMagicLink,
   validatePortalEmail,
 } from "@/lib/server/client-portal-auth";
+import { whyFeatureOff } from "@/lib/server/firm-access";
 
 type EnablePortalBody = {
   password?: unknown;
@@ -75,6 +76,9 @@ export async function POST(
         { status: 403 },
       );
     }
+
+    const off = await whyFeatureOff(profile.firm_id, "portal");
+    if (off) return NextResponse.json({ message: off }, { status: 403 });
 
     if (wantsPassword) {
       const allowed = await canSetClientPortalCredentials(user.id, profile.firm_id);

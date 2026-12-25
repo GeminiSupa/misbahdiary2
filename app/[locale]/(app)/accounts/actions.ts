@@ -2,10 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { fail, getMember, money, officeError, type Result, type Values } from "@/lib/server/office";
+import { whyMyFeatureOff } from "@/lib/server/firm-access";
 
 const orNull = (value?: string) => value || null;
 
 async function run(context: string, name: string, args: Record<string, unknown> = {}): Promise<Result> {
+  const off = await whyMyFeatureOff("accounts");
+  if (off) return fail(off);
   const { db } = await getMember();
   const { error } = await db.rpc(name, args);
   if (error) return officeError(context, error);
@@ -62,6 +65,8 @@ export const addAccount = async (v: Values) => run("Could not add the account", 
 export const setReceiptsAccount = async (v: Values) => run("Could not save the account", "ledger_set_receipts", { p_account: v.account });
 
 export async function addOffice(v: Values): Promise<Result> {
+  const off = await whyMyFeatureOff("accounts");
+  if (off) return fail(off);
   const { db, firmId, isPrincipal } = await getMember();
   if (!isPrincipal) return fail("Only the firm owner or a principal partner can do this.");
   const name = (v.name ?? "").trim().slice(0, 80);

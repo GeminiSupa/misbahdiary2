@@ -7,6 +7,7 @@ import {
   portalPasswordSchema,
   updateAuthUserPortalPassword,
 } from "@/lib/server/client-portal-auth";
+import { whyFeatureOff } from "@/lib/server/firm-access";
 
 type Body = { password?: unknown };
 
@@ -51,6 +52,9 @@ export async function POST(
     if (profileError || !profile?.firm_id) {
       return NextResponse.json({ message: "You must belong to a firm." }, { status: 403 });
     }
+
+    const off = await whyFeatureOff(profile.firm_id, "portal");
+    if (off) return NextResponse.json({ message: off }, { status: 403 });
 
     const allowed = await canSetClientPortalCredentials(user.id, profile.firm_id);
     if (!allowed) {

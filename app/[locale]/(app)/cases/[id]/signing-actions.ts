@@ -8,11 +8,14 @@ import { createAccessToken } from "@/lib/server/enquiries";
 import { fail, getMember, officeError, type Result, type Values } from "@/lib/server/office";
 import { isRateLimited } from "@/lib/server/rate-limit";
 import { CASE_FILES, fingerprint, officeAdmin } from "@/lib/server/signing";
+import { whyMyFeatureOff } from "@/lib/server/firm-access";
 
 const DAYS = 14;
 
 /** RLS decides whether this person can see the case; the record itself is written by the server. */
 export async function sendForSigning(matterId: string, v: Values): Promise<Result> {
+  const off = await whyMyFeatureOff("signing");
+  if (off) return fail(off);
   const { db, firmId, firmName, userId } = await getMember();
   const title = (v.title ?? "").trim().slice(0, 160), signer = (v.signer ?? "").trim().slice(0, 120), email = (v.email ?? "").trim().toLowerCase();
   if (!title || !signer) return fail("Enter a title and the name of the signer.");

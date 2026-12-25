@@ -49,6 +49,8 @@ type InvoiceBoardProps = {
   unbilledTimeEntries: TimeEntry[];
   /** Firm owners and principal partners may edit, void and delete. */
   canManage: boolean;
+  /** False when the firm's plan has no payment links. */
+  paymentLinks: boolean;
 };
 
 const TABS = [
@@ -126,6 +128,7 @@ function InvoiceCard({
   matters,
   unbilledTimeEntries,
   canManage,
+  paymentLinks,
 }: { invoice: InvoiceRecord } & Omit<InvoiceBoardProps, "invoices">) {
   const t = useT();
   const outstanding = Math.max(invoice.totalAmount - invoice.amountPaid, 0);
@@ -173,7 +176,7 @@ function InvoiceCard({
             {t("PDF")}
           </a>
         </Button>
-        {unpaid ? <PaymentLinkButton invoiceId={invoice.id} invoiceNumber={invoice.invoiceNumber} /> : null}
+        {unpaid && paymentLinks ? <PaymentLinkButton invoiceId={invoice.id} invoiceNumber={invoice.invoiceNumber} /> : null}
         {canManage ? (<>
             <EditInvoiceSheet
               // A fresh form whenever the saved invoice changes.

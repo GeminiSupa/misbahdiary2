@@ -1,9 +1,8 @@
 import Link from "@/components/i18n/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, IdCard } from "lucide-react";
+import { IdCard } from "lucide-react";
 import { ListingReviewCard, type ReviewListing } from "@/components/directory/listing-review-card";
 import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
-import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -55,13 +54,6 @@ export default async function AdminLawyersPage({ searchParams }: { searchParams:
         icon={<IdCard />}
         title={t("Lawyer listings")}
         description={t("Give the badge only after checking the licence with the bar council.")}
-        actions={
-          <Button asChild variant="outline">
-            <Link href="/admin">
-              <ArrowLeft className="h-4 w-4" />{" "}{t("Super admin")}
-            </Link>
-          </Button>
-        }
       />
       <nav aria-label={t("Listing status")} className="flex flex-wrap gap-1">
         {TABS.map((tab) => (
