@@ -4,9 +4,10 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { getBlogAuthorPath, getBlogAuthorProfileByName } from "@/lib/blog-authors";
 import { extractBlogFaqs, prepareArticleHtml, readingMinutes } from "@/lib/blog-content-utils";
 import { addArticleLinks } from "@/lib/blog-links";
-import { absoluteBlogImageUrl, getAllBlogSlugs, getBlogPost, getRelatedPosts, inferBlogLanguage, shortTitle } from "@/lib/blog-posts";
-import { BLOG_TOPICS, getBlogTopic } from "@/lib/blog-topics";
+import { absoluteBlogImageUrl, getAllBlogSlugs, getRelatedPosts, inferBlogLanguage, shortTitle, topicOf } from "@/lib/blog-posts";
+import { BLOG_TOPICS } from "@/lib/blog-topics";
 import { SITE_NAME, SITE_PUBLISHER, breadcrumbs, faqPage, getSiteUrl } from "@/lib/seo";
+import { findPost, getAllPosts } from "@/lib/server/ux4u-articles";
 
 const baseUrl = getSiteUrl();
 
@@ -17,13 +18,14 @@ type Props = {
 /** WhatsApp, Facebook, LinkedIn and Google do not use SVG pictures. */
 const shareImageOf = (image: string) => absoluteBlogImageUrl(image.endsWith(".svg") ? "/og-image.png" : image, baseUrl);
 
+/** Only the built-in articles. Pages of articles from UX4U are made on their first visit. */
 export async function generateStaticParams() {
   return getAllBlogSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const post = getBlogPost(slug);
+  const post = await findPost(slug);
   if (!post) return { title: "Post Not Found" };
   const language = inferBlogLanguage(post);
   const authorProfile = getBlogAuthorProfileByName(post.author);
@@ -32,10 +34,11 @@ export async function generateMetadata({ params }: Props) {
     : undefined;
   const shareImage = shareImageOf(post.image);
   const title = shortTitle(post);
+  const description = post.seoDescription ?? post.description;
   return {
     // Google cuts titles at about 60 characters, so long ones go without the site name.
     title: title.length > 45 ? { absolute: title } : title,
-    description: post.description,
+    description,
     keywords: post.keywords,
     authors: post.author
       ? [{ name: post.author, ...(authorUrl ? { url: authorUrl } : {}) }]
@@ -54,7 +57,7 @@ export async function generateMetadata({ params }: Props) {
     robots: { index: true, follow: true },
     openGraph: {
       title,
-      description: post.description,
+      description,
       url: `${baseUrl}/blog/${post.slug}`,
       type: "article",
       siteName: "Lawyer Diary",
@@ -74,7 +77,7 @@ export async function generateMetadata({ params }: Props) {
     twitter: {
       card: "summary_large_image",
       title,
-      description: post.description,
+      description,
       images: [shareImage],
     },
   };
@@ -82,11 +85,11 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getBlogPost(slug);
+  const post = await findPost(slug);
   if (!post) notFound();
 
   const isUrdu = inferBlogLanguage(post) === "ur";
-  const topic = getBlogTopic(slug);
+  const topic = topicOf(post);
   const content = post.content.trim();
   const { html, toc } = prepareArticleHtml(addArticleLinks(content, `/blog/${slug}`));
   const faqs = extractBlogFaqs(content);
@@ -142,7 +145,7 @@ export default async function BlogPostPage({ params }: Props) {
           contentHtml={html}
           postUrl={postUrl}
           translationHref={post.translation ? `/blog/${post.translation}` : undefined}
-          related={getRelatedPosts(slug).map((item) => ({ href: `/blog/${item.slug}`, title: item.title, description: item.description }))}
+          related={getRelatedPosts(post, await getAllPosts()).map((item) => ({ href: `/blog/${item.slug}`, title: item.title, description: item.description }))}
           isUrdu={isUrdu}
         />
       </main>

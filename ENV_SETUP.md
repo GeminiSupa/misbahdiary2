@@ -64,6 +64,13 @@ Create a widget at Cloudflare Dashboard → Turnstile → Add widget, and add yo
 production domain plus `localhost`. When both values are blank the CAPTCHA is
 skipped (handy for local development) and a warning is logged in production.
 
+## Articles from UX4U (optional)
+
+- **CONTENT_API_KEY**: lets the UX4U dashboard publish articles on this blog. 32 characters or more, the same
+  value as `VAKEELDIARY_CONTENT_KEY` in UX4U. It opens nothing but those articles.
+
+Run `supabase/migrations/20261229_ux4u_articles.sql` in Supabase first.
+
 ## Database security migration
 
 `supabase/migrations/20261202_security_hardening.sql` must be applied to the

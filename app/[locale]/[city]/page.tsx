@@ -18,6 +18,7 @@ import { getT } from "#i18n";
 
 type Props = { params: Promise<{ city: string }> };
 
+export const dynamicParams = false;
 export const generateStaticParams = () => CITY_SLUGS.map((city) => ({ city }));
 
 const titleFor = (city: string) => `Free Case Diary for Advocates in ${city}`;

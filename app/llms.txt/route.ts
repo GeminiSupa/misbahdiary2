@@ -1,18 +1,20 @@
-import { COMPARISON_PATH, HOW_TO_PATH, LISTED_POSTS } from "@/lib/blog-posts";
-import { getBlogTopic, type BlogTopic } from "@/lib/blog-topics";
+import { COMPARISON_PATH, HOW_TO_PATH, topicOf } from "@/lib/blog-posts";
+import type { BlogTopic } from "@/lib/blog-topics";
 import { CITY_PAGES } from "@/lib/city-pages";
 import { FEATURES, featurePath } from "@/lib/features";
 import { OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
 import { BRAND_ALIASES, SITE_NAME, getSiteUrl } from "@/lib/seo";
+import { getListedPosts } from "@/lib/server/ux4u-articles";
 
 export const dynamic = "force-static";
 
 /** A plain summary of the public site for AI assistants (llmstxt.org). Facts only, the same ones the pages state. */
-export function GET() {
+export async function GET() {
+  const listed = await getListedPosts();
   const base = getSiteUrl();
   const link = (label: string, path: string, note: string) => `- [${label}](${base}${path}): ${note}`;
   const articles = (...topics: BlogTopic[]) =>
-    LISTED_POSTS.filter((post) => topics.includes(getBlogTopic(post.slug))).map((post) => link(post.title, `/blog/${post.slug}`, post.description));
+    listed.filter((post) => topics.includes(topicOf(post))).map((post) => link(post.title, `/blog/${post.slug}`, post.description));
   const body = [
     `# ${SITE_NAME}`,
     "",

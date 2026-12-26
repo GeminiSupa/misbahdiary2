@@ -1,5 +1,5 @@
 import { LEGAL_POSTS } from "@/lib/blog-posts-legal";
-import { getBlogTopic } from "@/lib/blog-topics";
+import { getBlogTopic, type BlogTopic } from "@/lib/blog-topics";
 
 /** The comparison linked from the home page, footer and lawyer pages. */
 export const COMPARISON_PATH = "/blog/best-law-firm-software-pakistan-odoo-mycase-netsuite";
@@ -18,6 +18,11 @@ export type BlogPost = {
   /** Shorter title for search results, which cut off at about 60 characters. */
   seoTitle?: string;
   description: string;
+  /** Description for search results, when it differs from the one readers see. */
+  seoDescription?: string;
+  /** Set on articles from UX4U. Built-in articles get theirs from their title and lib/blog-topics.ts. */
+  lang?: BlogLanguage;
+  topic?: BlogTopic;
   /** The page that covers the same subject best, when it is not this article. */
   canonicalPath?: string;
   publishedAt: string;
@@ -4017,14 +4022,18 @@ export function getAllBlogSlugs(): string[] {
 }
 
 export function inferBlogLanguage(
-  post: Pick<BlogPost, "title" | "content">,
+  post: Pick<BlogPost, "title" | "content" | "lang">,
 ): BlogLanguage {
+  if (post.lang) return post.lang;
+
   if (/\blang\s*=\s*["']ur["']/i.test(post.content)) {
     return "ur";
   }
 
   return /[\u0600-\u06FF]/.test(post.title) ? "ur" : "en";
 }
+
+export const topicOf = (post: BlogPost): BlogTopic => post.topic ?? getBlogTopic(post.slug);
 
 /** The title for search results and page lists. */
 export const shortTitle = (post: BlogPost) => post.seoTitle ?? post.title;
@@ -4036,15 +4045,13 @@ export const LISTED_POSTS = BLOG_POSTS.filter((post) => !post.canonicalPath);
  * The next articles in the same language, same topic first. Each article links to the
  * ones after it in a ring, so every article also receives links.
  */
-export function getRelatedPosts(slug: string, count = 4): BlogPost[] {
-  const current = getBlogPost(slug);
-  if (!current) return [];
+export function getRelatedPosts(current: BlogPost, posts: BlogPost[], count = 4): BlogPost[] {
   const language = inferBlogLanguage(current);
-  const topic = getBlogTopic(slug);
-  const start = BLOG_POSTS.indexOf(current);
-  const ring = [...BLOG_POSTS.slice(start + 1), ...BLOG_POSTS.slice(0, start)].filter(
+  const topic = topicOf(current);
+  const start = posts.findIndex((post) => post.slug === current.slug);
+  const ring = [...posts.slice(start + 1), ...posts.slice(0, Math.max(start, 0))].filter(
     (post) => !post.canonicalPath && inferBlogLanguage(post) === language,
   );
-  const sameTopic = ring.filter((post) => getBlogTopic(post.slug) === topic);
+  const sameTopic = ring.filter((post) => topicOf(post) === topic);
   return [...sameTopic, ...ring.filter((post) => !sameTopic.includes(post))].slice(0, count);
 }

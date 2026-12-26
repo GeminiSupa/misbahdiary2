@@ -27,7 +27,7 @@ export function extractH2Toc(html: string): BlogTocItem[] {
   while ((m = re.exec(html)) !== null) {
     const text = stripTags(m[1]);
     if (!text) continue;
-    items.push({ id: slugifyHeading(text, index), text });
+    items.push({ id: slugifyHeading(text, index), text: plainText(text) });
     index += 1;
   }
   return items;
@@ -68,6 +68,6 @@ const plainText = (html: string) =>
 
 /** The questions and answers readers see under "Common Questions", "FAQs" or "عام سوالات", for structured data. */
 export function extractBlogFaqs(html: string): { question: string; answer: string }[] {
-  const section = /<h2[^>]*>(?:Common Questions|عام سوالات|FAQs?\b[^<]*|Frequently Asked Questions[^<]*)<\/h2>([\s\S]*?)(?=<h2|$)/i.exec(html)?.[1] ?? "";
+  const section = /<h2[^>]*>(?:Common Questions|عام سوالات|FAQs?\b[^<]*|Frequently Asked Questions[^<]*)<\/h2>([\s\S]*?)(?=<h2|<hr|$)/i.exec(html)?.[1] ?? "";
   return [...section.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3|$)/g)].map((match) => ({ question: plainText(match[1]), answer: plainText(match[2]) }));
 }

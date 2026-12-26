@@ -1,11 +1,12 @@
 import Link from "@/components/i18n/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PageHero } from "@/components/marketing/blocks";
-import { LISTED_POSTS, inferBlogLanguage, type BlogPost } from "@/lib/blog-posts";
-import { BLOG_TOPICS, BLOG_TOPIC_KEYS, getBlogTopic } from "@/lib/blog-topics";
+import { inferBlogLanguage, topicOf, type BlogPost } from "@/lib/blog-posts";
+import { BLOG_TOPICS, BLOG_TOPIC_KEYS } from "@/lib/blog-topics";
 import { pageMetadata } from "@/lib/i18n/metadata";
 import { BRAND_SEARCH_TERMS, SITE_NAME, breadcrumbs, getSiteUrl } from "@/lib/seo";
-import { useT } from "#i18n";
+import { getListedPosts } from "@/lib/server/ux4u-articles";
+import { getT, useT } from "#i18n";
 
 const baseUrl = getSiteUrl();
 const title = "Legal Blog for Pakistan: Guides for Lawyers and Clients";
@@ -25,7 +26,7 @@ export const generateMetadata = pageMetadata({
   },
 });
 
-const structuredData = {
+const structuredData = (listed: BlogPost[]) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -36,7 +37,7 @@ const structuredData = {
       isPartOf: { "@type": "WebSite", name: SITE_NAME, url: baseUrl },
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: LISTED_POSTS.map((post, index) => ({
+        itemListElement: listed.map((post, index) => ({
           "@type": "ListItem",
           position: index + 1,
           url: `${baseUrl}/blog/${post.slug}`,
@@ -46,7 +47,7 @@ const structuredData = {
     },
     breadcrumbs(["Blog", "/blog"]),
   ],
-};
+});
 
 function PostLink({ post }: { post: BlogPost }) {
   const t = useT();
@@ -70,17 +71,18 @@ function PostLink({ post }: { post: BlogPost }) {
   );
 }
 
-export default function BlogPage() {
-  const t = useT();
+export default async function BlogPage() {
+  const t = await getT();
+  const listed = await getListedPosts();
   // Each article is written in one language. The reader's own language comes first, then the newest.
-  const posts = [...LISTED_POSTS].sort(
+  const posts = [...listed].sort(
     (a, b) =>
       Number(inferBlogLanguage(b) === t.locale) - Number(inferBlogLanguage(a) === t.locale) ||
       (b.updatedAt ?? b.publishedAt).localeCompare(a.updatedAt ?? a.publishedAt),
   );
   return (
     <>
-      <JsonLd data={structuredData} />
+      <JsonLd data={structuredData(listed)} />
       <main>
         <PageHero title="Law in Pakistan, in plain words" intro="Cause lists, time limits, cheques, inheritance, property and police matters, and guides for running a law practice.">
           <Link href="/guides" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand px-6 font-semibold text-brand-navy hover:bg-[#ffa02e]">{t("Step-by-step legal guides")}</Link>
@@ -103,7 +105,7 @@ export default function BlogPage() {
               <h2 id={`${topic}-title`} className="text-2xl font-bold sm:text-3xl">{t(BLOG_TOPICS[topic].label)}</h2>
               <p className="mt-1 text-lg text-muted-foreground">{t(BLOG_TOPICS[topic].text)}</p>
               <ul className="mt-5 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
-                {posts.filter((post) => getBlogTopic(post.slug) === topic).map((post) => <PostLink key={post.slug} post={post} />)}
+                {posts.filter((post) => topicOf(post) === topic).map((post) => <PostLink key={post.slug} post={post} />)}
               </ul>
             </section>
           ))}

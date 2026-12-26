@@ -21,7 +21,8 @@ const nastaliq = Noto_Nastaliq_Urdu({
   preload: false,
 });
 
-export const dynamicParams = false;
+// No "dynamicParams = false" here: it would apply to every page below, and new articles from UX4U would
+// be "not found" until the next deployment. The layout refuses unknown languages itself.
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 
 const metadata: Metadata = {

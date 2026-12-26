@@ -18,6 +18,8 @@ type Props = {
 
 const baseUrl = getSiteUrl();
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return BLOG_AUTHOR_PROFILES.map(({ slug }) => ({ slug }));
 }

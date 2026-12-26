@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BLOG_POSTS, LISTED_POSTS, inferBlogLanguage } from "@/lib/blog-posts";
+import { BLOG_POSTS, inferBlogLanguage } from "@/lib/blog-posts";
 import { CITY_PAGES_CHECKED_ON } from "@/lib/city-pages";
 import { CITY_SLUGS } from "@/lib/constants/city-slugs";
 import { CITY_DATA } from "@/lib/city-data";
@@ -8,6 +8,7 @@ import { FEATURES, featurePath } from "@/lib/features";
 import { hasUrduAddress, localizeHref } from "@/lib/i18n/config";
 import { getSiteUrl } from "@/lib/seo";
 import { getListingSitemapEntries } from "@/lib/server/lawyer-listings";
+import { getListedPosts } from "@/lib/server/ux4u-articles";
 import { BLOG_AUTHOR_PROFILES, getBlogAuthorPath } from "@/lib/blog-authors";
 
 const baseUrl = getSiteUrl();
@@ -15,7 +16,8 @@ const baseUrl = getSiteUrl();
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const blogUrls: MetadataRoute.Sitemap = LISTED_POSTS.map((p) => ({
+  const listedPosts = await getListedPosts();
+  const blogUrls: MetadataRoute.Sitemap = listedPosts.map((p) => ({
     url: `${baseUrl}/blog/${p.slug}`,
     lastModified: new Date(p.updatedAt ?? p.publishedAt),
     ...(p.translation
@@ -36,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
-  const latestBlogUpdate = BLOG_POSTS.reduce(
+  const latestBlogUpdate = [...BLOG_POSTS, ...listedPosts].reduce(
     (latest, post) => {
       const candidate = new Date(post.updatedAt ?? post.publishedAt);
       return candidate > latest ? candidate : latest;

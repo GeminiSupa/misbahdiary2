@@ -33,6 +33,7 @@ const PUBLIC_ROUTES = [
   "/api/auth/magic-redirect",
   "/api/client/request-link",
   "/api/contact",
+  "/api/content",
   "/api/exchange-rates",
   "/privacy",
   "/security",
