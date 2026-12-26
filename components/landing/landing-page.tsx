@@ -1,29 +1,23 @@
 import Image from "next/image";
 import Link from "@/components/i18n/link";
-import localFont from "next/font/local";
 import {
   ArrowRight, BadgeCheck, BookOpenCheck, CalendarPlus, Inbox, Link2, LockKeyhole, MapPin, Pencil, PenLine, Plus, ReceiptText, Search, ShieldCheck, Smartphone, Sparkles, Timer, UserRoundCheck, UsersRound,
 } from "lucide-react";
 import "@/components/landing/landing.css";
 import { AppScreenshot } from "@/components/landing/app-screenshot";
+import { AiDemo } from "@/components/landing/ai-demo";
 import { DayStory } from "@/components/landing/day-story";
 import { FirmTour } from "@/components/landing/firm-tour";
+import { landingFont } from "@/components/landing/font";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { WHATSAPP_CUSTOM_URL, WhatsAppIcon } from "@/components/landing/whatsapp-button";
 import { CityLinks, FreeNote } from "@/components/marketing/blocks";
-import { COMPARISON_PATH, HOW_TO_PATH, blogPathIn } from "@/lib/blog-posts";
+import { COMPARISON_PATH, HOW_TO_PATH, blogPathIn, type BlogPost } from "@/lib/blog-posts";
 import { BRAND_COLORS, BRAND_MARK_PATHS, BRAND_MARK_VIEWBOX } from "@/lib/brand-mark";
 import { MAX_OTHER_CITIES, directoryCities, practiceAreaOptions } from "@/lib/constants/directory";
 import { cn } from "@/lib/utils";
 import { useT } from "#i18n";
-
-const landingFont = localFont({
-  src: "../../app/fonts/schibsted-grotesk-latin-wght-normal.woff2",
-  weight: "400 900",
-  variable: "--font-landing",
-  display: "swap",
-});
 
 const FACTS = [
   { icon: ReceiptText, title: "Invoices in PKR", text: "Numbered invoices as PDF, part payments, and a clear overdue list." },
@@ -61,17 +55,9 @@ const CITIES = [
   { city: "Karachi", court: "Sindh High Court", slug: "karachi" },
 ];
 
-export type LandingArticle = {
-  slug: string;
-  title: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-};
-
 type LandingPageProps = {
   faqs: { question: string; answer: string }[];
-  articles: LandingArticle[];
+  articles: BlogPost[];
 };
 
 const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -181,7 +167,10 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
               <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
                 {t("Not a foreign system with the currency changed. Courts, case numbers, stages and fees work the way you already write them.")}
               </p>
-              <Link href={blogPathIn(t.locale, COMPARISON_PATH)} className="mt-4 flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
+              <Link href="/features" className="mt-4 flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
+                {t("See all features")} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+              <Link href={blogPathIn(t.locale, COMPARISON_PATH)} className="flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
                 {t("Compare with Odoo, MyCase and NetSuite")} <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
               <Link href={blogPathIn(t.locale, HOW_TO_PATH)} className="flex min-h-11 items-center gap-2 text-lg font-semibold text-brand-text hover:underline">
@@ -191,6 +180,21 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
               <CityLinks className="mt-1 inline-flex min-h-11 items-center text-lg text-brand-text underline underline-offset-4" />
             </div>
             <FactList facts={FACTS} />
+          </div>
+        </section>
+
+        <section id="ai" className="bg-brand-navy py-16 text-white sm:py-24">
+          <div className={cn(wrap, "grid items-center gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-14")}>
+            <div>
+              <h2 className={heading}>{t("Rough notes in. First draft out.")}</h2>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-white/80">
+                {t("Write the story the way your client told it. The assistant fills in the case details, prepares a draft, and lists what it still needs to know. You check it and correct it.")}
+              </p>
+              <Link href="/features/ai-legal-assistant" className="mt-4 inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-brand hover:underline">
+                {t("How the AI assistant works")} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            </div>
+            <AiDemo />
           </div>
         </section>
 
@@ -285,7 +289,7 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                         <span className="block text-2xl font-bold tracking-tight">{t("Lawyers in {0}", [t(city)])}</span>
                         <span className="block text-muted-foreground">{t(court)}</span>
                       </span>
-                      <ArrowRight className="h-6 w-6 shrink-0 text-brand-text transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      <ArrowRight className="h-6 w-6 shrink-0 text-brand-text transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -319,8 +323,8 @@ export function LandingPage({ faqs, articles }: LandingPageProps) {
                         )}
                       />
                     </div>
-                    <h3 className="mt-4 text-xl font-bold leading-snug group-hover:underline">{t(article.title)}</h3>
-                    <p className="mt-2 line-clamp-2 text-muted-foreground">{t(article.description)}</p>
+                    <h3 className="mt-4 text-xl font-bold leading-snug group-hover:underline">{article.title}</h3>
+                    <p className="mt-2 line-clamp-2 text-muted-foreground">{article.description}</p>
                   </Link>
                 </li>
               ))}

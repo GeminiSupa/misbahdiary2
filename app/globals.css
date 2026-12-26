@@ -68,7 +68,8 @@
  * Navy carries text and primary actions in light mode (white on it is ~13:1).
  * Orange is the accent; text ON it is navy, and orange TEXT uses --brand-text.
  */
-:root {
+:root,
+.landing {
   color-scheme: light;
   --radius: 0.75rem;
 

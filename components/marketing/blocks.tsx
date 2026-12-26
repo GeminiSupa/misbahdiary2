@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/i18n/link";
 import { ChevronRight } from "lucide-react";
 import { CITY_SLUGS, cityName } from "@/lib/constants/city-slugs";
+import { blogPathIn } from "@/lib/blog-posts";
 import type { Faq } from "@/lib/seo";
 import { useT } from "#i18n";
 
@@ -56,6 +57,20 @@ export function Crumbs({ trail }: { trail: { label: string; href?: string }[] })
         ))}
       </ol>
     </nav>
+  );
+}
+
+/** Links to pages that go further, at the end of a section. */
+export function RelatedLinks({ links }: { links: [href: string, label: string][] }) {
+  const t = useT();
+  return (
+    <ul className="flex flex-wrap gap-x-6 text-base">
+      {links.map(([href, label]) => (
+        <li key={href}>
+          <Link href={blogPathIn(t.locale, href)} className="inline-flex min-h-11 items-center font-semibold text-brand-text underline underline-offset-4">{t(label)}</Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

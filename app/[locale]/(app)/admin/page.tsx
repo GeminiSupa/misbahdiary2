@@ -73,7 +73,7 @@ export default async function AdminPage() {
                 <Link href={item.href} className="flex min-h-12 items-center gap-3 py-2 hover:bg-muted/50">
                   <span className="min-w-0 flex-1">{t(item.label)}</span>
                   <span className="font-bold tabular-nums">{item.count}</span>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
                 </Link>
               </li>
             ))}

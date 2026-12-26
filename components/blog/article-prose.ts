@@ -1,0 +1,20 @@
+/** Text styles for article and guide HTML. */
+export const proseClass = [
+  "max-w-none break-words text-[1.0625rem] leading-[1.75] sm:text-lg",
+  "[&_h1]:mb-5 [&_h1]:text-2xl [&_h1]:font-bold sm:[&_h1]:text-3xl",
+  "[&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:scroll-mt-24 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-tight sm:[&_h2]:text-3xl",
+  "[&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-snug",
+  "[&_h4]:mb-2 [&_h4]:mt-6 [&_h4]:text-lg [&_h4]:font-bold",
+  "[&_p]:mb-4",
+  "[&_ul]:mb-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:ps-6",
+  "[&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:ps-6",
+  "[&_li]:marker:text-brand-text",
+  "[&_a]:font-semibold [&_a]:text-brand-text [&_a]:underline [&_a]:decoration-brand/40 [&_a]:underline-offset-4 hover:[&_a]:decoration-brand",
+  "[&_blockquote]:my-8 [&_blockquote]:border-s-4 [&_blockquote]:border-brand [&_blockquote]:bg-brand-soft/50 [&_blockquote]:p-5 [&_blockquote_p]:mb-0",
+  "[&_img]:my-6 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-xl [&_img]:border [&_img]:border-border",
+  "[&_hr]:my-10 [&_hr]:border-border",
+  "[&_pre]:my-6 [&_pre]:whitespace-pre-wrap [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-[#f5f7fa] [&_pre]:p-5 [&_pre]:text-[15px] [&_pre]:leading-relaxed",
+  "[&_table]:my-6 [&_table]:w-full [&_table]:border-collapse [&_table]:text-base [&_table]:leading-relaxed",
+  "[&_th]:border [&_th]:border-border [&_th]:bg-[#eef2f8] [&_th]:p-3 [&_th]:text-start [&_th]:align-bottom [&_th]:font-bold",
+  "[&_td]:border [&_td]:border-border [&_td]:p-3 [&_td]:align-top",
+].join(" ");

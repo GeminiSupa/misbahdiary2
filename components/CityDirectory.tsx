@@ -1,186 +1,110 @@
+import { ExternalLink, Phone } from "lucide-react";
 import Link from "@/components/i18n/link";
+import { Crumbs, FaqList, PageHero, Section, heroPrimary, heroSecondary } from "@/components/marketing/blocks";
+import { MarketingShell } from "@/components/marketing/shell";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CITY_DATA, COMMON_FAQS } from "@/lib/city-data";
+import { breadcrumbs, faqPage, getSiteUrl } from "@/lib/seo";
 import { useT } from "#i18n";
 
-interface CityDirectoryProps {
-  cityKey: string;
-}
+const link = "font-semibold text-brand-text underline underline-offset-4";
 
-export function CityDirectory({ cityKey }: CityDirectoryProps) {
+/** Law firms in one city. Our own WhatsApp button stays off, so it is not mistaken for a firm's. */
+export function CityDirectory({ cityKey }: { cityKey: keyof typeof CITY_DATA }) {
   const t = useT();
-  const data = CITY_DATA[cityKey.toLowerCase()];
-
-  if (!data) {
-    return <div>{t("City not found")}</div>;
-  }
-
-  const allFaqs = [...data.faqs, ...COMMON_FAQS];
-
-  const jsonLd = {
+  const data = CITY_DATA[cityKey];
+  const faqs = [...data.faqs, ...COMMON_FAQS];
+  const path = `/lawyers-in-${cityKey}`;
+  const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CollectionPage",
         name: `Law firms in ${data.city}`,
         description: data.intro,
+        url: `${getSiteUrl()}${path}`,
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: data.lawyers.map((firm, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "LegalService",
+              name: firm.name,
+              url: firm.website,
+              telephone: firm.contact,
+              address: { "@type": "PostalAddress", addressLocality: data.city, addressCountry: "PK" },
+            },
+          })),
+        },
       },
-      {
-        "@type": "ItemList",
-        itemListElement: data.lawyers.map((l, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          item: {
-            "@type": "LegalService",
-            name: l.name,
-            url: l.website || undefined,
-            telephone: l.contact || undefined,
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: data.city,
-              addressCountry: "PK"
-            }
-          },
-        })),
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: allFaqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      }
-    ]
+      faqPage(faqs),
+      breadcrumbs(["Find a lawyer", "/lawyers"], [`Lawyers in ${data.city}`, path]),
+    ],
   };
 
   return (
-    <div className="sap-shell">
-      <JsonLd id={`city-jsonld-${cityKey}`} data={jsonLd} />
+    <MarketingShell whatsapp={false}>
+      <JsonLd data={structuredData} />
+      <main>
+        <PageHero title={t("Lawyers in {0}", [t(data.city)])} intro={data.intro}>
+          <Link href={`/lawyers?city=${data.city}`} className={heroPrimary}>{t("Search the lawyer directory")}</Link>
+          <Link href="#listings" className={heroSecondary}>{t("See law firms")}</Link>
+        </PageHero>
+        <Crumbs trail={[{ label: "Find a lawyer", href: "/lawyers" }, { label: data.city }]} />
+        <div className="mx-auto max-w-5xl space-y-14 px-4 py-10 sm:px-6 sm:py-14">
+          <section id="listings" className="scroll-mt-24">
+            <h2 className="text-2xl font-bold sm:text-3xl">{t("Law firms")}</h2>
+            <p className="mt-2 max-w-3xl text-muted-foreground">
+              {t.rich("We have not checked, ranked or recommended these firms. If this is your firm, <0>ask us to correct or remove it</0>.", [(children) => <Link href="/contact" className={link}>{children}</Link>])}
+            </p>
+            <ul className="mt-5 grid gap-x-10 md:grid-cols-2">
+              {data.lawyers.map((firm) => (
+                <li key={firm.name} className="border-t border-border py-5">
+                  <h3 className="text-lg font-bold">{firm.name}</h3>
+                  <p className="text-muted-foreground">{t(firm.specialization)}</p>
+                  {firm.website ? (
+                    <a href={firm.website} target="_blank" rel="noopener noreferrer" className={`${link} inline-flex min-h-11 items-center gap-2`}>
+                      {t("Visit Website")}<ExternalLink className="h-4 w-4" aria-hidden />
+                    </a>
+                  ) : null}
+                  {firm.contact ? (
+                    <a href={`tel:${firm.contact.replace(/\s/g, "")}`} dir="ltr" className={`${link} inline-flex min-h-11 items-center gap-2`}>
+                      <Phone className="h-4 w-4" aria-hidden />{firm.contact}
+                    </a>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
 
-      {/* Hero Section */}
-      <div className="bg-gradient-to-b from-slate-50 to-white border-b border-black/5">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24 text-center space-y-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#f97316]">
-            {t("City Directory • {0}", [t(data.city)])}
-          </p>
-          <h1 className="text-4xl font-normal tracking-tight sm:text-5xl md:text-6xl text-black">
-            {t.rich("Law firms in <0>{1}</0>", [(children) => <span className="text-[#f97316]">{children}</span>, t(data.city)])}
-          </h1>
-          <p className="mx-auto max-w-2xl text-lg text-black/60 sm:text-xl">
-            {t(data.intro)}
-          </p>
-          <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:justify-center">
-            <Link
-              href={`/lawyers?city=${data.city}`}
-              className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg transition-all hover:bg-primary/90 active:scale-95"
-            >
-              {t("Search the lawyer directory")}
-            </Link>
-            <Link
-              href="#listings"
-              className="inline-flex h-12 items-center justify-center rounded-xl border border-black/10 bg-white px-8 text-base font-semibold text-black shadow-sm transition-all hover:bg-slate-50 active:scale-95"
-            >
-              {t("See law firms")}
-            </Link>
-          </div>
+          <Section title="Practice Areas">
+            <ul className="flex flex-wrap gap-2 text-base">
+              {data.practiceAreas.map((area) => <li key={area} className="rounded-full border border-border px-4 py-2">{t(area)}</li>)}
+            </ul>
+          </Section>
+
+          <Section title="Common questions"><FaqList faqs={faqs} /></Section>
+
+          <Section title="Before you hire">
+            <ul className="space-y-1">
+              <li><Link href="/guides" className={`${link} inline-flex min-h-11 items-center`}>{t("Step-by-step legal guides")}</Link></li>
+              <li><Link href="/blog/legal-notice-pakistan-format-sample" className={`${link} inline-flex min-h-11 items-center`}>{t("Legal notice: format and sample")}</Link></li>
+              <li><Link href="/overseas" className={`${link} inline-flex min-h-11 items-center`}>{t("Hire a lawyer in Pakistan from abroad")}</Link></li>
+            </ul>
+          </Section>
         </div>
-      </div>
 
-      <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-        <div className="grid gap-12 lg:grid-cols-3">
-          {/* Main Content: Lawyer Listings */}
-          <div className="lg:col-span-2 space-y-12">
-            <section id="listings" className="space-y-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold tracking-tight text-black">{t("Law firms")}</h2>
-                <span className="text-sm font-medium text-black/40">{t("{0} Results", [data.lawyers.length])}</span>
-              </div>
-              <p className="text-sm text-black/60">
-                {t.rich("We have not checked, ranked or recommended these firms. If this is your firm, <0>ask us to correct or remove it</0>.", [(children) => <Link href="/contact" className="font-semibold underline">{children}</Link>])}
-              </p>
-              <div className="space-y-6">
-                {data.lawyers.map((lawyer, i) => (
-                  <div key={i} className="rounded-2xl border border-black/10 bg-white p-6 shadow-sm transition-all hover:border-[#f97316]/30 hover:shadow-md">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                      <div className="space-y-1">
-                        <h3 className="text-xl font-bold text-black">{lawyer.name}</h3>
-                        <p className="text-sm font-semibold text-[#f97316]">{t(lawyer.specialization)}</p>
-                      </div>
-                      {lawyer.website && (<Link
-                          href={lawyer.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-sm font-bold text-[#f97316] hover:underline"
-                        >
-                          {t("Visit Website")}
-                          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                          </svg>
-                        </Link>)}
-                    </div>
-                    {lawyer.contact && (<div className="flex items-center gap-2 pt-4 text-sm font-medium text-black/80">
-                        <svg className="h-4 w-4 text-[#f97316]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                        </svg>
-                        {lawyer.contact}
-                      </div>)}
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* FAQs */}
-            <section id="faqs" className="space-y-8 pt-8">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight text-black">{t("Frequently Asked Questions")}</h2>
-                <p className="text-sm text-black/50">{t("Everything you need to know about legal help in {0}", [t(data.city)])}</p>
-              </div>
-              <div className="grid gap-6">
-                {allFaqs.map((faq, i) => (
-                  <div key={i} className="rounded-xl border border-black/5 bg-slate-50/50 p-6">
-                    <h4 className="font-bold text-black">{t(faq.question)}</h4>
-                    <p className="mt-2 text-sm text-black/60">{t(faq.answer)}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
+        <section className="bg-brand-navy text-white">
+          <div className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div>
+              <h2 className="text-2xl font-bold">{t("Are you a lawyer?")}</h2>
+              <p className="mt-1 max-w-xl text-white/80">{t("Create a free account, then open Public Listing to be found by city, court and practice area.")}</p>
+            </div>
+            <Link href="/for-lawyers" className={`${heroPrimary} shrink-0`}>{t("Add your listing")}</Link>
           </div>
-
-          {/* Sidebar */}
-          <div className="space-y-8">
-            <aside className="rounded-2xl bg-brand-navy p-6 text-white shadow-xl">
-              <h3 className="text-lg font-bold">{t("Are you a lawyer?")}</h3>
-              <p className="mt-2 text-sm text-white/70">
-                {t("Create a free account, then open Public Listing to be found by city, court and practice area.")}
-              </p>
-              <Link
-                href="/sign-up"
-                className="mt-6 inline-flex w-full h-11 items-center justify-center rounded-lg bg-white px-4 text-sm font-bold text-black transition-all hover:bg-white/90"
-              >
-                {t("Create Free Account")}
-              </Link>
-            </aside>
-
-            <aside className="rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-bold text-black">{t("Practice Areas")}</h3>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {data.practiceAreas.map((area, i) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-black/70"
-                  >
-                    {t(area)}
-                  </span>
-                ))}
-              </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </div>
+        </section>
+      </main>
+    </MarketingShell>
   );
 }

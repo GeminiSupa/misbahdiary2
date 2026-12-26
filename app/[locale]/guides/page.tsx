@@ -1,104 +1,113 @@
+import { ArrowRight } from "lucide-react";
 import Link from "@/components/i18n/link";
-import { BookOpen, FileText, Scale, ChevronRight, Gavel, Building2, Users } from "lucide-react";
-import { useT } from "#i18n";
+import { PageHero } from "@/components/marketing/blocks";
+import { MarketingShell } from "@/components/marketing/shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { blogPathIn } from "@/lib/blog-posts";
 import { pageMetadata } from "@/lib/i18n/metadata";
+import { SITE_NAME, breadcrumbs, getSiteUrl } from "@/lib/seo";
+import { useT } from "#i18n";
+
+const title = "Legal Guides for Pakistan: Steps, Papers and Drafts";
+const description = "Step-by-step guides to divorce, bail, bounced cheques, succession, property transfer, FIRs, stay orders and company registration in Pakistan.";
 
 export const generateMetadata = pageMetadata({
-  title: "Legal Guides & Resources for Pakistan",
-  description: "Explore comprehensive legal guides, procedure walk-throughs, and sample drafts for law practitioners and citizens in Pakistan.",
+  title: { absolute: title },
+  description,
   alternates: { canonical: "/guides" },
+  openGraph: { title, description, url: "/guides", type: "website", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Lawyer Diary" }] },
 });
 
-const GUIDES = [
+const GROUPS = [
   {
-    title: "How to File Divorce in Pakistan",
-    desc: "A complete step-by-step procedure for Talaq and Khula, including sample drafts and legal requirements for 2026.",
-    icon: Users,
-    href: "/guides/how-to-file-divorce-pakistan",
-    category: "Family Law",
-    color: "text-blue-500",
-    bg: "bg-blue-500/10",
+    title: "Family and inheritance",
+    guides: [
+      { title: "Divorce: talaq and khula", desc: "Union Council notice, the 90 days, the Family Court, and sample drafts.", href: "/guides/how-to-file-divorce-pakistan" },
+      { title: "Succession certificate from NADRA", desc: "Who applies, the papers, the 14-day notice, and when you must go to court.", href: "/blog/succession-certificate-pakistan-nadra" },
+    ],
   },
   {
-    title: "Company Registration Guide",
-    desc: "Learn the legal procedure for registering a private limited company with the SECP in Pakistan.",
-    icon: Building2,
-    href: "/secp-company-registration-pakistan",
-    category: "Corporate Law",
-    color: "text-amber-500",
-    bg: "bg-amber-500/10",
+    title: "Police and criminal cases",
+    guides: [
+      { title: "Bail before and after arrest", desc: "When a court can grant bail, the steps, and a sample application.", href: "/guides/criminal-bail-application-pakistan" },
+      { title: "When the police refuse an FIR", desc: "Senior officers, the 1787 helpline, and the Section 22-A petition.", href: "/blog/police-refuse-fir-pakistan-22-a-22-b" },
+      { title: "Bounced cheque: Section 489-F", desc: "What the offence needs, and how to get the money back in a civil court.", href: "/blog/cheque-bounce-pakistan-489-f-procedure" },
+    ],
   },
   {
-    title: "Criminal Bail Application Procedure",
-    desc: "Understanding pre-arrest and post-arrest bail procedures in Pakistani trial courts and high courts.",
-    icon: Gavel,
-    href: "/guides/criminal-bail-application-pakistan",
-    category: "Criminal Law",
-    color: "text-red-500",
-    bg: "bg-red-500/10",
+    title: "Property and civil cases",
+    guides: [
+      { title: "Property transfer in Punjab", desc: "Fard, registered deed, mutation, fees and FBR tax rates.", href: "/blog/property-transfer-punjab-registry-mutation-tax" },
+      { title: "Stay order", desc: "The three things a court looks for, how long it lasts, and what breaks it.", href: "/blog/stay-order-pakistan-temporary-injunction-procedure" },
+      { title: "Legal notice", desc: "When you need one, what to write, and a sample to copy.", href: "/blog/legal-notice-pakistan-format-sample" },
+      { title: "Limitation periods", desc: "A table of time limits for appeals and suits.", href: "/blog/limitation-periods-pakistan-appeals-suits-table" },
+    ],
   },
   {
-    title: "Property Transfer & Documentation",
-    desc: "A guide to the legal requirements for transferring residential and commercial property in Pakistan.",
-    icon: Scale,
-    href: "#",
-    category: "Property Law",
-    color: "text-teal-500",
-    bg: "bg-teal-500/10",
+    title: "Business",
+    guides: [
+      { title: "Company registration with SECP", desc: "Name, documents, fees and the online process.", href: "/secp-company-registration-pakistan" },
+    ],
+  },
+  {
+    title: "For lawyers",
+    guides: [
+      { title: "Check the cause list online", desc: "The official page of every High Court and the Punjab district courts.", href: "/blog/check-cause-list-online-pakistan-high-courts" },
+      { title: "Become an advocate", desc: "Law-GAT, training, the bar council exam and the papers.", href: "/blog/how-to-become-advocate-pakistan-bar-council-enrolment" },
+      { title: "Fee agreement sample", desc: "A short agreement you can copy, with the bar council rules.", href: "/blog/lawyer-fee-agreement-format-pakistan" },
+    ],
   },
 ];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      name: title,
+      description,
+      url: `${getSiteUrl()}/guides`,
+      isPartOf: { "@type": "WebSite", name: SITE_NAME, url: getSiteUrl() },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: GROUPS.flatMap((group) => group.guides).map((guide, index) => ({ "@type": "ListItem", position: index + 1, name: guide.title, url: `${getSiteUrl()}${guide.href}` })),
+      },
+    },
+    breadcrumbs(["Legal guides", "/guides"]),
+  ],
+};
 
 export default function GuidesPage() {
   const t = useT();
   return (
-    <div className="sap-shell bg-slate-50 dark:bg-[#070B12]">
-      <div className="bg-brand-navy py-10 sm:py-20">
-        <div className="sap-container">
-          <div className="max-w-2xl space-y-4">
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              {t.rich("Legal <0>Guides</0>", [(children) => <span className="text-brand">{children}</span>])}
-            </h1>
-            <p className="text-lg text-slate-400">
-              {t("Expert resources and procedure walk-throughs for Pakistani law.")}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="sap-container py-12">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
-          {GUIDES.map((guide, i) => (
-            <Link
-              key={i}
-              href={guide.href}
-              className="group sap-card flex flex-col justify-between overflow-hidden transition-all hover:border-primary/50"
-            >
-              <div className="p-6 sm:p-8">
-                <div className="flex items-start justify-between">
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${guide.bg} ${guide.color}`}>
-                    <guide.icon className="h-6 w-6" />
-                  </div>
-                  <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground bg-muted px-2 py-1 rounded">
-                    {t(guide.category)}
-                  </span>
-                </div>
-                <div className="mt-6 space-y-2">
-                  <h2 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-                    {t(guide.title)}
-                  </h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {t(guide.desc)}
-                  </p>
-                </div>
-              </div>
-              <div className="border-t border-border/60 bg-muted/20 px-6 py-4 flex items-center justify-between text-sm font-bold text-primary">
-                {t("Read Guide")}
-                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </div>
-            </Link>
+    <MarketingShell>
+      <JsonLd data={structuredData} />
+      <main>
+        <PageHero title="Legal guides" intro="What to do, which papers to take, and what it costs. Written for Pakistan, with links to the official source.">
+          <Link href="/lawyers" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand px-6 font-semibold text-brand-navy hover:bg-[#ffa02e]">{t("Find a lawyer")}</Link>
+          <Link href="/blog" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-6 font-semibold text-white hover:bg-white/10">{t("All articles")}</Link>
+        </PageHero>
+        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+          {GROUPS.map((group) => (
+            <section key={group.title} className="grid gap-x-10 gap-y-2 border-t border-border py-8 first:border-0 first:pt-0 md:grid-cols-[1fr_2.4fr]">
+              <h2 className="text-2xl font-bold">{t(group.title)}</h2>
+              <ul className="divide-y divide-border">
+                {group.guides.map((guide) => (
+                  <li key={guide.href}>
+                    <Link href={blogPathIn(t.locale, guide.href)} className="group flex items-center justify-between gap-4 py-4">
+                      <span>
+                        <span className="block text-lg font-bold group-hover:underline">{t(guide.title)}</span>
+                        <span className="block text-muted-foreground">{t(guide.desc)}</span>
+                      </span>
+                      <ArrowRight className="h-5 w-5 shrink-0 text-brand-text transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
-      </div>
-    </div>
+      </main>
+    </MarketingShell>
   );
 }

@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { BLOG_POSTS, inferBlogLanguage } from "@/lib/blog-posts";
+import { BLOG_POSTS, LISTED_POSTS, inferBlogLanguage } from "@/lib/blog-posts";
 import { CITY_PAGES_CHECKED_ON } from "@/lib/city-pages";
 import { CITY_SLUGS } from "@/lib/constants/city-slugs";
 import { CITY_DATA } from "@/lib/city-data";
 import { OVERSEAS_CHECKED_ON, OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
+import { FEATURES, featurePath } from "@/lib/features";
 import { hasUrduAddress, localizeHref } from "@/lib/i18n/config";
 import { getSiteUrl } from "@/lib/seo";
 import { getListingSitemapEntries } from "@/lib/server/lawyer-listings";
@@ -14,7 +15,7 @@ const baseUrl = getSiteUrl();
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const blogUrls: MetadataRoute.Sitemap = BLOG_POSTS.map((p) => ({
+  const blogUrls: MetadataRoute.Sitemap = LISTED_POSTS.map((p) => ({
     url: `${baseUrl}/blog/${p.slug}`,
     lastModified: new Date(p.updatedAt ?? p.publishedAt),
     ...(p.translation
@@ -68,11 +69,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/secp-company-registration-pakistan`,
     },
     {
-      url: `${baseUrl}/services/secp-registration`,
-    },
-    {
       url: `${baseUrl}/for-lawyers`,
     },
+    ...["/features", ...FEATURES.map((feature) => featurePath(feature.slug))].map((path) => ({
+      url: `${baseUrl}${path}`,
+      lastModified: new Date("2026-12-26"),
+    })),
     {
       url: `${baseUrl}/overseas`,
       lastModified: new Date(OVERSEAS_CHECKED_ON),
@@ -83,12 +85,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     {
       url: `${baseUrl}/guides`,
+      lastModified: new Date("2026-12-26"),
     },
     {
       url: `${baseUrl}/guides/how-to-file-divorce-pakistan`,
+      lastModified: new Date("2026-12-26"),
     },
     {
       url: `${baseUrl}/guides/criminal-bail-application-pakistan`,
+      lastModified: new Date("2026-12-26"),
     },
     {
       url: `${baseUrl}/sign-up`,

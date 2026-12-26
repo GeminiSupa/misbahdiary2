@@ -9,7 +9,7 @@ import { useT } from "#i18n";
 
 const NAV_LINKS = [
   { href: "/#day", label: "How it works" },
-  { href: "/#firm", label: "For firms" },
+  { href: "/features", label: "Features" },
   { href: "/security", label: "Security" },
   { href: "/guides", label: "Legal guides", wideOnly: true },
   { href: "/blog", label: "Blog" },

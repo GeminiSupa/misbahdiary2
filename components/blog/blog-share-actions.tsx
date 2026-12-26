@@ -32,16 +32,13 @@ export function BlogShareActions({ url, title }: Props) {
   }, [title, url]);
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <button
-        type="button"
-        onClick={share}
-        className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 transition-all hover:border-teal-500/30 hover:bg-teal-600 hover:text-white"
-        aria-label={copied ? t("Link copied") : t("Share or copy link")}
-      >
-        <Share2 className="h-6 w-6" />
-      </button>
-      {copied ? (<span className="text-xs font-semibold text-teal-600">{t("Copied")}</span>) : null}
-    </div>
+    <button
+      type="button"
+      onClick={share}
+      className="press mt-8 inline-flex min-h-12 items-center gap-2 rounded-lg border border-border px-5 font-semibold hover:border-brand"
+    >
+      <Share2 className="h-5 w-5" aria-hidden />
+      <span aria-live="polite">{copied ? t("Link copied") : t("Share this article")}</span>
+    </button>
   );
 }

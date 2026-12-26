@@ -1,3 +1,6 @@
+import { LEGAL_POSTS } from "@/lib/blog-posts-legal";
+import { getBlogTopic } from "@/lib/blog-topics";
+
 /** The comparison linked from the home page, footer and lawyer pages. */
 export const COMPARISON_PATH = "/blog/best-law-firm-software-pakistan-odoo-mycase-netsuite";
 export const HOW_TO_PATH = "/blog/how-to-use-vakeel-diary";
@@ -12,7 +15,11 @@ export function blogPathIn(locale: string, path: string): string {
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Shorter title for search results, which cut off at about 60 characters. */
+  seoTitle?: string;
   description: string;
+  /** The page that covers the same subject best, when it is not this article. */
+  canonicalPath?: string;
   publishedAt: string;
   /** Slug of the same article in the other language. */
   translation?: string;
@@ -50,20 +57,6 @@ export function absoluteBlogImageUrl(image: string, siteOrigin: string): string 
 }
 
 export type BlogLanguage = "ur" | "en";
-
-export type BlogListItem = {
-  title: string;
-  slug: string;
-  language: BlogLanguage;
-};
-
-export type BlogTopic =
-  | "case"
-  | "client"
-  | "document"
-  | "legal"
-  | "corporate"
-  | "general";
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -192,7 +185,7 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: "Vakeel Diary calendar with today’s hearings and the next dates",
     title: "How to Use Vakeel Diary: Step-by-Step Guide for Lawyers",
     description:
-      "Create a free account, add a client, open a case and save the next hearing date. This guide shows each step, then invoices, payment links, signing, accounts and your team.",
+      "Create a free account, add a client, open a case and save the next hearing. Then invoices, payment links, signing, accounts and your team, step by step.",
     publishedAt: "2026-12-24",
     keywords: [
       "how to use Vakeel Diary",
@@ -571,8 +564,9 @@ export const BLOG_POSTS: BlogPost[] = [
     image: "/images/blog/calendar.svg",
     imageAlt: "Calendar illustration for checking court cause lists online",
     title: "How to Check the Cause List Online in Pakistan: All High Courts",
+    seoTitle: "How to Check the Cause List Online in Pakistan",
     description:
-      "Open the court’s own website and search its cause list by lawyer, party or case number. Here are the official pages for each High Court and the Punjab district courts.",
+      "Open the court’s own website and search its cause list by lawyer, party or case number. The official pages for every High Court and Punjab’s district courts.",
     publishedAt: "2026-12-25",
     keywords: [
       "cause list Pakistan",
@@ -665,8 +659,9 @@ export const BLOG_POSTS: BlogPost[] = [
     image: "/images/blog/judge.svg",
     imageAlt: "Illustration of a judge for a guide to becoming an advocate in Pakistan",
     title: "How to Become an Advocate in Pakistan: Steps After LLB (2026)",
+    seoTitle: "How to Become an Advocate in Pakistan: Steps After LLB",
     description:
-      "Pass the Law-GAT, train for six months with an advocate of ten years’ standing, pass the bar council exam and interview, then join a bar association. The full steps and papers.",
+      "Pass the Law-GAT, train six months with an experienced advocate, pass the bar council exam and interview, then join a bar association. Full steps and papers.",
     publishedAt: "2026-12-25",
     keywords: [
       "how to become an advocate in Pakistan",
@@ -1158,6 +1153,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>25 دسمبر 2026 کو دیکھا گیا۔ رولز بدلتے رہتے ہیں، اس لیے درخواست سے پہلے ہر مرحلہ اپنی بار کونسل سے معلوم کر لیں۔</p>
 `,
   },
+  ...LEGAL_POSTS,
   {
     slug: "cda-demolition-rights-e-12-f-12-g-12-islamabad",
     image: "/images/blog/cda-demolition-rights-islamabad.webp",
@@ -1376,8 +1372,9 @@ export const BLOG_POSTS: BlogPost[] = [
       "Property damage claim documents after rain and flooding in Pakistan",
     title:
       "Property Damaged by Rain or Flooding? Who to Contact and Where to Claim in Pakistan",
+    seoTitle: "Rain or Flood Damage in Pakistan: Who to Contact and Claim",
     description:
-      "A practical guide to rain and storm damage claims in Pakistan — CDA areas, housing societies, plaza shops, landlord–tenant rules, insurance, and the legal forums where you can seek relief.",
+      "Who to contact after rain or storm damage in Pakistan: CDA, housing societies, plaza shops, landlords and insurers, and the forums where you can claim.",
     publishedAt: "2026-09-02",
     keywords: [
       "property damage rain Pakistan",
@@ -1650,6 +1647,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Scales of justice between a uniformed authority figure and university students in Pakistan",
     title:
       "When the Uniform Becomes the Authority: What Does the Law Mean for Ordinary Pakistanis?",
+    seoTitle: "When the Uniform Becomes the Authority: Law in Pakistan",
     description:
       "Omer Farooq examines the Sarhad University incident, police powers, constitutional rights, accountability, and what the rule of law means for ordinary Pakistanis.",
     publishedAt: "2026-08-25",
@@ -1983,6 +1981,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Open law book and scales of justice representing accessible legal knowledge in Pakistan",
     title:
       "Vakeel Diary: Free Legal Information, Law, Shariah & Legal Resources for Everyone",
+    seoTitle: "Vakeel Diary: Free Legal Information and Resources",
     description:
       "Explore free, accessible information about Pakistani law, family law, Khula, Talaq, Shariah, property, inheritance, criminal law, civil law, and legal rights.",
     publishedAt: "2026-08-13",
@@ -2202,9 +2201,12 @@ export const BLOG_POSTS: BlogPost[] = [
     image: "/images/blog/documents.svg",
     imageAlt: "Divorce procedure and legal documents in Pakistan",
     title: "How to File Divorce in Pakistan – Complete Legal Procedure, Court Process & Draft Applications (2026 Guide)",
+    seoTitle: "How to File Divorce in Pakistan: Procedure and Drafts",
     description:
       "A comprehensive 2026 guide on filing divorce in Pakistan, covering Talaq, Khula, court processes, required documents, and sample draft applications.",
     publishedAt: "2026-05-11",
+    updatedAt: "2026-12-26",
+    canonicalPath: "/guides/how-to-file-divorce-pakistan",
     author: "Lawyer Diary",
     badgeLabel: "Legal Guide 2026",
     content: `
@@ -2224,7 +2226,7 @@ export const BLOG_POSTS: BlogPost[] = [
   <li>Rights of wife and children after divorce</li>
 </ul>
 
-<p>If you need professional legal assistance, you can consult experienced family lawyers through <a href="/">Vakeel Diary</a>.</p>
+<p>For the current steps in short form, read our <a href="/guides/how-to-file-divorce-pakistan">divorce guide</a>. To find a family lawyer, search the <a href="/lawyers">lawyer directory</a>.</p>
 
 <h2>Divorce Laws in Pakistan</h2>
 <p>Family disputes and marriage dissolution in Pakistan are regulated under:</p>
@@ -2280,7 +2282,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <h2>Important Divorce Judgments in Pakistan</h2>
 <ul>
   <li><strong>Khurshid Bibi v. Muhammad Amin (PLD 1967 SC 97):</strong> Recognized the independent right of Muslim women to obtain Khula through court.</li>
-  <li><strong>Kaneez Fatima v. Wali Muhammad (PLD 1993 SC 901):</strong> Reaffirmed that a woman cannot be compelled to continue marital relations against her will.</li>
+  <li><strong>Kaneez Fatima v. Wali Muhammad (PLD 1993 SC 901):</strong> About notice of Talaq under Section 7 and whether a court can strike that section down. It is not a Khula case.</li>
 </ul>
 
 <h2>Sample Talaq Notice Draft in Pakistan</h2>
@@ -2351,6 +2353,7 @@ Through Counsel
     image: "/images/blog/documents.svg",
     imageAlt: "SECP laws and regulations guide illustration",
     title: "SECP کیا کرتا ہے پاکستان میں مکمل گائیڈ قوانین سیکشنز اور رولز",
+    seoTitle: "SECP کیا کرتا ہے؟ پاکستان میں مکمل گائیڈ",
     description:
       "پاکستان میں SECP کے کردار، اہم قوانین، سیکشنز، اور ریگولیشنز پر ایک جامع اردو گائیڈ۔",
     publishedAt: "2026-03-28",
@@ -2488,8 +2491,9 @@ Through Counsel
     image: "/images/blog/online.svg",
     imageAlt: "Digital lawyer diary for Pakistan advocates illustration",
     title: "Digital Lawyer Diary Pakistan: The Practical Guide for Advocates (2026)",
+    seoTitle: "Digital Lawyer Diary in Pakistan: A Practical Guide",
     description:
-      "A commercial-intent guide for Pakistani advocates: why a digital lawyer diary matters, how to choose one, and how Lawyer Diary helps manage cases, hearings, clients, and PKR billing.",
+      "Why advocates in Pakistan move to a digital lawyer diary, how to choose one, and what it does for cases, hearings, clients and PKR billing.",
     publishedAt: "2026-05-06",
     author: "Lawyer Diary",
     badgeLabel: "Guide 2026",
@@ -2522,16 +2526,16 @@ Through Counsel
   <li><strong>PKR billing</strong> and invoice exports</li>
   <li><strong>Client portal</strong> so clients can see relevant updates</li>
   <li><strong>Role-based access</strong> for firms (owner/partner, associates, staff)</li>
-  <li><strong>Search</strong> across cases, clients, invoices, CNR references</li>
+  <li><strong>Search</strong> across cases, clients, invoices and case numbers</li>
 </ul>
 
 <h2>How Lawyer Diary helps</h2>
 <p>Lawyer Diary is built for advocates and law firms in Pakistan. Start here:</p>
 <ul>
-  <li><a href=\"/cases\">Matters</a>: manage cases and history in one place</li>
-  <li><a href=\"/calendar\">Calendar</a>: schedule hearings and track next dates</li>
-  <li><a href=\"/billing\">Billing</a>: PKR invoices, payments, and outstanding</li>
-  <li><a href=\"/client/dashboard\">Client portal</a>: give clients a clean view of their updates</li>
+  <li><a href=\"/features\">Matters</a>: manage cases and history in one place</li>
+  <li><a href=\"/features/court-hearing-diary\">Calendar</a>: schedule hearings and track next dates</li>
+  <li><a href=\"/features/legal-billing-pkr\">Billing</a>: PKR invoices, payments, and outstanding</li>
+  <li><a href=\"/features/client-portal\">Client portal</a>: give clients a clean view of their updates</li>
 </ul>
 
 <h2>FAQs — Digital Lawyer Diary Pakistan</h2>
@@ -2594,8 +2598,9 @@ Through Counsel
     image: "/images/blog/judge.svg",
     imageAlt: "Judicial stability and courts illustration",
     title: "A House Divided? The Struggle for Judicial Stability in Islamabad",
+    seoTitle: "Judicial Stability at the Islamabad High Court",
     description:
-      "Islamabad High Court faces a new test: judicial transfers, access constraints in the Red Zone, and enforcement of court directions — and what it means for judicial independence.",
+      "Judicial transfers, access limits in the Red Zone and enforcement of court orders: what they mean for the independence of the Islamabad High Court.",
     publishedAt: "2026-04-21",
     author: "Muhammad Maaz Akram",
     badgeLabel: "Analysis 2026",
@@ -2628,8 +2633,9 @@ Through Counsel
     image: "/images/blog/judge.svg",
     imageAlt: "High Court benches and access to justice illustration",
     title: "The Long Road to Justice: Why Sargodha and Mianwali Need Their Own High Court Benches",
+    seoTitle: "High Court Benches for Sargodha and Mianwali: The Case",
     description:
-      "For litigants and lawyers in Sargodha and Mianwali, access to the Lahore High Court often means long travel, high costs, and delays. A case for permanent regional High Court benches in 2026.",
+      "For people in Sargodha and Mianwali, the Lahore High Court means long travel, high costs and delay. The case for permanent regional benches.",
     publishedAt: "2026-04-21",
     author: "Adv Misbah Akram Rana",
     badgeLabel: "Analysis 2026",
@@ -2736,6 +2742,7 @@ Through Counsel
     image: "/images/blog/documents.svg",
     imageAlt: "Market rates and documents illustration",
     title: "اسلام آباد اور پنجاب کے شہریوں کے لیے عملی گائیڈ: ریٹ لسٹ غائب، من مانی قیمتیں",
+    seoTitle: "ریٹ لسٹ غائب، من مانی قیمتیں: شہری کیا کریں؟",
     description:
       "Omer Farooq کی رہنمائی: اگر دکاندار سرکاری ریٹ لسٹ نہ لگائے یا من مانی قیمتیں وصول کرے تو اسلام آباد اور پنجاب کے شہری کیا عملی اور قانونی اقدامات کر سکتے ہیں۔",
     publishedAt: "2026-03-11",
@@ -2861,6 +2868,7 @@ Through Counsel
     image: "/images/blog/contract.svg",
     imageAlt: "Vakalatnama and legal contract illustration",
     title: "Vakalatnama in Pakistan: Format, Stamp Paper, and Common Mistakes (2026)",
+    seoTitle: "Vakalatnama in Pakistan: Format and Common Mistakes",
     description:
       "A practical advocate’s guide to preparing a Vakalatnama in Pakistan—what to include, stamp paper considerations, attachments, and mistakes that cause objections.",
     publishedAt: "2026-03-11",
@@ -2955,6 +2963,7 @@ Through Counsel
     imageAlt:
       "Advocate using e-filing portal on laptop at law office in Pakistan",
     title: "E-Filing in Pakistan: Step-by-Step Guide for Advocates (2026 Update)",
+    seoTitle: "E-Filing in Pakistan: Step-by-Step Guide for Advocates",
     description:
       "Step-by-step e-filing process for Pakistani courts including Supreme Court 2025 rules, required documents, biometric verification, and common mistakes to avoid.",
     publishedAt: "2026-03-06",
@@ -3088,8 +3097,9 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     imageAlt: "Judge and courtroom illustration",
     title:
       "Why Imran Khan's Legal Cases Remain Pending: Judicial Bias or Lawyer Incompetence?",
+    seoTitle: "Why Imran Khan's Legal Cases Remain Pending",
     description:
-      "A practical, balanced look at why high-profile criminal matters can stay pending in Pakistan—backlog, procedure, adjournments, and the limits of what lawyers can control.",
+      "Why high-profile criminal cases can stay pending in Pakistan: backlog, procedure, adjournments, and the limits of what lawyers can control.",
     publishedAt: "2026-03-10",
     content: `
 <h1>Why Imran Khan's Legal Cases Remain Pending: Judicial Bias or Lawyer Incompetence?</h1>
@@ -3181,6 +3191,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     image: "/images/blog/online.svg",
     imageAlt: "Laptop with legal documents for e-filing",
     title: "How to File Cases Online in Pakistan 2026 – Guide for Advocates",
+    seoTitle: "How to File Cases Online in Pakistan (2026 Guide)",
     description:
       "A practical guide for Pakistani advocates on e-filing, online case tracking, and digital court systems in 2026.",
     publishedAt: "2026-02-16",
@@ -3211,6 +3222,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     image: "/images/blog/documents.svg",
     imageAlt: "Traditional paper diary and pen",
     title: "Top 7 Challenges Pakistani Lawyers Face with Manual Diaries (and Solutions)",
+    seoTitle: "7 Problems with Manual Lawyer Diaries, and How to Fix Them",
     description:
       "From lost entries to missed hearings, discover the biggest pain points of manual law practice and how to fix them.",
     publishedAt: "2026-02-16",
@@ -3376,6 +3388,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     image: "/images/blog/online.svg",
     imageAlt: "Online and digital workspace illustration",
     title: "Digital Transformation for Law Firms in Lahore, Karachi & Islamabad",
+    seoTitle: "Digital Tools for Law Firms in Lahore, Karachi, Islamabad",
     description:
       "Why Pakistani law firms are going digital and how to make the transition smoothly.",
     publishedAt: "2026-02-16",
@@ -3399,6 +3412,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     image: "/images/blog/documents.svg",
     imageAlt: "Documents and organization illustration",
     title: "Why Solo Practitioners in Pakistan Need Legal Practice Software",
+    seoTitle: "Legal Software for Solo Lawyers in Pakistan",
     description:
       "Solo advocates often skip software—but the right tool can save hours and win more clients.",
     publishedAt: "2026-02-16",
@@ -3474,6 +3488,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     image: "/images/blog/documents.svg",
     imageAlt: "Switching from paper to digital illustration",
     title: "Switching from Paper Diaries to Lawyer Diary – A Step-by-Step Guide",
+    seoTitle: "How to Move from a Paper Diary to Lawyer Diary",
     description:
       "How to migrate from manual registers to digital practice management without chaos.",
     publishedAt: "2026-02-16",
@@ -3607,6 +3622,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     imageAlt: "Court and justice illustration representing Pakistan legal system under operational stress",
     title:
       "How Recent Conflicts and the Fuel Crisis Are Affecting Lawyers and Courts in Pakistan",
+    seoTitle: "How the Fuel Crisis Affects Lawyers and Courts in Pakistan",
     description:
       "Adv Misbah Akram Rana on higher fuel costs, power instability, growing dockets, and how global tensions ripple into daily court life and what might help.",
     publishedAt: "2026-04-05",
@@ -3628,7 +3644,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
 <p>Sanctions and trade friction from the wider situation affect Pakistani importers and exporters. Lawyers in trade and compliance see more work navigating restrictions on goods and payments even as fuel shortages make it harder to collect documents quickly or travel for consultations. Firms in Lahore, Karachi, and Islamabad lean on calls and video links, but internet quality varies, and not every client is comfortable online.</p>
 
 <h2>Where we are—and what could help</h2>
-<p>It is a tough moment for the legal community. Global tension plus local fuel stress raises costs, lowers efficiency, and slows justice in ways that hurt ordinary people most. I hope policymakers consider targeted support—ideas like relief for court-related travel or stronger backup power—so the system does not stall. Meanwhile, practitioners are adapting where they can; keeping <a href="/calendar">hearings and deadlines organised</a> in one place helps when travel and power are unpredictable. If you are not on a digital diary yet, <a href="/sign-up">try a structured calendar and matter record</a> so rescheduling and backlog do not slip through the cracks.</p>
+<p>It is a tough moment for the legal community. Global tension plus local fuel stress raises costs, lowers efficiency, and slows justice in ways that hurt ordinary people most. I hope policymakers consider targeted support—ideas like relief for court-related travel or stronger backup power—so the system does not stall. Meanwhile, practitioners are adapting where they can; keeping <a href="/features/court-hearing-diary">hearings and deadlines organised</a> in one place helps when travel and power are unpredictable. If you are not on a digital diary yet, <a href="/sign-up">try a structured calendar and matter record</a> so rescheduling and backlog do not slip through the cracks.</p>
 
 <h2>Over to you</h2>
 <p>What are your thoughts? Have you noticed delays in court lately, or lawyers in your circle struggling with fuel and travel costs? Share your experiences below—I would love to hear them. Let us keep the conversation going and hope for smoother times ahead.</p>
@@ -3641,6 +3657,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     image: "/images/blog/online.svg",
     imageAlt: "Advocate using lawyer management and case software on a laptop in Pakistan",
     title: "Why Every Lawyer in Pakistan Needs a Lawyer Management System in 2026",
+    seoTitle: "Why Pakistani Lawyers Need a Case Management System",
     description:
       "Rao Ali Mushtaq on digitizing your practice: why legal case management matters in Pakistan, common pain points, and how Vakeel Diary helps advocates and firms.",
     publishedAt: "2026-04-06",
@@ -3734,6 +3751,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     imageAlt: "Phone chat illustration representing online scams in Pakistan",
     title:
       "Task Scams in Pakistan 2026: How “Submit 300 PKR & Earn 500 PKR” Frauds Are Stealing Money",
+    seoTitle: "Task Scams in Pakistan: How “Submit 300, Earn 500” Works",
     description:
       "A practical 2026 guide to Pakistan’s WhatsApp/Telegram “task scam” pattern—how it works, why people fall for it, and what to do if you’re already a victim.",
     publishedAt: "2026-04-20",
@@ -3820,6 +3838,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     image: "/images/blog/team.svg",
     imageAlt: "Philosophical reflection and selfhood concept illustration",
     title: "علامہ اقبال کی خُودی کا تصور اور بریلوی افکار میں تضاد: ایک فلسفیانہ جائزہ",
+    seoTitle: "اقبال کا تصورِ خودی اور بریلوی افکار: ایک جائزہ",
     author: "Adarsh Shams",
     badgeLabel: "Analysis 2026",
     description:
@@ -3900,6 +3919,7 @@ Case → E‑Filing Checklist → Upload Docs → Biometric # → Portal Submiss
     image: "/images/blog/data-security-pakistan.png",
     imageAlt: "Data security and cyber laws illustration for Pakistan",
     title: "Data Security and Privacy Laws in Pakistan: What You Need to Know",
+    seoTitle: "Data Protection and Privacy Laws in Pakistan",
     description: "A comprehensive guide to data protection, privacy laws, and cyber security regulations in Pakistan, including PECA and compliance requirements.",
     publishedAt: "2026-09-19",
     keywords: [
@@ -3996,11 +4016,6 @@ export function getAllBlogSlugs(): string[] {
   return BLOG_POSTS.map((p) => p.slug);
 }
 
-/** Get 2–3 related posts excluding the current slug */
-export function getRelatedPosts(currentSlug: string, count = 3): BlogPost[] {
-  return BLOG_POSTS.filter((p) => p.slug !== currentSlug).slice(0, count);
-}
-
 export function inferBlogLanguage(
   post: Pick<BlogPost, "title" | "content">,
 ): BlogLanguage {
@@ -4011,89 +4026,25 @@ export function inferBlogLanguage(
   return /[\u0600-\u06FF]/.test(post.title) ? "ur" : "en";
 }
 
-export function getAllBlogs(): BlogListItem[] {
-  return BLOG_POSTS.map((post) => ({
-    title: post.title,
-    slug: post.slug,
-    language: inferBlogLanguage(post),
-  }));
-}
+/** The title for search results and page lists. */
+export const shortTitle = (post: BlogPost) => post.seoTitle ?? post.title;
 
-export function getBlogTopic(title: string): BlogTopic {
-  const normalized = title.toLowerCase();
+/** Articles that are the main page on their subject. */
+export const LISTED_POSTS = BLOG_POSTS.filter((post) => !post.canonicalPath);
 
-  if (normalized.includes("secp")) return "legal";
-  if (
-    normalized.includes("law") ||
-    normalized.includes("legal") ||
-    normalized.includes("قانون") ||
-    normalized.includes("حقوق")
-  ) {
-    return "legal";
-  }
-  if (
-    normalized.includes("company") ||
-    normalized.includes("companies") ||
-    normalized.includes("کمپنی")
-  ) {
-    return "corporate";
-  }
-  if (normalized.includes("case")) return "case";
-  if (normalized.includes("court")) return "case";
-  if (normalized.includes("client")) return "client";
-  if (normalized.includes("document")) return "document";
-
-  return "general";
-}
-
-export function getLanguageRelatedBlogs(
-  currentSlug: string,
-  minCount = 3,
-  maxCount = 5,
-): BlogListItem[] {
-  const blogs = getAllBlogs();
-  const current = blogs.find((blog) => blog.slug === currentSlug);
+/**
+ * The next articles in the same language, same topic first. Each article links to the
+ * ones after it in a ring, so every article also receives links.
+ */
+export function getRelatedPosts(slug: string, count = 4): BlogPost[] {
+  const current = getBlogPost(slug);
   if (!current) return [];
-
-  const currentTopic = getBlogTopic(current.title);
-  const candidates = blogs.filter((blog) => blog.slug !== currentSlug);
-
-  const sameTopicAndLanguage = candidates.filter(
-    (blog) =>
-      blog.language === current.language &&
-      getBlogTopic(blog.title) === currentTopic,
+  const language = inferBlogLanguage(current);
+  const topic = getBlogTopic(slug);
+  const start = BLOG_POSTS.indexOf(current);
+  const ring = [...BLOG_POSTS.slice(start + 1), ...BLOG_POSTS.slice(0, start)].filter(
+    (post) => !post.canonicalPath && inferBlogLanguage(post) === language,
   );
-
-  const sameLanguage = candidates.filter(
-    (blog) =>
-      blog.language === current.language &&
-      !sameTopicAndLanguage.some((prioritized) => prioritized.slug === blog.slug),
-  );
-
-  const anyLanguage = candidates.filter(
-    (blog) =>
-      !sameTopicAndLanguage.some((prioritized) => prioritized.slug === blog.slug) &&
-      !sameLanguage.some((prioritized) => prioritized.slug === blog.slug),
-  );
-
-  const targetCount = Math.min(maxCount, Math.max(minCount, blogs.length - 1));
-  return [...sameTopicAndLanguage, ...sameLanguage, ...anyLanguage].slice(
-    0,
-    targetCount,
-  );
-}
-
-export function getCrossLanguageBlogs(
-  currentSlug: string,
-  count = 2,
-): BlogListItem[] {
-  const blogs = getAllBlogs();
-  const current = blogs.find((blog) => blog.slug === currentSlug);
-  if (!current) return [];
-
-  return blogs
-    .filter(
-      (blog) => blog.slug !== currentSlug && blog.language !== current.language,
-    )
-    .slice(0, count);
+  const sameTopic = ring.filter((post) => getBlogTopic(post.slug) === topic);
+  return [...sameTopic, ...ring.filter((post) => !sameTopic.includes(post))].slice(0, count);
 }

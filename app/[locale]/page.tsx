@@ -1,7 +1,7 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import { LandingPage } from "@/components/landing/landing-page";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BLOG_POSTS, getBlogPost, inferBlogLanguage } from "@/lib/blog-posts";
+import { blogPathIn, getBlogPost } from "@/lib/blog-posts";
 import { BRAND_COLORS } from "@/lib/brand-mark";
 import { BRAND_ALIASES, BRAND_SEARCH_TERMS, SITE_NAME, SITE_PUBLISHER, getSiteUrl } from "@/lib/seo";
 import { useLocale } from "#i18n";
@@ -140,6 +140,7 @@ const structuredData = {
         "Cases and court hearings",
         "Invoices in PKR",
         "Client portal",
+        "AI draft assistant",
         "A timer for your work",
         "Accounts and payroll",
         "Online document signing",
@@ -161,18 +162,16 @@ const structuredData = {
   ],
 };
 
+/** Guides that most visitors came for. Each one also exists in Urdu. */
+const HOME_ARTICLES = [
+  "check-cause-list-online-pakistan-high-courts",
+  "cheque-bounce-pakistan-489-f-procedure",
+  "succession-certificate-pakistan-nadra",
+];
+
 export default function Home() {
   const locale = useLocale();
-  const articles = BLOG_POSTS.filter((post) => inferBlogLanguage(post) !== "ur")
-    .slice(0, 3)
-    .map((post) => (locale === "ur" && post.translation && getBlogPost(post.translation)) || post)
-    .map(({ slug, title: articleTitle, description: summary, image, imageAlt }) => ({
-      slug,
-      title: articleTitle,
-      description: summary,
-      image,
-      imageAlt,
-    }));
+  const articles = HOME_ARTICLES.flatMap((slug) => getBlogPost(blogPathIn(locale, `/blog/${slug}`).replace("/blog/", "")) ?? []);
 
   return (
     <>

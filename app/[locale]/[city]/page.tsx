@@ -5,7 +5,7 @@ import "@/components/landing/landing.css";
 import { AppScreenshot } from "@/components/landing/app-screenshot";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingHeader } from "@/components/landing/landing-header";
-import { Crumbs, FaqList, FreeNote, PageHero, Section, Steps, heroPrimary, heroSecondary } from "@/components/marketing/blocks";
+import { Crumbs, FaqList, FreeNote, PageHero, RelatedLinks, Section, Steps, heroPrimary, heroSecondary } from "@/components/marketing/blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CAUSE_LIST_PATH, HOW_TO_PATH, blogPathIn } from "@/lib/blog-posts";
 import { CITY_DATA } from "@/lib/city-data";
@@ -113,6 +113,13 @@ export default async function CityPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            <RelatedLinks
+              links={[
+                ["/features/court-hearing-diary", "Court hearing diary"],
+                ["/features/legal-billing-pkr", "Billing in PKR"],
+                ["/features", "See all features"],
+              ]}
+            />
           </Section>
 
           <div className="mx-auto max-w-xs overflow-hidden rounded-xl border border-border sm:max-w-none">

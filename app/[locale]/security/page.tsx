@@ -1,6 +1,6 @@
 import { Check, Minus } from "lucide-react";
 import Link from "@/components/i18n/link";
-import { Crumbs, PageHero, Section, Steps, heroPrimary, heroSecondary } from "@/components/marketing/blocks";
+import { Crumbs, PageHero, RelatedLinks, Section, Steps, heroPrimary, heroSecondary } from "@/components/marketing/blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbs, getSiteUrl } from "@/lib/seo";
 import { useLocale, useT } from "#i18n";
@@ -139,6 +139,7 @@ export default function SecurityPage() {
               <li>{t.rich("<0>When you add a document to AI search:</0> the text you paste. Uploading a file does not send it.", [(children) => <strong>{children}</strong>])}</li>
             </ul>
             <p>{t("The provider is Google Gemini, OpenAI or Groq, and it handles what it receives under its own terms. We save your questions to the assistant and its answers in your account. Leave out names and privileged facts that should not go to an outside company.")}</p>
+            <RelatedLinks links={[["/features/ai-legal-assistant", "How the AI assistant works"]]} />
           </Section>
 
           <Section id="your-data" title={t("Taking your data out, or deleting it")}>

@@ -1,8 +1,8 @@
-import { getSiteUrl } from "@/lib/seo";
+import { breadcrumbs, faqPage, getSiteUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import ZakatCalculator from "@/components/ZakatCalculator";
-import { LandingFooter } from "@/components/landing/landing-footer";
-import { useT } from "#i18n";
+import { FaqList, PageHero, RelatedLinks, Section } from "@/components/marketing/blocks";
+import { MarketingShell } from "@/components/marketing/shell";
 import { pageMetadata } from "@/lib/i18n/metadata";
 
 const baseUrl = getSiteUrl();
@@ -28,61 +28,61 @@ export const generateMetadata = pageMetadata({
   },
 });
 
-const faqSchema = {
+const faqs = [
+  {
+    question: "How is Zakat calculated in this tool?",
+    answer: "The calculator totals zakatable wealth, compares it against selected nisab (gold or silver), and applies 2.5% if the nisab threshold is met.",
+  },
+  {
+    question: "Does this Zakat calculator support PKR and other currencies?",
+    answer: "Yes. It supports USD, EUR, GBP, PKR, SAR, AED, and INR, with live exchange-rate conversion.",
+  },
+  {
+    question: "Is my Zakat data stored or tracked?",
+    answer: "No. All calculations happen in your browser and data is not stored in a database.",
+  },
+];
+
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
+  "@graph": [
     {
-      "@type": "Question",
-      name: "How is Zakat calculated in this tool?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The calculator totals zakatable wealth, compares it against selected nisab (gold or silver), and applies 2.5% if the nisab threshold is met.",
-      },
+      "@type": "WebApplication",
+      name: "Zakat Calculator (Multi-Currency)",
+      url: `${baseUrl}/zakat-calculator`,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
     },
-    {
-      "@type": "Question",
-      name: "Does this Zakat calculator support PKR and other currencies?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. It supports USD, EUR, GBP, PKR, SAR, AED, and INR, with live exchange-rate conversion.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is my Zakat data stored or tracked?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. All calculations happen in your browser and data is not stored in a database.",
-      },
-    },
+    faqPage(faqs),
+    breadcrumbs(["Zakat calculator", "/zakat-calculator"]),
   ],
 };
 
 export default function ZakatCalculatorPage() {
-  const t = useT();
   return (
-    <div className="sap-shell min-h-screen">
-      <JsonLd id="zakat-faq-schema" data={faqSchema} />
-
-      <div className="sap-container py-8 sm:py-10">
-        <header className="mx-auto mb-6 max-w-5xl space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-            {t("Free Islamic finance tool")}
-          </p>
-          <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-            {t("Zakat Calculator (Multi-Currency)")}
-          </h1>
-          <p className="max-w-3xl text-sm text-muted-foreground sm:text-base">
-            {t("Calculate your Zakat using live exchange rates, configurable fiqh views, and gold/silver nisab methods.")}
-          </p>
-        </header>
-
-        <ZakatCalculator />
-      </div>
-
-      <LandingFooter />
-    </div>
+    <MarketingShell>
+      <JsonLd data={structuredData} />
+      <main>
+        <PageHero title="Zakat Calculator (Multi-Currency)" intro="Calculate your Zakat using live exchange rates, configurable fiqh views, and gold/silver nisab methods." />
+        <div className="sap-container py-8 sm:py-10">
+          <ZakatCalculator />
+        </div>
+        <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
+          <Section title="Common questions"><FaqList faqs={faqs} /></Section>
+          <div className="mt-14">
+            <Section title="Legal guides">
+              <RelatedLinks
+                links={[
+                  ["/blog/succession-certificate-pakistan-nadra", "Succession certificate from NADRA"],
+                  ["/blog/property-transfer-punjab-registry-mutation-tax", "Property transfer in Punjab"],
+                  ["/guides", "All legal guides"],
+                ]}
+              />
+            </Section>
+          </div>
+        </div>
+      </main>
+    </MarketingShell>
   );
 }
-

@@ -1,13 +1,13 @@
 import Link from "@/components/i18n/link";
 import { Check } from "lucide-react";
-import { Crumbs, CityLinks, FaqList, FreeNote, PageHero, Section, Steps, heroPrimary, heroSecondary } from "@/components/marketing/blocks";
+import { Crumbs, CityLinks, FaqList, FreeNote, PageHero, RelatedLinks, Section, Steps, heroPrimary, heroSecondary } from "@/components/marketing/blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { MAX_OTHER_CITIES, MAX_PRACTICE_AREAS, directoryCities, practiceAreaOptions } from "@/lib/constants/directory";
 import { breadcrumbs, faqPage, getSiteUrl, type Faq } from "@/lib/seo";
 import { useT } from "#i18n";
 import { pageMetadata } from "@/lib/i18n/metadata";
 
-const title = "Register as a Lawyer in Pakistan: Free Public Listing";
+const title = "Register as a Lawyer in Pakistan: Free Listing";
 const description =
   "Advocates in Pakistan can register free, show a public listing by city, court and practice area, and run their case diary in one place.";
 
@@ -99,6 +99,7 @@ export default function ForLawyersPage() {
                 </div>
               ))}
             </dl>
+            <RelatedLinks links={[["/features", "See all features"], ["/security", "Security"]]} />
           </Section>
 
           <Section title={t("What clients can search for")}>

@@ -1,5 +1,5 @@
 /**
- * Prepare CMS-style HTML for the premium blog layout: single page <h1> in the hero,
+ * Prepare CMS-style HTML for the article layout: single page <h1> in the hero,
  * table of contents anchors on <h2>, optional removal of the first in-body <h1>.
  */
 
@@ -49,7 +49,7 @@ export function stripFirstH1(html: string): string {
   return html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/i, "").trim();
 }
 
-export function preparePremiumBlogHtml(html: string): {
+export function prepareArticleHtml(html: string): {
   html: string;
   toc: BlogTocItem[];
 } {
@@ -59,39 +59,15 @@ export function preparePremiumBlogHtml(html: string): {
   return { html: withIds, toc };
 }
 
-/** Split title for hero typography (accent line when a natural break exists). */
-export function splitBlogTitle(title: string): { first: string; accent: string | null } {
-  const colon = title.indexOf(":");
-  if (colon > 0 && colon < title.length - 1) {
-    return {
-      first: title.slice(0, colon).trim(),
-      accent: title.slice(colon + 1).trim(),
-    };
-  }
-  const emDash = title.indexOf(" — ");
-  if (emDash > 0) {
-    return {
-      first: title.slice(0, emDash).trim(),
-      accent: title.slice(emDash + 3).trim(),
-    };
-  }
-  const words = title.split(/\s+/).filter(Boolean);
-  if (words.length <= 4) {
-    return { first: title, accent: null };
-  }
-  const mid = Math.ceil(words.length / 2);
-  return {
-    first: words.slice(0, mid).join(" "),
-    accent: words.slice(mid).join(" "),
-  };
-}
+/** Minutes to read the article aloud in your head, at 200 words a minute. */
+export const readingMinutes = (html: string) => Math.max(1, Math.round(stripTags(html).split(/\s+/).length / 200));
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " " };
 const plainText = (html: string) =>
   html.replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot|nbsp);/g, (_, name: string) => ENTITIES[name]).replace(/\s+/g, " ").trim();
 
-/** The questions and answers readers see under "Common Questions" or "عام سوالات", for structured data. */
+/** The questions and answers readers see under "Common Questions", "FAQs" or "عام سوالات", for structured data. */
 export function extractBlogFaqs(html: string): { question: string; answer: string }[] {
-  const section = /<h2[^>]*>(?:Common Questions|عام سوالات)<\/h2>([\s\S]*?)(?=<h2|$)/i.exec(html)?.[1] ?? "";
+  const section = /<h2[^>]*>(?:Common Questions|عام سوالات|FAQs?\b[^<]*|Frequently Asked Questions[^<]*)<\/h2>([\s\S]*?)(?=<h2|$)/i.exec(html)?.[1] ?? "";
   return [...section.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3|$)/g)].map((match) => ({ question: plainText(match[1]), answer: plainText(match[2]) }));
 }

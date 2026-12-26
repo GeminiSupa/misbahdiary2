@@ -1,4 +1,4 @@
-/* Home page only. Fixed light palette, so the app's dark mode does not leak in. */
+/* Public pages. The light palette comes from globals.css, so the app's dark mode does not leak in. */
 .landing {
   --background: #ffffff;
   --foreground: #0b1a33;
@@ -75,6 +75,17 @@
     transform: scale(0.98);
   }
 
+  /* AI demo: notes appear word by word, then the case details, then the draft. */
+  .ai-demo[data-state="waiting"] :is(.ai-word, .ai-line) {
+    opacity: 0;
+  }
+  .ai-demo[data-state="playing"] .ai-word {
+    animation: ai-word 120ms var(--d) ease-out both;
+  }
+  .ai-demo[data-state="playing"] .ai-line {
+    animation: ai-line 420ms var(--d) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
   /* Scroll-linked motion runs in the browser itself, with no script. */
   @supports (animation-timeline: view()) {
     .hero-screen {
@@ -112,6 +123,17 @@
   }
   to {
     clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes ai-word {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ai-line {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 @keyframes screen-in {

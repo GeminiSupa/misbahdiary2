@@ -1,115 +1,121 @@
-import Image from "next/image";
 import Link from "@/components/i18n/link";
-import { BLOG_POSTS } from "@/lib/blog-posts";
-import { LandingFooter } from "@/components/landing/landing-footer";
-import { BRAND_SEARCH_TERMS, getSiteUrl } from "@/lib/seo";
-import { useT } from "#i18n";
+import { JsonLd } from "@/components/seo/json-ld";
+import { PageHero } from "@/components/marketing/blocks";
+import { LISTED_POSTS, inferBlogLanguage, type BlogPost } from "@/lib/blog-posts";
+import { BLOG_TOPICS, BLOG_TOPIC_KEYS, getBlogTopic } from "@/lib/blog-topics";
 import { pageMetadata } from "@/lib/i18n/metadata";
+import { BRAND_SEARCH_TERMS, SITE_NAME, breadcrumbs, getSiteUrl } from "@/lib/seo";
+import { useT } from "#i18n";
 
 const baseUrl = getSiteUrl();
+const title = "Legal Blog for Pakistan: Guides for Lawyers and Clients";
+const description = "Plain guides to courts and law in Pakistan: cause lists, time limits, bounced cheques, succession, property, police matters, and running a law practice.";
 
 export const generateMetadata = pageMetadata({
-  title: "Blog – Guides for Pakistani Advocates",
-  description:
-    "Practical guides on e-filing, invoicing, court management, and legal practice for law firms in Pakistan. From Lawyer Diary.",
-  alternates: {
-    canonical: `${baseUrl}/blog`,
-  },
-  keywords: [
-    ...BRAND_SEARCH_TERMS,
-    "Pakistani law blog",
-    "legal guides Pakistan",
-    "advocate resources Pakistan",
-  ],
+  title: { absolute: title },
+  description,
+  alternates: { canonical: `${baseUrl}/blog` },
+  keywords: [...BRAND_SEARCH_TERMS, "Pakistani law blog", "legal guides Pakistan", "advocate resources Pakistan"],
   openGraph: {
-    title: "Blog – Guides for Pakistani Advocates | Lawyer Diary",
-    description:
-      "Practical guides on e-filing, invoicing, court management, and legal practice for law firms in Pakistan. From Lawyer Diary.",
+    title,
+    description,
     url: `${baseUrl}/blog`,
     type: "website",
-    images: [
-      {
-        url: "/images/blog/online.svg",
-        width: 1200,
-        height: 630,
-        alt: "Lawyer Diary blog guides for Pakistani advocates",
-      },
-    ],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Lawyer Diary" }],
   },
 });
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      name: title,
+      description,
+      url: `${baseUrl}/blog`,
+      isPartOf: { "@type": "WebSite", name: SITE_NAME, url: baseUrl },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: LISTED_POSTS.map((post, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${baseUrl}/blog/${post.slug}`,
+          name: post.title,
+        })),
+      },
+    },
+    breadcrumbs(["Blog", "/blog"]),
+  ],
+};
+
+function PostLink({ post }: { post: BlogPost }) {
+  const t = useT();
+  const isUrdu = inferBlogLanguage(post) === "ur";
+  return (
+    <li className="border-t border-border">
+      <Link href={`/blog/${post.slug}`} className="group flex h-full flex-col py-5">
+        <div lang={isUrdu ? "ur" : "en"} dir={isUrdu ? "rtl" : "ltr"}>
+          <h3 className="text-lg font-bold leading-snug group-hover:text-brand-text group-hover:underline">{post.title}</h3>
+          <p className="mt-1.5 line-clamp-2 text-base text-muted-foreground">{post.description}</p>
+        </div>
+        <p className="mt-2 text-[15px] text-muted-foreground">
+          <time dateTime={post.updatedAt ?? post.publishedAt}>
+            {t.date(new Date(post.updatedAt ?? post.publishedAt).toLocaleDateString("en-PK", { year: "numeric", month: "long", day: "numeric" }))}
+          </time>
+          {" · "}
+          {isUrdu ? t("Urdu") : t("English")}
+        </p>
+      </Link>
+    </li>
+  );
+}
+
 export default function BlogPage() {
   const t = useT();
-  // Each article is written in one language. The reader's own language comes first.
-  const isUrdu = (title: string) => /[\u0600-\u06ff]/.test(title);
-  const posts = t.locale === "ur" ? [...BLOG_POSTS].sort((a, b) => Number(isUrdu(b.title)) - Number(isUrdu(a.title))) : BLOG_POSTS;
+  // Each article is written in one language. The reader's own language comes first, then the newest.
+  const posts = [...LISTED_POSTS].sort(
+    (a, b) =>
+      Number(inferBlogLanguage(b) === t.locale) - Number(inferBlogLanguage(a) === t.locale) ||
+      (b.updatedAt ?? b.publishedAt).localeCompare(a.updatedAt ?? a.publishedAt),
+  );
   return (
     <>
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        <header className="mb-10 sm:mb-14">
-          <h1 className="text-2xl font-bold text-black sm:text-3xl md:text-4xl">
-            {t("Blog & Guides")}
-          </h1>
-          <p className="mt-2 text-base text-slate-700 sm:text-lg">
-            {t("Cause lists, time limits, bar council enrolment, fees and court work, in plain words.")}
-          </p>
-        </header>
+      <JsonLd data={structuredData} />
+      <main>
+        <PageHero title="Law in Pakistan, in plain words" intro="Cause lists, time limits, cheques, inheritance, property and police matters, and guides for running a law practice.">
+          <Link href="/guides" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand px-6 font-semibold text-brand-navy hover:bg-[#ffa02e]">{t("Step-by-step legal guides")}</Link>
+          <Link href="/lawyers" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-6 font-semibold text-white hover:bg-white/10">{t("Find a lawyer")}</Link>
+        </PageHero>
 
-        <ul className="space-y-6 sm:space-y-8">
-          {posts.map((post) => (
-            <li
-              key={post.slug}
-              className="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white transition hover:border-[#f97316]/30 hover:shadow-md sm:flex-row"
-            >
-              <Link href={`/blog/${post.slug}`} className="contents">
-                <div className="relative h-40 w-full shrink-0 sm:h-36 sm:w-48">
-                  <Image
-                    src={post.image}
-                    alt={post.imageAlt}
-                    fill
-                    className="object-contain bg-white/80 p-3 transition group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, 192px"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
-                  <h2 lang={isUrdu(post.title) ? "ur" : "en"} dir="auto" className="text-start text-lg font-semibold text-black transition group-hover:text-[#f97316] sm:text-xl">
-                    {post.title}
-                  </h2>
-                  <p lang={isUrdu(post.description) ? "ur" : "en"} dir="auto" className="mt-1.5 line-clamp-2 text-sm text-slate-700 sm:text-base">
-                    {post.description}
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-slate-600 sm:text-sm">
-                    <time dateTime={post.publishedAt}>
-                      {t.date(new Date(post.publishedAt).toLocaleDateString("en-PK", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      }))}
-                    </time>
-                    <span aria-hidden="true">•</span>
-                    <span>{isUrdu(post.title) ? t("Urdu") : t("English")}</span>
-                    {post.author && <span aria-hidden="true">•</span>}
-                    {post.author && <span>{post.author}</span>}
-                  </div>
-                </div>
-              </Link>
-            </li>
+        <nav aria-label={t("Topics")} className="border-b border-border">
+          <ul className="mx-auto flex max-w-5xl flex-wrap gap-2 px-4 py-4 sm:px-6">
+            {BLOG_TOPIC_KEYS.map((topic) => (
+              <li key={topic}>
+                <a href={`#${topic}`} className="inline-flex min-h-11 items-center rounded-full border border-border px-4 font-medium hover:border-brand hover:text-brand-text">{t(BLOG_TOPICS[topic].label)}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mx-auto max-w-5xl space-y-14 px-4 py-10 sm:px-6 sm:py-14">
+          {BLOG_TOPIC_KEYS.map((topic) => (
+            <section key={topic} id={topic} aria-labelledby={`${topic}-title`} className="scroll-mt-20">
+              <h2 id={`${topic}-title`} className="text-2xl font-bold sm:text-3xl">{t(BLOG_TOPICS[topic].label)}</h2>
+              <p className="mt-1 text-lg text-muted-foreground">{t(BLOG_TOPICS[topic].text)}</p>
+              <ul className="mt-5 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+                {posts.filter((post) => getBlogTopic(post.slug) === topic).map((post) => <PostLink key={post.slug} post={post} />)}
+              </ul>
+            </section>
           ))}
-        </ul>
-
-        <div className="mt-12 rounded-xl border border-black/10 bg-linear-to-br from-black/5 to-black/2 p-6 text-center sm:mt-16 sm:p-8">
-          <p className="mb-4 text-base font-medium text-black sm:text-lg">
-            {t("Put your next hearing in it today")}
-          </p>
-          <Link
-            href="/sign-up"
-            className="inline-flex min-h-[44px] min-w-[140px] items-center justify-center rounded-lg bg-[#f97316] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#ea580c] active:scale-[0.98]"
-          >
-            {t("Create free account")}
-          </Link>
         </div>
+
+        <section className="bg-brand text-brand-navy">
+          <div className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <h2 className="text-2xl font-bold sm:text-3xl">{t("Put your next hearing in it today")}</h2>
+            <Link href="/sign-up" className="press inline-flex min-h-14 shrink-0 items-center justify-center rounded-xl bg-brand-navy px-7 text-lg font-semibold text-white hover:bg-[#1a3157]">{t("Create free account")}</Link>
+          </div>
+        </section>
       </main>
-      <LandingFooter />
     </>
   );
 }

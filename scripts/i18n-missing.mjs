@@ -12,7 +12,7 @@ const walk = (dir) => {
 };
 ["app", "components", "lib", "hooks"].forEach((dir) => fs.existsSync(dir) && walk(dir));
 
-const VISIBLE = new Set(["title", "label", "text", "description", "question", "answer", "hint", "subtitle", "message", "heading", "note", "detail", "reason", "any", "when", "desc", "category", "error", "caption", "empty", "alt", "summary", "body", "inText", "name", "city", "court", "missionName", "ahead", "fivePm", "absolute", "intro", "short", "cta"]);
+const VISIBLE = new Set(["title", "label", "text", "description", "question", "answer", "hint", "subtitle", "message", "heading", "note", "detail", "reason", "any", "when", "desc", "category", "error", "caption", "empty", "alt", "summary", "body", "inText", "name", "city", "court", "missionName", "ahead", "fivePm", "absolute", "intro", "short", "cta", "crumb", "seoTitle", "screenAlt", "stepsTitle", "limitsTitle"]);
 const isText = (text) => /[A-Za-z]{2}/.test(text) && !/^(https?:|\/|#|mailto:|@|\.)/.test(text);
 const looksWritten = (text) => /^[A-Z“"]/.test(text) && !/[<>{}=]|^[A-Z_]+$|^[A-Z][a-z]+[A-Z]/.test(text);
 
@@ -29,7 +29,7 @@ for (const file of files) {
   const source = fs.readFileSync(file, "utf8");
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   // Text in lib/ can reach the browser through errors, labels and options.
-  const publicPage = /\[locale\]\/(guides|terms|privacy|security|overseas|secp|services|zakat|for-lawyers|\[city\]|lawyers-in|page\.tsx|contact|blog)|components\/(landing|marketing|legal|blog|seo)|CityDirectory|lib\/(overseas|city|seo|blog)/.test(file);
+  const publicPage = /\[locale\]\/(guides|features|terms|privacy|security|overseas|secp|services|zakat|for-lawyers|\[city\]|lawyers-in|page\.tsx|contact|blog)|components\/(landing|marketing|legal|blog|seo)|CityDirectory|lib\/(features|overseas|city|seo|blog)/.test(file);
   const client = /^\s*["']use client["']/.test(source) || !publicPage;
   const visit = (node) => {
     if (ts.isImportDeclaration(node) || ts.isTypeNode(node)) return;

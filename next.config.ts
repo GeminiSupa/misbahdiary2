@@ -4,6 +4,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Two lines that only pointed to the guide.
+        source: "/services/secp-registration",
+        destination: "/secp-company-registration-pakistan",
+        permanent: true,
+      },
+      {
+        source: "/ur/services/secp-registration",
+        destination: "/ur/secp-company-registration-pakistan",
+        permanent: true,
+      },
+      {
         source: "/subscription",
         destination: "/",
         permanent: false,

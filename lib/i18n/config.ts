@@ -11,7 +11,7 @@ export const isLocale = (value: unknown): value is Locale => value === "en" || v
  * list both languages. An article exists in one language only, so it has one address. Every other page keeps one address and follows the cookie.
  */
 const URDU_ADDRESS = new RegExp(
-  `^/(?:lawyers|for-lawyers|overseas|guides|contact|privacy|security|terms|${CITY_SLUGS.join("|")}|zakat-calculator|secp-company-registration-pakistan|services/secp-registration)(?:/|$)|^/blog(?:$|/authors/)|^/lawyers-in-[a-z-]+$|^/$`,
+  `^/(?:lawyers|for-lawyers|features|overseas|guides|contact|privacy|security|terms|${CITY_SLUGS.join("|")}|zakat-calculator|secp-company-registration-pakistan)(?:/|$)|^/blog(?:$|/authors/)|^/lawyers-in-[a-z-]+$|^/$`,
 );
 
 export const hasUrduAddress = (pathname: string) => URDU_ADDRESS.test(pathname);

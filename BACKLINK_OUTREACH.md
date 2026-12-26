@@ -1,96 +1,97 @@
-# Backlink Outreach Plan (Pakistan Legal Niche)
+# Backlink outreach plan (Pakistan legal sites)
 
-## Priority link targets (highest leverage)
+Links from other sites cannot be made from the code. Someone has to ask for them. This file says which page to offer to whom, and what to write.
 
-### 1) Bar councils / bar associations (.org.pk)
-- Pakistan Bar Council (PBC)
-- Punjab Bar Council
-- Sindh Bar Council
-- Khyber Pakhtunkhwa Bar Council
-- Balochistan Bar Council
-- District bar associations (Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, etc.)
+Do not buy links, swap links in bulk, or post in comment sections and link directories. Google can ignore or penalise these.
 
-**Pitch angle**: free resource/tools page addition for advocates (calendar, matter diary, billing templates, client updates).
+## Which page to offer
 
-### 2) Universities / law departments (.edu.pk)
-- University law faculties
-- Career offices
-- Student law clinics
-- Moot court societies
-- Legal aid centers
+Offer a page that helps their readers. A link to a guide is much easier to get than a link to the home page.
 
-**Pitch angle**: practice management resource for graduates + internship clinics; “digital lawyer diary” learning resource.
+| Who | Best page to offer | Why they would link |
+| --- | --- | --- |
+| Bar councils and bar associations | `/blog/check-cause-list-online-pakistan-high-courts` | Official cause list page of every High Court in one place |
+| Bar councils and bar associations | `/blog/lawyer-fee-agreement-format-pakistan` | A fee agreement members can copy |
+| Law schools, career offices, student societies | `/blog/how-to-become-advocate-pakistan-bar-council-enrolment` | Steps after LLB, also in Urdu |
+| Law schools, moot societies | `/blog/limitation-periods-pakistan-appeals-suits-table` | A table of time limits |
+| Legal aid clinics, NGOs, women's helplines | `/guides/how-to-file-divorce-pakistan` | Talaq and khula steps, in Urdu too |
+| Legal aid clinics, NGOs | `/blog/police-refuse-fir-pakistan-22-a-22-b` | What to do when the police refuse a report |
+| Overseas Pakistani groups, community sites | `/overseas` and `/blog/succession-certificate-pakistan-nadra` | Hiring a lawyer from abroad, and inheritance papers |
+| Estate agents, housing societies, property blogs | `/blog/property-transfer-punjab-registry-mutation-tax` | Current fees and FBR rates in tables |
+| Accountants, trade bodies, small business groups | `/blog/cheque-bounce-pakistan-489-f-procedure` | Bounced cheques and recovery, also in Urdu |
+| Technology and startup press | `/features/ai-legal-assistant` | AI drafting made for Pakistani practice |
+| City bar associations | The city page, for example `/lahore`, `/karachi`, `/multan` | Written for that city's courts |
 
-### 3) Legal journals / institutes
-- University journals
-- Research institutes
-- Continuing legal education pages
+## Links you control yourself
 
-**Pitch angle**: cite the guide as a practical reference + link to city page relevant to the institute.
+Do these first. They take an afternoon and need no one's permission.
 
-## Best link targets on our site (use these)
+- [ ] Google Business Profile for the Islamabad office, with the site address
+- [ ] LinkedIn and Facebook company pages: put the site in the website field and pin a guide
+- [ ] The UX4U company site: link to the home page and `/features`
+- [ ] Software lists: Capterra, G2, SaaSworthy, AlternativeTo, Product Hunt
+- [ ] Each lawyer with a public listing: ask them to link to it from their own site or LinkedIn
 
-### Primary hub (commercial intent)
-- `/blog/digital-lawyer-diary-pakistan`
+## Good ways to earn links
 
-### Local relevance (unique pages)
-- `/lahore` (LHC)
-- `/karachi` (SHC)
-- `/islamabad` (IHC)
+- **Answer journalists.** When bounced cheques, FIRs or property tax are in the news, send the reporter two plain sentences and the guide.
+- **Offer a guest talk or article.** Bar associations and law schools publish notes from speakers.
+- **Fix broken links.** If a bar or university page links to a dead cause list address, tell them and offer ours.
+- **Ask when someone mentions us.** Search for "Vakeel Diary" and "Lawyer Diary" once a month. If a page names us without a link, ask for one.
 
-## Outreach email templates
+## Emails
 
-### Template A — University law department resource link
-Subject: Resource for law students — Digital Lawyer Diary (Pakistan, 2026)
+Change the first line for each person. Say which page of theirs you read.
 
-Assalam-o-Alaikum,
+### A. Law school
 
-I’m reaching out from UX4U (VakeelDiary / Lawyer Diary). We published a practical guide for Pakistani advocates and new graduates on how to keep matters, hearings, client updates, and PKR billing organized:
+Subject: Steps after LLB, for your students
 
-- Digital Lawyer Diary Pakistan (2026): https://www.vakeeldiary.com/blog/digital-lawyer-diary-pakistan
+Assalam-o-Alaikum [Name],
 
-If your department maintains a “Resources” page for students or your legal clinic, would you consider adding it? It’s written for Pakistan’s workflow and is meant as a practical reference.
+I saw your [page name] page for students. We wrote a guide to becoming an advocate in Pakistan: Law-GAT, the six months of training, the bar council exam and the papers. It is free, has no sign-up, and is also in Urdu.
 
-If you’d like, we can also provide a short 150–200 word summary tailored for your page.
+https://www.vakeeldiary.com/blog/how-to-become-advocate-pakistan-bar-council-enrolment
 
-JazakAllah,
-Team UX4U
+Would you add it to the page? If you find a mistake, tell us and we will correct it.
+
+[Your name], UX4U
 info@ux4u.site
-WhatsApp: +92 349 0554719
 
-### Template B — Bar association / resources page
-Subject: Resource suggestion for advocates — hearings & matter diary tools
+### B. Bar association
 
-Assalam-o-Alaikum,
+Subject: Cause list links for your members
 
-We’re building Lawyer Diary (VakeelDiary), a practice management system for advocates in Pakistan (matters, hearings, client updates, PKR billing).
+Assalam-o-Alaikum [Name],
 
-We published a guide advocates are already using as a checklist:
-https://www.vakeeldiary.com/blog/digital-lawyer-diary-pakistan
+We put the official cause list page of every High Court, and of the Punjab district courts, on one page. It is free and has no sign-up.
 
-If your bar association maintains a resources/tools page, would you consider linking it for members? We’re happy to tailor a short description for your page.
+https://www.vakeeldiary.com/blog/check-cause-list-online-pakistan-high-courts
 
-Regards,
-Team UX4U
+Would it be useful on your [page name] page? We check the links and correct any that change.
+
+[Your name], UX4U
 info@ux4u.site
-WhatsApp: +92 349 0554719
 
-### Template C — City-specific outreach (local bar / university)
-Subject: Lahore advocates resource — LHC hearing organization
+### C. Legal aid clinic or NGO
 
-Assalam-o-Alaikum,
+Subject: Plain guide to talaq and khula, in Urdu and English
 
-We created a short Lahore-focused page about managing matters and Lahore High Court (LHC) hearing workflows:
-https://www.vakeeldiary.com/lahore
+Assalam-o-Alaikum [Name],
 
-If you maintain a Lahore resources page for advocates/students, would you consider adding it? It’s unique (not duplicated) and Lahore-specific.
+We wrote a short guide to the steps for talaq and khula, with sample papers. It is in Urdu and English and costs nothing.
 
-Thank you,
-Team UX4U
+https://www.vakeeldiary.com/guides/how-to-file-divorce-pakistan
+https://www.vakeeldiary.com/ur/guides/how-to-file-divorce-pakistan
 
-## Outreach checklist (simple, repeatable)
-- Collect contact emails (department office, web admin, registrar office, bar secretary)
-- Track outreach in a sheet (sent date, follow-up date, response, link placed)
-- Follow up once after 5–7 days
-- Keep outreach personalized (city + institution name + why relevant)
+Could you share it with people who ask you about this? If your lawyers would change anything, we would like to hear it.
 
+[Your name], UX4U
+info@ux4u.site
+
+## Keep track
+
+- Write down who you wrote to, the date, the reply, and the address of the page if they add a link.
+- Follow up once, after about a week. Then stop.
+- After a new page goes live, open Google Search Console, submit `sitemap.xml`, and use URL Inspection to ask for indexing of the page.
+- Do the same in Bing Webmaster Tools. Some AI assistants use Bing's index.

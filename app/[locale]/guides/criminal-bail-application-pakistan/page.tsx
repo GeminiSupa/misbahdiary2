@@ -1,140 +1,117 @@
 import Link from "@/components/i18n/link";
-import { JsonLd } from "@/components/seo/json-ld";
-import { SITE_NAME, SITE_PUBLISHER, getSiteUrl } from "@/lib/seo";
-import { FileText, Scale, ShieldAlert, AlertCircle, ChevronRight } from "lucide-react";
-import { useT } from "#i18n";
+import { Section, Steps } from "@/components/marketing/blocks";
+import { GuideList, GuidePage, SampleDraft, guideLink } from "@/components/marketing/guide";
 import { pageMetadata } from "@/lib/i18n/metadata";
+import { useT } from "#i18n";
 
-const metadata = {
-  title: "Bail Application Procedure in Pakistan (2026)",
-  description: "A comprehensive guide on filing pre-arrest and post-arrest bail applications in Pakistan, including sample drafts and legal requirements under CrPC.",
-  alternates: { canonical: "/guides/criminal-bail-application-pakistan" },
-};
-export const generateMetadata = pageMetadata(metadata);
+const title = "Bail in Pakistan: Before and After Arrest";
+const description = "How bail works under Sections 497 and 498 CrPC: when a court can grant it, further inquiry, delay in trial, the steps, and a sample bail application.";
+const path = "/guides/criminal-bail-application-pakistan";
 
-const pageUrl = `${getSiteUrl()}/guides/criminal-bail-application-pakistan`;
+export const generateMetadata = pageMetadata({
+  title: { absolute: title },
+  description,
+  alternates: { canonical: path },
+  openGraph: { title, description, url: path, type: "article", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Lawyer Diary" }] },
+});
 
-const articleLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: metadata.title,
-  description: metadata.description,
-  image: `${getSiteUrl()}/og-image.png`,
-  mainEntityOfPage: pageUrl,
-  inLanguage: "en-PK",
-  author: { "@type": "Organization", name: SITE_NAME, url: getSiteUrl() },
-  publisher: { "@type": "Organization", name: SITE_PUBLISHER },
-};
+const FAQS = [
+  { question: "What is the difference between pre-arrest and post-arrest bail?", answer: "Pre-arrest bail protects a person who has not been arrested yet, and courts treat it as an extraordinary remedy. Post-arrest bail is for a person already in custody, under Section 497 CrPC." },
+  { question: "Which court do I apply to for pre-arrest bail?", answer: "Usually the Sessions Court first, and then the High Court. Both have power under Section 498 CrPC." },
+  { question: "Can bail be granted because the trial is slow?", answer: "Yes. If the trial has not ended and the accused did not cause the delay, the limit is one year in custody for an offence not punishable with death, or six months for a woman. For an offence punishable with death it is two years, or one year for a woman. There are exceptions for some repeat, dangerous and terrorism accused." },
+  { question: "Can bail be cancelled?", answer: "Yes. The High Court or the Sessions Court can order a person released on bail to be arrested again." },
+];
 
 export default function BailGuidePage() {
   const t = useT();
   return (
-    <div className="sap-shell min-h-screen bg-slate-50 dark:bg-[#070B12]">
-      <JsonLd data={articleLd} />
-      {/* Hero Section */}
-      <div className="relative overflow-hidden bg-slate-900 py-16 sm:py-24 text-white">
-        <div className="sap-container relative">
-          <div className="mx-auto max-w-3xl text-center space-y-6">
-            <div className="inline-flex items-center rounded-full bg-red-500/10 px-3 py-1 text-sm font-bold text-red-400 border border-red-500/20">
-              {t("Criminal Law Guide")}
-            </div>
-            <h1 className="text-4xl font-black tracking-tight sm:text-5xl md:text-6xl">
-              {t.rich("Criminal <0>Bail</0> Procedure", [(children) => <span className="text-red-400">{children}</span>])}
-            </h1>
-            <p className="text-lg text-slate-300 sm:text-xl">
-              {t("Complete procedure for filing Pre-Arrest and Post-Arrest bail applications in Pakistan.")}
-            </p>
-          </div>
-        </div>
-      </div>
+    <GuidePage
+      title={title}
+      description={description}
+      intro="Bail lets an accused person stay free while the case goes on. It does not decide whether they are guilty."
+      path={path}
+      crumb="Bail"
+      updated="2026-12-26"
+      faqs={FAQS}
+      parts={[{ id: "types", label: "Two kinds of bail" }, { id: "grounds", label: "Grounds" }, { id: "steps", label: "Steps" }, { id: "papers", label: "Papers" }, { id: "draft", label: "Sample application" }]}
+      related={[
+        { href: "/blog/police-refuse-fir-pakistan-22-a-22-b", label: "When the police refuse an FIR" },
+        { href: "/blog/cheque-bounce-pakistan-489-f-procedure", label: "Bounced cheque: Section 489-F" },
+        { href: "/blog/check-cause-list-online-pakistan-high-courts", label: "Check the cause list" },
+        { href: "/guides/how-to-file-divorce-pakistan", label: "Divorce guide" },
+      ]}
+    >
+      <Section id="types" title="Two kinds of bail">
+        <ul className="space-y-3">
+          <li>{t.rich("<0>Pre-arrest bail</0> is asked for before arrest, under Section 498 CrPC. The person usually has to show that the case was made in bad faith, for example to humiliate them.", [(children) => <strong>{children}</strong>])}</li>
+          <li>{t.rich("<0>Post-arrest bail</0> is asked for after arrest, under Section 497 CrPC.", [(children) => <strong>{children}</strong>])}</li>
+        </ul>
+        <p>{t("The FIR lists the sections of law. Your lawyer will first check whether each one is bailable or non-bailable, and what the longest sentence is.")}</p>
+      </Section>
 
-      <div className="sap-container py-12">
-        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
-          {/* Main Content */}
-          <article className="prose prose-slate min-w-0 max-w-none dark:prose-invert">
-            <section className="sap-card p-6 sm:p-8 mb-12">
-              <h2 className="text-xl font-bold mt-0">{t("Overview")}</h2>
-              <p>
-                {t("In Pakistan, the right to bail is a fundamental principle of criminal justice, based on the presumption of innocence. Bail can be sought at different stages of a criminal case under the **Code of Criminal Procedure (CrPC), 1898**.")}
-              </p>
-              <div className="grid gap-4 sm:grid-cols-2 mt-4">
-                <div className="rounded-xl border bg-blue-500/5 p-4">
-                  <h4 className="font-bold text-blue-600 dark:text-blue-400 m-0">{t("Pre-Arrest Bail")}</h4>
-                  <p className="text-xs m-0 mt-1">{t("Sought under Section 498 CrPC to prevent arrest in cases of mala fide intentions or ulterior motives.")}</p>
-                </div>
-                <div className="rounded-xl border bg-teal-500/5 p-4">
-                  <h4 className="font-bold text-teal-600 dark:text-teal-400 m-0">{t("Post-Arrest Bail")}</h4>
-                  <p className="text-xs m-0 mt-1">{t("Sought under Section 497 CrPC after the accused has been arrested or taken into custody.")}</p>
-                </div>
-              </div>
-            </section>
+      <Section id="grounds" title="When a court can grant bail">
+        <p>{t("In a non-bailable case, the court will usually refuse bail if there are reasonable grounds to believe the person committed an offence punishable with death, life imprisonment or ten years. This is called the prohibitory clause. Even then, the law leaves these openings:")}</p>
+        <GuideList items={[
+          "Further inquiry: the material so far does not give reasonable grounds to believe the person did it, but the case needs more inquiry. Section 497(2) says they shall then be released.",
+          "The accused is under sixteen, a woman, or sick or infirm. The court may grant bail.",
+          "The trial is delayed and the accused did not cause it. The time limits are in the questions below.",
+        ]} />
+        <p>{t("Lawyers also point to facts such as an unexplained delay in the FIR, no named role, or no recovery. These support the grounds above. They do not guarantee bail.")}</p>
+        <p>{t.rich("Read the text of <0>Section 497</0> and <1>Section 498</1>.", [
+          (children) => <a href="https://pakistankanoon.com/statutes.php/Code-of-Criminal-Procedure,-1898/Section-497/" target="_blank" rel="noopener" className={guideLink}>{children}</a>,
+          (children) => <a href="https://pakistankanoon.com/statutes.php/Code-of-Criminal-Procedure,-1898/Section-498/" target="_blank" rel="noopener" className={guideLink}>{children}</a>,
+        ])}</p>
+      </Section>
 
-            <h2 className="text-2xl font-black flex items-center gap-2">
-              <Scale className="h-6 w-6 text-primary" />{" "}{t("Grounds for Bail")}
-            </h2>
-            <p>{t("Courts generally grant bail based on several factors, including:")}</p>
-            <ul>
-              <li>{t.rich("<0>Further Inquiry:</0> When there is no direct evidence and the case requires further investigation.", [(children) => <strong>{children}</strong>])}</li>
-              <li>{t.rich("<0>Mala Fide:</0> When the FIR is registered with malicious intent or for harassment.", [(children) => <strong>{children}</strong>])}</li>
-              <li>{t.rich("<0>Delay in FIR:</0> Significant unexplained delay in reporting the crime.", [(children) => <strong>{children}</strong>])}</li>
-              <li>{t.rich("<0>Lack of Incriminating Material:</0> Absence of physical or forensic evidence connecting the accused to the crime.", [(children) => <strong>{children}</strong>])}</li>
-              <li>{t.rich("<0>Statutory Grounds:</0> For elderly, women, or sick persons, or due to prolonged trial delays.", [(children) => <strong>{children}</strong>])}</li>
-            </ul>
+      <Section id="steps" title="Steps">
+        <Steps items={[
+          { title: "Get a copy of the FIR", text: "It shows the sections, the date and the story of the complainant." },
+          { title: "Sign a vakalatnama", text: "It lets the lawyer appear for you. If the person is in custody, the lawyer will arrange the signature." },
+          { title: "File the application", text: "It goes to the court that has power in the case, with copies of the FIR and other papers." },
+          { title: "Attend the hearing", text: "For pre-arrest bail, the person must appear in court. The court hears the prosecution before it decides." },
+          { title: "Give the bond", text: "If bail is granted, a surety signs a bond for the amount the court fixes. The amount must not be excessive." },
+          { title: "Attend every date", text: "Missing a date can end the bail and cost the surety the bond." },
+        ]} />
+      </Section>
 
-            <h2 id="sample-bail" className="text-2xl font-black mt-12">{t("Sample Bail Application Draft")}</h2>
-            <div className="relative">
-              <pre lang="en" dir="ltr" className="bg-slate-950 text-slate-200 p-6 rounded-xl overflow-x-auto text-sm leading-relaxed border border-white/10 shadow-xl">
-{t("IN THE COURT OF THE LEARNED SESSIONS JUDGE, [CITY NAME]\n\nCriminal Misc. Bail Application No. ________ of 20____\n\n[Name of Accused/Petitioner]\nSon of [Father’s Name]\nResident of [Full Address]\n... Petitioner/Accused\n\nVERSUS\n\nThe State\nThrough the Station House Officer (SHO),\nPolice Station: [Name of Police Station]\n... Respondent\n\nCASE FIR NO: [Number] | DATED: [Date]\nOFFENCE UNDER SECTION(S): [e.g., 302/34, 420/468/471] PPC\nPOLICE STATION: [Name of Police Station]\n\nAPPLICATION UNDER SECTION 497/498 OF CrPC FOR THE GRANT OF BAIL.\n\nRESPECTFULLY SHOWETH:\n\n1. That the Petitioner is innocent and has been falsely implicated \n   in the instant case due to mala fide and enmity.\n2. That the allegations levelled against the petitioner are vague \n   and devoid of any incriminating material.\n3. That the case is one of \"further inquiry\" within the meaning \n   of Section 497(2) of the CrPC.\n4. That the petitioner is a law-abiding citizen and not a flight risk.\n5. That the petitioner is ready to furnish solvent surety to the \n   satisfaction of this Honourable Court.\n\nPRAYER:\nIt is most respectfully prayed that this Honourable Court may \ngraciously be pleased to grant bail to the Petitioner.\n\nPetitioner/Accused\nThrough: [Name of Advocate]")}
-              </pre>
-            </div>
+      <Section id="papers" title="Papers to keep ready">
+        <GuideList items={["Certified copy of the FIR", "CNIC copy of the accused", "Vakalatnama", "Orders on any earlier bail application", "Medical papers, if illness is a ground", "Surety’s CNIC and property or financial papers"]} />
+        <p>{t.rich("See our <0>vakalatnama format and common mistakes</0>.", [(children) => <Link href="/blog/vakalatnama-pakistan-format-stamp-paper-common-mistakes" className={guideLink}>{children}</Link>])}</p>
+      </Section>
 
-            <h2 className="text-2xl font-black mt-12">{t("Required Documents")}</h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex items-start gap-3 p-4 rounded-xl border">
-                <FileText className="h-5 w-5 text-primary shrink-0" />
-                <div>
-                  <h4 className="font-bold m-0 text-sm">{t("Certified Copy of FIR")}</h4>
-                  <p className="text-xs text-muted-foreground m-0 mt-1">{t("The first information report is the basis of the case.")}</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 p-4 rounded-xl border">
-                <ShieldAlert className="h-5 w-5 text-primary shrink-0" />
-                <div>
-                  <h4 className="font-bold m-0 text-sm">{t("Vakalatnama")}</h4>
-                  <p className="text-xs text-muted-foreground m-0 mt-1">{t("The power of attorney for your legal representative.")}</p>
-                </div>
-              </div>
-            </div>
-          </article>
+      <Section id="draft" title="Sample bail application">
+        <p>{t("Use this as a starting point only. Remove any ground that does not fit the facts.")}</p>
+        <SampleDraft>{`IN THE COURT OF THE LEARNED SESSIONS JUDGE, [CITY]
 
-          {/* Sidebar */}
-          <div className="space-y-8">
-            <aside className="sap-card p-6 bg-red-600 text-white">
-              <h3 className="text-lg font-bold mb-3">{t("Arrested or Facing Charges?")}</h3>
-              <p className="text-sm opacity-90 mb-6">
-                {t("Consult with criminal defense experts in your city immediately.")}
-              </p>
-              <div className="space-y-2">
-                <Link href="/lawyers-in-islamabad" className="flex items-center justify-between rounded-lg bg-white/10 p-3 text-xs font-bold hover:bg-white/20 transition-colors">
-                  {t("Islamabad Lawyers")}{" "}<ChevronRight className="h-4 w-4" />
-                </Link>
-                <Link href="/lawyers-in-karachi" className="flex items-center justify-between rounded-lg bg-white/10 p-3 text-xs font-bold hover:bg-white/20 transition-colors">
-                  {t("Karachi Lawyers")}{" "}<ChevronRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </aside>
+Criminal Misc. Bail Application No. ________ of 20____
 
-            <aside className="sap-card p-6">
-              <h3 className="flex items-center gap-2 text-lg font-bold mb-4">
-                <AlertCircle className="h-5 w-5 text-amber-500" />{" "}{t("Legal Disclaimer")}
-              </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                {t("This is a general template and guide. Criminal laws are highly sensitive to specific facts. Always consult a qualified advocate before filing any application in court.")}
-              </p>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </div>
+[Name of Accused], son of [Father's Name], resident of [Full Address] ... Petitioner
+
+VERSUS
+
+The State ... Respondent
+
+CASE FIR NO: [Number]   DATED: [Date]
+OFFENCE UNDER SECTION(S): [Sections] PPC
+POLICE STATION: [Name of Police Station]
+
+APPLICATION UNDER SECTION [497 / 498] CrPC FOR THE GRANT OF BAIL
+
+RESPECTFULLY SHOWETH:
+
+1. That the petitioner has been named in the above FIR. A copy is attached.
+2. That the petitioner is innocent. [State briefly why the allegation is wrong.]
+3. That there are no reasonable grounds to believe that the petitioner committed the offence, and the case is one of further inquiry under Section 497(2) CrPC, because [reasons].
+4. That no earlier bail application has been filed / the earlier application was decided on [Date].
+5. That the petitioner is ready to furnish surety to the satisfaction of this Honourable Court.
+
+PRAYER:
+It is respectfully prayed that the petitioner may kindly be admitted to bail till the final decision of the case.
+
+Petitioner
+Through: [Name of Advocate]`}</SampleDraft>
+        <p>{t.rich("Advocates can also start a bail draft from rough notes with the <0>AI drafting assistant</0> and correct it before filing.", [(children) => <Link href="/features/ai-legal-assistant" className={guideLink}>{children}</Link>])}</p>
+      </Section>
+    </GuidePage>
   );
 }

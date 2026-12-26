@@ -1,6 +1,6 @@
 import Link from "@/components/i18n/link";
 import { ChevronRight } from "lucide-react";
-import { Crumbs, FaqList, PageHero, Section, Steps, heroPrimary } from "@/components/marketing/blocks";
+import { Crumbs, FaqList, PageHero, RelatedLinks, Section, Steps, heroPrimary } from "@/components/marketing/blocks";
 import { ContactSteps, PropertyCourt, SafetyList } from "@/components/marketing/overseas";
 import { JsonLd } from "@/components/seo/json-ld";
 import { OVERSEAS_CHECKED_ON, OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
@@ -115,6 +115,17 @@ export default function OverseasPage() {
 
           <Section title={t("Common questions")}>
             <FaqList faqs={faqs} />
+          </Section>
+
+          <Section title={t("Legal guides")}>
+            <RelatedLinks
+              links={[
+                ["/blog/succession-certificate-pakistan-nadra", "Succession certificate from NADRA"],
+                ["/blog/property-transfer-punjab-registry-mutation-tax", "Property transfer in Punjab"],
+                ["/guides/how-to-file-divorce-pakistan", "Divorce: talaq and khula"],
+                ["/guides", "All legal guides"],
+              ]}
+            />
           </Section>
 
           <Section title={t("Sources")}>
