@@ -1,5 +1,6 @@
 "use server";
 
+import { supabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 /**
@@ -55,21 +56,29 @@ export async function canUserSeeAllCases(
 }
 
 /**
- * Any firm member may set or update client portal passwords (same practical scope as editing clients).
- * Access is still enforced by firm_id on the client row in the API routes.
+ * Who may open a client's portal or set its password. Whoever does can sign in as
+ * that client and read all their cases, so it is for the owner, principal partners,
+ * and lawyers who may already see every case of this client. Without a client
+ * (a new one, with no cases yet) only the role counts.
  */
 export async function canSetClientPortalCredentials(
   userId: string,
   firmId: string,
+  clientId?: string,
 ): Promise<boolean> {
+  if (await canUserSeeAllCases(userId, firmId)) return true;
+
+  const role = await getUserRole(userId, firmId);
+  if (role !== "associate" && role !== "of_counsel") return false;
+  if (!clientId) return true;
+
   const supabase = await createSupabaseServerClient();
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("id")
-    .eq("id", userId)
-    .eq("firm_id", firmId)
-    .maybeSingle();
-  return Boolean(profile);
+  const [all, visible] = await Promise.all([
+    supabaseAdminClient.from("matters").select("id", { count: "exact", head: true }).eq("client_id", clientId).eq("firm_id", firmId),
+    supabase.from("matters").select("id", { count: "exact", head: true }).eq("client_id", clientId).eq("firm_id", firmId),
+  ]);
+  if (all.error || visible.error || all.count === null || visible.count === null) return false;
+  return all.count === visible.count;
 }
 
 /**

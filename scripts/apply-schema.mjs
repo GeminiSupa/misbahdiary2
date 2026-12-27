@@ -20,7 +20,9 @@ async function main() {
   const listingsPath = resolve(process.cwd(), "supabase/migrations/20261224_lawyer_listings.sql");
   const accountsPath = resolve(process.cwd(), "supabase/migrations/20261225_super_admin_accounts.sql");
   const enquiriesPath = resolve(process.cwd(), "supabase/migrations/20261226_cities_and_enquiries.sql");
-  const [schemaSql, mattersPoliciesSql, hardeningSql, lookupSql, listingsSql, accountsSql, enquiriesSql] = await Promise.all([
+  // Stays last: it replaces rules that the files above create.
+  const rolesPath = resolve(process.cwd(), "supabase/migrations/20261230_role_boundaries.sql");
+  const [schemaSql, mattersPoliciesSql, hardeningSql, lookupSql, listingsSql, accountsSql, enquiriesSql, rolesSql] = await Promise.all([
     readFile(schemaPath, "utf8"),
     readFile(mattersPoliciesPath, "utf8"),
     readFile(hardeningPath, "utf8"),
@@ -28,6 +30,7 @@ async function main() {
     readFile(listingsPath, "utf8"),
     readFile(accountsPath, "utf8"),
     readFile(enquiriesPath, "utf8"),
+    readFile(rolesPath, "utf8"),
   ]);
 
   const client = new Client({
@@ -45,6 +48,7 @@ async function main() {
     await client.query(listingsSql);
     await client.query(accountsSql);
     await client.query(enquiriesSql);
+    await client.query(rolesSql);
     await client.query("commit;");
     console.log("Schema, role-based matter policies and security hardening applied successfully");
   } catch (error) {

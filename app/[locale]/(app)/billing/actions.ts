@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
+import { supabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { invoiceStatusOptions } from "@/lib/constants/invoices";
 import { createNotificationsForRecipients } from "@/lib/server/notifications";
@@ -202,7 +203,8 @@ export async function createInvoice(values: InvoiceFormValues): Promise<ActionSt
       .select("id");
     if (linkError || linked.length !== timeEntryIds.length) {
       // Deleting the invoice also frees any time that was linked to it.
-      await supabase.from("invoices").delete().eq("id", invoice.id).eq("firm_id", profile.firm_id);
+      // The server does this: deleting invoices is for principals, but this one was never finished.
+      await supabaseAdminClient.from("invoices").delete().eq("id", invoice.id).eq("firm_id", profile.firm_id).eq("created_by", user.id);
       return { message: "Some of the time you chose was just billed by someone else. Reload the page and try again." };
     }
   }

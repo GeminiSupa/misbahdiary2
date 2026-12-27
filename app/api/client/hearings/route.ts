@@ -8,8 +8,8 @@ export async function GET() {
     const { db: supabase, client } = await requireClientPortalAccess();
 
     const [matterIds, legacyCaseIds] = await Promise.all([
-      fetchPortalMatterIds(supabase, client.id),
-      fetchPortalLegacyCaseIds(supabase, client.id),
+      fetchPortalMatterIds(supabase, client),
+      fetchPortalLegacyCaseIds(supabase, client),
     ]);
 
     if (matterIds.length === 0 && legacyCaseIds.length === 0) {
@@ -24,9 +24,11 @@ export async function GET() {
       orParts.push(`case_id.in.(${legacyCaseIds.join(",")})`);
     }
 
+    // Not the notes: those are the lawyer's own.
     const { data: hearings, error } = await supabase
       .from("hearings")
-      .select("id, case_id, matter_id, scheduled_at, status, location, judge, notes, created_at")
+      .select("id, case_id, matter_id, scheduled_at, status, location, judge, created_at")
+      .eq("firm_id", client.firm_id)
       .or(orParts.join(","))
       .order("scheduled_at", { ascending: false });
 

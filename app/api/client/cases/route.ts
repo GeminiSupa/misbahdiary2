@@ -17,6 +17,7 @@ export async function GET() {
         "id, serial_number, case_number, matter_status, matter_type, case_type, case_type_other, court_name, case_file_date, created_at",
       )
       .eq("client_id", client.id)
+      .eq("firm_id", client.firm_id)
       .order("created_at", { ascending: false });
 
     if (mattersError) {
@@ -31,6 +32,7 @@ export async function GET() {
       .from("cases")
       .select("id, case_number, title, status, case_type, court_name, filing_date, created_at")
       .eq("client_id", client.id)
+      .eq("firm_id", client.firm_id)
       .order("created_at", { ascending: false });
 
     if (legacyError) {

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { useSupabase } from "@/components/providers/supabase-provider";
 import { Button } from "@/components/ui/button";
+import { authCallbackUrl } from "@/lib/app-mode";
 import { safeInternalPath } from "@/lib/auth/safe-redirect";
 import { useT } from "#i18n";
 
@@ -18,11 +19,7 @@ export function GoogleButton({ next, disabled, onError }: { next?: string | null
     onError(null);
     setIsLoading(true);
     try {
-      // Always return to the address the visitor started from: the key that completes
-      // the sign-in is a cookie on that address.
-      const callback = new URL("/auth/callback", window.location.origin);
-      callback.searchParams.set("next", safeInternalPath(next ?? null, "/dashboard"));
-      const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: callback.toString() } });
+      const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: authCallbackUrl(safeInternalPath(next ?? null, "/dashboard")) } });
       if (!error) return;
       onError(error.message || "Failed to sign in with Google. Please try again.");
     } catch (err) {

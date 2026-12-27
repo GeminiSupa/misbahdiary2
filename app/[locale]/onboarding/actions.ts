@@ -40,8 +40,9 @@ export async function completeOnboarding(
 
   const { firmName, contactEmail, contactPhone, fullName } = parsed.data;
 
-  // Client-portal accounts must never become firm owners.
-  if (await getLinkedPortalClientId(supabase)) {
+  // Client-portal accounts must never become firm owners, also not after the
+  // firm switched the portal off: the link is gone then, but the tag stays.
+  if (user.app_metadata.portal_firm_id || (await getLinkedPortalClientId(supabase))) {
     return { message: "Client portal accounts cannot create a firm." };
   }
 

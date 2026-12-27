@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { AppShell } from "@/components/layout/app-shell";
 import { LanguageSync } from "@/components/i18n/language-sync";
 import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
+import { NotTeamScreen } from "@/components/layout/not-team-screen";
 import { PausedScreen } from "@/components/layout/paused-screen";
+import { isAndroidApp } from "@/lib/app-mode";
 import { FEATURES, FEATURE_KEYS } from "@/lib/constants/plans";
 import { getFirmAccess } from "@/lib/server/firm-access";
 
@@ -33,7 +36,7 @@ export default async function AppLayout({
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("firm_id, is_super_admin, language_preference")
+    .select("firm_id, role, is_super_admin, language_preference")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -50,8 +53,10 @@ export default async function AppLayout({
 
   const firmId = profile?.firm_id;
   const { data: firm } = firmId
-    ? await supabase.from("firms").select("name").eq("id", firmId).maybeSingle()
+    ? await supabase.from("firms").select("name, owner_id").eq("id", firmId).maybeSingle()
     : { data: null };
+
+  if (firmId && profile?.role === "client" && firm?.owner_id !== user.id && !isSuperAdmin) return <NotTeamScreen />;
 
   const notificationsResult = firmId
     ? await supabase
@@ -88,8 +93,11 @@ export default async function AppLayout({
   if (access?.paused && !isSuperAdmin) return <PausedScreen firmName={firm?.name ?? ""} />;
   const hidden = FEATURE_KEYS.filter((key) => access?.featuresOff.includes(key)).flatMap((key) => FEATURES[key].href ?? []);
 
+  // The app is for clients and lawyers. The platform is run from the website.
+  const showAdmin = isSuperAdmin && !isAndroidApp((await headers()).get("user-agent"));
+
   return (
-    <AppShell firmName={firm?.name} isSuperAdmin={isSuperAdmin} notifications={notificationSummaries} timer={timer} hidden={hidden}>
+    <AppShell firmName={firm?.name} isSuperAdmin={showAdmin} notifications={notificationSummaries} timer={timer} hidden={hidden}>
       <LanguageSync saved={profile?.language_preference ?? null} />
       {children}
     </AppShell>

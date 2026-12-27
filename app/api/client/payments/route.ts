@@ -7,7 +7,7 @@ export async function GET() {
   try {
     const { db: supabase, client } = await requireClientPortalAccess();
 
-    const matterIds = await fetchPortalMatterIds(supabase, client.id);
+    const matterIds = await fetchPortalMatterIds(supabase, client);
 
     const orParts: string[] = [`client_id.eq.${client.id}`];
     if (matterIds.length > 0) {
@@ -19,6 +19,9 @@ export async function GET() {
       .select(
         "id, case_id, matter_id, invoice_number, status, issue_date, due_date, paid_at, subtotal, tax_amount, discount_amount, total_amount, amount_paid, billing_currency, created_at",
       )
+      .eq("firm_id", client.firm_id)
+      // A draft is internal until the firm sends it.
+      .neq("status", "draft")
       .or(orParts.join(","))
       .order("created_at", { ascending: false });
 

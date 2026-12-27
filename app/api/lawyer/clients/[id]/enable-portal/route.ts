@@ -80,14 +80,12 @@ export async function POST(
     const off = await whyFeatureOff(profile.firm_id, "portal");
     if (off) return NextResponse.json({ message: off }, { status: 403 });
 
-    if (wantsPassword) {
-      const allowed = await canSetClientPortalCredentials(user.id, profile.firm_id);
-      if (!allowed) {
-        return NextResponse.json(
-          { message: "You do not have permission to set a client portal password for this firm." },
-          { status: 403 },
-        );
-      }
+    // Also for a login link: it goes to the email on the client's record, which any member can edit.
+    if (!(await canSetClientPortalCredentials(user.id, profile.firm_id, clientId))) {
+      return NextResponse.json(
+        { message: "Only a lawyer who can see all cases of this client can open their portal." },
+        { status: 403 },
+      );
     }
 
     const { data: client, error: clientError } = await supabase

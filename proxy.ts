@@ -1,6 +1,7 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { CITY_SLUGS } from "@/lib/constants/city-slugs";
+import { isAndroidApp } from "@/lib/app-mode";
 import { LOCALE_COOKIE, hasUrduAddress, isLocale, stripLocale, type Locale } from "@/lib/i18n/config";
 
 const PUBLIC_ROUTES = [
@@ -70,6 +71,7 @@ function hasNoLanguage(pathname: string) {
   return (
     pathname === "/api" ||
     pathname.startsWith("/api/") ||
+    pathname.startsWith("/.well-known/") ||
     pathname.toLowerCase() === "/bingsiteauth.xml" ||
     ["/robots.txt", "/sitemap.xml", "/ads.txt", "/llms.txt", "/manifest.webmanifest"].includes(pathname)
   );
@@ -116,6 +118,20 @@ export async function proxy(request: NextRequest) {
 
   let response = proceed();
   const lowerPath = pathname.toLowerCase();
+  const inApp = isAndroidApp(request.headers.get("user-agent"));
+
+  // Super admin pages are not part of the app. They check the visitor themselves;
+  // this only keeps them out of it.
+  if (inApp && matchesRoute(lowerPath, "/admin")) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  }
+
+  // A sign-in that was started in the app came back in the phone's browser.
+  if (!inApp && lowerPath === "/auth/callback" && request.nextUrl.searchParams.get("app") === "1") {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}/auth/app-return`;
+    return NextResponse.rewrite(url);
+  }
 
   // Verification and public content should not wait on an authentication call.
   // Protected pages perform the session refresh and authorization work below.

@@ -1,6 +1,11 @@
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { NotTeamScreen } from "@/components/layout/not-team-screen";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { OnboardingForm } from "@/components/onboarding/onboarding-form";
+import { getT } from "#i18n";
+import { isAndroidApp } from "@/lib/app-mode";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
 
@@ -35,11 +40,27 @@ export default async function OnboardingPage() {
   const isSuperAdmin = (profile as { is_super_admin?: boolean } | null)?.is_super_admin === true;
 
   if (isSuperAdmin) {
+    // The app has no super admin pages (see proxy.ts), so an account without a
+    // firm has nothing to open there.
+    if (!profile?.firm_id && isAndroidApp((await headers()).get("user-agent"))) {
+      const t = await getT();
+      return (
+        <AuthShell>
+          <p className="mb-4">{t("This account has no law firm. Use the website in your browser to manage Lawyer Diary.")}</p>
+          <SignOutButton variant="outline" />
+        </AuthShell>
+      );
+    }
     redirect("/admin");
   }
 
   if (profile?.firm_id) {
     redirect("/dashboard");
+  }
+
+  // A client whose portal was switched off is still a client.
+  if (user.app_metadata.portal_firm_id) {
+    return <NotTeamScreen />;
   }
 
   return (

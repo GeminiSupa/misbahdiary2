@@ -16,6 +16,8 @@ export const getMember = cache(async () => {
   const { data: profile } = await supabase.from("profiles").select("firm_id, role, full_name").eq("id", user.id).maybeSingle();
   if (!profile?.firm_id) redirect("/onboarding");
   const { data: firm } = await supabase.from("firms").select("name, owner_id").eq("id", profile.firm_id).maybeSingle();
+  // The layout there explains that a client is not part of the team.
+  if (profile.role === "client" && firm?.owner_id !== user.id) redirect("/dashboard");
   return {
     // The accounts tables are newer than the generated database types.
     db: supabase as unknown as SupabaseClient,

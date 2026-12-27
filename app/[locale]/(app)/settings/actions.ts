@@ -31,7 +31,6 @@ const invitationSchema = z.object({
     "associate",
     "paralegal",
     "of_counsel",
-    "client",
     "staff",
   ]),
 });
@@ -672,6 +671,13 @@ export async function updateBillingSettings(
   return { success: true };
 }
 
+/** A firm must not demote or delete an account that runs the platform. */
+async function belongsToSuperAdmin(userId: string): Promise<boolean> {
+  const { supabaseAdminClient } = await import("@/lib/supabase/admin");
+  const { data, error } = await supabaseAdminClient.from("profiles").select("is_super_admin" as "id").eq("id", userId).maybeSingle();
+  return Boolean(error) || (data as { is_super_admin?: boolean } | null)?.is_super_admin === true;
+}
+
 // Update team member schema
 const updateTeamMemberSchema = z.object({
   teamMemberId: z.string().uuid("Invalid user ID"),
@@ -681,7 +687,6 @@ const updateTeamMemberSchema = z.object({
     "associate",
     "paralegal",
     "of_counsel",
-    "client",
     "staff",
   ]),
 });
@@ -746,6 +751,10 @@ export async function updateTeamMember(
 
   if (targetProfile.firm_id !== actorProfile.firm_id) {
     return { message: "You can only manage team members in your own firm." };
+  }
+
+  if (await belongsToSuperAdmin(parsed.data.teamMemberId)) {
+    return { message: "This account can only be changed by the platform team." };
   }
 
   // Prevent changing firm owner's role
@@ -869,6 +878,10 @@ export async function deleteTeamMember(teamMemberId: string): Promise<ActionStat
   
   if (teamMemberData.firm_id !== actorProfile.firm_id) {
     return { message: "You can only delete team members from your own firm." };
+  }
+
+  if (await belongsToSuperAdmin(teamMemberId)) {
+    return { message: "This account can only be changed by the platform team." };
   }
 
   const { supabaseAdminClient } = await import("@/lib/supabase/admin");

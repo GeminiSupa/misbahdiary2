@@ -161,7 +161,6 @@ export function InviteManager({ invitations, canInvite = true }: InviteManagerPr
                         <option value="paralegal">{t("Paralegal")}</option>
                         <option value="of_counsel">{t("Of Counsel")}</option>
                         <option value="staff">{t("Staff")}</option>
-                        <option value="client">{t("Client")}</option>
                       </NativeSelect>
                     </FormControl>
                     <FormMessage />

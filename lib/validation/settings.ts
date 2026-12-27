@@ -36,7 +36,6 @@ export const invitationFormSchema = z.object({
     "associate",
     "paralegal",
     "of_counsel",
-    "client",
     "staff",
   ]),
 });

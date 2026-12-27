@@ -16,6 +16,9 @@
 --   supabase storage create case_files --public false
 --
 -- Then run this SQL file in Supabase SQL Editor
+--
+-- AFTERWARDS run migrations/20261230_role_boundaries.sql (again). The rules below
+-- open every file to every firm member; that file limits them to their own cases.
 -- ============================================
 
 -- Enable storage if not already enabled

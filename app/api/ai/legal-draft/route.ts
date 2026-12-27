@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { requireFirmUser } from "@/lib/ai/auth";
 import { generateJson, isGroqConfigured } from "@/lib/server/llm";
 import { legalDraftSystemPrompt } from "@/lib/ai/prompts";
-import { whyMyFeatureOff } from "@/lib/server/firm-access";
 
 const templateTypes = [
   "generic",
@@ -57,18 +56,10 @@ type DraftResponse = {
 };
 
 export async function POST(request: NextRequest) {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+  const auth = await requireFirmUser();
+  if (!auth.ok) {
+    return NextResponse.json({ message: auth.message }, { status: auth.status });
   }
-
-  const off = await whyMyFeatureOff("ai");
-  if (off) return NextResponse.json({ message: off }, { status: 403 });
 
   let json: unknown;
   try {

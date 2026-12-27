@@ -130,6 +130,9 @@ export async function POST(
       content,
     });
 
+    if (insertError?.code === "42501") {
+      return NextResponse.json({ message: "Only a lawyer who works on a case of this client can write to them." }, { status: 403 });
+    }
     if (insertError) {
       return NextResponse.json({ message: publicError("Failed to send", insertError) }, { status: 500 });
     }

@@ -35,7 +35,6 @@ type ClientHearing = {
   status: string;
   location: string | null;
   judge: string | null;
-  notes: string | null;
 };
 
 type ClientPayment = {

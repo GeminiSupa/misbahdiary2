@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy">#0B1A33</color>
+    <color name="navy_card">#14305C</color>
+    <color name="navy_card_pressed">#1D417A</color>
+    <color name="orange">#FF9A2E</color>
+    <color name="white">#FFFFFF</color>
+    <color name="soft">#C9D4E5</color>
+</resources>

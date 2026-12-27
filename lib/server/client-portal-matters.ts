@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 
+type Portal = { id: string; firm_id: string };
 type MatterRow = Database["public"]["Tables"]["matters"]["Row"];
 
 /** Display line for a matter on the client portal (matches firm-side serial + references). */
@@ -17,9 +18,9 @@ export function formatMatterPortalTitle(m: Pick<MatterRow, "serial_number" | "ca
 
 export async function fetchPortalMatterIds(
   supabase: SupabaseClient<Database>,
-  clientId: string,
+  client: Portal,
 ): Promise<string[]> {
-  const { data, error } = await supabase.from("matters").select("id").eq("client_id", clientId);
+  const { data, error } = await supabase.from("matters").select("id").eq("client_id", client.id).eq("firm_id", client.firm_id);
 
   if (error) {
     throw new Error(`Failed to resolve matters: ${error.message}`);
@@ -30,9 +31,9 @@ export async function fetchPortalMatterIds(
 
 export async function fetchPortalLegacyCaseIds(
   supabase: SupabaseClient<Database>,
-  clientId: string,
+  client: Portal,
 ): Promise<string[]> {
-  const { data, error } = await supabase.from("cases").select("id").eq("client_id", clientId);
+  const { data, error } = await supabase.from("cases").select("id").eq("client_id", client.id).eq("firm_id", client.firm_id);
 
   if (error) {
     throw new Error(`Failed to resolve legacy cases: ${error.message}`);

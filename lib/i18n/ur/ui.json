@@ -2881,5 +2881,18 @@
   "Not in your notes, left empty": "نوٹس میں نہیں، خالی چھوڑا",
   "Ahmed Raza, cloth seller": "احمد رضا، کپڑا فروش",
   "Bilal Traders": "بلال ٹریڈرز",
-  "Other pages": "دوسرے صفحات"
+  "Other pages": "دوسرے صفحات",
+  "Client sign in": "کلائنٹ سائن اِن",
+  "This is not a client portal account. Ask your lawyer to open the portal for this email, or use the lawyer sign-in.": "یہ کلائنٹ پورٹل کا اکاؤنٹ نہیں۔ اپنے وکیل سے کہیں کہ اس ای میل کے لیے پورٹل کھول دیں، یا وکیل والا سائن اِن استعمال کریں۔",
+  "Go back to the app to finish signing in": "سائن اِن مکمل کرنے کے لیے ایپ پر واپس جائیں",
+  "Open the app": "ایپ کھولیں",
+  "This account has no law firm. Use the website in your browser to manage Lawyer Diary.": "اس اکاؤنٹ کی کوئی لا فرم نہیں۔ وکیل ڈائری کا انتظام کرنے کے لیے اپنے براؤزر میں ویب سائٹ کھولیں۔",
+  "These pages are for the law firm's team": "یہ صفحات لا فرم کی ٹیم کے لیے ہیں",
+  "Your account is a client account. Ask your lawyer to open the client portal for you, or to change your role if you work at the firm.": "آپ کا اکاؤنٹ کلائنٹ کا اکاؤنٹ ہے۔ اپنے وکیل سے کہیں کہ آپ کے لیے کلائنٹ پورٹل کھول دیں، یا اگر آپ فرم میں کام کرتے ہیں تو آپ کا کردار بدل دیں۔",
+  "Open the client portal": "کلائنٹ پورٹل کھولیں",
+  "Only a lawyer who can see all cases of this client can open their portal.": "صرف وہ وکیل اس کلائنٹ کا پورٹل کھول سکتا ہے جو اس کے تمام مقدمات دیکھ سکتا ہو۔",
+  "Only a lawyer who works on a case of this client can write to them.": "صرف وہ وکیل اس کلائنٹ کو لکھ سکتا ہے جو اس کے کسی مقدمے پر کام کرتا ہو۔",
+  "This account can only be changed by the platform team.": "یہ اکاؤنٹ صرف پلیٹ فارم کی ٹیم بدل سکتی ہے۔",
+  "This invitation cannot be used. Ask your lawyer to open the client portal for you instead.": "یہ دعوت استعمال نہیں ہو سکتی۔ اس کے بجائے اپنے وکیل سے کہیں کہ آپ کے لیے کلائنٹ پورٹل کھول دیں۔",
+  "This account is a client portal account, so it cannot join a firm. Ask for an invitation to another email address.": "یہ کلائنٹ پورٹل کا اکاؤنٹ ہے، اس لیے فرم میں شامل نہیں ہو سکتا۔ کسی دوسرے ای میل پتے پر دعوت مانگیں۔"
 }

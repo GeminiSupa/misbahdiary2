@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lawyer Diary</string>
+    <string name="start_title">کون سائن اِن کر رہا ہے؟</string>
+    <string name="start_client">میں کلائنٹ ہوں</string>
+    <string name="start_client_note">اپنا مقدمہ، پیشیاں، انوائسز اور پیغامات دیکھیں</string>
+    <string name="start_lawyer">میں وکیل ہوں</string>
+    <string name="start_lawyer_note">اپنے مقدمات، کلائنٹس، کیلنڈر اور بلنگ سنبھالیں</string>
+    <string name="start_find">وکیل تلاش کریں</string>
+    <string name="start_privacy">رازداری</string>
+    <string name="start_terms">شرائط</string>
+    <!-- The button that switches to the other language, written in that language. -->
+    <string name="other_language">English</string>
+    <string name="offline_title">صفحہ نہیں کھل سکا</string>
+    <string name="offline_text">اپنا انٹرنیٹ کنکشن دیکھیں اور دوبارہ کوشش کریں۔</string>
+    <string name="retry">دوبارہ کوشش کریں</string>
+    <string name="choose_file">فائل چنیں</string>
+    <string name="downloading">%1$s ڈاؤن لوڈ ہو رہی ہے</string>
+    <string name="download_failed">فائل ڈاؤن لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔</string>
+    <string name="no_app">اس فون پر اسے کھولنے والی کوئی ایپ نہیں۔</string>
+    <string name="loading">لوڈ ہو رہا ہے</string>
+</resources>

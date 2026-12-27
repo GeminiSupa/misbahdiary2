@@ -49,7 +49,7 @@ export default async function ClientDetailPage({ params }: ClientDetailPageProps
     redirect("/onboarding");
   }
 
-  const canSetPortalPassword = await canSetClientPortalCredentials(user.id, profile.firm_id);
+  const canSetPortalPassword = await canSetClientPortalCredentials(user.id, profile.firm_id, id);
 
   const { data: portalLawyers } = await supabase
     .from("profiles")

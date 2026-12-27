@@ -4,6 +4,7 @@ import { acceptInviteSchema } from "@/lib/validation/invite";
 import { publicError } from "@/lib/server/public-error";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
+import { getClientFromUser } from "@/lib/server/client-portal";
 import { findAuthUserByEmail, normalizeEmail } from "@/lib/server/client-portal-auth";
 
 type ActionResult = {
@@ -49,6 +50,11 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
     return { message: `This invitation is already ${invitation.status}.` };
   }
 
+  // Clients get their own portal; joining the firm would show them everyone's cases.
+  if (invitation.role === "client") {
+    return { message: "This invitation cannot be used. Ask your lawyer to open the client portal for you instead." };
+  }
+
   if (invitation.expires_at && new Date(invitation.expires_at) < new Date()) {
     await supabaseAdminClient
       .from("firm_invitations")
@@ -72,6 +78,11 @@ export async function acceptInvitation(formData: FormData): Promise<ActionResult
         message: "Sign in to your existing account before accepting this invitation.",
         redirectTo: `/sign-in?email=${encodeURIComponent(invitation.email)}&redirect=${encodeURIComponent(`/invite/${token}`)}`,
       };
+    }
+
+    // One account is either a client or a member of a firm, never both.
+    if (await getClientFromUser(existingUser.id)) {
+      return { message: "This account is a client portal account, so it cannot join a firm. Ask for an invitation to another email address." };
     }
 
     const { data: existingProfile } = await supabaseAdminClient

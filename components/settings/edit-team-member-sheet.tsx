@@ -38,7 +38,6 @@ const updateTeamMemberSchema = z.object({
     "associate",
     "paralegal",
     "of_counsel",
-    "client",
     "staff",
   ]),
 });
@@ -166,7 +165,6 @@ export function EditTeamMemberSheet({
                         <SelectItem value="of_counsel">{t("Of Counsel")}</SelectItem>
                         <SelectItem value="paralegal">{t("Paralegal")}</SelectItem>
                         <SelectItem value="staff">{t("Staff")}</SelectItem>
-                        <SelectItem value="client">{t("Client")}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormDescription>

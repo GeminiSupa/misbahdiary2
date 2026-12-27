@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light or dark with the phone, and the website in it follows. -->
+    <style name="Theme.VakeelDiary.Base" parent="android:Theme.DeviceDefault.DayNight" />
+</resources>

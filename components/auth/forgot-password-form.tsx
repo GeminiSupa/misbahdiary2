@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "@/components/i18n/link";
 import { Loader2 } from "lucide-react";
+import { authCallbackUrl } from "@/lib/app-mode";
 import { useSupabase } from "@/components/providers/supabase-provider";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -23,11 +24,9 @@ export function ForgotPasswordForm() {
     if (!supabase) return;
     setError(null);
     setPending(true);
-    const callbackUrl = new URL("/auth/callback", window.location.origin);
-    callbackUrl.searchParams.set("next", "/reset-password");
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(
       email.trim().toLowerCase(),
-      { redirectTo: callbackUrl.toString() },
+      { redirectTo: authCallbackUrl("/reset-password") },
     );
     setPending(false);
     if (resetError) {

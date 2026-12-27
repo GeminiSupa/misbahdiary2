@@ -22,11 +22,11 @@ export async function requireFirmUser(): Promise<
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("firm_id, full_name")
+    .select("firm_id, full_name, role")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (!profile?.firm_id) {
+  if (!profile?.firm_id || profile.role === "client") {
     return { ok: false, status: 403, message: "Firm profile required." };
   }
 
