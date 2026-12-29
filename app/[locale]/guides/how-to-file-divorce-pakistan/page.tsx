@@ -37,6 +37,8 @@ export default function DivorceGuidePage() {
       parts={[{ id: "talaq", label: "Talaq" }, { id: "khula", label: "Khula" }, { id: "papers", label: "Papers" }, { id: "drafts", label: "Sample drafts" }, { id: "rights", label: "Rights after divorce" }, { id: "judgments", label: "Judgments" }]}
       related={[
         { href: "/blog/khula-pakistan-how-wife-can-file", label: "Khula: how a wife can file" },
+        { href: "/blog/child-custody-pakistan-mother-father-rights", label: "Child custody: rights of mother and father" },
+        { href: "/blog/maintenance-haq-mehr-pakistan-wife-children", label: "Maintenance and haq mehr" },
         { href: "/blog/legal-notice-pakistan-format-sample", label: "Legal notice: format and sample" },
         { href: "/blog/succession-certificate-pakistan-nadra", label: "Succession certificate from NADRA" },
         { href: "/overseas", label: "Hire a lawyer in Pakistan from abroad" },

@@ -723,7 +723,7 @@ ${table("Khula, dissolution for fault and delegated divorce compared", [
   <li>Your dowry, gifts and personal belongings</li>
   <li>Custody of the children, and a schedule for visits</li>
 </ul>
-<p>In Punjab, the court must fix interim maintenance on the day your husband first appears. You do not have to wait for the end of the case.</p>
+<p>In Punjab, the court must fix interim maintenance on the day your husband first appears. You do not have to wait for the end of the case. Our <a href="/blog/maintenance-haq-mehr-pakistan-wife-children">maintenance and haq mehr guide</a> has the details.</p>
 
 <h2>Papers to Keep Ready</h2>
 <ul>
@@ -753,7 +753,7 @@ ${table("Khula, dissolution for fault and delegated divorce compared", [
 <h3>Can my husband appeal against the decree?</h3>
 <p>In Punjab, the Family Courts Act allows no ordinary appeal against a dissolution decree, except in a narrow case about property. He may still try a petition in the High Court.</p>
 <h3>Will I lose my children if I take khula?</h3>
-<p>Khula does not decide custody. The court looks at what is best for the child.</p>
+<p>Khula does not decide custody. The court looks at what is best for the child. See our <a href="/blog/child-custody-pakistan-mother-father-rights">child custody guide</a>.</p>
 <h3>Can I file from abroad?</h3>
 <p>Often yes, through a lawyer and a power of attorney. The court may still want to hear from you. Read our <a href="/overseas">guide for people abroad</a>.</p>
 
@@ -853,7 +853,7 @@ ${table("خلع، تنسیخِ نکاح اور تفویضِ طلاق کا موا
   <li>جہیز، تحائف اور ذاتی سامان</li>
   <li>بچوں کی تحویل اور ملاقات کا وقت</li>
 </ul>
-<p>پنجاب میں شوہر کی پہلی پیشی پر ہی عدالت کو عبوری خرچہ مقرر کرنا ہوتا ہے۔ مقدمہ ختم ہونے کا انتظار ضروری نہیں۔</p>
+<p>پنجاب میں شوہر کی پہلی پیشی پر ہی عدالت کو عبوری خرچہ مقرر کرنا ہوتا ہے۔ مقدمہ ختم ہونے کا انتظار ضروری نہیں۔ تفصیل <a href="/blog/maintenance-haq-mehr-pakistan-wife-children-urdu">خرچے اور حق مہر کی رہنمائی</a> میں ہے۔</p>
 
 <h2>ضروری کاغذات</h2>
 <ul>
@@ -883,7 +883,7 @@ ${table("خلع، تنسیخِ نکاح اور تفویضِ طلاق کا موا
 <h3>کیا شوہر ڈگری کے خلاف اپیل کر سکتا ہے؟</h3>
 <p>پنجاب میں فیملی کورٹس ایکٹ کے تحت نکاح ختم کرنے کی ڈگری پر عام اپیل نہیں ہوتی، سوائے جائیداد سے متعلق ایک محدود صورت کے۔ وہ پھر بھی ہائی کورٹ میں درخواست دے سکتا ہے۔</p>
 <h3>کیا خلع لینے سے بچے چھن جائیں گے؟</h3>
-<p>خلع سے تحویل کا فیصلہ نہیں ہوتا۔ عدالت دیکھتی ہے کہ بچے کے لیے کیا بہتر ہے۔</p>
+<p>خلع سے تحویل کا فیصلہ نہیں ہوتا۔ عدالت دیکھتی ہے کہ بچے کے لیے کیا بہتر ہے۔ ہماری <a href="/blog/child-custody-pakistan-mother-father-rights-urdu">بچوں کی تحویل کی رہنمائی</a> پڑھیں۔</p>
 <h3>کیا بیرونِ ملک سے خلع کا دعویٰ ہو سکتا ہے؟</h3>
 <p>اکثر ہو سکتا ہے، وکیل اور مختار نامے کے ذریعے۔ عدالت پھر بھی آپ کا بیان سننا چاہ سکتی ہے۔ ہماری <a href="/ur/overseas">بیرونِ ملک رہنے والوں کی رہنمائی</a> پڑھیں۔</p>
 
@@ -898,6 +898,440 @@ ${table("خلع، تنسیخِ نکاح اور تفویضِ طلاق کا موا
   <li>سپریم کورٹ کے فیصلے، خبروں کے مطابق: <a href="https://tribune.com.pk/story/2573854/sc-affirms-womens-right-to-khula-rules-it-independent-of-husbands-consent" rel="nofollow noopener">ایکسپریس ٹریبیون، اکتوبر 2025</a>، <a href="https://www.thenews.pk/print/1395096-in-landmark-ruling-sc-holds-courts-can-t-convert-plea-for-divorce-into-khula-without-wife-s-nod" rel="nofollow noopener">دی نیوز، جنوری 2026</a>، <a href="https://tribune.com.pk/story/2609771/sc-restricts-khula-without-wifes-consent" rel="nofollow noopener">ایکسپریس ٹریبیون، مئی 2026</a> اور <a href="https://www.dawn.com/news/2035534" rel="nofollow noopener">ڈان، اکتوبر 2026</a></li>
   <li><a href="https://pklegal.org/judgments/lhc-2026-3878-section-10-5-still-applies/" rel="nofollow noopener">2026 LHC 3878 کا خلاصہ</a>، پنجاب میں مہر پر</li>
   <li><a href="https://tribune.com.pk/story/2551360/lack-of-local-govts-complicates-khula-cases" rel="nofollow noopener">ایکسپریس ٹریبیون، جون 2025</a>، سرٹیفکیٹ میں تاخیر پر</li>
+</ul>
+<p>یہ معلومات 29 دسمبر 2026 کو دیکھی گئیں۔ یہ عام رہنمائی ہے، آپ کے مقدمے پر قانونی مشورہ نہیں۔</p>
+</div>
+`,
+  },
+  {
+    slug: "child-custody-pakistan-mother-father-rights",
+    translation: "child-custody-pakistan-mother-father-rights-urdu",
+    image: "/images/blog/documents.svg",
+    imageAlt: "Drawing of a person sorting documents",
+    title: "Child Custody in Pakistan: Rights of Mother and Father",
+    description: "The court decides custody by what is best for the child. Young children usually stay with the mother, but age 7, remarriage or low income do not settle it.",
+    publishedAt: "2026-12-29",
+    author: "Lawyer Diary",
+    badgeLabel: "Legal guide",
+    keywords: ["child custody in Pakistan", "child custody after divorce", "mother custody rights Pakistan", "father visitation rights", "Guardians and Wards Act 1890", "custody after khula"],
+    content: `
+<p>When parents separate, each often hears that the law is on the other’s side. It is on the child’s side. A Family Court asks one main question: what is best for this child? This guide explains how the court answers it, what each parent can ask for, and how to file.</p>
+
+<h2>Custody and Guardianship Are Not the Same</h2>
+${table("Custody and guardianship compared", [
+  ["", "Custody (hizanat)", "Guardianship (wilayat)"],
+  ["What it means", "Who the child lives with day to day", "Who has legal responsibility for big decisions and property"],
+  ["Who usually has it", "Often the mother, while the child is young", "The father is the natural guardian"],
+  ["Can the court change it?", "Yes, if the child’s welfare needs it", "Yes, if the father is found unfit"],
+])}
+<p>So a child can live with the mother while the father stays the guardian. He must also keep paying for the child.</p>
+
+<h2>What Do the Ages Mean?</h2>
+<p>You will often read that a son goes to his father at seven and a daughter at puberty. That comes from the traditional Sunni (Hanafi) rule. Under the traditional Shia rule, the mother keeps a son until he is weaned and a daughter until seven.</p>
+<p>These ages are a starting point. The child does not move automatically on a birthday. The Supreme Court has said such rules are not absolute and give way to the child’s welfare.</p>
+
+<h2>What the Judge Looks At</h2>
+<p>Section 17 of the Guardians and Wards Act 1890 tells the court to consider:</p>
+<ul>
+  <li>the child’s age, sex and religion</li>
+  <li>the character and ability of the person asking</li>
+  <li>how closely that person is related to the child</li>
+  <li>the child’s existing bond with that person</li>
+  <li>the child’s own wishes, if old enough to have a sensible view</li>
+</ul>
+<p>In practice, the judge also wants to know who takes the child to school, who is home, and whether the child is safe.</p>
+
+<h2>Three Common Myths</h2>
+<ul>
+  <li><strong>“If the mother remarries, she loses the child.”</strong> Not automatically. In March 2024 the Supreme Court said a second marriage cannot be a stand-alone reason. A 2025 claim that the court had ruled the opposite was fact-checked and found false.</li>
+  <li><strong>“The father earns more, so he will win.”</strong> The Supreme Court has said that a mother’s poverty is not a valid reason to refuse her. The father has to pay maintenance either way.</li>
+  <li><strong>“If she takes khula, she gives up the children.”</strong> Khula ends the marriage. It does not decide custody. See our <a href="/blog/khula-pakistan-how-wife-can-file">khula guide</a>.</li>
+</ul>
+
+<h2>How to File, Step by Step</h2>
+<ol>
+  <li><strong>Try to agree first.</strong> A written plan for school, holidays and visits is kinder to the child than a long case. Ask the court to record it.</li>
+  <li><strong>Choose the right court.</strong> Apply to the Family Court, which also acts as the guardian court. It is usually the one where the child normally lives.</li>
+  <li><strong>File the application.</strong> A wife who is filing for dissolution or khula can ask for custody in the same case.</li>
+  <li><strong>Ask for a temporary order.</strong> Under section 12, the court can order that the child be brought before it. It can also decide who keeps the child while the case runs.</li>
+  <li><strong>Show how the child lives.</strong> Bring school, medical and home records. The judge may speak to the child.</li>
+  <li><strong>Get the final order.</strong> It should say who the child lives with and when the other parent visits.</li>
+</ol>
+<p>Do not take the child by force or hide the child. It frightens the child and harms your case.</p>
+
+<h2>Visits for the Other Parent</h2>
+<p>A parent without custody can ask the court for a fixed schedule. Many orders name set days each month, and Eid and school holidays can be added. For a parent who lives far away, ask about video calls. In April 2025 the Islamabad High Court ordered weekly calls between a mother abroad and her daughter.</p>
+<p>Ask for exact days, times and a place. “Reasonable visits” is hard to enforce. If the other parent blocks the visits, go back to the same court. Do not stop paying maintenance because of it.</p>
+
+<h2>Taking the Child Abroad</h2>
+<p>A guardian appointed by the court needs its permission to take the child out of its area. If you fear the other parent may take the child away, tell your lawyer the same day and ask for an urgent order. If you live abroad yourself, our <a href="/overseas">guide for people abroad</a> explains how to work with a lawyer here.</p>
+
+<h2>Papers to Keep Ready</h2>
+<ul>
+  <li>Your CNIC and the child’s B-Form</li>
+  <li>Nikahnama, and the divorce or khula papers if you have them</li>
+  <li>School reports, fee slips and the vaccination card</li>
+  <li>Medical records, especially for a child with special needs</li>
+  <li>Proof of your home and income</li>
+  <li>Proof of any violence or neglect: messages, reports, names of witnesses</li>
+</ul>
+
+<h2>Common Questions</h2>
+<h3>Who gets custody of a child after divorce in Pakistan?</h3>
+<p>The parent who can best meet the child’s needs. Young children usually stay with the mother, unless that would harm them.</p>
+<h3>Can a father get custody of a son after seven?</h3>
+<p>He can apply, but turning seven is not enough by itself. He must show that the move is better for the child.</p>
+<h3>Can a child choose which parent to live with?</h3>
+<p>The court may consider the wishes of a child who is old enough to have a sensible view. The judge makes the decision.</p>
+<h3>Does a working mother lose custody?</h3>
+<p>No. In a 2025 case, the Supreme Court said a mother’s job does not make her less suitable.</p>
+<h3>Does the father pay if the child lives with the mother?</h3>
+<p>Yes. Read our <a href="/blog/maintenance-haq-mehr-pakistan-wife-children">guide to maintenance and haq mehr</a>.</p>
+<h3>Is a custody order final?</h3>
+<p>Not for all time. If the child’s situation changes in a serious way, a parent can go back to the court.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://pakistancode.gov.pk/pdffiles/administratord265c726d2d564a9377ed7a8e04708ae.pdf" rel="noopener">Guardians and Wards Act 1890</a>, sections 9, 12, 17, 19, 25 and 26</li>
+  <li><a href="https://punjabcode.punjab.gov.pk/uploads/articles/family-courts-act-1964-xxxv-of-1964-pdf.pdf" rel="noopener">Family Courts Act 1964, as it applies in Punjab</a>, sections 7 and 25</li>
+  <li><a href="https://pakistancaselaw.com/case/194020/shaista-habib-vs-muhammad-arif-habib-2024-pld-supreme-court-629" rel="nofollow noopener">Shaista Habib v. Muhammad Arif Habib, PLD 2024 SC 629</a>, on a mother’s second marriage</li>
+  <li><a href="https://tribune.com.pk/story/2383247/second-marriage-no-bar-to-deny-mothers-right-to-custody-sc" rel="nofollow noopener">The Express Tribune, October 2022</a>, on the traditional rules and welfare</li>
+  <li><a href="https://www.geo.tv/latest/620597-fact-check-supreme-court-has-not-ruled-that-mothers-lose-custody-upon-remarriage" rel="nofollow noopener">Geo Fact Check, August 2025</a></li>
+  <li><a href="https://pakistankanoon.com/statutes/guardians-and-wards-act-1890/" rel="nofollow noopener">Case notes on sections 17 and 25</a>, citing PLD 2025 SC 47, on poverty and remarriage</li>
+  <li><a href="https://lex.com.pk/family-law/child-custody-in-pakistan/" rel="nofollow noopener">LEX, child custody in Pakistan</a>, on the traditional ages</li>
+  <li><a href="https://tribune.com.pk/story/2541609/ihc-orders-weekly-video-calls-in-child-custody-case" rel="nofollow noopener">The Express Tribune, April 2025</a>, on weekly video calls</li>
+</ul>
+<p>Checked on 29 December 2026. This is general information, not advice on your case.</p>
+`,
+  },
+  {
+    slug: "maintenance-haq-mehr-pakistan-wife-children",
+    translation: "maintenance-haq-mehr-pakistan-wife-children-urdu",
+    image: "/images/blog/receipt.svg",
+    imageAlt: "Drawing of a person holding a payment slip",
+    title: "Maintenance in Pakistan: Kharcha for Wife and Children",
+    description: "A wife can claim monthly maintenance, unpaid haq mehr and past dues in the Family Court. Children have their own right, which no parent can give away.",
+    publishedAt: "2026-12-29",
+    author: "Lawyer Diary",
+    badgeLabel: "Legal guide",
+    keywords: ["maintenance in Pakistan", "child maintenance Pakistan", "kharcha case family court", "haq mehr recovery", "nan nafqa", "iddat maintenance"],
+    content: `
+<p>If your husband has stopped paying for you or your children, you do not have to ask him for a favour. Maintenance (nan nafqa, or kharcha) is his legal duty. Haq mehr is a debt he owes you. This guide explains what you can claim, how the amount is fixed and what happens if he does not pay.</p>
+
+<h2>What You Can Claim</h2>
+${table("What a wife and children can claim", [
+  ["Claim", "Who it belongs to", "For how long"],
+  ["Wife’s maintenance", "The wife", "From the marriage until it ends"],
+  ["Iddat maintenance", "The divorced wife", "The iddat period"],
+  ["Past maintenance", "The wife", "File within six years"],
+  ["Child maintenance", "The child", "Daughters usually until marriage. Sons usually until they are grown"],
+  ["Haq mehr (dower)", "The wife", "Prompt dower when you ask. Deferred dower when it falls due"],
+])}
+<p>A grown son who is ill or disabled may still be entitled. For a grown son’s studies, the answer depends on the facts.</p>
+
+<h2>What the Supreme Court Has Said</h2>
+<ul>
+  <li><strong>No rukhsati is needed.</strong> In September 2025 the court said maintenance starts from a valid nikah. It cannot be refused because the marriage was not consummated. In that case it also covered the iddat period.</li>
+  <li><strong>Past months count.</strong> In November 2025 it said each unpaid month is a fresh default, and that the wife can recover past dues if she files within six years.</li>
+  <li><strong>A job is not “disobedience”.</strong> A judgment reported in 2026 says a wife cannot be refused maintenance for having a career or for the label “disobedient”.</li>
+</ul>
+<p>A husband can object if he proves that his wife left the marriage completely and without reason. The burden is on him, and it is a heavy one.</p>
+
+<h2>How the Court Fixes the Amount</h2>
+<p>There is no fixed table or percentage. The court looks at the child’s real needs, and at the father’s income, means and way of life. Help the judge with figures:</p>
+<ul>
+  <li>school fees, books and transport</li>
+  <li>food, rent and electricity</li>
+  <li>doctor and medicine</li>
+  <li>clothes and other regular costs</li>
+</ul>
+<p>If he hides his income, ask the court to call for records. In Punjab, the Family Court can get papers from any office or organisation to find out what he owns and earns.</p>
+
+<h2>Filing the Case, Step by Step</h2>
+<ol>
+  <li><strong>Write down the dates.</strong> When did he stop paying? What did he pay before?</li>
+  <li><strong>Collect proof.</strong> See the list of papers below.</li>
+  <li><strong>File in the Family Court.</strong> You can claim dower where you ordinarily live. If you are also asking for dissolution or khula, all your claims can go in that one case.</li>
+  <li><strong>Ask for interim maintenance.</strong> In Punjab, the court must fix it on the day he first appears. If he does not pay by the 14th of each month, he loses his defence and the court decides on your papers.</li>
+  <li><strong>Get the decree.</strong> Ask for the yearly increase to be written in it.</li>
+  <li><strong>Enforce it.</strong> If he still does not pay, go back to the same court.</li>
+</ol>
+<p>A wife can also apply to the Union Council for maintenance under section 9 of the Muslim Family Laws Ordinance 1961. Ask your lawyer which route is faster for you.</p>
+
+<h2>The Yearly Increase</h2>
+<p>In Punjab, if the decree says nothing, maintenance goes up by 10% each year. In April 2026 the Supreme Court looked at a decree that gave a percentage but did not say how to count it. It said the increase is worked out on the original amount each year, and does not compound.</p>
+<p>For example, Rs 20,000 with a simple 10% increase becomes Rs 22,000 in the second year and Rs 24,000 in the third.</p>
+
+<h2>Recovering Your Haq Mehr</h2>
+<ul>
+  <li><strong>Prompt dower (muajjal, معجل)</strong> is payable when you ask for it, even while you are married.</li>
+  <li><strong>Deferred dower (muwajjal, مؤجل)</strong> is payable at the time written in the nikahnama, or when the marriage ends by divorce or death.</li>
+  <li><strong>If the nikahnama does not say which,</strong> the whole dower is payable on demand. The Supreme Court repeated this in September 2026.</li>
+  <li><strong>If he promised land or a house,</strong> he still owes it. If it was not transferred, the court can order its value.</li>
+</ul>
+<p>Khula can cost you part of your dower. Dissolution because of his fault does not work that way. Read our <a href="/blog/khula-pakistan-how-wife-can-file">khula guide</a> before you choose.</p>
+<p>Do not wait long to claim dower. There are <a href="/blog/limitation-periods-pakistan-appeals-suits-table">time limits</a>, and the date they start from can be argued.</p>
+
+<h2>If He Does Not Pay</h2>
+<p>In Punjab, the court can give him up to 30 days. After that it can order recovery in the same way as unpaid land revenue. That is a strong power, and it can reach his property. In September 2026 the Lahore High Court also allowed a retired officer’s pension to be attached for child maintenance.</p>
+
+<h2>Do Not Sign Away Your Child’s Right</h2>
+<p>Some fathers offer a quick divorce if the mother gives up the children’s maintenance. In September 2026 the Lahore High Court said this right belongs to the child. A parent cannot give it up or reduce it. The court must look at the child’s needs for itself.</p>
+
+<h2>Papers to Keep Ready</h2>
+<ul>
+  <li>Your CNIC and the nikahnama</li>
+  <li>The children’s B-Forms</li>
+  <li>Fee slips, rent, bills and medical receipts</li>
+  <li>Bank records or messages that show what he paid and when he stopped</li>
+  <li>Anything that shows his income: job, business, vehicle, property, travel</li>
+</ul>
+
+<h2>Common Questions</h2>
+<h3>How much is child maintenance in Pakistan?</h3>
+<p>There is no fixed amount. The court weighs the child’s needs against the father’s means.</p>
+<h3>Can I claim maintenance without asking for divorce?</h3>
+<p>Yes. A wife can claim maintenance while the marriage continues.</p>
+<h3>Can I claim if I have a job?</h3>
+<p>Yes. A wife’s career is not a reason to refuse her maintenance, and the father must still pay for the children.</p>
+<h3>Does he have to pay if the children live with me?</h3>
+<p>Yes. See our <a href="/blog/child-custody-pakistan-mother-father-rights">child custody guide</a> for how custody and visits work.</p>
+<h3>Can he stop paying because he cannot meet the children?</h3>
+<p>No. He should ask the court to fix or enforce visits. The children’s food and school fees cannot wait.</p>
+<h3>What is the court fee?</h3>
+<p>In Punjab it is Rs 15 for a family case. Your lawyer’s fee is separate.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://punjabcode.punjab.gov.pk/uploads/articles/family-courts-act-1964-xxxv-of-1964-pdf.pdf" rel="noopener">Family Courts Act 1964, as it applies in Punjab</a>, sections 7, 13, 17-A and 19</li>
+  <li>Muslim Family Laws Ordinance 1961, sections 9 and 10</li>
+  <li><a href="https://www.dawn.com/news/1941362" rel="nofollow noopener">Dawn, September 2025</a>, on maintenance from the nikah</li>
+  <li><a href="https://www.nation.com.pk/19-Nov-2025/sc-declares-husband-legally-bound-provide-full-maintenance-wife" rel="nofollow noopener">The Nation, November 2025</a>, on past maintenance</li>
+  <li><a href="https://lex.com.pk/blogs/disobedient-wife-pakistan-career-overseas-supreme-court/" rel="nofollow noopener">LEX on PLD 2026 SC 91</a>, on working wives</li>
+  <li><a href="https://propakistani.pk/2026/08/03/supreme-court-clarifies-child-support-criteria/" rel="nofollow noopener">ProPakistani, August 2026</a>, on how the amount is fixed</li>
+  <li><a href="https://shahbazshahlaw.com/articles/child-maintenance-annual-increase-simple-compound-2026-scp-167" rel="nofollow noopener">Note on 2026 SCP 167</a>, on the yearly increase</li>
+  <li><a href="https://islamabadmail.com/dower-wifes-legal-right-not-price-of-marriage-supreme-court-rules/" rel="nofollow noopener">Islamabad Mail, September 2026</a>, on dower</li>
+  <li><a href="https://pklegal.org/judgments/lhc-2026-6427/" rel="nofollow noopener">Summary of 2026 LHC 6427</a> and <a href="https://pklegal.org/weekly-legal-insights/pakistan-family-law-brief-9-oct-2026-shiqaq-khula-maintenance-dower/" rel="nofollow noopener">of 2026 LHC 6545</a>, on giving up a child’s right and on pensions</li>
+  <li><a href="https://sahsol.lums.edu.pk/node/12831" rel="nofollow noopener">LUMS Law Journal</a>, on how long a father must pay</li>
+</ul>
+<p>Checked on 29 December 2026. This is general information, not advice on your case.</p>
+`,
+  },
+  {
+    slug: "child-custody-pakistan-mother-father-rights-urdu",
+    translation: "child-custody-pakistan-mother-father-rights",
+    image: "/images/blog/documents.svg",
+    imageAlt: "کاغذات ترتیب دیتے شخص کا خاکہ",
+    title: "طلاق کے بعد بچے کس کے پاس رہیں گے؟ ماں اور باپ کے حقوق",
+    seoTitle: "بچوں کی کسٹڈی پاکستان: ماں اور باپ کے حقوق",
+    description: "عدالت دیکھتی ہے کہ بچے کے لیے کیا بہتر ہے۔ چھوٹے بچے عموماً ماں کے پاس رہتے ہیں۔ صرف سات سال کی عمر، دوسری شادی یا کم آمدن سے فیصلہ نہیں ہوتا۔",
+    publishedAt: "2026-12-29",
+    author: "Lawyer Diary",
+    badgeLabel: "قانونی رہنمائی",
+    keywords: ["بچوں کی کسٹڈی", "بچوں کی تحویل", "طلاق کے بعد بچے", "حضانت", "ماں کا حق حضانت"],
+    content: `
+<div lang="ur" dir="rtl">
+<p>ماں باپ الگ ہوں تو اکثر دونوں کو کہا جاتا ہے کہ قانون دوسرے کے ساتھ ہے۔ اصل میں قانون بچے کے ساتھ ہے۔ فیملی کورٹ کا بنیادی سوال ایک ہے: اس بچے کے لیے کیا بہتر ہے؟ یہاں پڑھیں کہ عدالت یہ فیصلہ کیسے کرتی ہے، ماں اور باپ کیا مانگ سکتے ہیں اور درخواست کیسے دی جاتی ہے۔</p>
+
+<h2>تحویل اور ولایت الگ چیزیں ہیں</h2>
+${table("تحویل اور ولایت کا موازنہ", [
+  ["", "تحویل (حضانت)", "ولایت"],
+  ["مطلب", "بچہ روزمرہ کس کے پاس رہے گا", "بڑے فیصلوں اور جائیداد کی قانونی ذمہ داری"],
+  ["عموماً کس کے پاس", "بچہ چھوٹا ہو تو اکثر ماں", "باپ قدرتی ولی ہے"],
+  ["کیا عدالت بدل سکتی ہے؟", "جی ہاں، اگر بچے کی بہتری اسی میں ہو", "جی ہاں، اگر باپ نااہل ثابت ہو"],
+])}
+<p>یعنی بچہ ماں کے پاس رہ سکتا ہے اور باپ پھر بھی ولی رہتا ہے۔ بچے کا خرچہ باپ کے ذمے ہی رہتا ہے۔</p>
+
+<h2>سات سال اور بلوغت کی عمر کا کیا مطلب ہے؟</h2>
+<p>اکثر کہا جاتا ہے کہ بیٹا سات سال کا ہو تو باپ کے پاس جائے گا اور بیٹی بلوغت پر۔ یہ روایتی سنی (حنفی) اصول ہے۔ روایتی شیعہ اصول میں بیٹا دودھ چھڑانے تک اور بیٹی سات سال تک ماں کے پاس رہتی ہے۔</p>
+<p>یہ عمریں صرف ابتدائی رہنمائی ہیں۔ سالگرہ آتے ہی بچہ خود بخود دوسرے کے پاس نہیں جاتا۔ سپریم کورٹ کہہ چکی ہے کہ ایسے اصول حتمی نہیں، بچے کی بہتری ان سے پہلے ہے۔</p>
+
+<h2>جج کن باتوں کو دیکھتا ہے؟</h2>
+<p>گارڈینز اینڈ وارڈز ایکٹ 1890 کی دفعہ 17 کے مطابق عدالت یہ دیکھتی ہے:</p>
+<ul>
+  <li>بچے کی عمر، جنس اور مذہب</li>
+  <li>درخواست دینے والے کا کردار اور صلاحیت</li>
+  <li>بچے سے اس کا رشتہ کتنا قریبی ہے</li>
+  <li>بچے کا اس سے موجودہ تعلق</li>
+  <li>بچے کی اپنی مرضی، اگر وہ سمجھ دار ہو</li>
+</ul>
+<p>جج عملی باتیں بھی دیکھتا ہے: بچے کو سکول کون لے جاتا ہے، گھر پر کون ہوتا ہے اور کیا بچہ محفوظ ہے۔</p>
+
+<h2>تین عام غلط فہمیاں</h2>
+<ul>
+  <li><strong>”ماں دوسری شادی کرے تو بچہ چھن جاتا ہے۔“</strong> خود بخود نہیں۔ مارچ 2024 میں سپریم کورٹ نے کہا کہ صرف دوسری شادی کی وجہ سے ماں کو محروم نہیں کیا جا سکتا۔ 2025 میں اس کے الٹ پھیلائی گئی خبر جانچ پر غلط نکلی۔</li>
+  <li><strong>”باپ زیادہ کماتا ہے، اس لیے وہی جیتے گا۔“</strong> سپریم کورٹ کے مطابق ماں کی غربت اسے انکار کرنے کی درست وجہ نہیں۔ خرچہ ہر صورت میں باپ نے دینا ہے۔</li>
+  <li><strong>”خلع لینے والی ماں بچے چھوڑ دیتی ہے۔“</strong> خلع سے صرف نکاح ختم ہوتا ہے، تحویل کا فیصلہ نہیں ہوتا۔ ہماری <a href="/blog/khula-pakistan-how-wife-can-file-urdu">خلع کی رہنمائی</a> پڑھیں۔</li>
+</ul>
+
+<h2>درخواست کیسے دیں، قدم بہ قدم</h2>
+<ol>
+  <li><strong>پہلے آپس میں طے کرنے کی کوشش کریں۔</strong> سکول، چھٹیوں اور ملاقات کا تحریری معاہدہ بچے کے لیے لمبے مقدمے سے بہتر ہے۔ عدالت سے کہیں کہ اسے ریکارڈ کرے۔</li>
+  <li><strong>درست عدالت چنیں۔</strong> درخواست فیملی کورٹ میں دیں، جو گارڈین کورٹ کا کام بھی کرتی ہے۔ عموماً وہی عدالت ہوتی ہے جس کے علاقے میں بچہ رہتا ہے۔</li>
+  <li><strong>درخواست دائر کریں۔</strong> بیوی خلع یا تنسیخِ نکاح کے دعوے میں ہی تحویل مانگ سکتی ہے۔</li>
+  <li><strong>عبوری حکم مانگیں۔</strong> دفعہ 12 کے تحت عدالت بچے کو پیش کرنے کا حکم دے سکتی ہے اور طے کر سکتی ہے کہ مقدمے کے دوران بچہ کس کے پاس رہے۔</li>
+  <li><strong>بچے کی زندگی کا ثبوت دیں۔</strong> سکول، علاج اور گھر کے کاغذات لائیں۔ جج بچے سے بات بھی کر سکتا ہے۔</li>
+  <li><strong>حتمی حکم لیں۔</strong> اس میں لکھا ہو کہ بچہ کس کے پاس رہے گا اور دوسرا والد یا والدہ کب ملے گا۔</li>
+</ol>
+<p>بچے کو زبردستی نہ لے جائیں اور نہ چھپائیں۔ اس سے بچہ ڈر جاتا ہے اور آپ کا مقدمہ کمزور ہوتا ہے۔</p>
+
+<h2>دوسرے والد یا والدہ کی ملاقات</h2>
+<p>جس کے پاس بچہ نہ ہو وہ عدالت سے ملاقات کا مقررہ شیڈول مانگ سکتا ہے۔ اکثر احکام میں مہینے کے دن طے ہوتے ہیں، اور عید اور چھٹیاں بھی شامل کی جا سکتی ہیں۔ دور رہنے والے ویڈیو کال بھی مانگ سکتے ہیں۔ اپریل 2025 میں اسلام آباد ہائی کورٹ نے بیرونِ ملک رہنے والی ماں اور بیٹی کی ہفتہ وار ویڈیو کال کا حکم دیا۔</p>
+<p>دن، وقت اور جگہ صاف لکھوائیں۔ دوسرا فریق ملاقات روکے تو اسی عدالت میں جائیں۔ اس وجہ سے بچے کا خرچہ بند نہ کریں۔</p>
+
+<h2>بچے کو بیرونِ ملک لے جانا</h2>
+<p>عدالت کا مقرر کردہ ولی بچے کو عدالت کے علاقے سے باہر لے جانے کے لیے اجازت لینے کا پابند ہے۔ اگر خطرہ ہو کہ دوسرا فریق بچے کو لے جائے گا تو اسی دن وکیل کو بتائیں اور فوری حکم مانگیں۔ آپ خود باہر رہتے ہیں تو ہماری <a href="/ur/overseas">بیرونِ ملک رہنے والوں کی رہنمائی</a> دیکھیں۔</p>
+
+<h2>ضروری کاغذات</h2>
+<ul>
+  <li>آپ کا شناختی کارڈ اور بچے کا ب فارم</li>
+  <li>نکاح نامہ، اور طلاق یا خلع کے کاغذات اگر ہوں</li>
+  <li>سکول کی رپورٹ، فیس کی رسیدیں اور حفاظتی ٹیکوں کا کارڈ</li>
+  <li>علاج کا ریکارڈ، خاص طور پر اگر بچے کو خصوصی توجہ چاہیے</li>
+  <li>گھر اور آمدن کا ثبوت</li>
+  <li>تشدد یا لاپروائی کا ثبوت: پیغامات، رپورٹیں، گواہوں کے نام</li>
+</ul>
+
+<h2>عام سوالات</h2>
+<h3>طلاق کے بعد بچے کس کو ملتے ہیں؟</h3>
+<p>اسے جو بچے کی ضرورتیں بہتر پوری کر سکے۔ چھوٹے بچے عموماً ماں کے پاس رہتے ہیں، جب تک اس سے بچے کو نقصان نہ ہو۔</p>
+<h3>کیا سات سال کے بعد باپ بیٹے کو لے سکتا ہے؟</h3>
+<p>وہ درخواست دے سکتا ہے، مگر صرف سات سال کا ہونا کافی نہیں۔ اسے دکھانا ہوگا کہ یہ تبدیلی بچے کے لیے بہتر ہے۔</p>
+<h3>کیا بچہ خود فیصلہ کر سکتا ہے کہ کس کے ساتھ رہے؟</h3>
+<p>بچہ سمجھ دار ہو تو عدالت اس کی مرضی دیکھ سکتی ہے۔ فیصلہ جج کرتا ہے۔</p>
+<h3>کیا نوکری کرنے والی ماں سے بچہ لے لیا جاتا ہے؟</h3>
+<p>نہیں۔ 2025 کے ایک مقدمے میں سپریم کورٹ نے کہا کہ نوکری سے ماں کی اہلیت کم نہیں ہوتی۔</p>
+<h3>بچہ ماں کے پاس ہو تو کیا باپ خرچہ دے گا؟</h3>
+<p>جی ہاں۔ ہماری <a href="/blog/maintenance-haq-mehr-pakistan-wife-children-urdu">خرچے اور حق مہر کی رہنمائی</a> پڑھیں۔</p>
+<h3>کیا تحویل کا حکم ہمیشہ کے لیے ہوتا ہے؟</h3>
+<p>نہیں۔ بچے کے حالات میں بڑی تبدیلی آئے تو دوبارہ عدالت جایا جا سکتا ہے۔</p>
+
+<h2>حوالہ جات</h2>
+<ul>
+  <li><a href="https://pakistancode.gov.pk/pdffiles/administratord265c726d2d564a9377ed7a8e04708ae.pdf" rel="noopener">گارڈینز اینڈ وارڈز ایکٹ 1890</a>، دفعات 9، 12، 17، 19، 25 اور 26</li>
+  <li><a href="https://punjabcode.punjab.gov.pk/uploads/articles/family-courts-act-1964-xxxv-of-1964-pdf.pdf" rel="noopener">فیملی کورٹس ایکٹ 1964، پنجاب</a>، دفعات 7 اور 25</li>
+  <li><a href="https://pakistancaselaw.com/case/194020/shaista-habib-vs-muhammad-arif-habib-2024-pld-supreme-court-629" rel="nofollow noopener">شائستہ حبیب بنام محمد عارف حبیب، PLD 2024 SC 629</a>، ماں کی دوسری شادی پر</li>
+  <li><a href="https://tribune.com.pk/story/2383247/second-marriage-no-bar-to-deny-mothers-right-to-custody-sc" rel="nofollow noopener">ایکسپریس ٹریبیون، اکتوبر 2022</a>، روایتی اصول اور بچے کی بہتری پر</li>
+  <li><a href="https://www.geo.tv/latest/620597-fact-check-supreme-court-has-not-ruled-that-mothers-lose-custody-upon-remarriage" rel="nofollow noopener">جیو فیکٹ چیک، اگست 2025</a></li>
+  <li><a href="https://pakistankanoon.com/statutes/guardians-and-wards-act-1890/" rel="nofollow noopener">دفعات 17 اور 25 پر فیصلوں کا خلاصہ</a>، بحوالہ PLD 2025 SC 47</li>
+  <li><a href="https://lex.com.pk/family-law/child-custody-in-pakistan/" rel="nofollow noopener">LEX</a>، روایتی عمروں پر</li>
+  <li><a href="https://tribune.com.pk/story/2541609/ihc-orders-weekly-video-calls-in-child-custody-case" rel="nofollow noopener">ایکسپریس ٹریبیون، اپریل 2025</a>، ویڈیو کال پر</li>
+</ul>
+<p>یہ معلومات 29 دسمبر 2026 کو دیکھی گئیں۔ یہ عام رہنمائی ہے، آپ کے مقدمے پر قانونی مشورہ نہیں۔</p>
+</div>
+`,
+  },
+  {
+    slug: "maintenance-haq-mehr-pakistan-wife-children-urdu",
+    translation: "maintenance-haq-mehr-pakistan-wife-children",
+    image: "/images/blog/receipt.svg",
+    imageAlt: "ادائیگی کی رسید پکڑے شخص کا خاکہ",
+    title: "بیوی اور بچوں کا خرچہ اور حق مہر کیسے لیں؟ مکمل طریقہ",
+    seoTitle: "بیوی بچوں کا خرچہ اور حق مہر: قانونی طریقہ",
+    description: "بیوی فیملی کورٹ سے ماہانہ خرچہ، پچھلے مہینوں کی رقم اور باقی حق مہر مانگ سکتی ہے۔ بچوں کا خرچہ ان کا اپنا حق ہے، جسے کوئی معاف نہیں کر سکتا۔",
+    publishedAt: "2026-12-29",
+    author: "Lawyer Diary",
+    badgeLabel: "قانونی رہنمائی",
+    keywords: ["بچوں کا خرچہ", "نان نفقہ", "حق مہر کی وصولی", "خرچے کا دعویٰ", "عدت کا خرچہ"],
+    content: `
+<div lang="ur" dir="rtl">
+<p>اگر شوہر نے آپ کا یا بچوں کا خرچہ بند کر دیا ہے تو یہ کوئی احسان نہیں جو آپ مانگ رہی ہیں۔ نان نفقہ اس کی قانونی ذمہ داری ہے، اور حق مہر آپ کا قرض ہے جو اس نے ادا کرنا ہے۔ یہاں پڑھیں کہ آپ کیا مانگ سکتی ہیں، رقم کیسے طے ہوتی ہے اور وہ نہ دے تو کیا ہوگا۔</p>
+
+<h2>آپ کیا مانگ سکتی ہیں؟</h2>
+${table("بیوی اور بچے کیا مانگ سکتے ہیں", [
+  ["مطالبہ", "کس کا حق", "کب تک"],
+  ["بیوی کا خرچہ", "بیوی", "نکاح سے اس کے ختم ہونے تک"],
+  ["عدت کا خرچہ", "طلاق یافتہ بیوی", "عدت کی مدت"],
+  ["پچھلا خرچہ", "بیوی", "چھ سال کے اندر دعویٰ کریں"],
+  ["بچوں کا خرچہ", "بچہ", "بیٹی کا عموماً شادی تک، بیٹے کا عموماً بڑا ہونے تک"],
+  ["حق مہر", "بیوی", "معجل مانگنے پر، مؤجل مقررہ وقت پر"],
+])}
+<p>بڑا بیٹا بیمار یا معذور ہو تو اس کا حق باقی رہ سکتا ہے۔ بڑے بیٹے کی تعلیم کے خرچ کا فیصلہ حالات پر ہوتا ہے۔</p>
+
+<h2>سپریم کورٹ نے کیا کہا ہے؟</h2>
+<ul>
+  <li><strong>رخصتی شرط نہیں۔</strong> ستمبر 2025 میں عدالت نے کہا کہ خرچے کا حق درست نکاح سے شروع ہو جاتا ہے۔ اس مقدمے میں عدت کا خرچہ بھی شامل تھا۔</li>
+  <li><strong>پچھلے مہینے بھی گنے جاتے ہیں۔</strong> نومبر 2025 میں عدالت نے کہا کہ ہر مہینے کی عدم ادائیگی نئی خلاف ورزی ہے، اور چھ سال کے اندر دعویٰ ہو تو پچھلی رقم مل سکتی ہے۔</li>
+  <li><strong>نوکری نافرمانی نہیں۔</strong> 2026 میں شائع ہونے والے فیصلے کے مطابق کیریئر یا ”نافرمان“ کہنے سے بیوی کا خرچہ نہیں روکا جا سکتا۔</li>
+</ul>
+<p>شوہر تب اعتراض کر سکتا ہے جب وہ ثابت کرے کہ بیوی نے بلا وجہ ازدواجی زندگی مکمل چھوڑ دی۔ یہ ثابت کرنا اسی کی ذمہ داری ہے، اور معیار سخت ہے۔</p>
+
+<h2>عدالت رقم کیسے طے کرتی ہے؟</h2>
+<p>کوئی مقررہ رقم یا فیصد نہیں ہے۔ عدالت بچے کی اصل ضرورت اور باپ کی آمدن، حیثیت اور رہن سہن دیکھتی ہے۔ جج کو حساب بنا کر دیں:</p>
+<ul>
+  <li>سکول کی فیس، کتابیں اور آنا جانا</li>
+  <li>کھانا، کرایہ اور بجلی</li>
+  <li>ڈاکٹر اور دوائی</li>
+  <li>کپڑے اور دوسرے مستقل خرچ</li>
+</ul>
+<p>شوہر آمدن چھپائے تو عدالت سے ریکارڈ منگوانے کا کہیں۔ پنجاب میں فیملی کورٹ کسی بھی دفتر یا ادارے سے اس کی آمدن اور جائیداد کے کاغذ منگوا سکتی ہے۔</p>
+
+<h2>دعویٰ کیسے کریں، قدم بہ قدم</h2>
+<ol>
+  <li><strong>تاریخیں لکھیں۔</strong> خرچہ کب بند ہوا؟ پہلے کتنا ملتا تھا؟</li>
+  <li><strong>ثبوت جمع کریں۔</strong> کاغذات کی فہرست نیچے ہے۔</li>
+  <li><strong>فیملی کورٹ میں دعویٰ کریں۔</strong> مہر کا دعویٰ وہاں ہو سکتا ہے جہاں آپ رہتی ہیں۔ خلع یا تنسیخِ نکاح بھی مانگ رہی ہیں تو سب مطالبے ایک ہی دعوے میں لکھیں۔</li>
+  <li><strong>عبوری خرچہ مانگیں۔</strong> پنجاب میں عدالت کو شوہر کی پہلی پیشی پر ہی یہ مقرر کرنا ہوتا ہے۔ وہ ہر مہینے کی 14 تاریخ تک نہ دے تو اس کا دفاع ختم ہو جاتا ہے اور عدالت آپ کے کاغذات پر فیصلہ کرتی ہے۔</li>
+  <li><strong>ڈگری لیں۔</strong> سالانہ اضافہ بھی اس میں لکھوائیں۔</li>
+  <li><strong>عمل درآمد کرائیں۔</strong> پھر بھی رقم نہ ملے تو اسی عدالت میں جائیں۔</li>
+</ol>
+<p>بیوی مسلم فیملی لاز آرڈیننس 1961 کی دفعہ 9 کے تحت یونین کونسل میں بھی خرچے کی درخواست دے سکتی ہے۔ وکیل سے پوچھیں کہ آپ کے لیے کون سا راستہ جلدی ہوگا۔</p>
+
+<h2>سالانہ اضافہ</h2>
+<p>پنجاب میں ڈگری خاموش ہو تو خرچہ ہر سال 10 فیصد بڑھتا ہے۔ اپریل 2026 میں سپریم کورٹ کے سامنے ایسی ڈگری تھی جس میں فیصد لکھا تھا مگر حساب کا طریقہ نہیں۔ عدالت نے کہا کہ اضافہ ہر سال اصل رقم پر لگے گا، بڑھی ہوئی رقم پر نہیں۔</p>
+<p>مثال: 20,000 روپے پر 10 فیصد سادہ اضافہ ہو تو دوسرے سال 22,000 اور تیسرے سال 24,000 روپے بنتے ہیں۔</p>
+
+<h2>حق مہر کیسے وصول کریں؟</h2>
+<ul>
+  <li><strong>معجل مہر</strong> آپ جب مانگیں واجب ہے، چاہے نکاح قائم ہو۔</li>
+  <li><strong>مؤجل مہر</strong> نکاح نامے میں لکھے وقت پر، یا طلاق یا وفات پر واجب ہوتا ہے۔</li>
+  <li><strong>نکاح نامے میں قسم نہ لکھی ہو</strong> تو پورا مہر مانگنے پر واجب ہے۔ سپریم کورٹ نے ستمبر 2026 میں یہی دہرایا۔</li>
+  <li><strong>زمین یا مکان لکھا ہو</strong> اور منتقل نہ ہوا ہو تو حق ختم نہیں ہوتا۔ عدالت اس کی قیمت دلا سکتی ہے۔</li>
+</ul>
+<p>خلع میں مہر کا کچھ حصہ چھوڑنا پڑ سکتا ہے۔ شوہر کے قصور پر تنسیخِ نکاح میں ایسا نہیں۔ فیصلہ کرنے سے پہلے ہماری <a href="/blog/khula-pakistan-how-wife-can-file-urdu">خلع کی رہنمائی</a> پڑھیں۔</p>
+<p>مہر کے دعوے میں دیر نہ کریں۔ اس کی قانونی میعاد ہوتی ہے، اور یہ کب شروع ہوئی، اس پر بحث ہو سکتی ہے۔</p>
+
+<h2>اگر وہ رقم نہ دے</h2>
+<p>پنجاب میں عدالت زیادہ سے زیادہ 30 دن دے سکتی ہے۔ اس کے بعد وہ رقم اس طرح وصول کرنے کا حکم دے سکتی ہے جیسے زمین کے سرکاری واجبات وصول ہوتے ہیں۔ یہ سخت کارروائی ہے اور جائیداد تک جا سکتی ہے۔ ستمبر 2026 میں لاہور ہائی کورٹ نے بچوں کے خرچے کے لیے ایک ریٹائرڈ افسر کی پنشن سے وصولی کی بھی اجازت دی۔</p>
+
+<h2>بچے کا حق معاف نہ کریں</h2>
+<p>کچھ باپ کہتے ہیں کہ بچوں کا خرچہ چھوڑ دو تو جلدی طلاق دے دوں گا۔ ستمبر 2026 میں لاہور ہائی کورٹ نے کہا کہ یہ حق بچے کا ہے۔ ماں یا باپ اسے نہ معاف کر سکتے ہیں نہ کم۔ عدالت کو بچے کی ضرورت خود دیکھنی ہوتی ہے۔</p>
+
+<h2>ضروری کاغذات</h2>
+<ul>
+  <li>آپ کا شناختی کارڈ اور نکاح نامہ</li>
+  <li>بچوں کے ب فارم</li>
+  <li>فیس، کرائے، بل اور علاج کی رسیدیں</li>
+  <li>بینک ریکارڈ یا پیغامات جن سے پتا چلے کہ وہ کتنا دیتا تھا اور کب بند کیا</li>
+  <li>اس کی آمدن کا کوئی ثبوت: نوکری، کاروبار، گاڑی، جائیداد، سفر</li>
+</ul>
+
+<h2>عام سوالات</h2>
+<h3>پاکستان میں بچوں کا خرچہ کتنا ہوتا ہے؟</h3>
+<p>کوئی مقررہ رقم نہیں۔ عدالت بچے کی ضرورت اور باپ کی حیثیت دیکھ کر طے کرتی ہے۔</p>
+<h3>کیا طلاق مانگے بغیر خرچہ مل سکتا ہے؟</h3>
+<p>جی ہاں۔ نکاح قائم ہو تب بھی بیوی خرچے کا دعویٰ کر سکتی ہے۔</p>
+<h3>میں نوکری کرتی ہوں، کیا پھر بھی خرچہ مانگ سکتی ہوں؟</h3>
+<p>جی ہاں۔ بیوی کی نوکری خرچہ روکنے کی وجہ نہیں، اور بچوں کا خرچہ باپ کو دینا ہی ہے۔</p>
+<h3>بچے میرے پاس ہیں، کیا باپ پھر بھی خرچہ دے گا؟</h3>
+<p>جی ہاں۔ تحویل اور ملاقات کے لیے ہماری <a href="/blog/child-custody-pakistan-mother-father-rights-urdu">بچوں کی تحویل کی رہنمائی</a> دیکھیں۔</p>
+<h3>ملاقات نہ ہونے پر کیا وہ خرچہ روک سکتا ہے؟</h3>
+<p>نہیں۔ وہ ملاقات کے لیے عدالت سے رجوع کرے۔ بچوں کا کھانا اور سکول کی فیس انتظار نہیں کر سکتے۔</p>
+<h3>عدالتی فیس کتنی ہے؟</h3>
+<p>پنجاب میں فیملی مقدمے کی فیس 15 روپے ہے۔ وکیل کی فیس الگ ہے۔</p>
+
+<h2>حوالہ جات</h2>
+<ul>
+  <li><a href="https://punjabcode.punjab.gov.pk/uploads/articles/family-courts-act-1964-xxxv-of-1964-pdf.pdf" rel="noopener">فیملی کورٹس ایکٹ 1964، پنجاب</a>، دفعات 7، 13، 17-A اور 19</li>
+  <li>مسلم فیملی لاز آرڈیننس 1961، دفعات 9 اور 10</li>
+  <li><a href="https://www.dawn.com/news/1941362" rel="nofollow noopener">ڈان، ستمبر 2025</a>، نکاح سے خرچے کے حق پر</li>
+  <li><a href="https://www.nation.com.pk/19-Nov-2025/sc-declares-husband-legally-bound-provide-full-maintenance-wife" rel="nofollow noopener">دی نیشن، نومبر 2025</a>، پچھلے خرچے پر</li>
+  <li><a href="https://lex.com.pk/blogs/disobedient-wife-pakistan-career-overseas-supreme-court/" rel="nofollow noopener">PLD 2026 SC 91 پر LEX</a>، نوکری کرنے والی بیوی پر</li>
+  <li><a href="https://propakistani.pk/2026/08/03/supreme-court-clarifies-child-support-criteria/" rel="nofollow noopener">پرو پاکستانی، اگست 2026</a>، رقم طے کرنے پر</li>
+  <li><a href="https://shahbazshahlaw.com/articles/child-maintenance-annual-increase-simple-compound-2026-scp-167" rel="nofollow noopener">2026 SCP 167 پر نوٹ</a>، سالانہ اضافے پر</li>
+  <li><a href="https://islamabadmail.com/dower-wifes-legal-right-not-price-of-marriage-supreme-court-rules/" rel="nofollow noopener">اسلام آباد میل، ستمبر 2026</a>، حق مہر پر</li>
+  <li><a href="https://pklegal.org/judgments/lhc-2026-6427/" rel="nofollow noopener">2026 LHC 6427 کا خلاصہ</a> اور <a href="https://pklegal.org/weekly-legal-insights/pakistan-family-law-brief-9-oct-2026-shiqaq-khula-maintenance-dower/" rel="nofollow noopener">2026 LHC 6545 کا خلاصہ</a></li>
+  <li><a href="https://sahsol.lums.edu.pk/node/12831" rel="nofollow noopener">LUMS لا جرنل</a>، باپ کی ذمہ داری کی مدت پر</li>
 </ul>
 <p>یہ معلومات 29 دسمبر 2026 کو دیکھی گئیں۔ یہ عام رہنمائی ہے، آپ کے مقدمے پر قانونی مشورہ نہیں۔</p>
 </div>

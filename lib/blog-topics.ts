@@ -40,6 +40,10 @@ const SLUGS: Record<Exclude<BlogTopic, "practice">, string[]> = {
   rights: [
     "khula-pakistan-how-wife-can-file",
     "khula-pakistan-how-wife-can-file-urdu",
+    "child-custody-pakistan-mother-father-rights",
+    "child-custody-pakistan-mother-father-rights-urdu",
+    "maintenance-haq-mehr-pakistan-wife-children",
+    "maintenance-haq-mehr-pakistan-wife-children-urdu",
     "cheque-bounce-pakistan-489-f-procedure",
     "cheque-bounce-pakistan-489-f-urdu",
     "succession-certificate-pakistan-nadra",
