@@ -644,4 +644,263 @@ ${table("فوجداری مقدمے اور دیوانی دعوے کا موازن�
 </div>
 `,
   },
+  {
+    slug: "khula-pakistan-how-wife-can-file",
+    translation: "khula-pakistan-how-wife-can-file-urdu",
+    image: "/images/blog/judge.svg",
+    imageAlt: "Drawing of a judge at a desk",
+    title: "Khula in Pakistan: How a Wife Can File, Step by Step",
+    description: "A wife can ask the Family Court for khula even if her husband does not agree. If he is at fault, ask about dissolution first: khula can cost you part of your dower.",
+    publishedAt: "2026-12-29",
+    author: "Lawyer Diary",
+    badgeLabel: "Legal guide",
+    keywords: ["khula in Pakistan", "khula procedure", "khula without husband consent", "haq mehr in khula", "wife divorce Pakistan", "family lawyer Islamabad"],
+    content: `
+<p>We hope you never need this page. Many marriages can be repaired, and the court will also try. But if you cannot go on, the law gives you a way out, and asking for it is not a crime or a shame. This guide explains the steps, your dower and the papers to keep.</p>
+<p><strong>If you are in danger, leave first and do the paperwork later.</strong> Call the police on 15. The Ministry of Human Rights gives free legal advice on 1099. In Punjab, the women’s helpline is 1043.</p>
+
+<h2>Three Ways a Wife Can End the Marriage</h2>
+${table("Khula, dissolution for fault and delegated divorce compared", [
+  ["", "When it fits", "Where", "Your dower (haq mehr)"],
+  ["Khula", "You cannot live with him and do not want to prove fault", "Family Court", "You may have to give up part of it"],
+  ["Dissolution under the 1939 Act", "He is at fault, or the marriage has broken down beyond repair", "Family Court", "Khula’s give-back does not apply. The court decides what is due"],
+  ["Delegated divorce", "Your nikahnama gives you the right to divorce. Check column 18", "Union Council notice", "Ask a lawyer to read the nikahnama first"],
+], 560)}
+<p>This guide is about Muslim marriages. Other faiths have their own marriage laws. If you follow Fiqh-e-Jafria, some rules also differ, so ask a lawyer.</p>
+
+<h2>Read This Before You Ask for Khula</h2>
+<p>Many women are told to file for khula because it is simpler. It can cost you your dower. If your husband is at fault, ask your lawyer about dissolution under the Dissolution of Muslim Marriages Act 1939 first.</p>
+<p>The Supreme Court has been clear on this:</p>
+<ul>
+  <li><strong>October 2025:</strong> khula does not need the husband’s consent. Cruelty does not have to be physical. Psychological abuse counts.</li>
+  <li><strong>January 2026:</strong> a court should not turn a wife’s divorce case into khula on its own, without her statement.</li>
+  <li><strong>May 2026:</strong> if cruelty is not proved, the court should let the wife choose between khula and continuing her claim.</li>
+  <li><strong>October 2026:</strong> a marriage can end for shiqaq, a serious and lasting breakdown, even if cruelty is not proved. The orders telling the wives to give up their dower were set aside.</li>
+</ul>
+
+<h2>Grounds When the Husband Is at Fault</h2>
+<p>Section 2 of the 1939 Act lists them. One is enough:</p>
+<ul>
+  <li>No one has known where he is for four years.</li>
+  <li>He has not maintained you for two years.</li>
+  <li>He took another wife against the rules of the Muslim Family Laws Ordinance 1961.</li>
+  <li>He has a final prison sentence of seven years or more.</li>
+  <li>He has failed in his marital duties for three years without good reason.</li>
+  <li>He was impotent at the time of marriage and still is.</li>
+  <li>He has been insane for two years, or has a serious disease named in the Act.</li>
+  <li>Your guardian married you off as a child, you rejected the marriage before 18, and it was not consummated.</li>
+  <li>He is cruel. This includes beating you, making your life miserable, taking your property or stopping you from practising your religion.</li>
+  <li>Any other ground that Muslim law accepts, such as shiqaq.</li>
+</ul>
+
+<h2>Filing the Case, Step by Step</h2>
+<ol>
+  <li><strong>Keep your papers safe.</strong> Collect the documents listed below and leave copies with someone you trust.</li>
+  <li><strong>Talk to a family lawyer.</strong> Ask three things: khula or dissolution, what happens to my dower, and what else can I claim now.</li>
+  <li><strong>File where you live.</strong> You can file in the Family Court of the area where you ordinarily live now, such as your parents’ city. You do not have to go to his.</li>
+  <li><strong>Put all your claims in one case.</strong> Dower, maintenance, dowry, your belongings, and custody of the children can go in the same plaint.</li>
+  <li><strong>The court calls him.</strong> If he was properly served and stays away, the case can go on without him.</li>
+  <li><strong>Reconciliation hearing.</strong> The judge tries to settle the matter. Tell the judge plainly if you do not feel safe or cannot go back.</li>
+  <li><strong>Decree.</strong> If reconciliation fails, the court passes a decree to dissolve the marriage.</li>
+  <li><strong>Union Council.</strong> The court sends the decree to the Chairman, who treats it like a notice of talaq. That brings in the 90-day period. Then ask for the certificate.</li>
+</ol>
+<p>Do not remarry until the period is over and you have the certificate. You also need it to update your NADRA record.</p>
+<p>If your husband has already sued to bring you back, you do not need a separate case. In Punjab you can ask for khula in your reply to his.</p>
+
+<h2>Will You Have to Return Your Dower?</h2>
+<p>It depends on the kind of case and the province.</p>
+<ul>
+  <li><strong>Khula in Punjab:</strong> the court may tell you to give up as much as 25% of your prompt dower, or as much as 50% of your deferred dower. These are upper limits, and the court can order less.</li>
+  <li><strong>Khula elsewhere:</strong> the rule can differ, and you may be asked to return more. Ask your lawyer before you file.</li>
+  <li><strong>Dissolution for fault or shiqaq:</strong> the 1939 Act says it does not take away your right to dower.</li>
+</ul>
+<p>The Punjab limits are being argued in court. The Federal Shariat Court ruled against them in 2022, and the province appealed. In June 2026 the Lahore High Court still applied the 25% limit because that appeal was pending.</p>
+
+<h2>What Else You Can Claim</h2>
+<ul>
+  <li>Unpaid dower</li>
+  <li>Maintenance for yourself, and for your children</li>
+  <li>Your dowry, gifts and personal belongings</li>
+  <li>Custody of the children, and a schedule for visits</li>
+</ul>
+<p>In Punjab, the court must fix interim maintenance on the day your husband first appears. You do not have to wait for the end of the case.</p>
+
+<h2>Papers to Keep Ready</h2>
+<ul>
+  <li>Your CNIC, and a copy of his if you have it</li>
+  <li>The nikahnama. If he has it, ask the Union Council or nikah registrar for a copy</li>
+  <li>The children’s B-Forms</li>
+  <li>A list of your dowry and jewellery, with receipts or photos</li>
+  <li>Proof of what happened: messages, medical reports, police complaints, names of witnesses</li>
+  <li>Proof of his income, if you want maintenance</li>
+</ul>
+
+<h2>How Long and How Much?</h2>
+<p>The law says a Family Court should decide within six months. In practice, a lawyer told The Express Tribune in 2025 that khula cases take six to nine months. The same report said some women in Punjab waited months more for the Union Council certificate.</p>
+<p>The court fee is only Rs 15 in Punjab. The main cost is your lawyer, so agree the full fee in writing first. Our <a href="/blog/lawyer-fee-agreement-format-pakistan">fee agreement format</a> can help.</p>
+
+<h2>A Family Lawyer You Can Contact</h2>
+<p><strong>Adv. Misbah Akram Rana</strong> is an advocate in Islamabad whose work includes family law, and also writes for this blog. You can get in touch through <a href="https://www.linkedin.com/in/misbahakramadvocatehighcourt/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+<p>You are free to choose any lawyer. See <a href="/lawyers-in-islamabad">lawyers in Islamabad</a> or the <a href="/lawyers">lawyer directory</a>, and ask to see the lawyer’s bar council card before you pay.</p>
+
+<h2>Common Questions</h2>
+<h3>Can I get khula if my husband does not agree?</h3>
+<p>Yes. The Supreme Court repeated in October 2025 that khula does not need the husband’s consent.</p>
+<h3>Do I have to prove that he was cruel?</h3>
+<p>Not for khula. You must prove it if you ask for dissolution because of cruelty. For shiqaq, you must show a serious and lasting breakdown.</p>
+<h3>What if he never comes to court?</h3>
+<p>If the summons was properly served, the court can go on without him.</p>
+<h3>Can my husband appeal against the decree?</h3>
+<p>In Punjab, the Family Courts Act allows no ordinary appeal against a dissolution decree, except in a narrow case about property. He may still try a petition in the High Court.</p>
+<h3>Will I lose my children if I take khula?</h3>
+<p>Khula does not decide custody. The court looks at what is best for the child.</p>
+<h3>Can I file from abroad?</h3>
+<p>Often yes, through a lawyer and a power of attorney. The court may still want to hear from you. Read our <a href="/overseas">guide for people abroad</a>.</p>
+
+<p>For talaq, the Union Council notice and sample drafts, see our <a href="/guides/how-to-file-divorce-pakistan">divorce guide</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://pakistancode.gov.pk/pdffiles/administratora49511407956fc2c3a2587b9cbe6614f.pdf" rel="noopener">Dissolution of Muslim Marriages Act 1939</a>, sections 2 and 5</li>
+  <li><a href="https://punjabcode.punjab.gov.pk/uploads/articles/family-courts-act-1964-xxxv-of-1964-pdf.pdf" rel="noopener">Family Courts Act 1964, as it applies in Punjab</a>, sections 7 to 10, 12-A, 14, 17-A, 19 and 21-B</li>
+  <li><a href="https://sja.gos.pk/assets/Updated_Laws/West%20Pakistan%20Family%20Court%20Rules,1965..pdf" rel="noopener">West Pakistan Family Courts Rules 1965</a>, rule 6</li>
+  <li><a href="https://pakistankanoon.com/statutes.php/Muslim-Family-Laws-Ordinance,-1961/Section-8/" rel="noopener">Muslim Family Laws Ordinance 1961</a>, sections 7 and 8</li>
+  <li>Supreme Court rulings, as reported by <a href="https://tribune.com.pk/story/2573854/sc-affirms-womens-right-to-khula-rules-it-independent-of-husbands-consent" rel="nofollow noopener">The Express Tribune, October 2025</a>, <a href="https://www.thenews.pk/print/1395096-in-landmark-ruling-sc-holds-courts-can-t-convert-plea-for-divorce-into-khula-without-wife-s-nod" rel="nofollow noopener">The News, January 2026</a>, <a href="https://tribune.com.pk/story/2609771/sc-restricts-khula-without-wifes-consent" rel="nofollow noopener">The Express Tribune, May 2026</a> and <a href="https://www.dawn.com/news/2035534" rel="nofollow noopener">Dawn, October 2026</a></li>
+  <li><a href="https://pklegal.org/judgments/lhc-2026-3878-section-10-5-still-applies/" rel="nofollow noopener">Summary of 2026 LHC 3878</a>, on dower in Punjab</li>
+  <li><a href="https://tribune.com.pk/story/2551360/lack-of-local-govts-complicates-khula-cases" rel="nofollow noopener">The Express Tribune, June 2025</a>, on delays in certificates</li>
+</ul>
+<p>Checked on 29 December 2026. This is general information, not advice on your case.</p>
+`,
+  },
+  {
+    slug: "khula-pakistan-how-wife-can-file-urdu",
+    translation: "khula-pakistan-how-wife-can-file",
+    image: "/images/blog/judge.svg",
+    imageAlt: "میز پر بیٹھے جج کا خاکہ",
+    title: "خلع کیسے لیں؟ خواتین کے لیے قانونی طریقہ، قدم بہ قدم",
+    seoTitle: "خلع کا طریقہ پاکستان: خواتین کے لیے رہنمائی",
+    description: "شوہر راضی نہ ہو تب بھی بیوی فیملی کورٹ سے خلع لے سکتی ہے۔ قصور شوہر کا ہو تو پہلے تنسیخِ نکاح کا پوچھیں، کیونکہ خلع میں مہر کا کچھ حصہ چھوڑنا پڑ سکتا ہے۔",
+    publishedAt: "2026-12-29",
+    author: "Lawyer Diary",
+    badgeLabel: "قانونی رہنمائی",
+    keywords: ["خلع کا طریقہ", "خلع پاکستان", "شوہر کی مرضی کے بغیر خلع", "خلع میں حق مہر", "تنسیخ نکاح"],
+    content: `
+<div lang="ur" dir="rtl">
+<p>ہماری دعا ہے کہ کسی کو اس صفحے کی ضرورت نہ پڑے۔ بہت سے رشتے سنبھل جاتے ہیں، اور عدالت بھی صلح کی کوشش کرتی ہے۔ لیکن اگر ساتھ رہنا ممکن نہ رہے تو قانون آپ کو راستہ دیتا ہے۔ یہ حق مانگنا نہ جرم ہے نہ شرم کی بات۔ یہاں مراحل، حق مہر اور ضروری کاغذات کی تفصیل ہے۔</p>
+<p><strong>اگر آپ کو خطرہ ہے تو پہلے محفوظ جگہ جائیں، کاغذی کارروائی بعد میں کریں۔</strong> پولیس کا نمبر 15 ہے۔ وزارتِ انسانی حقوق 1099 پر مفت قانونی مشورہ دیتی ہے۔ پنجاب میں خواتین کی ہیلپ لائن 1043 ہے۔</p>
+
+<h2>بیوی کے پاس تین راستے</h2>
+${table("خلع، تنسیخِ نکاح اور تفویضِ طلاق کا موازنہ", [
+  ["", "کب مناسب ہے", "کہاں", "حق مہر"],
+  ["خلع", "ساتھ رہنا ممکن نہ ہو اور آپ قصور ثابت نہ کرنا چاہیں", "فیملی کورٹ", "کچھ حصہ چھوڑنا پڑ سکتا ہے"],
+  ["1939 کے قانون کے تحت تنسیخِ نکاح", "شوہر کا قصور ہو یا رشتہ مکمل ٹوٹ چکا ہو", "فیملی کورٹ", "خلع والی کٹوتی لاگو نہیں ہوتی، عدالت طے کرتی ہے کہ کیا واجب ہے"],
+  ["تفویضِ طلاق", "نکاح نامے میں آپ کو طلاق کا حق دیا گیا ہو، خانہ 18 دیکھیں", "یونین کونسل کو نوٹس", "پہلے وکیل کو نکاح نامہ دکھائیں"],
+], 560)}
+<p>یہ رہنمائی مسلم نکاح کے بارے میں ہے۔ دوسرے مذاہب کے اپنے قوانین ہیں۔ فقہ جعفریہ میں بھی کچھ اصول مختلف ہیں، اس لیے وکیل سے پوچھیں۔</p>
+
+<h2>خلع مانگنے سے پہلے یہ ضرور پڑھیں</h2>
+<p>اکثر خواتین سے کہا جاتا ہے کہ خلع آسان ہے، وہی لے لیں۔ اس سے حق مہر کا نقصان ہو سکتا ہے۔ اگر قصور شوہر کا ہے تو پہلے وکیل سے 1939 کے قانونِ تنسیخِ نکاح کا پوچھیں۔</p>
+<p>سپریم کورٹ اس بارے میں واضح ہے:</p>
+<ul>
+  <li><strong>اکتوبر 2025:</strong> خلع کے لیے شوہر کی رضامندی ضروری نہیں۔ ظلم صرف مار پیٹ نہیں، ذہنی اذیت بھی ظلم ہے۔</li>
+  <li><strong>جنوری 2026:</strong> عدالت بیوی کے بیان کے بغیر، اپنے طور پر، اس کے مقدمے کو خلع میں نہ بدلے۔</li>
+  <li><strong>مئی 2026:</strong> ظلم ثابت نہ ہو تو عدالت بیوی سے پوچھے کہ وہ خلع چاہتی ہے یا اپنا دعویٰ جاری رکھنا چاہتی ہے۔</li>
+  <li><strong>اکتوبر 2026:</strong> ظلم ثابت نہ ہو تب بھی شقاق، یعنی رشتے کے سنگین اور مستقل ٹوٹ جانے پر نکاح ختم ہو سکتا ہے۔ عدالت نے بیویوں کو مہر چھوڑنے کے احکام ختم کر دیے۔</li>
+</ul>
+
+<h2>شوہر کا قصور ہو تو قانونی وجوہات</h2>
+<p>1939 کے قانون کی دفعہ 2 میں یہ وجوہات ہیں۔ ان میں سے ایک بھی کافی ہے:</p>
+<ul>
+  <li>چار سال سے شوہر کا کچھ پتا نہ ہو۔</li>
+  <li>دو سال سے اس نے خرچہ نہ دیا ہو۔</li>
+  <li>اس نے مسلم فیملی لاز آرڈیننس 1961 کے خلاف دوسری شادی کی ہو۔</li>
+  <li>اسے سات سال یا زیادہ قید کی سزا ہوئی ہو اور وہ حتمی ہو چکی ہو۔</li>
+  <li>تین سال سے بلا وجہ ازدواجی ذمہ داریاں پوری نہ کی ہوں۔</li>
+  <li>وہ شادی کے وقت نامرد ہو اور اب بھی ہو۔</li>
+  <li>وہ دو سال سے ذہنی توازن کھو چکا ہو یا قانون میں درج سنگین بیماری میں مبتلا ہو۔</li>
+  <li>سرپرست نے بچپن میں نکاح کر دیا ہو، آپ نے 18 سال سے پہلے انکار کر دیا ہو اور رخصتی کے بعد ازدواجی تعلق قائم نہ ہوا ہو۔</li>
+  <li>وہ ظلم کرتا ہو، جیسے مار پیٹ، زندگی اجیرن کرنا، آپ کی جائیداد لینا یا مذہبی فرائض سے روکنا۔</li>
+  <li>کوئی اور وجہ جسے مسلم قانون مانتا ہے، جیسے شقاق۔</li>
+</ul>
+
+<h2>مقدمہ کیسے دائر کریں، قدم بہ قدم</h2>
+<ol>
+  <li><strong>کاغذات محفوظ کریں۔</strong> نیچے دی گئی فہرست کے کاغذ جمع کریں اور کاپیاں کسی بھروسے کے شخص کے پاس رکھیں۔</li>
+  <li><strong>فیملی وکیل سے بات کریں۔</strong> تین سوال پوچھیں: خلع بہتر ہے یا تنسیخِ نکاح، میرے مہر کا کیا ہوگا، اور میں ساتھ میں کیا مانگ سکتی ہوں۔</li>
+  <li><strong>جہاں آپ رہتی ہیں وہیں دعویٰ کریں۔</strong> آپ اپنی موجودہ رہائش کے علاقے کی فیملی کورٹ میں جا سکتی ہیں، جیسے والدین کا شہر۔ شوہر کے شہر جانا ضروری نہیں۔</li>
+  <li><strong>سب مطالبے ایک ہی دعوے میں لکھیں۔</strong> مہر، خرچہ، جہیز، ذاتی سامان اور بچوں کی تحویل ایک ساتھ مانگی جا سکتی ہے۔</li>
+  <li><strong>عدالت شوہر کو بلاتی ہے۔</strong> اسے درست طریقے سے سمن مل جائے اور وہ نہ آئے تو مقدمہ اس کے بغیر چل سکتا ہے۔</li>
+  <li><strong>صلح کی کوشش۔</strong> جج دونوں میں صلح کرانے کی کوشش کرتا ہے۔ اگر آپ واپس نہیں جا سکتیں یا خود کو محفوظ نہیں سمجھتیں تو جج کو صاف بتائیں۔</li>
+  <li><strong>ڈگری۔</strong> صلح نہ ہو تو عدالت نکاح ختم کرنے کی ڈگری دیتی ہے۔</li>
+  <li><strong>یونین کونسل۔</strong> عدالت ڈگری چیئرمین کو بھیجتی ہے، جو اسے طلاق کے نوٹس کی طرح لیتا ہے۔ اس سے 90 دن کی مدت شروع ہوتی ہے۔ اس کے بعد سرٹیفکیٹ لیں۔</li>
+</ol>
+<p>مدت پوری ہونے اور سرٹیفکیٹ ملنے تک دوسرا نکاح نہ کریں۔ نادرا کا ریکارڈ بدلوانے کے لیے بھی یہی سرٹیفکیٹ چاہیے۔</p>
+<p>اگر شوہر نے آپ کو واپس بلانے کا دعویٰ کر رکھا ہے تو الگ مقدمہ ضروری نہیں۔ پنجاب میں آپ اسی کے جواب میں خلع مانگ سکتی ہیں۔</p>
+
+<h2>کیا حق مہر واپس کرنا ہوگا؟</h2>
+<p>یہ مقدمے کی قسم اور صوبے پر ہے۔</p>
+<ul>
+  <li><strong>پنجاب میں خلع:</strong> عدالت معجل مہر کا زیادہ سے زیادہ 25 فیصد یا مؤجل مہر کا زیادہ سے زیادہ 50 فیصد چھوڑنے کا کہہ سکتی ہے۔ یہ آخری حد ہے، عدالت کم بھی رکھ سکتی ہے۔</li>
+  <li><strong>دوسری جگہوں پر خلع:</strong> اصول مختلف ہو سکتا ہے اور زیادہ مہر واپس کرنا پڑ سکتا ہے۔ دعویٰ دائر کرنے سے پہلے وکیل سے پوچھیں۔</li>
+  <li><strong>شوہر کے قصور یا شقاق پر تنسیخ:</strong> 1939 کا قانون کہتا ہے کہ وہ آپ کے مہر کا حق ختم نہیں کرتا۔</li>
+</ul>
+<p>پنجاب کی یہ حدیں عدالت میں زیرِ بحث ہیں۔ 2022 میں وفاقی شرعی عدالت نے ان کے خلاف فیصلہ دیا اور صوبے نے اپیل کی۔ جون 2026 میں لاہور ہائی کورٹ نے اپیل زیرِ التوا ہونے کی وجہ سے 25 فیصد کی حد لاگو رکھی۔</p>
+
+<h2>آپ اور کیا مانگ سکتی ہیں؟</h2>
+<ul>
+  <li>باقی حق مہر</li>
+  <li>اپنا اور بچوں کا خرچہ</li>
+  <li>جہیز، تحائف اور ذاتی سامان</li>
+  <li>بچوں کی تحویل اور ملاقات کا وقت</li>
+</ul>
+<p>پنجاب میں شوہر کی پہلی پیشی پر ہی عدالت کو عبوری خرچہ مقرر کرنا ہوتا ہے۔ مقدمہ ختم ہونے کا انتظار ضروری نہیں۔</p>
+
+<h2>ضروری کاغذات</h2>
+<ul>
+  <li>آپ کا شناختی کارڈ، اور ہو سکے تو شوہر کے کارڈ کی کاپی</li>
+  <li>نکاح نامہ۔ شوہر کے پاس ہو تو یونین کونسل یا نکاح رجسٹرار سے کاپی مانگیں</li>
+  <li>بچوں کے ب فارم</li>
+  <li>جہیز اور زیور کی فہرست، رسیدوں یا تصویروں کے ساتھ</li>
+  <li>واقعات کا ثبوت: پیغامات، میڈیکل رپورٹ، پولیس کو دی گئی درخواست، گواہوں کے نام</li>
+  <li>خرچہ مانگنا ہو تو شوہر کی آمدن کا ثبوت</li>
+</ul>
+
+<h2>کتنا وقت اور کتنا خرچ؟</h2>
+<p>قانون کے مطابق فیملی کورٹ کو چھ ماہ میں فیصلہ کرنا چاہیے۔ 2025 میں ایک وکیل نے ایکسپریس ٹریبیون کو بتایا کہ خلع کے مقدمے میں چھ سے نو ماہ لگتے ہیں۔ اسی خبر کے مطابق پنجاب میں کچھ خواتین کو یونین کونسل کے سرٹیفکیٹ کے لیے مزید کئی ماہ انتظار کرنا پڑا۔</p>
+<p>پنجاب میں عدالتی فیس صرف 15 روپے ہے۔ اصل خرچ وکیل کی فیس ہے، اس لیے پوری فیس پہلے تحریر میں طے کریں۔</p>
+
+<h2>فیملی وکیل سے رابطہ</h2>
+<p><strong>ایڈووکیٹ مصباح اکرم رانا</strong> کا تعلق اسلام آباد سے ہے۔ ان کے کام میں عائلی مقدمات شامل ہیں اور ان کے مضامین اس بلاگ پر بھی شائع ہوتے ہیں۔ رابطے کے لیے ان کا <a href="https://www.linkedin.com/in/misbahakramadvocatehighcourt/" target="_blank" rel="noopener noreferrer">لنکڈ اِن پروفائل</a> دیکھیں۔</p>
+<p>آپ کوئی بھی وکیل چن سکتی ہیں۔ <a href="/ur/lawyers-in-islamabad">اسلام آباد کے وکلا</a> یا <a href="/ur/lawyers">وکلا کی ڈائریکٹری</a> دیکھیں، اور فیس دینے سے پہلے وکیل کا بار کونسل کارڈ دیکھ لیں۔</p>
+
+<h2>عام سوالات</h2>
+<h3>شوہر راضی نہ ہو تو کیا خلع مل سکتا ہے؟</h3>
+<p>جی ہاں۔ سپریم کورٹ نے اکتوبر 2025 میں دہرایا کہ خلع کے لیے شوہر کی رضامندی ضروری نہیں۔</p>
+<h3>کیا مجھے ظلم ثابت کرنا ہوگا؟</h3>
+<p>خلع کے لیے نہیں۔ ظلم کی بنیاد پر تنسیخ مانگیں تو ثابت کرنا ہوگا۔ شقاق کے لیے دکھانا ہوگا کہ رشتہ سنگین اور مستقل طور پر ٹوٹ چکا ہے۔</p>
+<h3>شوہر عدالت نہ آئے تو کیا ہوگا؟</h3>
+<p>سمن درست طریقے سے پہنچا ہو تو عدالت اس کے بغیر کارروائی کر سکتی ہے۔</p>
+<h3>کیا شوہر ڈگری کے خلاف اپیل کر سکتا ہے؟</h3>
+<p>پنجاب میں فیملی کورٹس ایکٹ کے تحت نکاح ختم کرنے کی ڈگری پر عام اپیل نہیں ہوتی، سوائے جائیداد سے متعلق ایک محدود صورت کے۔ وہ پھر بھی ہائی کورٹ میں درخواست دے سکتا ہے۔</p>
+<h3>کیا خلع لینے سے بچے چھن جائیں گے؟</h3>
+<p>خلع سے تحویل کا فیصلہ نہیں ہوتا۔ عدالت دیکھتی ہے کہ بچے کے لیے کیا بہتر ہے۔</p>
+<h3>کیا بیرونِ ملک سے خلع کا دعویٰ ہو سکتا ہے؟</h3>
+<p>اکثر ہو سکتا ہے، وکیل اور مختار نامے کے ذریعے۔ عدالت پھر بھی آپ کا بیان سننا چاہ سکتی ہے۔ ہماری <a href="/ur/overseas">بیرونِ ملک رہنے والوں کی رہنمائی</a> پڑھیں۔</p>
+
+<p>طلاق، یونین کونسل کے نوٹس اور نمونہ درخواستوں کے لیے ہماری <a href="/ur/guides/how-to-file-divorce-pakistan">طلاق کی گائیڈ</a> دیکھیں۔</p>
+
+<h2>حوالہ جات</h2>
+<ul>
+  <li><a href="https://pakistancode.gov.pk/pdffiles/administratora49511407956fc2c3a2587b9cbe6614f.pdf" rel="noopener">قانونِ تنسیخِ نکاحِ مسلمانان 1939</a>، دفعات 2 اور 5</li>
+  <li><a href="https://punjabcode.punjab.gov.pk/uploads/articles/family-courts-act-1964-xxxv-of-1964-pdf.pdf" rel="noopener">فیملی کورٹس ایکٹ 1964، پنجاب</a>، دفعات 7 تا 10، 12-A، 14، 17-A، 19 اور 21-B</li>
+  <li><a href="https://sja.gos.pk/assets/Updated_Laws/West%20Pakistan%20Family%20Court%20Rules,1965..pdf" rel="noopener">فیملی کورٹس رولز 1965</a>، رول 6</li>
+  <li><a href="https://pakistankanoon.com/statutes.php/Muslim-Family-Laws-Ordinance,-1961/Section-8/" rel="noopener">مسلم فیملی لاز آرڈیننس 1961</a>، دفعات 7 اور 8</li>
+  <li>سپریم کورٹ کے فیصلے، خبروں کے مطابق: <a href="https://tribune.com.pk/story/2573854/sc-affirms-womens-right-to-khula-rules-it-independent-of-husbands-consent" rel="nofollow noopener">ایکسپریس ٹریبیون، اکتوبر 2025</a>، <a href="https://www.thenews.pk/print/1395096-in-landmark-ruling-sc-holds-courts-can-t-convert-plea-for-divorce-into-khula-without-wife-s-nod" rel="nofollow noopener">دی نیوز، جنوری 2026</a>، <a href="https://tribune.com.pk/story/2609771/sc-restricts-khula-without-wifes-consent" rel="nofollow noopener">ایکسپریس ٹریبیون، مئی 2026</a> اور <a href="https://www.dawn.com/news/2035534" rel="nofollow noopener">ڈان، اکتوبر 2026</a></li>
+  <li><a href="https://pklegal.org/judgments/lhc-2026-3878-section-10-5-still-applies/" rel="nofollow noopener">2026 LHC 3878 کا خلاصہ</a>، پنجاب میں مہر پر</li>
+  <li><a href="https://tribune.com.pk/story/2551360/lack-of-local-govts-complicates-khula-cases" rel="nofollow noopener">ایکسپریس ٹریبیون، جون 2025</a>، سرٹیفکیٹ میں تاخیر پر</li>
+</ul>
+<p>یہ معلومات 29 دسمبر 2026 کو دیکھی گئیں۔ یہ عام رہنمائی ہے، آپ کے مقدمے پر قانونی مشورہ نہیں۔</p>
+</div>
+`,
+  },
 ];

@@ -38,6 +38,8 @@ const SLUGS: Record<Exclude<BlogTopic, "practice">, string[]> = {
     "manage-court-hearings-calendar-pakistan",
   ],
   rights: [
+    "khula-pakistan-how-wife-can-file",
+    "khula-pakistan-how-wife-can-file-urdu",
     "cheque-bounce-pakistan-489-f-procedure",
     "cheque-bounce-pakistan-489-f-urdu",
     "succession-certificate-pakistan-nadra",

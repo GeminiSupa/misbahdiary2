@@ -32,7 +32,8 @@ const PHRASES: [phrase: string, href: string][] = [
   ["register an FIR", "/blog/police-refuse-fir-pakistan-22-a-22-b"],
   ["power of attorney", "/overseas"],
   ["bail application", "/guides/criminal-bail-application-pakistan"],
-  ["khula", "/guides/how-to-file-divorce-pakistan"],
+  ["khula", "/blog/khula-pakistan-how-wife-can-file"],
+  ["talaq", "/guides/how-to-file-divorce-pakistan"],
   ["company registration", "/secp-company-registration-pakistan"],
   ["bar council enrolment", "/blog/how-to-become-advocate-pakistan-bar-council-enrolment"],
 ];
