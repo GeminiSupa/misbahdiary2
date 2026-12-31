@@ -1,7 +1,7 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import { sendEmail } from "@/lib/email/service";
-import { createNotification } from "@/lib/server/notifications";
+import { notifyOfMessage } from "@/lib/server/notifications";
 import { getSiteUrl } from "@/lib/seo";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -41,7 +41,7 @@ export async function tellLawyer(lawyerId: string, enquiryId: string, clientName
     supabaseAdminClient.auth.admin.getUserById(lawyerId),
   ]);
   if (profile?.firm_id) {
-    await createNotification({ firmId: profile.firm_id, userId: lawyerId, title: `New message from ${clientName}`, type: "enquiry", link });
+    await notifyOfMessage({ firmId: profile.firm_id, userId: lawyerId, title: `New message from ${clientName}`, type: "enquiry", link });
   }
   if (account?.user?.email) {
     await sendEmail({

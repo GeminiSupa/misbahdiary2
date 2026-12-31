@@ -4,6 +4,7 @@ import { StartTimerButton, StopTimerButton, type RunningTimer } from "@/componen
 import { StatusPill } from "@/components/ui/status-pill";
 import { formatDate, pakistanDate } from "@/lib/time";
 import { FORGOTTEN_TIMER_MINUTES, formatMinutes } from "@/lib/validation/time-entry";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 export type MatterTimeEntry = {
@@ -19,8 +20,6 @@ export type MatterTimeEntry = {
   canEdit: boolean;
 };
 
-const pkr = (amount: number) => `PKR ${amount.toLocaleString("en-PK")}`;
-
 export function MatterTimeCard({
   matterId,
   running,
@@ -34,6 +33,7 @@ export function MatterTimeCard({
   defaultRate: number | null;
 }) {
   const t = useT();
+  const { money } = useFirmPlace();
   const today = pakistanDate();
   const minutes = entries.reduce((sum, entry) => sum + (entry.duration_minutes ?? 0), 0);
   const unbilled = entries.reduce((sum, entry) => sum + (entry.invoice_id ? 0 : Number(entry.amount ?? 0)), 0);
@@ -44,7 +44,7 @@ export function MatterTimeCard({
       <div className="sap-card-body md:p-5">
         <h2 className="text-base font-semibold sm:text-lg">{t("Time")}</h2>
         {entries.length > 0 ? (<p className="text-sm text-muted-foreground">
-            {[t("{0} worked.", [t.date(formatMinutes(minutes))]), unbilled > 0 ? t("{0} not billed yet.", [pkr(unbilled)]) : null, entries.some((entry) => entry.billable && entry.amount === null) ? t("Add a rate to the time marked below to bill it.") : null]
+            {[t("{0} worked.", [t.date(formatMinutes(minutes))]), unbilled > 0 ? t("{0} not billed yet.", [money(unbilled)]) : null, entries.some((entry) => entry.billable && entry.amount === null) ? t("Add a rate to the time marked below to bill it.") : null]
               .filter(Boolean)
               .join(" ")}
           </p>) : !runningHere ? (<p className="text-sm text-muted-foreground">{t("Time your work on this case, then add it to an invoice.")}</p>) : null}
@@ -76,7 +76,7 @@ export function MatterTimeCard({
                   </p>
                   <p className="break-words text-sm">{t(entry.description) ?? t("No description")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {[t.date(formatDate(entry.started_at)), entry.workerName, entry.amount !== null ? pkr(Number(entry.amount)) : null]
+                    {[t.date(formatDate(entry.started_at)), entry.workerName, entry.amount !== null ? money(Number(entry.amount)) : null]
                       .filter(Boolean)
                       .join(" · ")}
                   </p>

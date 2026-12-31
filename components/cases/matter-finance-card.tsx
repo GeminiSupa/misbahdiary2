@@ -2,6 +2,7 @@ import { NewPaymentSheet } from "@/components/cases/new-payment-sheet";
 import { FeeTotalSheet } from "@/components/cases/fee-total-sheet";
 import { formatDate } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 export type MatterFinance = {
@@ -19,10 +20,9 @@ type PaymentHistoryEntry = {
   notes?: string;
 };
 
-const pkr = (amount: number) => `PKR ${amount.toLocaleString("en-PK")}`;
-
 export function MatterFinanceCard({ finance, matterId }: { finance: MatterFinance | null; matterId: string }) {
   const t = useT();
+  const { money } = useFirmPlace();
   const total = Number(finance?.fee_total ?? 0);
   const paid = Number(finance?.fee_paid ?? 0);
   const pending = Math.max(total - paid, 0);
@@ -35,13 +35,13 @@ export function MatterFinanceCard({ finance, matterId }: { finance: MatterFinanc
         {total > 0 ? (<div>
             <p className="text-sm text-muted-foreground">{t("Still to receive")}</p>
             <p className={cn("text-2xl font-bold tabular-nums", pending === 0 && "text-success")}>
-              {pending === 0 ? t("Fully paid") : pkr(pending)}
+              {pending === 0 ? t("Fully paid") : money(pending)}
             </p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-secondary" aria-hidden>
               <div className="h-full rounded-full bg-success" style={{ width: `${Math.min((paid / total) * 100, 100)}%` }} />
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              {t("{0} received of {1}", [pkr(paid), pkr(total)])}
+              {t("{0} received of {1}", [money(paid), money(total)])}
             </p>
           </div>) : (<p className="text-sm text-muted-foreground">{t("Set the total fee first, then record payments against it.")}</p>)}
         <div className="flex flex-wrap gap-2">
@@ -52,7 +52,7 @@ export function MatterFinanceCard({ finance, matterId }: { finance: MatterFinanc
             {history.map((entry, index) => (
               <li key={`${entry.date}-${index}`} className="py-3 last:pb-0">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-semibold tabular-nums">{pkr(Number(entry.amount ?? 0))}</span>
+                  <span className="font-semibold tabular-nums">{money(Number(entry.amount ?? 0))}</span>
                   <span className="shrink-0 text-sm text-muted-foreground">
                     {entry.date ? t.date(formatDate(entry.date)) : t("No date")}
                   </span>

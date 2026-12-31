@@ -29,7 +29,7 @@ for (const file of files) {
   const source = fs.readFileSync(file, "utf8");
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   // Text in lib/ can reach the browser through errors, labels and options.
-  const publicPage = /\[locale\]\/(guides|features|terms|privacy|security|overseas|secp|services|zakat|for-lawyers|\[city\]|lawyers-in|page\.tsx|contact|blog)|components\/(landing|marketing|legal|blog|seo)|CityDirectory|lib\/(features|overseas|city|seo|blog)/.test(file);
+  const publicPage = /\[locale\]\/(guides|features|immigration-lawyers|terms|privacy|security|overseas|secp|services|zakat|for-lawyers|\[city\]|lawyers-in|page\.tsx|contact|blog)|components\/(landing|marketing|legal|blog|seo)|CityDirectory|lib\/immigration\/guide|components\/immigration\/lawyer-search|lib\/(features|overseas|city|seo|blog)/.test(file);
   const client = /^\s*["']use client["']/.test(source) || !publicPage;
   const visit = (node) => {
     if (ts.isImportDeclaration(node) || ts.isTypeNode(node)) return;

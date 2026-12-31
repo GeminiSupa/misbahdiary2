@@ -5,12 +5,13 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { createNotificationsForRecipients } from "@/lib/server/notifications";
+import { createNotificationsForRecipients, notifyClient } from "@/lib/server/notifications";
 import { getRecipientIdsForPreference } from "@/lib/server/preferences";
 import { sendClientEmail, sendFirmEmailByPreference } from "@/lib/server/notification-email";
 import { scheduleValidationSchema, updateSchema } from "@/lib/validation/hearings";
 import { publicError } from "@/lib/server/public-error";
-import { formatDateTime, pakistanDate, pakistanInputToIso } from "@/lib/time";
+import { getPlaceOfFirm } from "@/lib/server/firm-place";
+import { formatDateTime, zoneDate, zoneInputToIso } from "@/lib/time";
 
 export type HearingFormValues = z.infer<typeof scheduleValidationSchema>;
 
@@ -62,11 +63,14 @@ export async function scheduleHearing(values: HearingFormValues): Promise<Action
     return { fieldErrors: { matterId: ["Choose a matter from the list."] } };
   }
 
-  const scheduledAtIso = pakistanInputToIso(payload.scheduledAt);
+  const { zone } = await getPlaceOfFirm(profile.firm_id);
+  const scheduledAtIso = zoneInputToIso(payload.scheduledAt, zone);
   if (!scheduledAtIso) {
     return { fieldErrors: { scheduledAt: ["Enter a valid date and time."] } };
   }
 
+  // "Hearing" is the ordinary case and is not stored.
+  const kind = payload.kind && payload.kind !== "Hearing" ? payload.kind : null;
   const { data: insertedHearing, error: insertError } = await supabase
     .from("hearings")
     // Cast to any to avoid strict type mismatches between DB enums and app schema
@@ -78,6 +82,7 @@ export async function scheduleHearing(values: HearingFormValues): Promise<Action
       location: payload.location || null,
       status: payload.status as any,
       notes: payload.notes || null,
+      ...(kind ? { kind } : {}),
     } as any)
     .select("id")
     .single();
@@ -108,8 +113,8 @@ export async function scheduleHearing(values: HearingFormValues): Promise<Action
       matter_id: matterInfo.id,
       hearing_id: insertedHearing.id,
       event_type: "hearing",
-      event_date: pakistanDate(scheduledAtIso),
-      description: `Hearing at ${matterInfo.court_name ?? "court"}`,
+      event_date: zoneDate(zone, scheduledAtIso),
+      description: kind ?? `Hearing at ${matterInfo.court_name ?? "court"}`,
       notified_users: notifiedUsers,
       created_by: user.id,
     },
@@ -124,8 +129,8 @@ export async function scheduleHearing(values: HearingFormValues): Promise<Action
 
   await createNotificationsForRecipients({
     firmId: profile.firm_id,
-    title: "New hearing scheduled",
-    message: `Hearing for ${matterInfo.serial_number ?? matterInfo.case_number ?? "matter"} is set for ${formatDateTime(scheduledAtIso)}.`,
+    title: kind ? "New appointment" : "New hearing scheduled",
+    message: `${kind ?? "Hearing"} for ${matterInfo.serial_number ?? matterInfo.case_number ?? "matter"} is set for ${formatDateTime(scheduledAtIso, zone)}.`,
     type: "hearing",
     link: "/calendar",
     relatedEntity: "hearing",
@@ -138,17 +143,18 @@ export async function scheduleHearing(values: HearingFormValues): Promise<Action
     sendFirmEmailByPreference({
       firmId,
       preference: "hearing_reminders",
-      subject: "New hearing scheduled",
-      text: `A new hearing was scheduled for ${matterInfo.serial_number ?? matterInfo.case_number ?? "a matter"} on ${formatDateTime(scheduledAtIso)}.`,
+      subject: kind ? `New appointment: ${kind}` : "New hearing scheduled",
+      text: `${kind ? `An appointment (${kind})` : "A new hearing"} was scheduled for ${matterInfo.serial_number ?? matterInfo.case_number ?? "a matter"} on ${formatDateTime(scheduledAtIso, zone)}.`,
       linkPath: "/calendar",
     }),
   );
   if (matterInfo.client_id) {
+    await notifyClient(String(matterInfo.client_id), { firmId, title: kind ? "New appointment" : "New hearing scheduled", message: formatDateTime(scheduledAtIso, zone), type: "hearing", link: "/client/dashboard" });
     after(() =>
       sendClientEmail({
         clientId: String(matterInfo.client_id),
-        subject: "Hearing scheduled for your case",
-        text: `A hearing was scheduled for your case on ${formatDateTime(scheduledAtIso)}.`,
+        subject: kind ? "Appointment for your case" : "Hearing scheduled for your case",
+        text: `${kind ? `An appointment (${kind})` : "A hearing"} was scheduled for your case on ${formatDateTime(scheduledAtIso, zone)}.`,
         linkPath: "/client/dashboard",
       }),
     );
@@ -204,7 +210,8 @@ export async function updateHearing(values: HearingUpdateValues): Promise<Action
     return { fieldErrors: { matterId: ["Choose a matter from the list."] } };
   }
 
-  const scheduledAtIso = pakistanInputToIso(payload.scheduledAt);
+  const { zone } = await getPlaceOfFirm(profile.firm_id);
+  const scheduledAtIso = zoneInputToIso(payload.scheduledAt, zone);
   if (!scheduledAtIso) {
     return { fieldErrors: { scheduledAt: ["Enter a valid date and time."] } };
   }
@@ -248,7 +255,7 @@ export async function updateHearing(values: HearingUpdateValues): Promise<Action
       matter_id: matterInfo.id,
       hearing_id: payload.hearingId,
       event_type: "hearing",
-      event_date: pakistanDate(scheduledAtIso),
+      event_date: zoneDate(zone, scheduledAtIso),
       description: `Hearing at ${matterInfo.court_name ?? "court"}`,
       notified_users: notifiedUsers,
       created_by: user.id,
@@ -265,7 +272,7 @@ export async function updateHearing(values: HearingUpdateValues): Promise<Action
   await createNotificationsForRecipients({
     firmId: profile.firm_id,
     title: "Hearing updated",
-    message: `Hearing for ${matterInfo.serial_number ?? matterInfo.case_number ?? "matter"} has been updated to ${formatDateTime(scheduledAtIso)}.`,
+    message: `Hearing for ${matterInfo.serial_number ?? matterInfo.case_number ?? "matter"} has been updated to ${formatDateTime(scheduledAtIso, zone)}.`,
     type: "hearing",
     link: "/calendar",
     relatedEntity: "hearing",
@@ -278,16 +285,17 @@ export async function updateHearing(values: HearingUpdateValues): Promise<Action
       firmId,
       preference: "hearing_reminders",
       subject: "Hearing updated",
-      text: `A hearing was updated for ${matterInfo.serial_number ?? matterInfo.case_number ?? "a matter"} to ${formatDateTime(scheduledAtIso)}.`,
+      text: `A hearing was updated for ${matterInfo.serial_number ?? matterInfo.case_number ?? "a matter"} to ${formatDateTime(scheduledAtIso, zone)}.`,
       linkPath: "/calendar",
     }),
   );
   if (matterInfo.client_id) {
+    await notifyClient(String(matterInfo.client_id), { firmId, title: "Hearing updated", message: formatDateTime(scheduledAtIso, zone), type: "hearing", link: "/client/dashboard" });
     after(() =>
       sendClientEmail({
         clientId: String(matterInfo.client_id),
         subject: "Hearing updated for your case",
-        text: `A hearing date/time was updated for your case to ${formatDateTime(scheduledAtIso)}.`,
+        text: `A hearing date/time was updated for your case to ${formatDateTime(scheduledAtIso, zone)}.`,
         linkPath: "/client/dashboard",
       }),
     );

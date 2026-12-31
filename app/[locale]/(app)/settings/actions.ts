@@ -7,7 +7,9 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { logPasswordChanged, logUserUpdated, logUserDeleted } from "@/lib/audit/logger";
-import { billingSettingsSchema } from "@/lib/validation/settings";
+import { getMember, type Result } from "@/lib/server/office";
+import { placeColumns, placeFields } from "@/lib/validation/place";
+import { billingSettingsSchema, notificationPreferencesSchema } from "@/lib/validation/settings";
 import { formatDateTime } from "@/lib/time";
 import { getFirmAccess } from "@/lib/server/firm-access";
 
@@ -35,11 +37,6 @@ const invitationSchema = z.object({
   ]),
 });
 
-const notificationSchema = z.object({
-  hearingReminders: z.boolean(),
-  invoiceReminders: z.boolean(),
-  announcementUpdates: z.boolean(),
-});
 
 const staffSchema = z.object({
   userId: z.string().uuid("Select a teammate"),
@@ -268,8 +265,26 @@ export async function updateFirmSettings(values: z.infer<typeof firmSchema>): Pr
   return { success: true };
 }
 
+/** Country, currency and time zone. The currency stays once there are invoices in it. */
+export async function updateFirmPlace(values: Record<string, string>): Promise<Result> {
+  const { db, firmId, userId } = await getMember();
+  const parsed = z.object(placeFields).safeParse(values);
+  if (!parsed.success) return { success: false, message: parsed.error.issues[0].message };
+  const { data: firm } = await db.from("firms").select("*").eq("id", firmId).maybeSingle();
+  if (firm?.owner_id !== userId) return { success: false, message: "Only the firm owner can update firm details." };
+  const place = placeColumns(parsed.data.country, parsed.data.zone);
+  if (place.currency !== (firm.currency ?? "PKR")) {
+    const { count } = await db.from("invoices").select("id", { count: "exact", head: true }).eq("firm_id", firmId);
+    if (count) return { success: false, message: "Your invoices are in another currency, so the country can no longer be changed here. Please contact us." };
+  }
+  const { error } = await db.from("firms").update(place).eq("id", firmId);
+  if (error) return { success: false, message: publicError("Could not update firm", error) };
+  revalidatePath("/", "layout");
+  return { success: true };
+}
+
 export async function updateNotificationPreferences(
-  values: z.infer<typeof notificationSchema>,
+  values: z.infer<typeof notificationPreferencesSchema>,
 ): Promise<ActionState> {
   const supabase = await createSupabaseServerClient();
   const {
@@ -281,7 +296,7 @@ export async function updateNotificationPreferences(
     redirect("/sign-in");
   }
 
-  const parsed = notificationSchema.safeParse(values);
+  const parsed = notificationPreferencesSchema.safeParse(values);
 
   if (!parsed.success) {
     return {
@@ -290,13 +305,25 @@ export async function updateNotificationPreferences(
     };
   }
 
-  const { error: upsertError } = await supabase.from("notification_preferences").upsert({
+  const choices = {
     profile_id: user.id,
     hearing_reminders: parsed.data.hearingReminders,
     invoice_reminders: parsed.data.invoiceReminders,
     announcement_updates: parsed.data.announcementUpdates,
-  });
+  };
+  const { error: upsertError } = await supabase.from("notification_preferences").upsert({
+    ...choices,
+    deadline_reminders: parsed.data.deadlineReminders,
+    message_alerts: parsed.data.messageAlerts,
+    reminder_hours: parsed.data.reminderHours,
+    // The last three are newer than the generated types.
+  } as never);
 
+  // The database update has not been run yet: keep the choices it does know.
+  if (upsertError?.code === "PGRST204") {
+    const { error: olderError } = await supabase.from("notification_preferences").upsert(choices);
+    if (!olderError) return { message: "The choices for deadlines, messages and times cannot be saved yet. The others were saved." };
+  }
   if (upsertError) {
     return { message: publicError("Could not update notifications", upsertError) };
   }

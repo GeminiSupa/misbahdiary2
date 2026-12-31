@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { ABROAD } from "@/lib/immigration/countries";
+import { isDay } from "@/lib/immigration/deadlines";
+import { SERVICES, WORLD_LANGUAGES } from "@/lib/immigration/licences";
 import { normalizePakistaniPhone } from "@/lib/validation/lawyer-listing";
 
 export const MAX_MESSAGE = 2000;
@@ -16,6 +19,19 @@ export const messageSchema = z
   .min(1, "Write a message")
   .max(MAX_MESSAGE, `Keep the message under ${MAX_MESSAGE} characters`);
 
+/** What an immigration lawyer needs to know first. Every answer is optional and only the lawyer sees it. */
+export const KEY_DATES = ["Decision or refusal letter", "Court hearing", "Asylum interview", "Last day to appeal", "Arrival in the country", "Permission to stay ends"] as const;
+const choice = (options: readonly string[]) => z.string().refine((value) => !value || options.includes(value), "Choose from the list").default("");
+const intakeFields = {
+  need: choice(SERVICES),
+  caseCountry: choice(ABROAD.map((country) => country.code)),
+  language: choice(WORLD_LANGUAGES),
+  detained: z.enum(["", "yes"]).default(""),
+  keyDateKind: choice(KEY_DATES),
+  keyDate: z.string().refine((value) => !value || isDay(value), "Enter a valid date").default(""),
+  safeContact: z.string().trim().max(200, "Keep this under 200 characters").default(""),
+};
+
 export const enquirySchema = z
   .object({
     slug: z.string().max(100),
@@ -27,6 +43,7 @@ export const enquirySchema = z
       .max(30)
       .refine((value) => !value || normalizePhone(value) !== null, "Start with your country code, such as +44 or +971"),
     location: z.string().trim().max(100, "Keep this under 100 characters"),
+    ...intakeFields,
     message: messageSchema.refine((value) => value.length >= 10, "Say a little more about what you need"),
     /** Hidden field that only bots fill in. */
     website: z.string().max(200).optional(),

@@ -10,9 +10,10 @@ import { CustomizableDashboard } from "@/components/dashboard/customizable-dashb
 import type { DashboardWidget } from "@/lib/types/dashboard";
 import { LayoutDashboard } from "lucide-react";
 import { invoiceDisplayStatus } from "@/lib/constants/invoices";
-import { formatDay, pakistanDate } from "@/lib/time";
+import { formatDay, zoneDate } from "@/lib/time";
 import { canBeListed } from "@/lib/server/lawyer-listings";
 import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
+import { getPlaceOfFirm } from "@/lib/server/firm-place";
 import { getT } from "#i18n";
 import { pageMetadata } from "@/lib/i18n/metadata";
 import { getFirmAccess } from "@/lib/server/firm-access";
@@ -60,6 +61,9 @@ export default async function DashboardPage() {
   const { canUserSeeAllCases } = await import("@/lib/server/access-control");
   const canSeeAll = await canUserSeeAllCases(user.id, profile.firm_id);
 
+  const place = await getPlaceOfFirm(profile.firm_id);
+  const whole = (amount: number) => place.money(Math.round(amount));
+
   // --- KPIs with additional metrics ---
   const {
     startOfDay,
@@ -70,7 +74,7 @@ export default async function DashboardPage() {
     monthEnd,
     weekLabel,
     monthName,
-  } = getPakistanDashboardDates();
+  } = getPakistanDashboardDates(new Date(), place.zone);
 
   // Build matters query based on role
   let mattersCountQuery = supabase
@@ -150,7 +154,7 @@ export default async function DashboardPage() {
       return sum;
     }, 0) ?? 0;
 
-  const today = pakistanDate();
+  const today = zoneDate(place.zone);
   const overdueCount = issuedInvoices.filter(
     (invoice) => invoiceDisplayStatus(invoice.status, invoice.due_date, today) === "overdue",
   ).length;
@@ -178,12 +182,6 @@ export default async function DashboardPage() {
   const collectionRate =
     totalInvoiced > 0 ? Math.round((totalPaid / totalInvoiced) * 100) : 0;
 
-  const currency = new Intl.NumberFormat("en-PK", {
-    style: "currency",
-    currencyDisplay: "code",
-    currency: "PKR",
-    maximumFractionDigits: 0,
-  });
 
   const kpis: KpiRow[] = [
     {
@@ -206,20 +204,20 @@ export default async function DashboardPage() {
     },
     {
       label: "Invoiced this month",
-      value: currency.format(revenueThisMonth),
+      value: whole(revenueThisMonth),
       hint: t("Issued in {0}", [t.date(monthName)]),
       href: "/billing",
     },
     {
       label: "Outstanding invoices",
-      value: currency.format(outstanding),
+      value: whole(outstanding),
       hint: t("{0} overdue", [overdueCount]),
       href: "/billing",
     },
     {
       label: "Collection rate",
       value: `${collectionRate}%`,
-      hint: t("{0} received", [currency.format(totalPaid)]),
+      hint: t("{0} received", [whole(totalPaid)]),
       href: "/billing",
     },
   ];
@@ -288,8 +286,8 @@ export default async function DashboardPage() {
     <AppPageShell>
       <AppPageHero
         icon={<LayoutDashboard className="h-5 w-5" />}
-        title={t("Assalam o alaikum, {0}", [displayName])}
-        description={t.date(formatDay(new Date()))}
+        title={place.country === "PK" ? t("Assalam o alaikum, {0}", [displayName]) : t("Hello, {0}", [displayName])}
+        description={t.date(formatDay(new Date(), place.zone))}
         actions={
           <div className="grid grid-cols-2 gap-2">
             <Button asChild>

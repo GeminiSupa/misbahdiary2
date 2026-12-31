@@ -6,6 +6,7 @@ import { CITY_DATA } from "@/lib/city-data";
 import { OVERSEAS_CHECKED_ON, OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
 import { FEATURES, featurePath } from "@/lib/features";
 import { hasUrduAddress, localizeHref } from "@/lib/i18n/config";
+import { IMMIGRATION_CHECKED_ON, REGIONS } from "@/lib/immigration/guide";
 import { getSiteUrl } from "@/lib/seo";
 import { getListingSitemapEntries } from "@/lib/server/lawyer-listings";
 import { getListedPosts } from "@/lib/server/ux4u-articles";
@@ -73,6 +74,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${baseUrl}/for-lawyers`,
     },
+    ...["/immigration-lawyers", ...REGIONS.map((region) => `/immigration-lawyers/${region}`), "/for-lawyers/immigration"].map((path) => ({
+      url: `${baseUrl}${path}`,
+      lastModified: new Date(IMMIGRATION_CHECKED_ON),
+    })),
     ...["/features", ...FEATURES.map((feature) => featurePath(feature.slug))].map((path) => ({
       url: `${baseUrl}${path}`,
       lastModified: new Date("2026-12-26"),

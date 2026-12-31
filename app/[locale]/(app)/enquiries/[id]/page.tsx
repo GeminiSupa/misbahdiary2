@@ -6,6 +6,13 @@ import { deleteEnquiry, replyAsLawyer } from "@/app/[locale]/(app)/enquiries/act
 import { Thread } from "@/components/enquiries/thread";
 import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
 import { Button } from "@/components/ui/button";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { NewImmigrationCase } from "@/components/immigration/new-case";
+import { StatusPill } from "@/components/ui/status-pill";
+import { ROUTES } from "@/lib/immigration/case-options";
+import { PAKISTAN, countryName } from "@/lib/immigration/countries";
+import { getFirmPlace } from "@/lib/server/firm-place";
+import { formatDate } from "@/lib/time";
 import { getMessages } from "@/lib/server/enquiries";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -24,14 +31,23 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
   if (!user) redirect("/sign-in");
   if (!z.uuid().safeParse(id).success) notFound();
 
-  const { data: enquiry } = await supabaseAdminClient
+  const { data: enquiry } = await (supabaseAdminClient as unknown as SupabaseClient)
     .from("listing_enquiries")
-    .select("id, client_name, client_email, client_phone, client_location")
+    .select("*")
     .eq("id", id)
     .eq("lawyer_id", user.id)
     .maybeSingle();
   if (!enquiry) notFound();
 
+  const intake: [string, string | null][] = [
+    ["What they need", enquiry.need ? t(enquiry.need) : null],
+    ["Country of the case", enquiry.case_country ? t(countryName(enquiry.case_country)) : null],
+    [enquiry.key_date_kind ?? "Most important date", enquiry.key_date ? t.date(formatDate(enquiry.key_date)) : null],
+    ["Language", enquiry.language ? t(enquiry.language) : null],
+    ["Safe way to contact them", enquiry.safe_contact ?? null],
+  ];
+  const firmPlace = await getFirmPlace();
+  const isImmigration = Boolean(enquiry.case_country) || firmPlace.country !== PAKISTAN.code;
   const messages = await getMessages(id);
   await supabaseAdminClient.from("listing_enquiries").update({ lawyer_read_at: new Date().toISOString() }).eq("id", id);
 
@@ -59,10 +75,26 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
           </>
         }
       />
+      {isImmigration ? (<section className="space-y-3 rounded-xl border border-border bg-card p-4">
+          {enquiry.detained ? <StatusPill tone="danger">{t("In detention")}</StatusPill> : null}
+          <dl className="grid gap-3 text-sm sm:grid-cols-2">
+            {intake.map(([label, value]) => (value ? <div key={label}><dt className="text-muted-foreground">{t(label)}</dt><dd className="break-words font-medium">{value}</dd></div> : null))}
+          </dl>
+          {enquiry.matter_id ? (<Button asChild variant="outline"><Link href={`/cases/${enquiry.matter_id}`}>{t("Open the case")}</Link></Button>) : (<NewImmigrationCase
+              trigger="Open a case from this enquiry"
+              enquiryId={id}
+              clients={[]}
+              start={{
+                name: enquiry.client_name, email: enquiry.client_email ?? "", phone: enquiry.client_phone ?? "", country: enquiry.case_country ?? firmPlace.country, language: enquiry.language ?? "",
+                route: enquiry.need === "Asylum appeal" ? "Asylum claim" : ROUTES.find((route) => route === enquiry.need), detained: enquiry.detained, safeContact: enquiry.safe_contact ?? "",
+              }}
+            />)}
+        </section>) : null}
       <p className="text-sm text-muted-foreground">
         {enquiry.client_email ? t("We email the client when you reply. We have not confirmed who they are.") : t("This client gave only a phone number, so we cannot tell them about your reply. Call or WhatsApp them as well.")}
       </p>
       <Thread
+        zone={firmPlace.zone}
         me="lawyer"
         otherName={enquiry.client_name}
         messages={messages}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { placeFields } from "@/lib/validation/place";
 
 /** New firm signup is for the account owner only — always Principal / Partner. */
 export const ONBOARDING_ACCOUNT_ROLE = "principal_partner" as const;
@@ -12,6 +13,7 @@ export const onboardingSchema = z.object({
     .max(20, "Contact number looks too long")
     .optional()
     .or(z.literal("")),
+  ...placeFields,
   fullName: z.string().trim().min(2, "Your name must be at least 2 characters").max(120, "Name is too long"),
 });
 

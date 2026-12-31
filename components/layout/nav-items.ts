@@ -6,6 +6,7 @@ import {
   Briefcase,
   CalendarDays,
   Calculator,
+  Globe2,
   IdCard,
   Inbox,
   LayoutDashboard,
@@ -32,6 +33,7 @@ export const mainNav: NavItem[] = [
 ];
 
 export const workNav: NavItem[] = [
+  { href: "/immigration", label: "Immigration", icon: Globe2 },
   { href: "/billing", label: "Billing", icon: Banknote },
   { href: "/accounts", label: "Accounts", icon: BookText },
   { href: "/payroll", label: "Payroll", icon: Wallet },

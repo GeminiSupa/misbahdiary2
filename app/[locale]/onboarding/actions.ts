@@ -6,6 +6,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
 import { getLinkedPortalClientId } from "@/lib/supabase/portal-link";
 import { onboardingSchema } from "@/lib/validation/onboarding";
+import { placeColumns } from "@/lib/validation/place";
 import type { OnboardingSchema } from "@/lib/validation/onboarding";
 
 export type OnboardingPayload = OnboardingSchema;
@@ -38,7 +39,7 @@ export async function completeOnboarding(
     };
   }
 
-  const { firmName, contactEmail, contactPhone, fullName } = parsed.data;
+  const { firmName, contactEmail, contactPhone, fullName, country, zone } = parsed.data;
 
   // Client-portal accounts must never become firm owners, also not after the
   // firm switched the portal off: the link is gone then, but the tag stays.
@@ -66,6 +67,8 @@ export async function completeOnboarding(
       locale: "en-PK",
       timezone: "Asia/Karachi",
       owner_id: user.id,
+      // Pakistan is the default of the database.
+      ...(country === "PK" ? {} : { ...placeColumns(country, zone), locale: `en-${country}` }),
     })
     .select("id")
     .single();

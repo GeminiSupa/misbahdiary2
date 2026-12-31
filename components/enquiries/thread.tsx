@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { formatDateTime } from "@/lib/time";
+import { PAKISTAN_ZONE, formatDateTime } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { MAX_MESSAGE } from "@/lib/validation/enquiry";
 import { useT } from "#i18n";
@@ -22,6 +22,7 @@ export function Thread({
   onSend,
   onDelete,
   afterDelete,
+  zone = PAKISTAN_ZONE,
 }: {
   me: "client" | "lawyer";
   otherName: string;
@@ -29,6 +30,8 @@ export function Thread({
   onSend: (text: string) => Promise<Result>;
   onDelete: () => Promise<Result>;
   afterDelete: string;
+  /** Where the lawyer works. */
+  zone?: string;
 }) {
   const t = useT();
   const id = useId();
@@ -57,7 +60,7 @@ export function Thread({
                 <p className="text-sm font-semibold">{mine ? t("You") : otherName}</p>
                 <p className="mt-0.5 whitespace-pre-line break-words">{t(message.body)}</p>
                 <p className={cn("mt-1 text-xs", mine ? "text-primary-foreground/80" : "text-muted-foreground")}>
-                  {t.date(formatDateTime(message.created_at))}
+                  {t.date(formatDateTime(message.created_at, zone))}
                 </p>
               </div>
             </li>

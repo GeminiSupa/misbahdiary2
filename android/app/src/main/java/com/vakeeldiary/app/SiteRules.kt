@@ -64,6 +64,12 @@ class SiteRules(siteUrl: String, private val authHost: String) {
         return decide(address) == Destination.APP && isSite(uri) && (path.startsWith("/client") || path.startsWith("/invite/"))
     }
 
+    /** The address of a page named by an alert, or null when it is not a page of this app. */
+    fun alertPage(path: String?): String? {
+        if (path == null || !path.startsWith("/") || path.startsWith("//")) return null
+        return (origin + path).takeIf { isSite(it) && decide(it) == Destination.APP }
+    }
+
     /** Signed out here, so the pages before it must not be reachable with the back button. */
     fun isSignIn(address: String?): Boolean {
         val uri = parse(address) ?: return false

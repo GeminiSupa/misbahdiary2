@@ -35,6 +35,7 @@ import type { MonthlyDatum } from "@/lib/dashboard/metrics";
 import { saveDashboardPreferences } from "@/app/[locale]/(app)/dashboard/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 type CustomizableDashboardProps = {
@@ -328,6 +329,7 @@ function WidgetRenderer({ widget, kpis, hearingsToday, revenueChartData }: Widge
 
 function AgendaWidget({ hearings }: { hearings: CustomizableDashboardProps["hearingsToday"] }) {
   const t = useT();
+  const { zone } = useFirmPlace();
   return (
     <section className="sap-card">
       <div className="flex items-center justify-between gap-3 px-4 pt-3 sm:px-5 sm:pt-4">
@@ -344,7 +346,7 @@ function AgendaWidget({ hearings }: { hearings: CustomizableDashboardProps["hear
                 className="flex min-h-14 items-center gap-3 px-4 py-3 hover:bg-muted/60 sm:gap-4 sm:px-5"
               >
                 <span className="w-[4.6rem] shrink-0 text-sm font-bold tabular-nums">
-                  {t.date(formatTime(hearing.scheduled_at))}
+                  {t.date(formatTime(hearing.scheduled_at, zone))}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">

@@ -42,7 +42,7 @@ const faqs: Faq[] = [
   },
   {
     question: "Does Lawyer Diary list lawyers in other countries?",
-    answer: "No. The directory is for advocates enrolled in Pakistan. For a case in a court abroad, you need a lawyer licensed there.",
+    answer: "Only for immigration and asylum cases in the USA, the UK and Europe, on a separate page. For any other case in a court abroad, you need a lawyer licensed there.",
   },
 ];
 
@@ -115,6 +115,7 @@ export default function OverseasPage() {
 
           <Section title={t("Common questions")}>
             <FaqList faqs={faqs} />
+            <RelatedLinks links={[["/immigration-lawyers", "Find an immigration or asylum lawyer"]]} />
           </Section>
 
           <Section title={t("Legal guides")}>

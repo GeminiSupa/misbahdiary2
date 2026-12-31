@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Loader2, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSupabase } from "@/components/providers/supabase-provider";
+import { turnOffAlerts } from "@/hooks/use-device-alerts";
 import { cn } from "@/lib/utils";
 import { useT } from "#i18n";
 
@@ -34,6 +35,8 @@ export function SignOutButton({
       return;
     }
     setIsLoading(true);
+    // A device that cannot be reached must not keep someone signed in.
+    await turnOffAlerts().catch(() => undefined);
     await supabase.auth.signOut();
     setIsLoading(false);
     router.replace("/sign-in");

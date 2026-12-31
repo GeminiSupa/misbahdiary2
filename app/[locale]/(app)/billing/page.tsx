@@ -13,6 +13,7 @@ import { formatDate, pakistanDate } from "@/lib/time";
 import { formatMinutes } from "@/lib/validation/time-entry";
 import { Banknote } from "lucide-react";
 import { AppPageHero, AppPageShell } from "@/components/layout/app-page-shell";
+import { getFirmPlace } from "@/lib/server/firm-place";
 import { getT } from "#i18n";
 import { pageMetadata } from "@/lib/i18n/metadata";
 import { getFirmAccess } from "@/lib/server/firm-access";
@@ -189,20 +190,21 @@ export default async function BillingPage() {
     .filter((invoice) => invoice.status !== "void" && invoice.status !== "draft")
     .reduce((sum, invoice) => sum + invoice.amountPaid, 0);
 
-  const pkr = (amount: number) => `PKR ${Math.round(amount).toLocaleString("en-PK")}`;
+  const { money } = await getFirmPlace();
+  const whole = (amount: number) => money(Math.round(amount));
   const count = (items: unknown[]) => items.length === 1 ? t("1 invoice") : t("{0} invoices", [items.length]);
 
   const stats: BillingStat[] = [
-    { label: "Outstanding", value: pkr(balance(unpaid)), hint: count(unpaid), tab: "outstanding" },
+    { label: "Outstanding", value: whole(balance(unpaid)), hint: count(unpaid), tab: "outstanding" },
     {
       label: "Overdue",
-      value: pkr(balance(overdue)),
+      value: whole(balance(overdue)),
       hint: count(overdue),
       tone: overdue.length > 0 ? "danger" : undefined,
       tab: "outstanding",
     },
-    { label: "Due in 7 days", value: pkr(balance(dueSoon)), hint: count(dueSoon), tab: "outstanding" },
-    { label: "Collected", value: pkr(collected), hint: "All time", tab: "paid" },
+    { label: "Due in 7 days", value: whole(balance(dueSoon)), hint: count(dueSoon), tab: "outstanding" },
+    { label: "Collected", value: whole(collected), hint: "All time", tab: "paid" },
   ];
 
   return (

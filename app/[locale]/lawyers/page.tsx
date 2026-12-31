@@ -187,6 +187,12 @@ export default async function LawyersPage({ searchParams }: { searchParams: Sear
 
       <div className="mt-12 grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
         <section>
+          <h2 className="font-semibold">{t("Asylum or visa case in the USA, the UK or Europe?")}</h2>
+          <p className="mt-1 text-muted-foreground">
+            {t.rich("You need a lawyer licensed there. <0>Find an immigration or asylum lawyer</0>", [(children) => <Link href="/immigration-lawyers" className="font-medium text-primary underline">{children}</Link>])}
+          </p>
+        </section>
+        <section>
           <h2 className="font-semibold">{t("What “licence checked” means")}</h2>
           <p className="mt-1 text-muted-foreground">
             {t("We compared the advocate's details with their bar card and bar council record on the date shown. It is not a recommendation. If there is no badge, we have not checked the licence. Ask the bar council before you hire anyone.")}

@@ -3,6 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Alerts, which the person turns on. The second keeps them on after the phone restarts. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- Case data must not end up in a phone backup or on another phone, so backups are off. -->
     <application
@@ -55,6 +58,11 @@
                     android:scheme="${applicationId}" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".AlertsJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- Lets the camera save a photo of a document for uploading. -->
         <provider

@@ -40,10 +40,16 @@ export const invitationFormSchema = z.object({
   ]),
 });
 
+/** Hours before a hearing or deadline. The database accepts only these. */
+export const REMINDER_HOURS = [336, 168, 72, 24, 2] as const;
+
 export const notificationPreferencesSchema = z.object({
   hearingReminders: z.boolean(),
   invoiceReminders: z.boolean(),
   announcementUpdates: z.boolean(),
+  deadlineReminders: z.boolean(),
+  messageAlerts: z.boolean(),
+  reminderHours: z.array(z.literal(REMINDER_HOURS)).min(1, "Choose at least one time.").max(REMINDER_HOURS.length),
 });
 
 export const billingSettingsSchema = z.object({

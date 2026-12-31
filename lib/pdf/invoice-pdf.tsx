@@ -1,4 +1,5 @@
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
+import { formatMoney } from "@/lib/money";
 
 // Helvetica is built into every PDF reader, so nothing has to be downloaded.
 const styles = StyleSheet.create({
@@ -65,18 +66,13 @@ export type InvoicePdfPayload = {
   discountAmount: number;
   totalAmount: number;
   amountPaid: number;
+  /** The firm's currency code. */
+  currency: string;
   lineItems: Array<{
     label: string;
     amount: number;
   }>;
 };
-
-const currency = new Intl.NumberFormat("en-PK", {
-  style: "currency",
-  currencyDisplay: "code",
-  currency: "PKR",
-  maximumFractionDigits: 0,
-});
 
 export function InvoicePdfDocument({
   firmName,
@@ -95,7 +91,9 @@ export function InvoicePdfDocument({
   totalAmount,
   amountPaid,
   lineItems,
+  currency,
 }: InvoicePdfPayload) {
+  const money = (amount: number) => formatMoney(amount, currency);
   const outstanding = Math.max(totalAmount - amountPaid, 0);
   return (
     <Document>
@@ -133,7 +131,7 @@ export function InvoicePdfDocument({
           {lineItems.map((item) => (
             <View key={item.label} style={styles.row}>
               <Text style={styles.value}>{item.label}</Text>
-              <Text style={styles.value}>{currency.format(item.amount)}</Text>
+              <Text style={styles.value}>{money(item.amount)}</Text>
             </View>
           ))}
         </View>
@@ -142,29 +140,29 @@ export function InvoicePdfDocument({
           <Text style={styles.sectionTitle}>Totals</Text>
           <View style={styles.row}>
             <Text style={styles.label}>Subtotal</Text>
-            <Text style={styles.value}>{currency.format(subtotal)}</Text>
+            <Text style={styles.value}>{money(subtotal)}</Text>
           </View>
           <View style={styles.row}>
             <Text style={styles.label}>Tax</Text>
-            <Text style={styles.value}>{currency.format(taxAmount)}</Text>
+            <Text style={styles.value}>{money(taxAmount)}</Text>
           </View>
           <View style={styles.row}>
             <Text style={styles.label}>Discount</Text>
-            <Text style={styles.value}>- {currency.format(discountAmount)}</Text>
+            <Text style={styles.value}>- {money(discountAmount)}</Text>
           </View>
           <View style={styles.row}>
             <Text style={styles.label}>Total</Text>
             <Text style={[styles.value, { fontFamily: "Helvetica-Bold" }]}>
-              {currency.format(totalAmount)}
+              {money(totalAmount)}
             </Text>
           </View>
           <View style={styles.row}>
             <Text style={styles.label}>Paid</Text>
-            <Text style={styles.value}>{currency.format(amountPaid)}</Text>
+            <Text style={styles.value}>{money(amountPaid)}</Text>
           </View>
           <View style={styles.row}>
             <Text style={styles.label}>Outstanding</Text>
-            <Text style={styles.value}>{currency.format(outstanding)}</Text>
+            <Text style={styles.value}>{money(outstanding)}</Text>
           </View>
         </View>
 

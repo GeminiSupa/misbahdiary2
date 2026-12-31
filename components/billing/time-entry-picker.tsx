@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 export type BillableTime = { id: string; label: string; amount: number; clientId: string | null; matterId: string | null };
@@ -18,6 +19,7 @@ export function TimeEntryPicker({
   onChange: (ids: string[]) => void;
 }) {
   const t = useT();
+  const { inCurrency } = useFirmPlace();
   const shown = entries.filter(
     (entry) => value.includes(entry.id) || (entry.clientId === clientId && (!matterId || entry.matterId === matterId)),
   );
@@ -43,7 +45,7 @@ export function TimeEntryPicker({
               className="h-5 w-5 shrink-0 accent-primary"
             />
             <span className="min-w-0 flex-1 break-words">{t(entry.label)}</span>
-            <span className="shrink-0 font-semibold">{t("PKR {0}", [entry.amount.toLocaleString("en-PK")])}</span>
+            <span className="shrink-0 font-semibold">{inCurrency(t("PKR {0}", [entry.amount.toLocaleString("en-PK")]))}</span>
           </label>
         );
       })}

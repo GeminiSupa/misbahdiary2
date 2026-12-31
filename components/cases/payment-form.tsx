@@ -30,6 +30,7 @@ import {
   X,
 } from "lucide-react";
 import { pakistanDate } from "@/lib/time";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 type PaymentFormProps = {
@@ -42,6 +43,7 @@ type PaymentFormProps = {
 
 export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuccess, onCancel }: PaymentFormProps) {
   const t = useT();
+  const { inCurrency } = useFirmPlace();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -117,16 +119,16 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
         <div className="grid gap-3 text-sm">
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">{t("Fee Total")}</span>
-            <span className="font-semibold text-foreground">{t("PKR {0}", [currentTotal.toLocaleString()])}</span>
+            <span className="font-semibold text-foreground">{inCurrency(t("PKR {0}", [currentTotal.toLocaleString()]))}</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">{t("Already Paid")}</span>
-            <span className="font-semibold text-success">{t("PKR {0}", [currentPaid.toLocaleString()])}</span>
+            <span className="font-semibold text-success">{inCurrency(t("PKR {0}", [currentPaid.toLocaleString()]))}</span>
           </div>
           <Separator />
           <div className="flex items-center justify-between">
             <span className="font-medium text-foreground">{t("Outstanding")}</span>
-            <span className="text-lg font-bold text-warning">{t("PKR {0}", [pending.toLocaleString()])}</span>
+            <span className="text-lg font-bold text-warning">{inCurrency(t("PKR {0}", [pending.toLocaleString()]))}</span>
           </div>
         </div>
       </div>
@@ -148,7 +150,7 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
                   <FormItem>
                     <FormLabel className="flex items-center gap-2">
                       <DollarSign className="h-3.5 w-3.5" />
-                      {t("Amount (PKR)")}
+                      {inCurrency(t("Amount (PKR)"))}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -162,7 +164,7 @@ export function PaymentForm({ matterId, currentTotal = 0, currentPaid = 0, onSuc
                       />
                     </FormControl>
                     <FormDescription className="text-xs">
-                      {t("Outstanding balance: PKR {0}", [pending.toLocaleString()])}
+                      {inCurrency(t("Outstanding balance: PKR {0}", [pending.toLocaleString()]))}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>

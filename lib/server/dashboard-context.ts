@@ -3,7 +3,8 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { canUserSeeAllCases } from "@/lib/server/access-control";
 import { invoiceDisplayStatus } from "@/lib/constants/invoices";
-import { pakistanDate } from "@/lib/time";
+import { formatTime, zoneDate } from "@/lib/time";
+import { getPlaceOfFirm } from "@/lib/server/firm-place";
 import { getPakistanDashboardDates } from "@/lib/dashboard/date-ranges";
 
 export type DashboardAiContext = {
@@ -43,6 +44,7 @@ export async function buildDashboardAiContext(): Promise<DashboardAiContext | nu
     .maybeSingle();
 
   const canSeeAll = await canUserSeeAllCases(user.id, profile.firm_id);
+  const place = await getPlaceOfFirm(profile.firm_id);
   const displayName = profile.full_name || user.email?.split("@")[0] || "User";
 
   const {
@@ -54,7 +56,7 @@ export async function buildDashboardAiContext(): Promise<DashboardAiContext | nu
     monthEnd,
     weekLabel,
     monthName,
-  } = getPakistanDashboardDates();
+  } = getPakistanDashboardDates(new Date(), place.zone);
 
   let mattersCountQuery = supabase
     .from("matters")
@@ -136,7 +138,7 @@ export async function buildDashboardAiContext(): Promise<DashboardAiContext | nu
   }, 0);
 
   const overdueCount = invoiceSummary.filter(
-    (invoice) => invoiceDisplayStatus(invoice.status, invoice.due_date, pakistanDate()) === "overdue",
+    (invoice) => invoiceDisplayStatus(invoice.status, invoice.due_date, zoneDate(place.zone)) === "overdue",
   ).length;
 
   const revenueThisMonth = invoiceSummary.reduce((sum, invoice) => {
@@ -159,20 +161,10 @@ export async function buildDashboardAiContext(): Promise<DashboardAiContext | nu
   );
   const collectionRate = totalInvoiced > 0 ? Math.round((totalPaid / totalInvoiced) * 100) : 0;
 
-  const currency = new Intl.NumberFormat("en-PK", {
-    style: "currency",
-    currencyDisplay: "code",
-    currency: "PKR",
-    maximumFractionDigits: 0,
-  });
+  const whole = (amount: number) => place.money(Math.round(amount));
 
   const hearingsToday = (hearingsTodayRes.data ?? []).map((hearing) => ({
-    time: new Intl.DateTimeFormat("en-PK", {
-      timeZone: "Asia/Karachi",
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    }).format(new Date(hearing.scheduled_at)),
+    time: formatTime(hearing.scheduled_at, place.zone),
     matter:
       hearing.matter?.serial_number || hearing.matter?.case_number || "Unnamed matter",
     court: hearing.matter?.court_name ?? "Court not set",
@@ -201,18 +193,18 @@ export async function buildDashboardAiContext(): Promise<DashboardAiContext | nu
       },
       {
         label: "Invoiced this month",
-        value: currency.format(revenueThisMonth),
+        value: whole(revenueThisMonth),
         hint: `Issued in ${monthName}`,
       },
       {
         label: "Outstanding invoices",
-        value: currency.format(outstanding),
+        value: whole(outstanding),
         hint: `${overdueCount} overdue`,
       },
       {
         label: "Collection rate",
         value: `${collectionRate}%`,
-        hint: `Paid: ${currency.format(totalPaid)} / Invoiced: ${currency.format(totalInvoiced)}`,
+        hint: `Paid: ${whole(totalPaid)} / Invoiced: ${whole(totalInvoiced)}`,
       },
     ],
     hearingsToday,

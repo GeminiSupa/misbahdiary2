@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { publicError } from "@/lib/server/public-error";
+import { notifyOfMessage } from "@/lib/server/notifications";
 import { requireClientPortalAccess } from "@/lib/server/client-portal";
 
 const MAX_LEN = 8000;
@@ -91,6 +92,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ message: publicError("Failed to send", insertError) }, { status: 500 });
     }
 
+    await notifyOfMessage({ firmId: client.firm_id, userId: lawyerProfileId, title: `New message from ${client.full_name}`, type: "message", link: `/clients/${client.id}` });
     return NextResponse.json({ data: row });
   } catch (error) {
     const status = (error as Error & { status?: number }).status;

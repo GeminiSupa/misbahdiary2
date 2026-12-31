@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { Settings } from "lucide-react";
 import { SettingsTabs } from "@/components/settings/settings-tabs";
+import type { NotificationPreferencesSchema } from "@/lib/validation/settings";
 import { getT } from "#i18n";
 import { pageMetadata } from "@/lib/i18n/metadata";
 
@@ -45,11 +46,13 @@ export default async function SettingsPage() {
     .eq("firm_id", profile.firm_id)
     .order("created_at", { ascending: false });
 
-  const { data: preferences } = await supabase
+  const { data: preferenceRow } = await supabase
     .from("notification_preferences")
-    .select("hearing_reminders, invoice_reminders, announcement_updates")
+    .select("*")
     .eq("profile_id", user.id)
     .maybeSingle();
+  // The last three are newer than the generated types, and than some databases.
+  const preferences = preferenceRow as (typeof preferenceRow & { deadline_reminders?: boolean; message_alerts?: boolean; reminder_hours?: NotificationPreferencesSchema["reminderHours"] }) | null;
 
   const { data: staff } = await supabase
     .from("staff")
@@ -170,6 +173,9 @@ export default async function SettingsPage() {
           hearingReminders: preferences?.hearing_reminders ?? true,
           invoiceReminders: preferences?.invoice_reminders ?? true,
           announcementUpdates: preferences?.announcement_updates ?? true,
+          deadlineReminders: preferences?.deadline_reminders ?? true,
+          messageAlerts: preferences?.message_alerts ?? true,
+          reminderHours: preferences?.reminder_hours ?? [168, 24, 2],
         }}
         billingInitial={{
           invoicePrefix: billingSettings?.invoice_prefix ?? "INV",

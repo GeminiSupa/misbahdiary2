@@ -7,13 +7,14 @@ import { formatDistanceToNow } from "date-fns";
 import { Bell, Check, CheckCheck, Loader2 } from "lucide-react";
 import { markAllNotificationsRead, markNotificationRead } from "@/app/[locale]/(app)/notifications/actions";
 import { Button } from "@/components/ui/button";
+import { DeviceAlertsHint } from "@/components/notifications/device-alerts";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { useT } from "#i18n";
 
-type NotificationRecord = {
+export type NotificationRecord = {
   id: string;
   title: string;
   message?: string | null;
@@ -22,7 +23,8 @@ type NotificationRecord = {
   readAt?: string | null;
 };
 
-export function NotificationBell({ notifications }: { notifications: NotificationRecord[] }) {
+/** The client portal passes `onRead`, because its pages save through their own address. */
+export function NotificationBell({ notifications, onRead }: { notifications: NotificationRecord[]; onRead?: (ids: string[]) => Promise<{ success?: boolean }> }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -36,13 +38,13 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
   const markRead = (ids: string[], save: () => Promise<{ success?: boolean } | void>) => {
     setReadIds((prev) => new Set([...prev, ...ids]));
     startTransition(async () => {
-      const result = await save().catch(() => ({ success: false }));
+      const result = await (onRead ? onRead(ids) : save()).catch(() => ({ success: false }));
       if (result?.success === false) {
         setReadIds((prev) => new Set([...prev].filter((id) => !ids.includes(id))));
         toast({ title: "Could not mark as read", description: "Please try again.", variant: "destructive" });
         return;
       }
-      router.refresh();
+      if (!onRead) router.refresh();
     });
   };
 
@@ -71,6 +73,8 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
           <SheetTitle>{t("Notifications")}</SheetTitle>
         </SheetHeader>
 
+        <DeviceAlertsHint />
+
         {unread.length === 0 ? (<div className="mt-4">
             <EmptyState
               icon={<Bell />}
@@ -97,7 +101,7 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
               {unread.map((item) => {
                 const body = (
                   <>
-                    <span className="block font-medium">{t(item.title)}</span>
+                    <span className="block font-medium">{t.msg(item.title)}</span>
                     {item.message ? (<span
                         className={cn(
                           "mt-0.5 block text-sm text-muted-foreground",
@@ -128,7 +132,7 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
                       variant="ghost"
                       size="icon"
                       className="mt-1.5 shrink-0"
-                      aria-label={t("Mark \"{0}\" as read", [t(item.title)])}
+                      aria-label={t("Mark \"{0}\" as read", [t.msg(item.title)])}
                       onClick={() => markOne(item.id)}
                     >
                       <Check className="h-5 w-5" />

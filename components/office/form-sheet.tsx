@@ -14,9 +14,10 @@ export type Option = { value: string; label: string; group?: string };
 export type Field = {
   name: string;
   label: string;
-  type?: "text" | "money" | "number" | "date" | "month" | "select" | "textarea" | "checkbox" | "email" | "tel";
+  type?: "text" | "money" | "number" | "date" | "month" | "select" | "textarea" | "checkbox" | "checks" | "email" | "tel" | "datetime-local";
   hint?: string;
   placeholder?: string;
+  /** For "checks" the value is the chosen ones, joined with "|". */
   options?: Option[];
   optional?: boolean;
   defaultValue?: string;
@@ -106,6 +107,20 @@ export function OfficeForm({ fields, action, submit, onDone }: {
               <input type="checkbox" required={!field.optional} checked={values[field.name] === "yes"} onChange={(event) => change(event.target.checked ? "yes" : "")} className="mt-0.5 h-5 w-5 shrink-0 accent-primary" />
               {t(field.label)}
             </label>
+          );
+        }
+        if (field.type === "checks") {
+          const chosen = (values[field.name] ?? "").split("|").filter(Boolean);
+          return (
+            <fieldset key={field.name}>
+              <legend className="text-sm font-medium">{t(field.label)}</legend>
+              {field.options!.map((option) => (
+                <label key={option.value} className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
+                  <input type="checkbox" className="h-5 w-5 shrink-0 accent-primary" checked={chosen.includes(option.value)} onChange={(event) => change((event.target.checked ? [...chosen, option.value] : chosen.filter((value) => value !== option.value)).join("|"))} />
+                  {t(option.label)}
+                </label>
+              ))}
+            </fieldset>
           );
         }
         return (

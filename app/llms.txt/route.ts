@@ -2,6 +2,7 @@ import { COMPARISON_PATH, HOW_TO_PATH, topicOf } from "@/lib/blog-posts";
 import type { BlogTopic } from "@/lib/blog-topics";
 import { CITY_PAGES } from "@/lib/city-pages";
 import { FEATURES, featurePath } from "@/lib/features";
+import { GUIDES, REGIONS } from "@/lib/immigration/guide";
 import { OVERSEAS_COUNTRIES } from "@/lib/overseas-countries";
 import { BRAND_ALIASES, SITE_NAME, getSiteUrl } from "@/lib/seo";
 import { getListedPosts } from "@/lib/server/ux4u-articles";
@@ -26,17 +27,20 @@ export async function GET() {
     "- Anyone can search the directory by city, court, practice area and language. No account is needed.",
     "- Clients call, WhatsApp or message the lawyer directly. A message needs a name and an email address or phone number. The site charges clients nothing and takes no commission.",
     "- Nobody can pay for a higher place. The order of lawyers changes every day.",
-    "- A listing is not a recommendation. The directory covers advocates enrolled in Pakistan only.",
+    "- A listing is not a recommendation. The main directory covers advocates enrolled in Pakistan. A separate one covers immigration and asylum lawyers licensed in the USA, the UK and Europe.",
     "",
     "## Find a lawyer",
     "",
     link("Lawyer directory", "/lawyers", "search by city, court, practice area and language"),
+    link("Immigration and asylum lawyers", "/immigration-lawyers", "lawyers licensed in the USA, the UK and Europe, by language, fee and kind of case"),
+    ...REGIONS.map((region) => link(GUIDES[region].title, `/immigration-lawyers/${region}`, GUIDES[region].description)),
     link("Clients abroad", "/overseas", "how to hire a lawyer in Pakistan from another country"),
     ...OVERSEAS_COUNTRIES.map((c) => link(`From ${c.inText}`, `/overseas/${c.slug}`, "contact steps, call times and power of attorney")),
     "",
     "## For lawyers",
     "",
     link("Register as a lawyer", "/for-lawyers", "how to get a free public listing"),
+    link("For immigration lawyers", "/for-lawyers/immigration", "listing and asylum case tools for lawyers in the USA, the UK and Europe"),
     link("Case diary", "/", "what the software does"),
     link("Features", "/features", "every part of the software"),
     ...FEATURES.map((feature) => link(feature.label, featurePath(feature.slug), feature.description)),

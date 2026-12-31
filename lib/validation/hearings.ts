@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { APPOINTMENTS } from "@/lib/immigration/case-options";
 import { hearingStatusOptions } from "@/lib/constants/hearings";
 
 export const scheduleValidationSchema = z.object({
@@ -12,6 +13,8 @@ export const scheduleValidationSchema = z.object({
     .enum(hearingStatusOptions.map((option) => option.value) as [string, ...string[]])
     .default("scheduled"),
   notes: z.string().optional().or(z.literal("")),
+  /** Left out for an ordinary hearing. */
+  kind: z.enum(APPOINTMENTS).optional(),
 });
 
 export const updateSchema = scheduleValidationSchema.extend({

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Form,
@@ -19,6 +19,8 @@ import type { OnboardingPayload } from "@/app/[locale]/onboarding/actions";
 import { completeOnboarding } from "@/app/[locale]/onboarding/actions";
 import { Loader2 } from "lucide-react";
 import { onboardingSchema } from "@/lib/validation/onboarding";
+import { NativeSelect } from "@/components/ui/native-select";
+import { COUNTRIES, US_ZONES, placeOfZone } from "@/lib/immigration/countries";
 import { useT } from "#i18n";
 
 type OnboardingFormProps = {
@@ -49,8 +51,21 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
       contactEmail: defaultValues.contactEmail ?? "",
       contactPhone: defaultValues.contactPhone ?? "",
       fullName: defaultValues.fullName ?? "",
+      country: defaultValues.country ?? "PK",
+      zone: US_ZONES[0][0],
     },
   });
+
+  const country = useWatch({ control: form.control, name: "country" });
+
+  // A first guess from the clock of the device. Set after loading, because the server cannot know it.
+  const { getFieldState, setValue } = form;
+  useEffect(() => {
+    const guess = placeOfZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    if (!guess || getFieldState("country").isDirty) return;
+    setValue("country", guess.country);
+    setValue("zone", guess.zone);
+  }, [getFieldState, setValue]);
 
   const handleSubmit = async (values: OnboardingPayload) => {
     setFormError(null);
@@ -128,6 +143,41 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
                 {t("We'll use your name as your practice name. You can change it later in Settings.")}
               </p>) : null}
 
+            <div className="grid gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="country"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("Where you practise")}</FormLabel>
+                    <FormControl>
+                      <NativeSelect {...field}>
+                        {COUNTRIES.map((option) => <option key={option.code} value={option.code}>{t(option.name)}</option>)}
+                      </NativeSelect>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              {country === "US" ? (<FormField
+                  control={form.control}
+                  name="zone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t("Time zone")}</FormLabel>
+                      <FormControl>
+                        <NativeSelect {...field}>
+                          {US_ZONES.map(([zone, label]) => <option key={zone} value={zone}>{t(label)}</option>)}
+                        </NativeSelect>
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />) : null}
+            </div>
+            {country !== "PK" ? (<p className="text-sm text-muted-foreground">
+                {t("Lawyer Diary supports immigration and asylum lawyers here. Dates, court times and amounts follow this country.")}
+              </p>) : null}
+
             <FormField
               control={form.control}
               name="firmName"
@@ -182,7 +232,7 @@ export function OnboardingForm({ defaultValues }: OnboardingFormProps) {
                       <Input
                         {...field}
                         type="tel"
-                        placeholder="+92 300 1234567"
+                        placeholder={country === "PK" ? "+92 300 1234567" : undefined}
                         autoComplete="tel"
                       />
                     </FormControl>

@@ -11,6 +11,8 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 import { AccountActions } from "@/components/settings/account-actions";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Bell, Building2, CreditCard, Settings, User, Users } from "lucide-react";
+import type { NotificationPreferencesSchema } from "@/lib/validation/settings";
+import { FirmPlaceCard } from "@/components/settings/firm-place-card";
 import { useT } from "#i18n";
 
 type InviteRow = {
@@ -53,11 +55,7 @@ type SettingsTabsProps = {
     address: string;
   };
   canEditFirm: boolean;
-  notificationInitial: {
-    hearingReminders: boolean;
-    invoiceReminders: boolean;
-    announcementUpdates: boolean;
-  };
+  notificationInitial: NotificationPreferencesSchema;
   billingInitial?: {
     invoicePrefix: string;
     invoiceNumberFormat: "YYYY-####" | "####" | "INV-YYYY-####" | "INV-####";
@@ -157,7 +155,8 @@ export function SettingsTabs({
       <div className="w-full">
         {activeTab === "profile" && (<ProfileSettingsForm initialValues={profileInitial} />)}
 
-        {activeTab === "firm" && (<FirmSettingsCard initialValues={firmInitial} canEdit={canEditFirm} />)}
+        {activeTab === "firm" && (<div className="space-y-4"><FirmSettingsCard initialValues={firmInitial} canEdit={canEditFirm} /><FirmPlaceCard canEdit={canEditFirm} />
+          </div>)}
 
         {activeTab === "notifications" && (<NotificationSettingsForm initialValues={notificationInitial} />)}
 

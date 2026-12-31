@@ -56,7 +56,7 @@ export async function reviewListing(input: ReviewInput): Promise<Result> {
 
   const { data: listing, error: loadError } = await supabaseAdminClient
     .from("lawyer_listings")
-    .select("user_id, status, card_path, licence_checked_at, revision, bar_council, licence_number")
+    .select("*")
     .eq("id", id)
     .maybeSingle();
   if (loadError) return { success: false, message: publicError("Could not load the listing", loadError) };
@@ -71,13 +71,18 @@ export async function reviewListing(input: ReviewInput): Promise<Result> {
     // Two people cannot hold one licence, so the unchecked one is likely wrong or false.
     const { data: checked, error: checkedError } = await supabaseAdminClient
       .from("lawyer_listings")
-      .select("licence_number")
+      .select("*")
       .eq("bar_council", listing.bar_council)
       .eq("status", "approved")
       .not("licence_checked_at", "is", null)
       .neq("id", id);
     if (checkedError) return { success: false, message: publicError("Could not compare licences", checkedError) };
-    if (checked.some((other) => plainLicence(other.licence_number) === plainLicence(listing.licence_number))) {
+    // In the USA two states can give the same number.
+    const licence = (row: object) => {
+      const { licence_number, licence_region } = row as { licence_number: string; licence_region?: string | null };
+      return `${licence_region ?? ""}:${plainLicence(licence_number)}`;
+    };
+    if (checked.some((other) => licence(other) === licence(listing))) {
       return { success: false, message: "A lawyer with a badge already uses this licence number. Check who the licence belongs to." };
     }
   }

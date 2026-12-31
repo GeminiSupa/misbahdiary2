@@ -31,7 +31,7 @@ const faqs: Faq[] = [
   {
     question: "Who can have a public listing?",
     answer:
-      "Advocates enrolled with a bar council in Pakistan, Azad Jammu and Kashmir or Gilgit-Baltistan. We read every listing before it is shown. The licence badge needs a bar card check.",
+      "Advocates enrolled with a bar council in Pakistan, Azad Jammu and Kashmir or Gilgit-Baltistan, and immigration lawyers licensed in the USA, the UK or Europe. We read every listing before it is shown. The licence badge needs a bar card check.",
   },
   {
     question: "Is a public listing allowed under the Pakistan Bar Council rules?",
@@ -114,6 +114,11 @@ export default function ForLawyersPage() {
           <Section title={t("The case diary in your city")}>
             <p>{t("See your courts, the official cause list pages and answers for your city.")}</p>
             <CityLinks className="inline-flex min-h-11 items-center text-primary underline" />
+          </Section>
+
+          <Section title={t("Do you practise immigration law abroad?")}>
+            <p>{t("Lawyers licensed in the USA, the UK or Europe can join for asylum and immigration work, with their own licence details, deadlines and currency.")}</p>
+            <RelatedLinks links={[["/for-lawyers/immigration", "For immigration lawyers"]]} />
           </Section>
 
           <Section title={t("Questions advocates ask")}>

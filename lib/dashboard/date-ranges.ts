@@ -1,58 +1,32 @@
-const PAKISTAN_TIME_ZONE = "Asia/Karachi";
-const PAKISTAN_UTC_OFFSET_MS = 5 * 60 * 60 * 1000;
-const DAY_MS = 24 * 60 * 60 * 1000;
+import { PAKISTAN_ZONE, zoneDate, zoneInputToIso } from "@/lib/time";
 
-export type PakistanDateParts = {
-  year: number;
-  month: number;
-  day: number;
-};
-
-export function getPakistanDateParts(date = new Date()): PakistanDateParts {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: PAKISTAN_TIME_ZONE,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
-
-  const value = (type: "year" | "month" | "day") =>
-    Number(parts.find((part) => part.type === type)?.value);
-
-  return { year: value("year"), month: value("month"), day: value("day") };
+export function getPakistanDateParts(date = new Date(), zone = PAKISTAN_ZONE) {
+  const [year, month, day] = zoneDate(zone, date).split("-").map(Number);
+  return { year, month, day };
 }
 
-export function getPakistanDashboardDates(now = new Date()) {
-  const { year, month, day } = getPakistanDateParts(now);
-  const localDateAsUtc = Date.UTC(year, month - 1, day);
-  const dayOfWeek = new Date(localDateAsUtc).getUTCDay();
-  const daysSinceMonday = (dayOfWeek + 6) % 7;
+/** The first moment of a calendar day (month 1 to 12; day may run over) in the zone. */
+const dayStart = (year: number, month: number, day: number, zone: string) =>
+  new Date(zoneInputToIso(`${new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10)}T00:00`, zone)!);
 
-  const startOfDay = new Date(localDateAsUtc - PAKISTAN_UTC_OFFSET_MS);
-  const endOfDay = new Date(startOfDay.getTime() + DAY_MS - 1);
-  const weekStart = new Date(startOfDay.getTime() - daysSinceMonday * DAY_MS);
-  const weekEnd = new Date(weekStart.getTime() + 7 * DAY_MS - 1);
-  const monthStart = new Date(Date.UTC(year, month - 1, 1) - PAKISTAN_UTC_OFFSET_MS);
-  const monthEnd = new Date(Date.UTC(year, month, 1) - PAKISTAN_UTC_OFFSET_MS - 1);
+export function getPakistanDashboardDates(now = new Date(), zone = PAKISTAN_ZONE) {
+  const { year, month, day } = getPakistanDateParts(now, zone);
+  const daysSinceMonday = (new Date(Date.UTC(year, month - 1, day)).getUTCDay() + 6) % 7;
+  const monday = day - daysSinceMonday;
+  const before = (date: Date) => new Date(date.getTime() - 1);
 
-  const shortDate = new Intl.DateTimeFormat("en-PK", {
-    timeZone: PAKISTAN_TIME_ZONE,
-    month: "short",
-    day: "numeric",
-  });
-  const monthName = new Intl.DateTimeFormat("en-PK", {
-    timeZone: PAKISTAN_TIME_ZONE,
-    month: "long",
-  }).format(now);
+  const weekStart = dayStart(year, month, monday, zone);
+  const weekEnd = before(dayStart(year, month, monday + 7, zone));
+  const shortDate = new Intl.DateTimeFormat("en-PK", { timeZone: zone, month: "short", day: "numeric" });
 
   return {
-    startOfDay,
-    endOfDay,
+    startOfDay: dayStart(year, month, day, zone),
+    endOfDay: before(dayStart(year, month, day + 1, zone)),
     weekStart,
     weekEnd,
-    monthStart,
-    monthEnd,
+    monthStart: dayStart(year, month, 1, zone),
+    monthEnd: before(dayStart(year, month + 1, 1, zone)),
     weekLabel: `${shortDate.format(weekStart)} – ${shortDate.format(weekEnd)}`,
-    monthName,
+    monthName: new Intl.DateTimeFormat("en-PK", { timeZone: zone, month: "long" }).format(now),
   };
 }

@@ -1,3 +1,4 @@
+import { getFirmPlace } from "@/lib/server/firm-place";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import Link from "@/components/i18n/link";
 import { Search } from "lucide-react";
@@ -69,6 +70,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       .limit(10),
   ]);
 
+  const { money } = await getFirmPlace();
   const matters = mattersRes.data ?? [];
   // Type assertion needed due to TypeScript type inference issues
   const clients = (clientsRes.data as Array<{ id: string; full_name?: string | null; name?: string | null; cnic?: string | null; email?: string | null }> | null) ?? [];
@@ -99,7 +101,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         id: invoice.id,
         href: "/billing",
         title: invoice.invoice_number,
-        detail: `PKR ${Number(invoice.total_amount ?? 0).toLocaleString()} · ${invoice.status}`,
+        detail: `${money(Number(invoice.total_amount ?? 0))} · ${invoice.status}`,
       })),
     },
   ].filter((group) => group.items.length > 0);

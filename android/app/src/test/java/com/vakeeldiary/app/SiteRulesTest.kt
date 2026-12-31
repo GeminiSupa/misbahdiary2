@@ -134,6 +134,14 @@ class SiteRulesTest {
     }
 
     @Test
+    fun `an alert opens only pages of the app`() {
+        assertEquals("https://www.vakeeldiary.com/cases/1", rules.alertPage("/cases/1"))
+        for (bad in listOf(null, "", "cases", "//evil.com", "/\\evil.com", "https://evil.com", ".evil.com", "@evil.com", "/admin", "/")) {
+            assertEquals(null, rules.alertPage(bad))
+        }
+    }
+
+    @Test
     fun `a website on this computer works for testing`() {
         val local = SiteRules("http://10.0.2.2:3000", "project.supabase.co")
         assertEquals(APP, local.decide("http://10.0.2.2:3000/sign-in"))

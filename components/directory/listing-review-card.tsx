@@ -9,6 +9,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import type { ListingStatus } from "@/lib/constants/directory";
+import { PAKISTAN, countryName, regionOf } from "@/lib/immigration/countries";
+import { registerFor } from "@/lib/immigration/licences";
+import type { AbroadColumns } from "@/lib/server/lawyer-listings";
 import { formatDate, formatDateTime } from "@/lib/time";
 import { useT } from "#i18n";
 
@@ -35,7 +38,7 @@ export type ReviewListing = {
   licence_checked_at: string | null;
   submitted_at: string;
   has_card: boolean;
-};
+} & Partial<AbroadColumns>;
 
 export function ListingReviewCard({ listing }: { listing: ReviewListing }) {
   const t = useT();
@@ -77,8 +80,16 @@ export function ListingReviewCard({ listing }: { listing: ReviewListing }) {
   const live = listing.status === "approved";
   const canGiveBadge = (listing.status === "pending" && (listing.has_card || Boolean(listing.licence_checked_at))) || (live && listing.has_card);
 
+  const abroad = listing.country && listing.country !== PAKISTAN.code ? listing.country : null;
+  const words = (list: string[] | undefined) => list?.map((entry) => t(entry)).join(t("; ")) || null;
   const facts: [string, string | null][] = [
-    ["Bar council", t(listing.bar_council)],
+    ["Country", abroad ? [listing.licence_region, t(countryName(abroad))].filter(Boolean).join(t(", ")) : null],
+    ["Organisation", listing.organisation ?? null],
+    ["Supervised by", listing.supervised_by ?? null],
+    ["Licence ends on", listing.licence_expires_on ? t.date(formatDate(listing.licence_expires_on)) : null],
+    ["Kinds of case", words(listing.services)],
+    ["How clients can pay", words(listing.fee_options)],
+    [abroad ? "Licensed by" : "Bar council", t(listing.bar_council)],
     ["Licence number", listing.licence_number],
     ["Enrolled as", `${t(listing.enrolled_as)}${t(", ")}${listing.enrolment_year}`],
     ["Place", [t(listing.area), t(listing.city)].filter(Boolean).join(t(", "))],
@@ -119,6 +130,10 @@ export function ListingReviewCard({ listing }: { listing: ReviewListing }) {
         )}
       </dl>
 
+      {abroad ? (<Button asChild variant="outline" size="sm">
+          <a href={registerFor(regionOf(abroad), listing.bar_council)} target="_blank" rel="noopener noreferrer">{t("Open the official register")}</a>
+        </Button>) : null}
+
       <div className="space-y-1.5">
         <Label htmlFor={noteId}>{t("Note to the lawyer")}</Label>
         <Textarea id={noteId} value={note} maxLength={500} onChange={(event) => setNote(event.target.value)} />
@@ -131,7 +146,9 @@ export function ListingReviewCard({ listing }: { listing: ReviewListing }) {
             checked={licenceConfirmed}
             onChange={(event) => setLicenceConfirmed(event.target.checked)}
           />
-          {t("The details match the bar card, the bar council confirms the licence is active, and the text states facts only.")}
+          {abroad
+            ? t("The details match the proof of licence, the official register shows it is active, and the text states facts only.")
+            : t("The details match the bar card, the bar council confirms the licence is active, and the text states facts only.")}
         </label>) : null}
       {error ? <p role="alert" className="text-sm text-destructive">{t.msg(error)}</p> : null}
 

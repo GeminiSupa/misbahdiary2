@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { renderPdf } from "@/lib/pdf/render";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getPlaceOfFirm } from "@/lib/server/firm-place";
 import { InvoicePdfDocument } from "@/lib/pdf/invoice-pdf";
 import { createElement } from "react";
 
@@ -93,6 +94,7 @@ export async function GET(
   const dueDateFormatted = invoice.due_date ? dateFormatter.format(new Date(invoice.due_date)) : null;
 
   const pdfElement = createElement(InvoicePdfDocument, {
+    currency: (await getPlaceOfFirm(profile.firm_id)).currency,
     firmName: invoice.firm?.name ?? "Lawyer Diary",
     firmAddress: invoice.firm?.address ?? undefined,
     invoiceNumber: invoice.invoice_number,

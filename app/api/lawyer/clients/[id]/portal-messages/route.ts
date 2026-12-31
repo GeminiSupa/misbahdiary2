@@ -1,4 +1,5 @@
 import { after, NextRequest, NextResponse } from "next/server";
+import { notifyClient } from "@/lib/server/notifications";
 import { publicError } from "@/lib/server/public-error";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { sendClientEmail, sendFirmEmailByPreference } from "@/lib/server/notification-email";
@@ -136,6 +137,8 @@ export async function POST(
     if (insertError) {
       return NextResponse.json({ message: publicError("Failed to send", insertError) }, { status: 500 });
     }
+
+    await notifyClient(client.id, { firmId: client.firm_id, title: "New message from your lawyer", type: "message", link: "/client/messages" });
 
     // Email notifications
     // - Client: always (if they have email) for lawyer->client thread activity

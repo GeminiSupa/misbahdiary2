@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { publicError } from "@/lib/server/public-error";
+import { getPlaceOfFirm } from "@/lib/server/firm-place";
 import { requireClientPortalAccess } from "@/lib/server/client-portal";
 import { fetchPortalLegacyCaseIds, fetchPortalMatterIds } from "@/lib/server/client-portal-matters";
 
@@ -27,7 +28,8 @@ export async function GET() {
     // Not the notes: those are the lawyer's own.
     const { data: hearings, error } = await supabase
       .from("hearings")
-      .select("id, case_id, matter_id, scheduled_at, status, location, judge, created_at")
+      // The kind of appointment is newer than some databases, so the columns are picked below.
+      .select("*")
       .eq("firm_id", client.firm_id)
       .or(orParts.join(","))
       .order("scheduled_at", { ascending: false });
@@ -36,7 +38,11 @@ export async function GET() {
       return NextResponse.json({ message: publicError("Failed to load hearings", error) }, { status: 500 });
     }
 
-    return NextResponse.json({ data: hearings ?? [] });
+    const rows = (hearings ?? []).map((row) => ({
+      id: row.id, case_id: row.case_id, matter_id: row.matter_id, scheduled_at: row.scheduled_at, status: row.status, location: row.location, judge: row.judge, created_at: row.created_at,
+      kind: (row as { kind?: string | null }).kind ?? null,
+    }));
+    return NextResponse.json({ data: rows, zone: (await getPlaceOfFirm(client.firm_id)).zone });
   } catch (error) {
     const status = (error as Error & { status?: number }).status;
     if (status === 401 || status === 403) {

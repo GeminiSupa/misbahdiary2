@@ -22,7 +22,15 @@ const PROMOTIONAL =
   /\b(best|top|leading|no\.?\s*1|number\s+one|expert|experts|famous|renowned|cheapest|affordable|lowest|guarantee[ds]?|guaranteed|success(ful)?|winning|award|awards|trusted|premier|discount|free)\b|#\s*1\b|100\s*%/i;
 const CONTACT_OR_LINK = /https?:|www\.|@|\.(com|pk|net|org)\b|\d{5}-?\d{7}-?\d|(\+92|\b0)[\s-]?\d{2,3}[\s-]?\d{6,8}/i;
 
-const factualText = (max: number) =>
+/** Names of courts, cities and organisations: any words, but no contact details. */
+export const nameText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max, `Keep this under ${max} characters`)
+    .refine((value) => !CONTACT_OR_LINK.test(value), "Remove links, email addresses, phone and ID numbers from this field.");
+
+export const factualText = (max: number) =>
   z
     .string()
     .trim()

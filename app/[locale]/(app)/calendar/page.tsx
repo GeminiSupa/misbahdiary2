@@ -41,12 +41,7 @@ export default async function CalendarPage({ searchParams }: CalendarPageProps) 
     .from("hearings")
     .select(
       `
-        id,
-        scheduled_at,
-        duration_minutes,
-        location,
-        status,
-        notes,
+        *,
         matter:matters (
           id,
           serial_number,
@@ -90,6 +85,7 @@ export default async function CalendarPage({ searchParams }: CalendarPageProps) 
       clientName: hearing.matter?.client?.full_name ?? "Client pending",
       scheduledAt: hearing.scheduled_at,
       status: hearing.status,
+      kind: (hearing as { kind?: string | null }).kind ?? null,
       durationMinutes: hearing.duration_minutes,
       location: hearing.location,
       notes: hearing.notes,

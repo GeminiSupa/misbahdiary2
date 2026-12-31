@@ -25,8 +25,10 @@ const COLUMNS: { title: string; links: { label: string; href: string; ur?: strin
       { label: "Why Vakeel Diary", href: "/blog/best-law-firm-software-pakistan-odoo-mycase-netsuite", ur: "/blog/best-law-firm-software-pakistan-urdu" },
       { label: "How to use Vakeel Diary", href: "/blog/how-to-use-vakeel-diary", ur: "/blog/how-to-use-vakeel-diary-urdu" },
       { label: "Find a lawyer", href: "/lawyers" },
+      { label: "Immigration lawyers: USA, UK, Europe", href: "/immigration-lawyers" },
       { label: "Clients abroad", href: "/overseas" },
       { label: "Get listed as a lawyer", href: "/for-lawyers" },
+      { label: "For immigration lawyers", href: "/for-lawyers/immigration" },
     ],
   },
   {

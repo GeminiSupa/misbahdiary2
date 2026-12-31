@@ -27,7 +27,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { clientSchemaForForm, type ClientSchemaForForm } from "@/lib/validation/clients";
+import { useFirmPlace } from "#firm-place";
+import { PAKISTAN, countryName } from "@/lib/immigration/countries";
+import { clientSchemaForForm, clientSchemaForFormAbroad, type ClientSchemaForForm } from "@/lib/validation/clients";
 import { useT } from "#i18n";
 
 type ClientFormProps = {
@@ -46,6 +48,8 @@ export function ClientForm({
   onSuccess,
 }: ClientFormProps) {
   const tr = useT();
+  const { country: firmCountry } = useFirmPlace();
+  const abroad = firmCountry !== PAKISTAN.code;
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -64,7 +68,7 @@ export function ClientForm({
   const prevPortalPasswordRef = useRef("");
 
   const form = useForm<ClientSchemaForForm>({
-    resolver: zodResolver(clientSchemaForForm),
+    resolver: zodResolver(abroad ? clientSchemaForFormAbroad : clientSchemaForForm),
     defaultValues: {
       id: initialClient?.id,
       type: initialClient?.type ?? "individual",
@@ -77,7 +81,7 @@ export function ClientForm({
       address: initialClient?.address ?? "",
       city: initialClient?.city ?? "",
       province: initialClient?.province ?? "",
-      country: initialClient?.country ?? "Pakistan",
+      country: initialClient?.country ?? countryName(firmCountry),
       notes: initialClient?.notes ?? "",
       representation: initialClient?.representation ?? "self",
       representativeToWhom: initialClient?.representativeToWhom ?? "",
@@ -98,13 +102,13 @@ export function ClientForm({
       address: initialClient?.address ?? "",
       city: initialClient?.city ?? "",
       province: initialClient?.province ?? "",
-      country: initialClient?.country ?? "Pakistan",
+      country: initialClient?.country ?? countryName(firmCountry),
       notes: initialClient?.notes ?? "",
       representation: initialClient?.representation ?? "self",
       representativeToWhom: initialClient?.representativeToWhom ?? "",
       representativeCapacity: initialClient?.representativeCapacity ?? "",
     });
-  }, [initialClient, form]);
+  }, [initialClient, form, firmCountry]);
 
   useEffect(() => {
     setPortalEnabled(initialPortalEnabled);
@@ -428,7 +432,7 @@ export function ClientForm({
                 name="fatherName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{tr("Father / guardian name")}</FormLabel>
+                    <FormLabel>{abroad ? tr("Father / guardian name (optional)") : tr("Father / guardian name")}</FormLabel>
                     <FormControl>
                       <Input {...field} placeholder={tr("Malik Riaz")} />
                     </FormControl>
@@ -484,7 +488,7 @@ export function ClientForm({
                       {tr("Phone")}
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} type="tel" inputMode="tel" placeholder="+92 300 1234567" />
+                      <Input {...field} type="tel" inputMode="tel" placeholder={firmCountry === "PK" ? "+92 300 1234567" : undefined} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -634,7 +638,7 @@ export function ClientForm({
               name="address"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{tr("Address")}</FormLabel>
+                  <FormLabel>{abroad ? tr("Address (optional)") : tr("Address")}</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}

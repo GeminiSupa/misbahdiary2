@@ -1,8 +1,9 @@
-import { format, startOfDay, endOfDay } from "date-fns";
 import { redirect } from "next/navigation";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { formatTime } from "@/lib/time";
+import { getPakistanDashboardDates } from "@/lib/dashboard/date-ranges";
+import { getPlaceOfFirm } from "@/lib/server/firm-place";
+import { formatLongDay, formatTime } from "@/lib/time";
 import { getT } from "#i18n";
 
 export default async function PrintTodayDocketPage() {
@@ -33,9 +34,9 @@ export default async function PrintTodayDocketPage() {
     .eq("id", profile.firm_id)
     .maybeSingle();
 
+  const { zone } = await getPlaceOfFirm(profile.firm_id);
   const today = new Date();
-  const dayStart = startOfDay(today);
-  const dayEnd = endOfDay(today);
+  const { startOfDay: dayStart, endOfDay: dayEnd } = getPakistanDashboardDates(today, zone);
 
   const { data: hearings } = await supabase
     .from("hearings")
@@ -84,7 +85,7 @@ export default async function PrintTodayDocketPage() {
             {t("{0} – Today's Docket", [firm?.name ?? t("Law Firm")])}
           </h1>
           <p className="mt-1 text-xs">
-            {t("{0}  |  Generated from Lawyer Diary", [t.date(format(today, "EEEE, dd MMMM yyyy"))])}
+            {t("{0}  |  Generated from Lawyer Diary", [t.date(formatLongDay(today, zone))])}
           </p>
         </header>
 
@@ -130,7 +131,7 @@ export default async function PrintTodayDocketPage() {
               {docketItems.map((item) => (
                 <tr key={item.id} className="align-top">
                   <td className="border border-black/40 px-2 py-1">
-                    <div>{t.date(formatTime(item.time))}</div>
+                    <div>{t.date(formatTime(item.time, zone))}</div>
                     {item.durationMinutes ? (<div className="mt-0.5 text-[11px] text-gray-600">
                         {t("{0} min", [item.durationMinutes])}
                       </div>) : null}

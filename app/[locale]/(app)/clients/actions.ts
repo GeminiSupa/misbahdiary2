@@ -13,6 +13,9 @@ import {
   representativeCapacityOptions,
 } from "@/lib/constants/clients";
 
+import { PAKISTAN } from "@/lib/immigration/countries";
+import { getFirmPlace } from "@/lib/server/firm-place";
+
 const DOCUMENT_BUCKET = "case_files";
 
 const clientSchema = z
@@ -68,6 +71,12 @@ const clientSchema = z
     }
   });
 
+/** Law firms abroad often have no father's name, and an asylum seeker may have no address. */
+const clientSchemaAbroad = clientSchema.safeExtend({
+  fatherName: z.string().max(200, "Name is too long"),
+  address: z.string().max(500, "Address is too long"),
+});
+
 export type ClientFormValues = z.infer<typeof clientSchema>;
 
 export type ClientSaveResult = {
@@ -89,7 +98,8 @@ export async function saveClient(values: ClientFormValues): Promise<ClientSaveRe
     redirect("/sign-in");
   }
 
-  const parsed = clientSchema.safeParse(values);
+  const abroad = (await getFirmPlace()).country !== PAKISTAN.code;
+  const parsed = (abroad ? clientSchemaAbroad : clientSchema).safeParse(values);
 
   if (!parsed.success) {
     return {
@@ -116,12 +126,12 @@ export async function saveClient(values: ClientFormValues): Promise<ClientSaveRe
   }
 
   // Ensure address is not empty (required by validation)
-  if (!payload.address || payload.address.trim().length === 0) {
+  if (!abroad && !payload.address || payload.address.trim().length === 0) {
     return { message: "Address is required and cannot be empty." };
   }
 
   // Ensure fatherName is not empty (required by validation)
-  if (!payload.fatherName || payload.fatherName.trim().length === 0) {
+  if (!abroad && !payload.fatherName.trim()) {
     return { message: "Father/guardian name is required and cannot be empty." };
   }
 
@@ -135,12 +145,12 @@ export async function saveClient(values: ClientFormValues): Promise<ClientSaveRe
     type: payload.type,
     name: payload.fullName.trim(),
     full_name: payload.fullName.trim(),
-    father_name: payload.fatherName.trim(),
+    father_name: normalizeString(payload.fatherName),
     organization_name: normalizeString(payload.organizationName),
     email: normalizeString(payload.email),
     phone: normalizeString(payload.phone),
     cnic: normalizeString(payload.cnic),
-    address: payload.address.trim(),
+    address: normalizeString(payload.address),
     representation: payload.representation,
     representative_details:
       payload.representation === "representative"

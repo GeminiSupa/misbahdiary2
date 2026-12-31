@@ -14,6 +14,7 @@ import { StatusPill, toneForStatus } from "@/components/ui/status-pill";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { invoiceStatusOptions } from "@/lib/constants/invoices";
 import { formatDate } from "@/lib/time";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 type Option = { id: string; label: string };
@@ -61,8 +62,6 @@ const TABS = [
 ];
 
 const statusLabel = new Map<string, string>(invoiceStatusOptions.map((option) => [option.value, option.label]));
-const pkr = (amount: number) => `PKR ${amount.toLocaleString("en-PK")}`;
-
 export function InvoiceBoard({ invoices, ...shared }: InvoiceBoardProps) {
   const t = useT();
   const [query, setQuery] = useState("");
@@ -131,6 +130,7 @@ function InvoiceCard({
   paymentLinks,
 }: { invoice: InvoiceRecord } & Omit<InvoiceBoardProps, "invoices">) {
   const t = useT();
+  const { money } = useFirmPlace();
   const outstanding = Math.max(invoice.totalAmount - invoice.amountPaid, 0);
   const unpaid = invoice.status === "sent" || invoice.status === "overdue";
   const partlyPaid = unpaid && invoice.amountPaid > 0;
@@ -152,9 +152,9 @@ function InvoiceCard({
 
       <div className="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
         <div>
-          <p className="text-lg font-bold tabular-nums">{pkr(partlyPaid ? outstanding : invoice.totalAmount)}</p>
+          <p className="text-lg font-bold tabular-nums">{money(partlyPaid ? outstanding : invoice.totalAmount)}</p>
           {partlyPaid ? (<p className="text-sm text-muted-foreground">
-              {t("left of {0}, {1} paid", [pkr(invoice.totalAmount), pkr(invoice.amountPaid)])}
+              {t("left of {0}, {1} paid", [money(invoice.totalAmount), money(invoice.amountPaid)])}
             </p>) : null}
         </div>
         <p className="text-sm text-muted-foreground">

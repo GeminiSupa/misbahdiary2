@@ -52,13 +52,14 @@ const files = [
   "migrations/20261225_super_admin_accounts.sql", "migrations/20261226_cities_and_enquiries.sql", "migrations/20261227_office_accounts.sql",
   "migrations/20261228_plans_and_limits.sql",
   // Twice: it must be safe to run again.
-  ...(before ? [] : ["migrations/20261230_role_boundaries.sql", "migrations/20261230_role_boundaries.sql"]),
+  ...(before ? [] : ["migrations/20261230_role_boundaries.sql", "migrations/20261230_role_boundaries.sql",
+    "migrations/20261231_immigration_and_reminders.sql", "migrations/20261231_immigration_and_reminders.sql"]),
 ];
 const portalColumns = await readFile(resolve(root, "migrations/20260331_add_client_portal_columns.sql"), "utf8");
 for (const file of files) {
   try {
     // schema.sql has functions that come before the tables they read.
-    await db.exec(`set check_function_bodies = ${file.includes("20261230") ? "on" : "off"}`);
+    await db.exec(`set check_function_bodies = ${/2026123[01]/.test(file) ? "on" : "off"}`);
     let sql = await readFile(resolve(root, file), "utf8");
     // Its rules need the portal columns, which came in a later file.
     if (file === "schema.sql") sql = sql.replace("-- RLS Policies", () => `${portalColumns}\n-- RLS Policies`);
@@ -251,6 +252,85 @@ for (const person of ["owner", "partner"]) {
   await check("sees every file of the firm", person, "select 1 from storage.objects", 3);
   await check("deletes a file", person, `delete from storage.objects where name like '%${OPEN}%'`, 1);
   await check("answers a client", person, `insert into client_lawyer_messages (firm_id, client_id, lawyer_profile_id, sender_auth_user_id, content) values ('${FIRM}', '${CLIENT2}', '${id(who.owner)}', auth.uid(), 'hi') returning id`, 1);
+}
+
+if (!before) {
+  // Asylum files, deadlines and papers follow the case.
+  const [FIRST, SECOND] = [id(1001), id(1002)];
+  await db.exec(`
+    insert into immigration_cases (matter_id, country, route, stage, person_ref) values ('${SECRET}', 'GB', 'Asylum claim', 'Appeal', 'secret'), ('${OPEN}', 'US', 'Asylum claim', 'Appeal', 'x');
+    insert into immigration_family (matter_id, full_name, relation) values ('${SECRET}', 'Child', 'Child');
+    insert into matter_deadlines (id, matter_id, title, due_on) values ('${FIRST}', '${SECRET}', 'Appeal', current_date + 1), ('${SECOND}', '${OPEN}', 'Appeal', current_date + 1);
+    insert into matter_checklist (matter_id, title) values ('${SECRET}', 'Passport');
+    insert into push_devices (user_id, kind, token_hash) values ('${id(who.owner)}', 'android', repeat('a', 64));
+  `);
+  const caseTables = ["immigration_cases", "immigration_family", "matter_deadlines", "matter_checklist"];
+  for (const table of [...caseTables, "push_devices", "reminder_log", "lawyer_listings", "listing_enquiries"]) {
+    for (const person of ["visitor", "invitedClient", "portal", "rival"]) await check(`reads ${table}`, person, `select 1 from ${table}`, "blocked");
+  }
+  for (const table of caseTables) {
+    for (const person of ["staff", "other"]) await check(`reads ${table} of the hidden case`, person, `select 1 from ${table} where matter_id = '${SECRET}'`, "blocked");
+    await check(`reads ${table}`, "partner", `select 1 from ${table} where matter_id = '${SECRET}'`, 1);
+  }
+  await check("adds a deadline to the hidden case", "staff", `insert into matter_deadlines (matter_id, title, due_on) values ('${SECRET}', 'x', current_date)`, "blocked");
+  await check("moves a deadline to the hidden case", "staff", `update matter_deadlines set matter_id = '${SECRET}' where id = '${SECOND}' and matter_id = '${SECRET}'`, "blocked");
+  await check("adds a deadline in the name of another firm", "associate", `insert into matter_deadlines (matter_id, firm_id, title, due_on) values ('${OPEN}', '${RIVAL_FIRM}', 'x', current_date) returning id`, 1);
+  await check("gives a deadline to someone outside the firm", "associate", `insert into matter_deadlines (matter_id, title, due_on, assigned_to) values ('${OPEN}', 'x', current_date, '${id(who.rival)}')`, "blocked");
+  await check("edits the immigration details of their case", "staff", `update immigration_cases set stage = 'x' where matter_id = '${OPEN}'`, 1);
+  await check("sets a time zone that does not exist", "owner", `update firms set timezone = 'Mars/Base' where id = '${FIRM}'`, "blocked");
+  await check("sets a real time zone", "owner", `update firms set timezone = 'America/New_York' where id = '${FIRM}'`, 1);
+  await check("runs the reminders", "owner", "select create_due_reminders()", "blocked");
+
+  // Reminders: the right people, once, and nothing about a hidden case.
+  const equal = (label, got, expected) => {
+    total += 1;
+    if (JSON.stringify(got) !== JSON.stringify(expected)) { failed += 1; console.log(`FAIL reminders: ${label} (expected ${JSON.stringify(expected)}, got ${JSON.stringify(got)})`); }
+  };
+  const name = Object.fromEntries(Object.entries(who).map(([key, n]) => [id(n), key]));
+  const run = async (person) => (await db.query(`select * from create_due_reminders(${person ? `'${id(who[person])}'` : "null"})`)).rows;
+  const people = (rows) => rows.map((row) => name[row.person]).sort();
+  await db.exec(`
+    update firms set timezone = 'America/New_York' where id = '${FIRM}';
+    update matter_deadlines set share_with_client = false;
+    delete from tasks; delete from hearings;
+    insert into hearings (id, firm_id, matter_id, scheduled_at, kind, location) values ('${id(1101)}', '${FIRM}', '${SECRET}', now() + interval '20 hours', 'Interview', 'Newark');
+  `);
+  equal("one person's phone gets only their own", people(await run("staff")), ["staff"]);
+  const all = await run();
+  equal("everyone on the case, and the client for the interview only", people(all), ["associate", "owner", "owner", "portal"]);
+  equal("nothing the second time", await run(), []);
+  const interview = all.find((row) => name[row.person] === "portal");
+  const local = (await db.query("select to_char((now() + interval '20 hours') at time zone 'America/New_York', 'FMHH12:MI AM') as at")).rows[0].at;
+  equal("shown in the time of the firm", interview.message.includes(local) && /^Interview: (today|tomorrow)$/.test(interview.title), true);
+  equal("a client is sent to the portal", interview.link, "/client/dashboard");
+  await db.exec(`update hearings set scheduled_at = now() + interval '90 minutes' where id = '${id(1101)}'`);
+  equal("a new time is a new reminder", people(await run()), ["owner", "portal"]);
+  await db.exec(`update hearings set scheduled_at = now() + interval '6 days' where id = '${id(1101)}'; update notification_preferences set hearing_reminders = false where profile_id = '${id(who.owner)}'`);
+  equal("not to someone who turned them off", people(await run()), ["portal"]);
+  await db.exec(`update hearings set status = 'cancelled' where id = '${id(1101)}'; update matter_deadlines set done_at = now(); delete from reminder_log`);
+  equal("nothing that is cancelled or done", await run(), []);
+  await db.exec(`insert into tasks (firm_id, title, due_on, assigned_to) values ('${FIRM}', 'Post the form', current_date + 1, '${id(who.staff)}')`);
+  equal("a task goes to the person who has it", people(await run()), ["staff"]);
+
+  // Someone who left the firm keeps nothing, even a deadline that still has their name.
+  await db.exec(`
+    delete from tasks; delete from reminder_log;
+    update matter_deadlines set done_at = null, assigned_to = '${id(who.staff)}' where id = '${FIRST}';
+  `);
+  equal("a deadline reaches the person it was given to", people(await run("staff")).includes("staff"), true);
+  await db.exec(`begin; delete from reminder_log; set local session_replication_role = replica; update profiles set firm_id = null where id = '${id(who.staff)}'`);
+  equal("not someone who has left the firm", people(await run("staff")), []);
+  await db.exec("rollback; update matter_deadlines set done_at = now(), assigned_to = null; delete from reminder_log");
+
+  // Listings.
+  const listing = (values) => {
+    const row = { user_id: id(who.owner), slug: "abc", full_name: "A B", enrolled_as: "x", bar_council: "x", enrolment_year: 2010, city: "x", courts: "{x}", practice_areas: "{x}", languages: "{x}", licence_number: "123", consent_at: "2026-01-01", ...values };
+    return db.query(`insert into lawyer_listings (${Object.keys(row).join(", ")}) values (${Object.values(row).map((v) => `'${v}'`).join(", ")})`).then(() => "saved", (error) => error.code);
+  };
+  equal("Pakistan needs a Pakistani number", await listing({ phone: "+12025550123" }), "23514");
+  equal("abroad needs a service", await listing({ phone: "+12025550123", country: "US" }), "23514");
+  equal("a lawyer in the USA can be listed", await listing({ phone: "+12025550123", country: "US", services: "{Asylum}" }), "saved");
+  equal("a lawyer in Pakistan as before", await listing({ phone: "+923001234567", user_id: id(who.partner), slug: "abd" }), "saved");
 }
 
 // Even trusted server code cannot turn a client into a member.

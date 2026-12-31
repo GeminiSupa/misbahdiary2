@@ -20,8 +20,9 @@ import { updateHearing, type HearingUpdateValues } from "@/app/[locale]/(app)/ca
 import { hearingStatusOptions } from "@/lib/constants/hearings";
 import { updateSchema } from "@/lib/validation/hearings";
 import { useToast } from "@/hooks/use-toast";
-import { toPakistanInput } from "@/lib/time";
+import { toZoneInput } from "@/lib/time";
 import { CalendarClock, Loader2 } from "lucide-react";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 type HearingEditDialogProps = {
@@ -39,6 +40,7 @@ type HearingEditDialogProps = {
 
 export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) {
   const t = useT();
+  const { zone } = useFirmPlace();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -47,7 +49,7 @@ export function HearingEditDialog({ hearing, matters }: HearingEditDialogProps) 
   const savedValues = (): HearingUpdateValues => ({
       hearingId: hearing.id,
       matterId: hearing.matterId,
-      scheduledAt: toPakistanInput(hearing.scheduledAt),
+      scheduledAt: toZoneInput(hearing.scheduledAt, zone),
       durationMinutes: hearing.durationMinutes ?? 30,
       location: hearing.location ?? "",
       status: hearing.status as HearingUpdateValues["status"],

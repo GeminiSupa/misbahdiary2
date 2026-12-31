@@ -9,7 +9,7 @@ export const generateMetadata = pageMetadata({
   alternates: { canonical: "/terms" },
 });
 
-const LAST_UPDATED = "2026-12-24";
+const LAST_UPDATED = "2026-12-31";
 
 const TOC = [
   { id: "acceptance", label: "Acceptance of terms" },
@@ -84,21 +84,25 @@ export default function TermsOfServicePage() {
       <h2 id="lawyer-listings">{t("5. Lawyer listings")}</h2>
       <ul>
         <li>
-          {t("Only advocates enrolled with a bar council in Pakistan may be listed, under their own name and licence.")}
+          {t("Only advocates enrolled with a bar council in Pakistan, and immigration lawyers and advisers licensed or registered in the country they name, may be listed, under their own name and licence.")}
         </li>
         <li>
-          {t("Listings state facts only. Advocates are responsible for following the Pakistan Legal Practitioners and Bar Councils Rules, 1976, including Rule 135 on advertising.")}
+          {t("Listings state facts only. Advocates are responsible for following the Pakistan Legal Practitioners and Bar Councils Rules, 1976, including Rule 135 on advertising. Lawyers licensed abroad follow the rules of their own bar or regulator.")}
         </li>
         <li>
           {t("Places in search results are not sold. We take no commission, referral fee or share of any legal fee.")}
         </li>
         <li>
-          {t("\"Licence checked\" means we compared the details with the bar card and bar council record on the date shown. A listing without this badge has not been checked. The badge is not a recommendation, and we are not a party to any agreement between a client and an advocate.")}
+          {t("\"Licence checked\" means we compared the details with the proof of licence and the record of the bar council, bar or regulator on the date shown. A listing without this badge has not been checked. The badge is not a recommendation, and we are not a party to any agreement between a client and an advocate.")}
         </li>
         <li>
           {t("We may send back, suspend or remove a listing that is wrong, promotional or reported to us. Advocates can remove their own listing at any time.")}
         </li>
       </ul>
+
+      <p>
+        {t("Deadlines that the Service counts for immigration cases are suggestions. The lawyer must check each one against the law and the decision.")}
+      </p>
 
       <h2 id="acceptable-use">{t("6. Acceptable use")}</h2>
       <p>{t("You agree not to:")}</p>

@@ -18,5 +18,6 @@
     <string name="downloading">%1$s ڈاؤن لوڈ ہو رہی ہے</string>
     <string name="download_failed">فائل ڈاؤن لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔</string>
     <string name="no_app">اس فون پر اسے کھولنے والی کوئی ایپ نہیں۔</string>
+    <string name="alerts">پیشیاں، آخری تاریخیں اور پیغامات</string>
     <string name="loading">لوڈ ہو رہا ہے</string>
 </resources>

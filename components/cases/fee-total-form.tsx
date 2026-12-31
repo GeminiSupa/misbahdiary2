@@ -26,6 +26,7 @@ import {
   X,
   Info,
 } from "lucide-react";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 type FeeTotalFormProps = {
@@ -44,6 +45,7 @@ export function FeeTotalForm({
   onCancel,
 }: FeeTotalFormProps) {
   const t = useT();
+  const { inCurrency } = useFirmPlace();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -103,7 +105,7 @@ export function FeeTotalForm({
           <Info className="h-4 w-4" />
           <AlertTitle>{t("Payment Already Recorded")}</AlertTitle>
           <AlertDescription>
-            {t("You have already recorded PKR {0} in payments. Make sure the new fee total is at least this amount.", [currentPaid.toLocaleString()])}
+            {inCurrency(t("You have already recorded PKR {0} in payments. Make sure the new fee total is at least this amount.", [currentPaid.toLocaleString()]))}
           </AlertDescription>
         </Alert>)}
 
@@ -119,11 +121,11 @@ export function FeeTotalForm({
               <div className="grid gap-3 text-sm mb-4">
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">{t("Current Fee Total")}</span>
-                  <span className="font-semibold text-foreground">{t("PKR {0}", [currentTotal.toLocaleString()])}</span>
+                  <span className="font-semibold text-foreground">{inCurrency(t("PKR {0}", [currentTotal.toLocaleString()]))}</span>
                 </div>
                 {currentPaid > 0 && (<div className="flex items-center justify-between">
                     <span className="text-muted-foreground">{t("Already Paid")}</span>
-                    <span className="font-semibold text-success">{t("PKR {0}", [currentPaid.toLocaleString()])}</span>
+                    <span className="font-semibold text-success">{inCurrency(t("PKR {0}", [currentPaid.toLocaleString()]))}</span>
                   </div>)}
               </div>
             </div>
@@ -135,7 +137,7 @@ export function FeeTotalForm({
                 <FormItem>
                   <FormLabel className="flex items-center gap-2">
                     <DollarSign className="h-3.5 w-3.5" />
-                    {t("New Fee Total (PKR)")}
+                    {inCurrency(t("New Fee Total (PKR)"))}
                   </FormLabel>
                   <FormControl>
                     <Input
@@ -149,7 +151,7 @@ export function FeeTotalForm({
                     />
                   </FormControl>
                   <FormDescription className="text-xs">
-                    {currentPaid > 0 ? t("Minimum: PKR {0} (already paid)", [currentPaid.toLocaleString()]) : t("Enter the total fee amount for this matter")}
+                    {currentPaid > 0 ? inCurrency(t("Minimum: PKR {0} (already paid)", [currentPaid.toLocaleString()])) : t("Enter the total fee amount for this matter")}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>

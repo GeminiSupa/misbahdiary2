@@ -62,3 +62,9 @@ export const clientSchemaForForm = z
 
 export type ClientSchemaForForm = z.infer<typeof clientSchemaForForm>;
 
+
+/** Law firms abroad often have no father's name, and an asylum seeker may have no address. */
+export const clientSchemaForFormAbroad = clientSchemaForForm.safeExtend({
+  fatherName: z.string().max(200, "Name is too long"),
+  address: z.string().max(500, "Address is too long"),
+});

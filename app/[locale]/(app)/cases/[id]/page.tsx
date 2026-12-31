@@ -19,6 +19,9 @@ import type { UpdateMatterFormValues } from "@/app/[locale]/(app)/cases/[id]/act
 import { getPakistanDashboardDates } from "@/lib/dashboard/date-ranges";
 import { splitCourtForForm } from "@/lib/court-name";
 import { formatDate, formatDateTime } from "@/lib/time";
+import { DeadlineCard } from "@/components/immigration/deadline-card";
+import { ImmigrationCards } from "@/components/immigration/immigration-cards";
+import { getPlaceOfFirm } from "@/lib/server/firm-place";
 import { getT } from "#i18n";
 import { pageMetadata } from "@/lib/i18n/metadata";
 
@@ -133,6 +136,8 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
     notFound();
   }
 
+  const { zone } = await getPlaceOfFirm(profile.firm_id);
+
   // Fetch related data separately to avoid nested query issues
   const [financesResult, caseHistoriesResult, documentsResult, nextHearingResult, timeResult, runningResult, lastRateResult] = await Promise.all([
     supabase
@@ -152,10 +157,10 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
       .order("created_at", { ascending: false }),
     supabase
       .from("hearings")
-      .select("id, scheduled_at")
+      .select("*")
       .eq("matter_id", matter.id)
       .in("status", ["scheduled", "adjourned"])
-      .gte("scheduled_at", getPakistanDashboardDates().startOfDay.toISOString())
+      .gte("scheduled_at", getPakistanDashboardDates(new Date(), zone).startOfDay.toISOString())
       .order("scheduled_at", { ascending: true })
       .limit(1),
     supabase
@@ -463,8 +468,8 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
             >
               <CalendarDays className="h-5 w-5 shrink-0 text-brand-text" aria-hidden />
               <span className="min-w-0">
-                <span className="block text-sm text-brand-text">{t("Next hearing")}</span>
-                <span className="block font-semibold">{t.date(formatDateTime(nextHearing.scheduled_at))}</span>
+                <span className="block text-sm text-brand-text">{t((nextHearing as { kind?: string | null }).kind) ?? t("Next hearing")}</span>
+                <span className="block font-semibold">{t.date(formatDateTime(nextHearing.scheduled_at, zone))}</span>
               </span>
             </Link>) : null}
 
@@ -488,6 +493,8 @@ export default async function MatterDetailPage({ params }: MatterDetailPageProps
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-5">
         <div className="space-y-4 lg:space-y-5">
+          <DeadlineCard matterId={matter.id} />
+          <ImmigrationCards matterId={matter.id} />
           <MatterTimeline entries={timelineEntries} matterId={matter.id} />
           <MatterDocumentsCard matterId={matter.id} documents={documents} aiReady={aiReady} />
           <MatterOfficeCards matterId={matter.id} />

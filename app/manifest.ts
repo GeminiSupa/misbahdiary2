@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,
     short_name: SITE_NAME,
-    description: "Cases, hearings, clients and PKR billing for advocates in Pakistan.",
+    description: "Cases, hearings, deadlines, clients and billing for lawyers.",
     id: "/dashboard",
     start_url: "/dashboard",
     scope: "/",

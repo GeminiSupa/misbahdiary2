@@ -10,6 +10,14 @@ Super admin pages do not open in the app.
 
 `SiteRules.kt` decides which addresses open in the app, and `SiteRulesTest.kt` tests it.
 
+## Alerts
+
+People turn alerts on in the bell or under Settings > Notifications. The app then asks `/api/devices/inbox` about every 15 minutes, with a secret made on the phone, and shows what is new. No Google or Firebase account is needed. Android may ask later than that when the phone is saving power, so nobody should rely on an alert alone for a deadline.
+
+The text never contains names or case details. Signing out turns alerts off. Versions before 1.1.0 have no alerts.
+
+In Google Play, answer the data safety questions for a "device or other ID": it is collected to show notifications and is not shared.
+
 ## Before you give the app to anyone
 
 Do these in order:

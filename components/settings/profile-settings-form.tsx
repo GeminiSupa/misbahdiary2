@@ -22,6 +22,7 @@ import { Loader2, Phone, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { profileFormSchema, changePasswordSchema, type ProfileFormSchema } from "@/lib/validation/settings";
 import { useToast } from "@/hooks/use-toast";
 import type { z } from "zod";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 type ProfileSettingsFormProps = {
@@ -34,6 +35,7 @@ type ProfileSettingsFormProps = {
 
 export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps) {
   const t = useT();
+  const { country } = useFirmPlace();
   const router = useRouter();
   const { toast } = useToast();
   const [formError, setFormError] = useState<string | null>(null);
@@ -199,7 +201,7 @@ export function ProfileSettingsForm({ initialValues }: ProfileSettingsFormProps)
                       {t("Phone")}
                     </FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="+92 300 1234567" />
+                      <Input {...field} type="tel" placeholder={country === "PK" ? "+92 300 1234567" : undefined} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

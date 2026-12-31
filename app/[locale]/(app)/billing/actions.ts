@@ -7,6 +7,7 @@ import { z } from "zod";
 import { supabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { invoiceStatusOptions } from "@/lib/constants/invoices";
+import { getPlaceOfFirm } from "@/lib/server/firm-place";
 import { createNotificationsForRecipients } from "@/lib/server/notifications";
 import { getRecipientIdsForPreference } from "@/lib/server/preferences";
 import { sendClientEmail, sendFirmEmailByPreference } from "@/lib/server/notification-email";
@@ -177,6 +178,7 @@ export async function createInvoice(values: InvoiceFormValues): Promise<ActionSt
       discount_amount: payload.discountAmount ?? 0,
       total_amount: total,
       ...(payload.status === "paid" ? { amount_paid: total, paid_at: new Date().toISOString() } : {}),
+      billing_currency: (await getPlaceOfFirm(profile.firm_id)).currency,
       notes: payload.notes || null,
       created_by: user.id,
     } as any)
@@ -259,6 +261,7 @@ export async function recordInvoicePayment(
     return { message: `This invoice is already ${invoice.status === "void" ? "void" : "paid"}.` };
   }
 
+  const { money } = await getPlaceOfFirm(profile.firm_id);
   const total = Number(invoice.total_amount ?? 0);
   const alreadyPaid = Number(invoice.amount_paid ?? 0);
   const outstanding = Math.max(total - alreadyPaid, 0);
@@ -267,15 +270,15 @@ export async function recordInvoicePayment(
     return { message: "Enter an amount greater than zero." };
   }
   if (received > outstanding) {
-    return { message: `Only PKR ${outstanding.toLocaleString("en-PK")} is outstanding on this invoice.` };
+    return { message: `Only ${money(outstanding)} is outstanding on this invoice.` };
   }
 
   const amountPaid = alreadyPaid + received;
   const settled = amountPaid >= total;
-  const receivedLabel = `PKR ${received.toLocaleString("en-PK")}`;
+  const receivedLabel = money(received);
   const summary = settled
     ? `Invoice ${invoice.invoice_number} is now fully paid.`
-    : `${receivedLabel} received for invoice ${invoice.invoice_number}. PKR ${(total - amountPaid).toLocaleString("en-PK")} is still outstanding.`;
+    : `${receivedLabel} received for invoice ${invoice.invoice_number}. ${money(total - amountPaid)} is still outstanding.`;
 
   let update = supabase
     .from("invoices")

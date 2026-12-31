@@ -2,7 +2,7 @@ import { decideClaim, savePaymentDetails } from "@/app/[locale]/(app)/billing/pa
 import { ActionButton } from "@/components/office/action-button";
 import { FormSheet } from "@/components/office/form-sheet";
 import { Card } from "@/components/office/section";
-import { pkr } from "@/lib/money";
+import { getFirmPlace } from "@/lib/server/firm-place";
 import { getMember } from "@/lib/server/office";
 import { PAY_METHODS, type PayMethod } from "@/lib/server/pay";
 import { formatDate } from "@/lib/time";
@@ -12,6 +12,7 @@ import { getFirmAccess } from "@/lib/server/firm-access";
 /** How clients pay the firm, and payments they say they made. */
 export async function PaymentsCard() {
   const t = await getT();
+  const { money } = await getFirmPlace();
   const { db, firmId, isPrincipal } = await getMember();
   const [details, claims] = await Promise.all([
     db.from("firm_payment_details").select("*").eq("firm_id", firmId).maybeSingle(),
@@ -46,7 +47,7 @@ export async function PaymentsCard() {
           {waiting.map((claim) => (
             <li key={claim.id} className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
               <div>
-                <p className="font-semibold"><bdi>{pkr(Number(claim.amount))}</bdi>{t(", ")}{t("Invoice {0}", [claim.invoice?.invoice_number])}</p>
+                <p className="font-semibold"><bdi>{money(Number(claim.amount))}</bdi>{t(", ")}{t("Invoice {0}", [claim.invoice?.invoice_number])}</p>
                 <p className="text-sm text-muted-foreground">{t(PAY_METHODS[claim.method])} <bdi>{claim.reference}</bdi>{t(", ")}<bdi>{t.date(formatDate(claim.paid_on))}</bdi></p>
               </div>
               <div className="flex gap-2">

@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { timeAmount, timeEntrySchema } from "@/lib/validation/time-entry";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 export type EditableTimeEntry = {
@@ -47,6 +48,7 @@ export function TimeEntrySheet(props: Props) {
 
 function TimeEntryForm({ matterId, today, defaultRate, entry, onDone }: Props & { onDone: () => void }) {
   const t = useT();
+  const { inCurrency } = useFirmPlace();
   const id = useId();
   const [hours, setHours] = useState(entry ? String(Math.floor(entry.minutes / 60)) : "");
   const [minutes, setMinutes] = useState(entry ? String(entry.minutes % 60) : "");
@@ -135,10 +137,10 @@ function TimeEntryForm({ matterId, today, defaultRate, entry, onDone }: Props & 
         {t("Charge the client for this time")}
       </label>
       {billable ? (<div className="space-y-1.5">
-          <Label htmlFor={`${id}-rate`}>{t("Rate per hour (PKR)")}</Label>
+          <Label htmlFor={`${id}-rate`}>{inCurrency(t("Rate per hour (PKR)"))}</Label>
           <Input id={`${id}-rate`} type="number" inputMode="decimal" min={0} value={rate} onChange={(event) => setRate(event.target.value)} {...describe("rate")} />
           <p className="text-sm text-muted-foreground">
-            {amount === null ? t("Time without a rate cannot go on an invoice.") : t("Amount: PKR {0}", [amount.toLocaleString("en-PK")])}
+            {amount === null ? t("Time without a rate cannot go on an invoice.") : inCurrency(t("Amount: PKR {0}", [amount.toLocaleString("en-PK")]))}
           </p>
           {error("rate")}
         </div>) : null}

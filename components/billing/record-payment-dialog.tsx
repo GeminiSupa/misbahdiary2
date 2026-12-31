@@ -15,9 +15,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
-
-const pkr = (amount: number) => `PKR ${amount.toLocaleString("en-PK")}`;
 
 export function RecordPaymentDialog({
   invoiceId,
@@ -29,6 +28,7 @@ export function RecordPaymentDialog({
   outstanding: number;
 }) {
   const t = useT();
+  const { money, inCurrency } = useFirmPlace();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState(String(outstanding));
@@ -47,7 +47,7 @@ export function RecordPaymentDialog({
     event.preventDefault();
     const value = Number(amount);
     if (!Number.isFinite(value) || value <= 0) return setError("Enter an amount greater than zero.");
-    if (value > outstanding) return setError(`Only ${pkr(outstanding)} is outstanding.`);
+    if (value > outstanding) return setError(`Only ${money(outstanding)} is outstanding.`);
     setError(null);
     startTransition(async () => {
       try {
@@ -56,7 +56,7 @@ export function RecordPaymentDialog({
         setOpen(false);
         toast({
           title: value === outstanding ? "Invoice fully paid" : "Part payment saved",
-          description: `${pkr(value)} recorded for ${invoiceNumber}.`,
+          description: `${money(value)} recorded for ${invoiceNumber}.`,
           variant: "success",
         });
       } catch {
@@ -77,12 +77,12 @@ export function RecordPaymentDialog({
         <DialogHeader>
           <DialogTitle>{t("Record payment")}</DialogTitle>
           <DialogDescription>
-            {t("{0} is outstanding on {1}. The client is told when you save.", [pkr(outstanding), invoiceNumber])}
+            {t("{0} is outstanding on {1}. The client is told when you save.", [money(outstanding), invoiceNumber])}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor={`payment-${invoiceId}`}>{t("Amount received (PKR)")}</Label>
+            <Label htmlFor={`payment-${invoiceId}`}>{inCurrency(t("Amount received (PKR)"))}</Label>
             <Input
               id={`payment-${invoiceId}`}
               type="number"

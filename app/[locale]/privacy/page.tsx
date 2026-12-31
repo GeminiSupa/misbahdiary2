@@ -10,7 +10,7 @@ export const generateMetadata = pageMetadata({
   alternates: { canonical: "/privacy" },
 });
 
-const LAST_UPDATED = "2026-12-24";
+const LAST_UPDATED = "2026-12-31";
 
 const TOC = [
   { id: "scope", label: "Scope and applicability" },
@@ -57,6 +57,12 @@ export default function PrivacyPolicyPage() {
           {t.rich("<0>Messages to listed lawyers:</0> When you message a lawyer from their listing, we store your name, email address or phone number, location and messages, and show them to that lawyer. We email you a private link to the conversation. Anyone with the link can read it, so do not share it. You or the lawyer can delete the conversation at any time.", [(children) => <strong>{children}</strong>])}
         </li>
         <li>
+          {t.rich("<0>Immigration enquiries and cases:</0> If you write to an immigration lawyer, you may add your language, an important date, whether the person is in detention and a safe way to contact you. Only that lawyer sees it. Law firms may keep sensitive details of an asylum case, such as nationality and grounds. Only the team of that case can open them.", [(children) => <strong>{children}</strong>])}
+        </li>
+        <li>
+          {t.rich("<0>Notifications on your devices (optional):</0> If you turn them on, we store an address or key for that browser or phone. The text on the lock screen never contains names or case details. Turning them off or signing out deletes it.", [(children) => <strong>{children}</strong>])}
+        </li>
+        <li>
           {t.rich("<0>Online signatures:</0> When someone signs a document through a private link, we store their name, drawn signature, the time, IP address and device, and show this record to the law firm and to anyone who has the link.", [(children) => <strong>{children}</strong>])}
         </li>
         <li>
@@ -101,6 +107,9 @@ export default function PrivacyPolicyPage() {
           {t.rich("<0>Resend</0> — transactional account, invitation, notification, and client-portal email delivery when configured.", [(children) => <strong>{children}</strong>])}
         </li>
       </ul>
+      <p>
+        {t("Notifications in a browser travel through the service of its maker, such as Google, Mozilla or Apple, in encrypted form.")}
+      </p>
       <p>
         {t("We do not sell personal data or use advertising trackers inside the Lawyer Diary application. Providers may process data outside Pakistan under their own data processing terms.")}
       </p>

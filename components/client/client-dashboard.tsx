@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusPill, toneForStatus } from "@/components/ui/status-pill";
+import { PAKISTAN_ZONE } from "@/lib/time";
 import { useT } from "#i18n";
 
 type ClientProgressEntry = {
@@ -35,7 +36,10 @@ type ClientHearing = {
   status: string;
   location: string | null;
   judge: string | null;
+  kind: string | null;
 };
+
+type Todo = { deadlines: { id: string; title: string; due_on: string }[]; papers: { id: string; title: string; needs_translation: boolean }[] };
 
 type ClientPayment = {
   id: string;
@@ -53,14 +57,16 @@ type ClientPayment = {
 
 type ApiResponse<T> = {
   data: T[];
+  /** Where the law firm works. */
+  zone?: string;
   message?: string;
 };
 
-function formatDate(dateString: string | null | undefined): string {
+function formatDate(dateString: string | null | undefined, zone: string): string {
   if (!dateString) return "-";
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return "-";
-  return new Intl.DateTimeFormat("en-PK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }).format(date);
+  return new Intl.DateTimeFormat("en-PK", { dateStyle: "medium", timeStyle: "short", timeZone: zone }).format(date);
 }
 
 function formatCurrency(amount: number, currencyCode: string): string {
@@ -121,6 +127,8 @@ export function ClientDashboard() {
   const tr = useT();
   const [cases, setCases] = useState<ClientCase[]>([]);
   const [hearings, setHearings] = useState<ClientHearing[]>([]);
+  const [zone, setZone] = useState(PAKISTAN_ZONE);
+  const [todo, setTodo] = useState<Todo>({ deadlines: [], papers: [] });
   const [payments, setPayments] = useState<ClientPayment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -133,17 +141,19 @@ export function ClientDashboard() {
       setError(null);
 
       try {
-        const [casesRes, hearingsRes, paymentsRes] = await Promise.all([
+        const [casesRes, hearingsRes, paymentsRes, todoRes] = await Promise.all([
           fetch("/api/client/cases", { method: "GET", cache: "no-store" }),
           fetch("/api/client/hearings", { method: "GET", cache: "no-store" }),
           fetch("/api/client/payments", { method: "GET", cache: "no-store" }),
+          fetch("/api/client/todo", { method: "GET", cache: "no-store" }),
         ]);
 
-        if (!casesRes.ok || !hearingsRes.ok || !paymentsRes.ok) {
-          if ([casesRes.status, hearingsRes.status, paymentsRes.status].includes(401)) {
+        if (!casesRes.ok || !hearingsRes.ok || !paymentsRes.ok || !todoRes.ok) {
+          const codes = [casesRes, hearingsRes, paymentsRes, todoRes].map((response) => response.status);
+          if (codes.includes(401)) {
             throw new Error("Please sign in to continue.");
           }
-          if ([casesRes.status, hearingsRes.status, paymentsRes.status].includes(403)) {
+          if (codes.includes(403)) {
             throw new Error("You do not have access to the client portal.");
           }
           throw new Error("Could not load dashboard data.");
@@ -155,6 +165,8 @@ export function ClientDashboard() {
           paymentsRes.json(),
         ])) as [ApiResponse<ClientCase>, ApiResponse<ClientHearing>, ApiResponse<ClientPayment>];
 
+        const todoJson = (await todoRes.json()) as Todo;
+
         if (!mounted) return;
         setCases(
           (casesJson.data ?? []).map((c) => ({
@@ -163,7 +175,9 @@ export function ClientDashboard() {
           })),
         );
         setHearings(hearingsJson.data ?? []);
+        if (hearingsJson.zone) setZone(hearingsJson.zone);
         setPayments(paymentsJson.data ?? []);
+        setTodo(todoJson);
       } catch (err) {
         if (!mounted) return;
         setError(err instanceof Error ? err.message : "Something went wrong.");
@@ -215,19 +229,42 @@ export function ClientDashboard() {
       {!loading && !error ? (<>
           <Card>
             <CardHeader>
-              <CardTitle>{tr("Next hearing")}</CardTitle>
+              <CardTitle>{nextUpcomingHearing?.kind ? tr("Next: {0}", [tr(nextUpcomingHearing.kind)]) : tr("Next hearing")}</CardTitle>
             </CardHeader>
             <CardContent>
               {nextUpcomingHearing ? (<div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-lg font-semibold">{tr.date(formatDate(nextUpcomingHearing.scheduled_at))}</p>
+                    <p className="text-lg font-semibold">{tr.date(formatDate(nextUpcomingHearing.scheduled_at, zone))}</p>
                     <StatusPill tone={toneForStatus(nextUpcomingHearing.status)}>{tr(sentence(nextUpcomingHearing.status))}</StatusPill>
                   </div>
+                  {zone !== PAKISTAN_ZONE ? <p className="text-sm text-muted-foreground">{tr("Local time where your lawyer works.")}</p> : null}
                   {nextUpcomingHearing.location ? (<p className="text-sm text-muted-foreground">{tr("Location: {0}", [nextUpcomingHearing.location])}</p>) : null}
                   {nextUpcomingHearing.judge ? (<p className="text-sm text-muted-foreground">{tr("Judge: {0}", [nextUpcomingHearing.judge])}</p>) : null}
                 </div>) : (<p className="text-sm text-muted-foreground">{tr("No hearing scheduled.")}</p>)}
             </CardContent>
           </Card>
+
+          {todo.deadlines.length || todo.papers.length ? (<Card>
+              <CardHeader>
+                <CardTitle>{tr("What you need to do")}</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 text-sm">
+                {todo.deadlines.length ? (<ul className="divide-y divide-border">
+                    {todo.deadlines.map((deadline) => (
+                      <li key={deadline.id} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2">
+                        <span className="font-medium">{tr(deadline.title)}</span>
+                        <span className="text-muted-foreground">{tr("Last day: {0}", [tr.date(formatDateOnly(deadline.due_on))])}</span>
+                      </li>
+                    ))}
+                  </ul>) : null}
+                {todo.papers.length ? (<div>
+                    <h3 className="font-semibold">{tr("Papers your lawyer needs from you")}</h3>
+                    <ul className="mt-1 list-disc space-y-1 ps-5">
+                      {todo.papers.map((paper) => <li key={paper.id}>{tr(paper.title)}{paper.needs_translation ? <span className="text-muted-foreground">{" "}{tr("(needs a translation)")}</span> : null}</li>)}
+                    </ul>
+                  </div>) : null}
+              </CardContent>
+            </Card>) : null}
 
           <Card>
             <CardHeader>
@@ -286,8 +323,9 @@ export function ClientDashboard() {
                 empty={tr("No hearing history found.")}
                 rows={hearingHistory.map((hearing) => ({
                   key: hearing.id,
-                  title: tr.date(formatDate(hearing.scheduled_at)),
+                  title: tr.date(formatDate(hearing.scheduled_at, zone)),
                   fields: [
+                    ...(hearing.kind ? [["Type", tr(hearing.kind)] as [string, string]] : []),
                     ["Status", tr(sentence(hearing.status))],
                     ["Location", hearing.location || "-"],
                     ["Judge", hearing.judge || "-"],

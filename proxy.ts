@@ -10,6 +10,7 @@ const PUBLIC_ROUTES = [
   "/zakat-calculator",
   "/lawyers",
   "/for-lawyers",
+  "/immigration-lawyers",
   "/overseas",
   "/features",
   "/conversation",
@@ -52,6 +53,7 @@ const PROTECTED_ROUTES = [
   "/clients",
   "/dashboard",
   "/enquiries",
+  "/immigration",
   "/messages",
   "/my-listing",
   "/onboarding",
@@ -73,7 +75,7 @@ function hasNoLanguage(pathname: string) {
     pathname.startsWith("/api/") ||
     pathname.startsWith("/.well-known/") ||
     pathname.toLowerCase() === "/bingsiteauth.xml" ||
-    ["/robots.txt", "/sitemap.xml", "/ads.txt", "/llms.txt", "/manifest.webmanifest"].includes(pathname)
+    ["/robots.txt", "/sitemap.xml", "/ads.txt", "/llms.txt", "/manifest.webmanifest", "/sw.js"].includes(pathname)
   );
 }
 

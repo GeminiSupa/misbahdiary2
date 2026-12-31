@@ -15,8 +15,9 @@ import { StatBody } from "@/components/ui/stat-tile";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { hearingStatusOptions } from "@/lib/constants/hearings";
 import { useToast } from "@/hooks/use-toast";
-import { formatDate, formatDay, formatTime, pakistanDate } from "@/lib/time";
+import { formatDate, formatDay, formatTime, zoneDate } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 import type { Translator } from "@/lib/i18n/translate";
 
@@ -27,6 +28,8 @@ type HearingRecord = {
   matterCourt: string;
   clientName: string;
   scheduledAt: string;
+  /** "Interview", "Fingerprints"; null for a hearing. */
+  kind?: string | null;
   status: string;
   durationMinutes: number | null;
   location: string | null;
@@ -48,10 +51,11 @@ export function HearingTimeline({ hearings, matters, highlightId }: HearingTimel
   const t = useT();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
-  const today = pakistanDate();
+  const { zone } = useFirmPlace();
+  const today = zoneDate(zone);
 
   // A hearing stays under "Upcoming" for the whole of its day, not just until its start time.
-  const isPast = (hearing: HearingRecord) => pakistanDate(hearing.scheduledAt) < today;
+  const isPast = (hearing: HearingRecord) => zoneDate(zone, hearing.scheduledAt) < today;
   const highlighted = hearings.find((hearing) => hearing.id === highlightId);
   const [tab, setTab] = useState(highlighted && isPast(highlighted) ? "past" : "upcoming");
 
@@ -72,11 +76,11 @@ export function HearingTimeline({ hearings, matters, highlightId }: HearingTimel
   const upcoming = filtered.filter((hearing) => !isPast(hearing));
   const past = filtered.filter(isPast).reverse();
 
-  const weekEnd = pakistanDate(new Date(`${today}T12:00:00+05:00`).getTime() + 7 * DAY_MS);
+  const weekEnd = new Date(Date.parse(today) + 7 * DAY_MS).toISOString().slice(0, 10);
   const active = hearings.filter((hearing) => hearing.status !== "cancelled");
   const counts = {
-    today: active.filter((hearing) => pakistanDate(hearing.scheduledAt) === today).length,
-    week: active.filter((hearing) => !isPast(hearing) && pakistanDate(hearing.scheduledAt) <= weekEnd).length,
+    today: active.filter((hearing) => zoneDate(zone, hearing.scheduledAt) === today).length,
+    week: active.filter((hearing) => !isPast(hearing) && zoneDate(zone, hearing.scheduledAt) <= weekEnd).length,
     orders: hearings.filter((hearing) => hearing.status === "completed" && !hearing.hasOrder).length,
   };
 
@@ -93,7 +97,7 @@ export function HearingTimeline({ hearings, matters, highlightId }: HearingTimel
   const renderDays = (items: HearingRecord[], empty: string) =>
     items.length > 0 ? (
       <div className="space-y-5">
-        {groupByDay(items).map(([day, dayHearings]) => (
+        {groupByDay(items, zone).map(([day, dayHearings]) => (
           <section key={day}>
             <h2 className={cn("mb-2 text-sm font-semibold", day === today ? "text-brand-text" : "text-muted-foreground")}>
               {dayHeading(day, today, t)}
@@ -162,10 +166,10 @@ export function HearingTimeline({ hearings, matters, highlightId }: HearingTimel
   );
 }
 
-function groupByDay(items: HearingRecord[]) {
+function groupByDay(items: HearingRecord[], zone: string) {
   const days = new Map<string, HearingRecord[]>();
   for (const item of items) {
-    const day = pakistanDate(item.scheduledAt);
+    const day = zoneDate(zone, item.scheduledAt);
     days.set(day, [...(days.get(day) ?? []), item]);
   }
   return [...days];
@@ -174,7 +178,7 @@ function groupByDay(items: HearingRecord[]) {
 function dayHeading(day: string, today: string, t: Translator) {
   const label = t.date(day.slice(0, 4) === today.slice(0, 4) ? formatDay(day) : formatDate(day));
   if (day === today) return t("Today, {0}", [label]);
-  if (day === pakistanDate(new Date(today).getTime() + DAY_MS)) return t("Tomorrow, {0}", [label]);
+  if (day === new Date(Date.parse(today) + DAY_MS).toISOString().slice(0, 10)) return t("Tomorrow, {0}", [label]);
   return label;
 }
 
@@ -188,6 +192,7 @@ function HearingCard({
   highlighted: boolean;
 }) {
   const t = useT();
+  const { zone } = useFirmPlace();
   const ref = useRef<HTMLElement>(null);
   const { toast } = useToast();
   const [isCompleting, startTransition] = useTransition();
@@ -215,7 +220,7 @@ function HearingCard({
   return (
     <article ref={ref} className={cn("sap-tile p-4", highlighted && "border-ring ring-2 ring-ring/30")}>
       <div className="flex gap-3 sm:gap-4">
-        <p className="w-[4.6rem] shrink-0 pt-px text-sm font-bold tabular-nums">{t.date(formatTime(hearing.scheduledAt))}</p>
+        <p className="w-[4.6rem] shrink-0 pt-px text-sm font-bold tabular-nums">{t.date(formatTime(hearing.scheduledAt, zone))}</p>
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             {hearing.matterId ? (<Link href={`/cases/${hearing.matterId}`} className="min-w-0 truncate font-semibold hover:underline">
@@ -225,7 +230,7 @@ function HearingCard({
               {t(statusLabel.get(hearing.status)) ?? t(hearing.status)}
             </StatusPill>
           </div>
-          <p className="mt-0.5 truncate text-sm text-muted-foreground">{hearing.matterSerial}</p>
+          <p className="mt-0.5 truncate text-sm text-muted-foreground">{[t(hearing.kind), hearing.matterSerial].filter(Boolean).join(t(", "))}</p>
           <p className="mt-1 flex items-start gap-1.5 text-sm text-muted-foreground">
             <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             <span className="min-w-0 break-words">{hearing.location || hearing.matterCourt}</span>

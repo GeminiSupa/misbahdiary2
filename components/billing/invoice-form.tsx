@@ -24,6 +24,7 @@ import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2 } from "lucide-react";
 import { pakistanDate } from "@/lib/time";
+import { useFirmPlace } from "#firm-place";
 import { useT } from "#i18n";
 
 type InvoiceFormProps = {
@@ -35,6 +36,7 @@ type InvoiceFormProps = {
 
 export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }: InvoiceFormProps) {
   const t = useT();
+  const { inCurrency } = useFirmPlace();
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -270,7 +272,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 name="subtotal"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t("Fixed fee (PKR)")}</FormLabel>
+                    <FormLabel>{inCurrency(t("Fixed fee (PKR)"))}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
@@ -291,7 +293,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 name="taxAmount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t("Tax (PKR)")}</FormLabel>
+                    <FormLabel>{inCurrency(t("Tax (PKR)"))}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
@@ -312,7 +314,7 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                 name="discountAmount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t("Discount (PKR)")}</FormLabel>
+                    <FormLabel>{inCurrency(t("Discount (PKR)"))}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
@@ -337,19 +339,19 @@ export function InvoiceForm({ clients, matters, unbilledTimeEntries, onSuccess }
                   {t("Time worked")}
                 </span>
                 <span className="font-semibold">
-                  {t("PKR {0}", [timeEntryTotal.toLocaleString()])}
+                  {inCurrency(t("PKR {0}", [timeEntryTotal.toLocaleString()]))}
                 </span>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">{t("Fixed fee")}</span>
                 <span className="font-semibold">
-                  {t("PKR {0}", [subtotal.toLocaleString()])}
+                  {inCurrency(t("PKR {0}", [subtotal.toLocaleString()]))}
                 </span>
               </div>
               <Separator />
               <div className="flex items-center justify-between text-base font-bold text-foreground">
                 <span>{t("Total")}</span>
-                <span className="text-lg">{t("PKR {0}", [totalAmount.toLocaleString()])}</span>
+                <span className="text-lg">{inCurrency(t("PKR {0}", [totalAmount.toLocaleString()]))}</span>
               </div>
             </div>
           </div>

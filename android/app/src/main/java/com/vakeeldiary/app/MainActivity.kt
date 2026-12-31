@@ -1,5 +1,6 @@
 package com.vakeeldiary.app
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -32,13 +33,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import org.json.JSONObject
 import java.util.Locale
 
 /**
@@ -64,6 +68,15 @@ class MainActivity : ComponentActivity() {
     private var wasSignedIn = false
     private var signInTabOpen = false
     private var fileCallback: ValueCallback<Array<Uri>>? = null
+
+    private val alerts by lazy { Alerts(applicationContext) }
+    /** The page that waits for the answer to Android's question about notifications. */
+    private var alertsReply: JavaScriptReplyProxy? = null
+
+    private val askNotifications = registerForActivityResult(RequestPermission()) {
+        alertsReply?.let(::answerTurnOn)
+        alertsReply = null
+    }
 
     private val filePicker = registerForActivityResult(StartActivityForResult()) { result ->
         fileCallback?.onReceiveValue(files.chosen(result.resultCode, result.data))
@@ -176,6 +189,11 @@ class MainActivity : ComponentActivity() {
 
     /** Opens the address the app was started with. Any app can send one, so only expected addresses count. */
     private fun openLink(intent: Intent): Boolean {
+        rules.alertPage(alerts.pageOf(intent))?.let {
+            if (!hasSession()) return false
+            load(it)
+            return true
+        }
         if (intent.action != Intent.ACTION_VIEW) return false
         val link = intent.data ?: return false
         if (link.scheme == BuildConfig.APPLICATION_ID) {
@@ -215,6 +233,12 @@ class MainActivity : ComponentActivity() {
             progress.visibility = View.GONE
             files.download(address, userAgent, disposition, type)
         }
+        // The website's switch for alerts (hooks/use-device-alerts.ts).
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            WebViewCompat.addWebMessageListener(web, "VakeelDiaryAlerts", setOf(rules.origin)) { _, message, _, isMainFrame, reply ->
+                if (isMainFrame) onAlerts(message.data, reply)
+            }
+        }
         // Android has no window.print(), which the "Print or save as PDF" buttons use.
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) &&
             WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
@@ -226,6 +250,25 @@ class MainActivity : ComponentActivity() {
             WebViewCompat.addDocumentStartJavaScript(web, "window.print = () => VakeelDiaryPrint.postMessage('')", ourSite)
         }
     }
+
+    private fun onAlerts(question: String?, reply: JavaScriptReplyProxy) {
+        when (question) {
+            "status" -> answer(reply, if (alerts.token == null) "off" else if (alerts.allowed()) "on" else "blocked", alerts.token)
+            "off" -> answer(reply, "off", alerts.turnOff())
+            "on" -> if (Build.VERSION.SDK_INT >= 33 && !alerts.allowed()) {
+                alertsReply = reply
+                askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                answerTurnOn(reply)
+            }
+        }
+    }
+
+    private fun answerTurnOn(reply: JavaScriptReplyProxy) =
+        if (alerts.allowed()) answer(reply, "on", alerts.turnOn()) else answer(reply, "blocked", null)
+
+    private fun answer(reply: JavaScriptReplyProxy, state: String, token: String?) =
+        reply.postMessage(JSONObject().put("state", state).put("token", token).toString())
 
     private fun print() {
         val name = web.title?.takeIf { it.isNotBlank() } ?: getString(R.string.app_name)
@@ -277,7 +320,11 @@ class MainActivity : ComponentActivity() {
     /** After signing out, the pages of that account may not come back with the back button. */
     private fun forgetSignedOutPages() {
         val signedIn = hasSession()
-        if (wasSignedIn && !signedIn) web.clearCache(true)
+        if (wasSignedIn && !signedIn) {
+            web.clearCache(true)
+            // The website does this too; this covers a session that ended by itself.
+            alerts.turnOff()
+        }
         wasSignedIn = signedIn
         if (!signedIn && rules.isSignIn(page)) web.clearHistory()
     }
