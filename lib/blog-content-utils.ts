@@ -49,6 +49,18 @@ export function stripFirstH1(html: string): string {
   return html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/i, "").trim();
 }
 
+/**
+ * In right-to-left text a code that starts with a number is drawn backwards: "489-F" shows as "F-489".
+ * Mark section numbers and citations such as "2022 SCMR 592" in Urdu articles as left-to-right.
+ */
+export function isolateCodes(html: string): string {
+  if (!/\blang="ur"/.test(html)) return html;
+  return html
+    .split(/(<pre\b[\s\S]*?<\/pre>|<[^>]+>)/)
+    .map((part, i) => (i % 2 === 1 ? part : part.replace(/\b(?:[A-Z]{2,} )?\d+(?:-[A-Z]+\b|(?: [A-Z][A-Za-z.]*)+ \d+\b)/g, '<bdi dir="ltr">$&</bdi>')))
+    .join("");
+}
+
 export function prepareArticleHtml(html: string): {
   html: string;
   toc: BlogTocItem[];
@@ -56,7 +68,7 @@ export function prepareArticleHtml(html: string): {
   const withoutH1 = stripFirstH1(html);
   const toc = extractH2Toc(withoutH1);
   const withIds = injectH2Ids(withoutH1, toc);
-  return { html: withIds, toc };
+  return { html: isolateCodes(withIds), toc };
 }
 
 /** Minutes to read the article aloud in your head, at 200 words a minute. */

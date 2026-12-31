@@ -21,9 +21,10 @@ export const LEGAL_POSTS: BlogPost[] = [
     title: "Cheque Bounce in Pakistan: Section 489-F and Recovery",
     description: "A bounced cheque can lead to a criminal case under Section 489-F PPC, with up to three years in prison. To get the money back, file a recovery suit.",
     publishedAt: "2026-12-26",
+    updatedAt: "2026-12-31",
     author: "Lawyer Diary",
     badgeLabel: "Legal guide",
-    keywords: ["cheque bounce Pakistan", "489-F PPC", "dishonoured cheque", "recovery suit Order XXXVII", "cheque bounce punishment Pakistan"],
+    keywords: ["cheque bounce Pakistan", "489-F PPC", "dishonoured cheque", "recovery suit Order XXXVII", "cheque bounce punishment Pakistan", "489-F bail", "cheque bounce in Islam"],
     content: `
 <p>There are two separate routes when a cheque bounces in Pakistan. A criminal case under Section 489-F of the Pakistan Penal Code can punish the person who gave it. A civil recovery suit is how you get the money. You can use both.</p>
 
@@ -59,7 +60,56 @@ ${table("Criminal case and civil suit compared", [
 </ol>
 
 <h2>Bail in a 489-F Case</h2>
-<p>The longest sentence is three years, so the offence is outside the prohibitory clause of Section 497 of the Criminal Procedure Code. That helps the accused, but each court still looks at the facts. Our <a href="/guides/criminal-bail-application-pakistan">bail guide</a> explains the grounds.</p>
+<p>The offence is non-bailable. That means bail is not automatic: a court has to grant it. But the longest sentence is three years, so the offence is outside the prohibitory clause of Section 497 of the Criminal Procedure Code. For such offences the courts say that bail is the rule and refusal is the exception. Each court still looks at the facts. Our <a href="/guides/criminal-bail-application-pakistan">bail guide</a> explains the grounds.</p>
+
+<h2>If a Case Is Filed Against You</h2>
+<ol>
+  <li><strong>See a lawyer at once.</strong> If you have not been arrested, the lawyer can ask the court for bail before arrest. In April 2026 the Sindh High Court confirmed this kind of bail in a case about a cheque for Rs 1.5 million.</li>
+  <li><strong>Get a copy of the FIR.</strong> Check the date, the amount and the reason it gives for the cheque.</li>
+  <li><strong>Collect your papers.</strong> The agreement, receipts, bank statements and messages that show why you gave the cheque and what you have already paid.</li>
+  <li><strong>Write down the dates.</strong> When you gave the cheque, when it was refused and when the FIR was made. Courts have counted a long, unexplained delay in the accused’s favour.</li>
+  <li><strong>Do not ignore the civil suit.</strong> It is a separate case with its own dates. Bail in the criminal case does not end it.</li>
+</ol>
+<h3>Defences the courts have looked at</h3>
+<ul>
+  <li><strong>The cheque was only security.</strong> In June 2026 the Sindh High Court granted bail where the two sides disagreed on this. It left the question for the trial.</li>
+  <li><strong>There is no proof of the debt.</strong> In March 2026 the same court upheld an acquittal. The complainant had not proved that he paid the Rs 1 million, or what it was for.</li>
+  <li><strong>The dispute is about a contract.</strong> The Supreme Court has said that Section 489-F protects people from fraud. It is not a way to force payment in a civil dispute.</li>
+</ul>
+<p>Bail does not end the case, and none of these points wins by itself. The trial court decides after hearing the evidence.</p>
+
+<h2>Can the Two Sides Settle?</h2>
+<p>Yes. The person who received the cheque can agree to end the case. The Sindh High Court has accepted settlements even after conviction, and acquitted the accused. In those cases it gave its permission first, under Section 345 of the Criminal Procedure Code. Business Recorder has reported a Lahore High Court ruling that permission is not needed. We could not open that judgment, so ask your lawyer what your court requires.</p>
+<p>Put the settlement in writing. Say how much is paid, on what dates, and who returns the original cheque. File it in court. A private promise does not close an FIR.</p>
+
+<h2>Company Cheques</h2>
+<p>Signing for a company does not always protect you. In 2022 the Lahore High Court said that a company can be prosecuted under Section 489-F. The person who signed can be prosecuted too, depending on their role and control in the company. Dishonesty must still be proved.</p>
+
+<h2>What Islam Says</h2>
+<p>Pakistani courts decide a cheque case under the laws above. This section is about your duty before Allah.</p>
+<h3>For the person who owes the money</h3>
+<ul>
+  <li><strong>Keep your agreements.</strong> The Quran tells believers to fulfil their contracts (5:1).</li>
+  <li><strong>Do not delay if you can pay.</strong> The Prophet (peace be upon him) called delay by a person who has the money injustice (Sahih al-Bukhari 2400).</li>
+  <li><strong>Do not deceive.</strong> Giving a cheque that you know will not be paid misleads the other person. The Prophet (peace be upon him) said that one who deceives is not of him (Sahih Muslim 102).</li>
+  <li><strong>A debt stays a debt.</strong> A hadith says that a believer’s soul is held back by a debt until it is paid (Jami at-Tirmidhi 1078). Tell your family about your debts and write them down.</li>
+</ul>
+<h3>For the person who is owed the money</h3>
+<ul>
+  <li><strong>You may ask for your right.</strong> The Prophet (peace be upon him) said that a creditor has the right to speak up (Sahih al-Bukhari 2390).</li>
+  <li><strong>Give time to someone who truly cannot pay.</strong> The Quran says to wait until things are easier for them, and that letting the debt go as charity is better (2:280).</li>
+  <li><strong>Write debts down.</strong> The longest verse of the Quran is about recording a debt and its date (2:282). This also helps you in court.</li>
+</ul>
+<h3>Can someone be punished for not paying?</h3>
+<p>A hadith says that when a person who can pay delays, it becomes lawful to speak against them and punish them (Sunan Abi Dawud 3628). The early scholar Ibn al-Mubarak explained the punishment as imprisonment. This is about a person who has the money. A person in real hardship should be given time.</p>
+<h3>Can you charge extra for late payment?</h3>
+<p>Jamia Banuri Town in Karachi says no. In its fatwa, extra money taken as a fine because the price was paid late is haram, even if the delay lasted years. You take back what you are owed. If the other person freely adds something, with no pressure and no condition, the same fatwa allows it.</p>
+<p>Two points are treated differently by some scholars:</p>
+<ul>
+  <li><strong>Charity clause:</strong> a standard used by Islamic banks lets a customer promise to give a sum to charity if they delay without a good reason. The lender cannot keep that money.</li>
+  <li><strong>Collection costs:</strong> SeekersGuidance, a Sunni teaching site, says that the real cost of collecting the debt may be claimed.</li>
+</ul>
+<p>For your own case, show the papers to a mufti you trust.</p>
 
 <h2>Do Not Rely on Indian Rules</h2>
 <p>Many pages online mention a 30-day notice, a 15-day wait and Section 138. That is Indian law. It is not a condition for a 489-F case in Pakistan.</p>
@@ -73,16 +123,38 @@ ${table("Criminal case and civil suit compared", [
 <p>Three years from when the debt became payable, under Article 64-A of the Limitation Act 1908. Ask a lawyer to work out the exact date.</p>
 <h3>What about a cheque given as security?</h3>
 <p>The cheque must be for a loan or an obligation. If it was only held as security, the accused may say there was no debt yet. The answer depends on your papers.</p>
+<h3>Is 489-F a bailable offence?</h3>
+<p>No. The Sindh High Court describes it as non-bailable, so you need a court order. Bail is usually granted, because the longest sentence is three years.</p>
+<h3>Can a 489-F case be withdrawn after payment?</h3>
+<p>The two sides can settle, and the court can then acquit the accused. Payment alone does not close the case. File the settlement in court.</p>
+<h3>Is it haram to give a cheque that will bounce?</h3>
+<p>If you know it will not be paid and you hide that, it is deception, which Islam forbids. An honest mistake or a sudden loss is different, but you still owe the debt.</p>
 <h3>Must I send a legal notice first?</h3>
 <p>Section 489-F does not require one. It is still useful, because it shows you asked for payment and gives the person a chance to settle.</p>
 
 <h2>Sources</h2>
+<h3>Law and court orders</h3>
 <ul>
   <li><a href="https://pakistankanoon.com/statutes/ppc/" rel="noopener">Pakistan Penal Code, Section 489-F</a></li>
   <li><a href="${SHC}/MzA0NDc3Y2Ztcy1kYzgz" rel="noopener">Sindh High Court, Criminal Bail Application 2097 of 2025</a>, which cites 2023 SCMR 1944</li>
   <li><a href="${SHC}/MjIwOTAzY2Ztcy1kYzgz" rel="noopener">Sindh High Court, 1st Appeal No. 88 of 2024</a>, on the three-year limit</li>
+  <li><a href="${SHC}/MTY1MDI4Y2Ztcy1kYzgz" rel="noopener">Sindh High Court, Criminal Bail Application 307 of 2022</a>, on 489-F being non-bailable</li>
+  <li><a href="${SHC}/MzE1NDgxY2Ztcy1kYzgz" rel="noopener">Sindh High Court, Criminal Bail Application 2416 of 2025</a>, on bail before arrest. It cites the Supreme Court in PLD 2026 SC 75 and 2022 SCMR 592</li>
+  <li><a href="${SHC}/MzE3MDQ3Y2Ztcy1kYzgz" rel="noopener">Sindh High Court, Criminal Bail Application 1488 of 2026</a>, on cheques given as security</li>
+  <li><a href="${SHC}/MzIzODM3Y2Ztcy1kYzgz" rel="noopener">Sindh High Court, Criminal Bail Application 1208 of 2026</a>, on what must be proved and on delay</li>
+  <li><a href="${SHC}/MzA4NjQ5Y2Ztcy1kYzgz" rel="noopener">Sindh High Court, Criminal Acquittal Appeal S-59 of 2025</a>, on missing proof of the debt</li>
+  <li>Sindh High Court, <a href="${SHC}/MjkwODk3Y2Ztcy1kYzgz" rel="noopener">Criminal Revision S-91 of 2025</a> and <a href="${SHC}/MzE5MjE1Y2Ztcy1kYzgz" rel="noopener">S-89 of 2024</a>, on settlement</li>
+  <li><a href="https://www.brecorder.com/news/40355444" rel="nofollow noopener">Business Recorder</a>, on the Lahore High Court and settlement without permission</li>
+  <li><a href="https://www.pljlawsite.com/html/PLJ2023CR446.htm" rel="nofollow noopener">Kabeer Akbar v. State, Lahore High Court, PLJ 2023 Cr.C. 446</a>, on company cheques</li>
 </ul>
-<p>Checked on 26 December 2026.</p>
+<h3>Quran, hadith and scholars</h3>
+<ul>
+  <li>Quran <a href="https://quran.com/2/280" rel="noopener">2:280</a>, <a href="https://quran.com/2/282" rel="noopener">2:282</a> and <a href="https://quran.com/5/1" rel="noopener">5:1</a></li>
+  <li>Sahih al-Bukhari <a href="https://sunnah.com/bukhari:2390" rel="noopener">2390</a> and <a href="https://sunnah.com/bukhari:2400" rel="noopener">2400</a>, <a href="https://sunnah.com/muslim:102" rel="noopener">Sahih Muslim 102</a>, <a href="https://sunnah.com/abudawud:3628" rel="noopener">Sunan Abi Dawud 3628</a> and <a href="https://sunnah.com/tirmidhi:1078" rel="noopener">Jami at-Tirmidhi 1078</a></li>
+  <li><a href="https://www.banuri.edu.pk/readquestion/qimat-ki-adaigi-men-takheer-ki-waja-sy-maali-jurmana-lgana-jaiz-ni-144305100802/02-01-2022" rel="noopener">Jamia Banuri Town, fatwa 144305100802</a>, on extra money for late payment</li>
+  <li><a href="https://seekersguidance.org/uncategorized/are-additional-charges-through-debt-collection-valid/" rel="noopener">SeekersGuidance</a>, on collection costs and the charity clause in the AAOIFI standards</li>
+</ul>
+<p>Checked on 31 December 2026. This is general information. For your own case, speak to a lawyer. You can <a href="/lawyers">find one in our directory</a>.</p>
 `,
   },
   {
@@ -501,9 +573,10 @@ A copy of this notice is kept in my office for record.
     seoTitle: "چیک باؤنس پاکستان: دفعہ 489-F اور رقم کی وصولی",
     description: "چیک باؤنس ہونے پر دفعہ 489-F کے تحت تین سال تک قید ہو سکتی ہے۔ رقم واپس لینے کے لیے دیوانی عدالت میں وصولی کا دعویٰ دائر کریں۔",
     publishedAt: "2026-12-26",
+    updatedAt: "2026-12-31",
     author: "Lawyer Diary",
     badgeLabel: "قانونی رہنمائی",
-    keywords: ["چیک باؤنس", "دفعہ 489-F", "چیک باؤنس کی سزا", "رقم کی وصولی کا دعویٰ"],
+    keywords: ["چیک باؤنس", "دفعہ 489-F", "چیک باؤنس کی سزا", "رقم کی وصولی کا دعویٰ", "489-F میں ضمانت", "چیک باؤنس اسلام میں"],
     content: `
 <div lang="ur" dir="rtl">
 <p>پاکستان میں چیک باؤنس ہونے پر دو الگ راستے ہیں۔ تعزیراتِ پاکستان کی دفعہ 489-F کے تحت فوجداری مقدمہ چیک دینے والے کو سزا دلا سکتا ہے۔ رقم واپس لینے کے لیے دیوانی عدالت میں وصولی کا دعویٰ کرنا ہوتا ہے۔ آپ دونوں راستے اختیار کر سکتے ہیں۔</p>
@@ -540,7 +613,56 @@ ${table("فوجداری مقدمے اور دیوانی دعوے کا موازن�
 </ol>
 
 <h2>489-F میں ضمانت</h2>
-<p>زیادہ سے زیادہ سزا تین سال ہے، اس لیے یہ جرم دفعہ 497 کی ممنوعہ شق میں نہیں آتا۔ اس سے ملزم کو فائدہ ہوتا ہے، مگر عدالت ہر مقدمے کے حقائق دیکھتی ہے۔ مزید کے لیے ہماری <a href="/guides/criminal-bail-application-pakistan">ضمانت کی گائیڈ</a> پڑھیں۔</p>
+<p>یہ جرم ناقابلِ ضمانت ہے، یعنی ضمانت خود بخود نہیں ملتی بلکہ عدالت دیتی ہے۔ لیکن زیادہ سے زیادہ سزا تین سال ہے، اس لیے یہ جرم ضابطہ فوجداری کی دفعہ 497 کی ممنوعہ شق میں نہیں آتا۔ ایسے جرائم میں عدالتیں کہتی ہیں کہ ضمانت دینا اصول ہے اور انکار استثنا۔ پھر بھی عدالت ہر مقدمے کے حقائق دیکھتی ہے۔ مزید کے لیے ہماری <a href="/guides/criminal-bail-application-pakistan">ضمانت کی گائیڈ</a> پڑھیں۔</p>
+
+<h2>اگر مقدمہ آپ کے خلاف ہو</h2>
+<ol>
+  <li><strong>فوراً وکیل سے ملیں۔</strong> اگر گرفتاری نہیں ہوئی تو وکیل عدالت سے ضمانت قبل از گرفتاری مانگ سکتا ہے۔ اپریل 2026 میں سندھ ہائی کورٹ نے 15 لاکھ روپے کے چیک کے ایک مقدمے میں یہ ضمانت برقرار رکھی۔</li>
+  <li><strong>ایف آئی آر کی نقل لیں۔</strong> دیکھیں کہ اس میں تاریخ، رقم اور چیک دینے کی وجہ کیا لکھی ہے۔</li>
+  <li><strong>اپنے کاغذات جمع کریں۔</strong> معاہدہ، رسیدیں، بینک اسٹیٹمنٹ اور پیغامات، جن سے پتا چلے کہ چیک کیوں دیا تھا اور آپ کتنی رقم ادا کر چکے ہیں۔</li>
+  <li><strong>تاریخیں لکھ لیں۔</strong> چیک کب دیا، کب واپس ہوا اور ایف آئی آر کب ہوئی۔ عدالتوں نے لمبی اور بلا وجہ دیر کو ملزم کے حق میں گنا ہے۔</li>
+  <li><strong>دیوانی دعوے کو نظر انداز نہ کریں۔</strong> وہ الگ مقدمہ ہے اور اس کی تاریخیں بھی الگ ہیں۔ فوجداری مقدمے میں ضمانت ملنے سے وہ ختم نہیں ہوتا۔</li>
+</ol>
+<h3>وہ دفاع جن پر عدالتوں نے غور کیا</h3>
+<ul>
+  <li><strong>چیک صرف سیکیورٹی کے طور پر دیا تھا۔</strong> جون 2026 میں سندھ ہائی کورٹ نے ایسے مقدمے میں ضمانت دی جہاں فریقین کا اسی بات پر اختلاف تھا۔ اصل فیصلہ ٹرائل پر چھوڑ دیا گیا۔</li>
+  <li><strong>قرض کا ثبوت نہیں ہے۔</strong> مارچ 2026 میں اسی عدالت نے ایک ملزم کی بریت برقرار رکھی۔ شکایت کرنے والا یہ ثابت نہیں کر سکا تھا کہ اس نے 10 لاکھ روپے دیے تھے، یا کس لیے دیے تھے۔</li>
+  <li><strong>جھگڑا معاہدے کا ہے۔</strong> سپریم کورٹ کہہ چکی ہے کہ دفعہ 489-F لوگوں کو دھوکے سے بچانے کے لیے ہے، دیوانی جھگڑے میں زبردستی رقم نکلوانے کے لیے نہیں۔</li>
+</ul>
+<p>ضمانت سے مقدمہ ختم نہیں ہوتا، اور ان میں سے کوئی ایک بات اکیلے مقدمہ نہیں جتواتی۔ فیصلہ ٹرائل کورٹ شہادتیں سننے کے بعد کرتی ہے۔</p>
+
+<h2>کیا فریقین صلح کر سکتے ہیں؟</h2>
+<p>جی ہاں۔ جسے چیک دیا گیا تھا، وہ مقدمہ ختم کرنے پر راضی ہو سکتا ہے۔ سندھ ہائی کورٹ نے سزا ہو جانے کے بعد بھی صلح قبول کی اور ملزم کو بری کیا۔ ان مقدموں میں عدالت نے پہلے ضابطہ فوجداری کی دفعہ 345 کے تحت اجازت دی۔ بزنس ریکارڈر نے لاہور ہائی کورٹ کے ایک فیصلے کی خبر دی ہے کہ اجازت ضروری نہیں۔ ہم وہ فیصلہ خود نہیں کھول سکے، اس لیے وکیل سے پوچھیں کہ آپ کی عدالت میں کیا کرنا ہو گا۔</p>
+<p>صلح نامہ لکھ کر کریں۔ اس میں درج کریں کہ کتنی رقم کن تاریخوں پر دی جائے گی اور اصل چیک کون واپس کرے گا۔ پھر اسے عدالت میں جمع کرائیں۔ آپس کے زبانی وعدے سے ایف آئی آر ختم نہیں ہوتی۔</p>
+
+<h2>کمپنی کا چیک</h2>
+<p>کمپنی کی طرف سے دستخط کرنے والا ہر بار محفوظ نہیں ہوتا۔ 2022 میں لاہور ہائی کورٹ نے کہا کہ دفعہ 489-F کے تحت کمپنی پر بھی مقدمہ چل سکتا ہے۔ دستخط کرنے والے پر بھی چل سکتا ہے، لیکن یہ کمپنی میں اس کے عہدے اور اختیار پر منحصر ہے۔ بددیانتی پھر بھی ثابت کرنا ہو گی۔</p>
+
+<h2>اسلام کیا کہتا ہے؟</h2>
+<p>پاکستان کی عدالتیں چیک کے مقدمے کا فیصلہ اوپر بتائے گئے قوانین کے تحت کرتی ہیں۔ یہ حصہ اس ذمہ داری کے بارے میں ہے جو اللہ کے سامنے ہے۔</p>
+<h3>جس نے رقم دینی ہے</h3>
+<ul>
+  <li><strong>وعدہ اور معاہدہ پورا کریں۔</strong> قرآن ایمان والوں کو اپنے معاہدے پورے کرنے کا حکم دیتا ہے (المائدہ 1)۔</li>
+  <li><strong>رقم ہو تو دیر نہ کریں۔</strong> نبی کریم ﷺ نے مال رکھنے والے کی ٹال مٹول کو ظلم فرمایا (صحیح بخاری 2400)۔</li>
+  <li><strong>دھوکا نہ دیں۔</strong> ایسا چیک دینا جس کے بارے میں معلوم ہو کہ ادا نہیں ہو گا، دوسرے کو دھوکے میں رکھنا ہے۔ نبی کریم ﷺ نے فرمایا کہ دھوکا دینے والا مجھ سے نہیں (صحیح مسلم 102)۔</li>
+  <li><strong>قرض، قرض ہی رہتا ہے۔</strong> حدیث میں ہے کہ مومن کی روح قرض کی وجہ سے رکی رہتی ہے جب تک وہ ادا نہ ہو جائے (جامع ترمذی 1078)۔ اپنے قرضے لکھ کر رکھیں اور گھر والوں کو بتا دیں۔</li>
+</ul>
+<h3>جس نے رقم لینی ہے</h3>
+<ul>
+  <li><strong>آپ اپنا حق مانگ سکتے ہیں۔</strong> نبی کریم ﷺ نے فرمایا کہ حق والے کو بات کہنے کا حق ہے (صحیح بخاری 2390)۔</li>
+  <li><strong>جو واقعی ادا نہیں کر سکتا، اسے وقت دیں۔</strong> قرآن کہتا ہے کہ تنگ دست کو آسانی تک مہلت دو، اور قرض صدقہ کر کے چھوڑ دینا زیادہ بہتر ہے (البقرہ 280)۔</li>
+  <li><strong>لین دین لکھیں۔</strong> قرآن کی سب سے لمبی آیت قرض اور اس کی مدت لکھنے کے بارے میں ہے (البقرہ 282)۔ یہ تحریر عدالت میں بھی کام آتی ہے۔</li>
+</ul>
+<h3>کیا ادائیگی نہ کرنے پر سزا دی جا سکتی ہے؟</h3>
+<p>حدیث میں ہے کہ جو ادا کر سکتا ہو اور پھر بھی ٹالے، اسے سخت بات کہنا اور سزا دینا جائز ہو جاتا ہے (سنن ابی داؤد 3628)۔ عبداللہ بن مبارکؒ نے اس سزا کا مطلب قید بتایا ہے۔ یہ حکم اس کے لیے ہے جس کے پاس رقم ہو۔ جو واقعی تنگ دست ہو، اسے مہلت دینی چاہیے۔</p>
+<h3>کیا دیر ہونے پر زیادہ رقم لے سکتے ہیں؟</h3>
+<p>جامعہ بنوری ٹاؤن کراچی کا جواب ہے: نہیں۔ اس کے فتوے کے مطابق قیمت دیر سے ملنے پر جرمانے کے طور پر زیادہ رقم لینا حرام ہے، چاہے دیر کئی سال کی ہو۔ آپ اپنی اصل رقم لیں۔ اگر دوسرا شخص کسی دباؤ اور شرط کے بغیر اپنی خوشی سے کچھ زیادہ دے تو اسی فتوے میں اس کی اجازت ہے۔</p>
+<p>دو باتوں کو بعض علما الگ دیکھتے ہیں:</p>
+<ul>
+  <li><strong>صدقے کی شرط:</strong> اسلامی بینکوں کے ایک معیار کے مطابق گاہک یہ وعدہ کر سکتا ہے کہ بلا وجہ دیر کی تو کچھ رقم صدقہ کرے گا۔ یہ رقم قرض دینے والا خود نہیں رکھ سکتا۔</li>
+  <li><strong>وصولی کا خرچ:</strong> دینی تعلیم کی سنی ویب سائٹ SeekersGuidance کے مطابق قرض وصول کرنے پر جو اصل خرچ آیا ہو، وہ مانگا جا سکتا ہے۔</li>
+</ul>
+<p>اپنے معاملے میں کاغذات کسی ایسے مفتی کو دکھائیں جن پر آپ کو اعتماد ہو۔</p>
 
 <h2>بھارتی قانون پر بھروسا نہ کریں</h2>
 <p>انٹرنیٹ پر کئی صفحات 30 دن کے نوٹس، 15 دن کے انتظار اور دفعہ 138 کا ذکر کرتے ہیں۔ یہ بھارت کا قانون ہے۔ پاکستان میں 489-F کے مقدمے کے لیے یہ شرط نہیں۔</p>
@@ -552,16 +674,40 @@ ${table("فوجداری مقدمے اور دیوانی دعوے کا موازن�
 <p>یہ پولیس کا کام نہیں۔ رقم کے لیے دیوانی عدالت میں آرڈر 37 کے تحت دعویٰ کریں۔</p>
 <h3>دعویٰ دائر کرنے کے لیے کتنا وقت ہے؟</h3>
 <p>رقم واجب ہونے سے تین سال، قانونِ میعاد 1908 کے آرٹیکل 64-A کے تحت۔ درست تاریخ وکیل سے نکلوائیں۔</p>
+<h3>سیکیورٹی کے طور پر دیے گئے چیک کا کیا ہو گا؟</h3>
+<p>چیک کسی قرض یا ذمہ داری کے لیے ہونا چاہیے۔ اگر وہ صرف سیکیورٹی کے طور پر رکھا تھا تو ملزم کہہ سکتا ہے کہ ابھی کوئی قرض واجب نہیں تھا۔ جواب آپ کے کاغذات پر منحصر ہے۔</p>
+<h3>کیا 489-F قابلِ ضمانت جرم ہے؟</h3>
+<p>نہیں۔ سندھ ہائی کورٹ اسے ناقابلِ ضمانت کہتی ہے، اس لیے عدالت کا حکم ضروری ہے۔ عام طور پر ضمانت مل جاتی ہے، کیونکہ زیادہ سے زیادہ سزا تین سال ہے۔</p>
+<h3>کیا رقم ملنے کے بعد مقدمہ ختم ہو سکتا ہے؟</h3>
+<p>فریقین صلح کر سکتے ہیں، اور پھر عدالت ملزم کو بری کر سکتی ہے۔ صرف رقم دے دینے سے مقدمہ ختم نہیں ہوتا۔ صلح نامہ عدالت میں جمع کرائیں۔</p>
+<h3>کیا ایسا چیک دینا حرام ہے جو باؤنس ہو جائے گا؟</h3>
+<p>اگر آپ کو معلوم ہے کہ چیک ادا نہیں ہو گا اور آپ یہ بات چھپاتے ہیں تو یہ دھوکا ہے، جس سے اسلام منع کرتا ہے۔ بھول چوک یا اچانک نقصان الگ بات ہے، مگر قرض پھر بھی ادا کرنا ہے۔</p>
 <h3>کیا پہلے قانونی نوٹس بھیجنا ضروری ہے؟</h3>
 <p>دفعہ 489-F میں یہ شرط نہیں۔ پھر بھی نوٹس مفید ہے، کیونکہ اس سے صلح کا موقع ملتا ہے۔</p>
 
 <h2>حوالہ جات</h2>
+<h3>قانون اور عدالتی فیصلے</h3>
 <ul>
   <li><a href="https://pakistankanoon.com/statutes/ppc/" rel="noopener">تعزیراتِ پاکستان، دفعہ 489-F</a></li>
   <li><a href="${SHC}/MzA0NDc3Y2Ztcy1kYzgz" rel="noopener">سندھ ہائی کورٹ، درخواستِ ضمانت 2097 سال 2025</a></li>
   <li><a href="${SHC}/MjIwOTAzY2Ztcy1kYzgz" rel="noopener">سندھ ہائی کورٹ، پہلی اپیل 88 سال 2024</a>، تین سال کی میعاد پر</li>
+  <li><a href="${SHC}/MTY1MDI4Y2Ztcy1kYzgz" rel="noopener">سندھ ہائی کورٹ، درخواستِ ضمانت 307 سال 2022</a>، 489-F کے ناقابلِ ضمانت ہونے پر</li>
+  <li><a href="${SHC}/MzE1NDgxY2Ztcy1kYzgz" rel="noopener">سندھ ہائی کورٹ، درخواستِ ضمانت 2416 سال 2025</a>، ضمانت قبل از گرفتاری پر۔ اس میں سپریم کورٹ کے فیصلوں PLD 2026 SC 75 اور 2022 SCMR 592 کا حوالہ ہے</li>
+  <li><a href="${SHC}/MzE3MDQ3Y2Ztcy1kYzgz" rel="noopener">سندھ ہائی کورٹ، درخواستِ ضمانت 1488 سال 2026</a>، سیکیورٹی کے چیک پر</li>
+  <li><a href="${SHC}/MzIzODM3Y2Ztcy1kYzgz" rel="noopener">سندھ ہائی کورٹ، درخواستِ ضمانت 1208 سال 2026</a>، ثبوت اور دیر پر</li>
+  <li><a href="${SHC}/MzA4NjQ5Y2Ztcy1kYzgz" rel="noopener">سندھ ہائی کورٹ، بریت کے خلاف اپیل S-59 سال 2025</a>، قرض کا ثبوت نہ ہونے پر</li>
+  <li>سندھ ہائی کورٹ، فوجداری نگرانی <a href="${SHC}/MjkwODk3Y2Ztcy1kYzgz" rel="noopener">S-91 سال 2025</a> اور <a href="${SHC}/MzE5MjE1Y2Ztcy1kYzgz" rel="noopener">S-89 سال 2024</a>، صلح پر</li>
+  <li><a href="https://www.brecorder.com/news/40355444" rel="nofollow noopener">بزنس ریکارڈر</a>، لاہور ہائی کورٹ اور اجازت کے بغیر صلح پر</li>
+  <li><a href="https://www.pljlawsite.com/html/PLJ2023CR446.htm" rel="nofollow noopener">کبیر اکبر بنام ریاست، لاہور ہائی کورٹ، PLJ 2023 Cr.C. 446</a>، کمپنی کے چیک پر</li>
 </ul>
-<p>یہ معلومات 26 دسمبر 2026 کو دیکھی گئیں۔ وکیل تلاش کرنے کے لیے <a href="/ur/lawyers">وکلا کی ڈائریکٹری</a> دیکھیں۔</p>
+<h3>قرآن، حدیث اور علما</h3>
+<ul>
+  <li>قرآن: <a href="https://quran.com/2/280" rel="noopener">البقرہ 280</a>، <a href="https://quran.com/2/282" rel="noopener">البقرہ 282</a> اور <a href="https://quran.com/5/1" rel="noopener">المائدہ 1</a></li>
+  <li>صحیح بخاری <a href="https://sunnah.com/bukhari:2390" rel="noopener">2390</a> اور <a href="https://sunnah.com/bukhari:2400" rel="noopener">2400</a>، <a href="https://sunnah.com/muslim:102" rel="noopener">صحیح مسلم 102</a>، <a href="https://sunnah.com/abudawud:3628" rel="noopener">سنن ابی داؤد 3628</a> اور <a href="https://sunnah.com/tirmidhi:1078" rel="noopener">جامع ترمذی 1078</a></li>
+  <li><a href="https://www.banuri.edu.pk/readquestion/qimat-ki-adaigi-men-takheer-ki-waja-sy-maali-jurmana-lgana-jaiz-ni-144305100802/02-01-2022" rel="noopener">جامعہ بنوری ٹاؤن، فتویٰ 144305100802</a>، دیر پر زیادہ رقم لینے کے بارے میں</li>
+  <li><a href="https://seekersguidance.org/uncategorized/are-additional-charges-through-debt-collection-valid/" rel="noopener">SeekersGuidance</a>، وصولی کے خرچ اور AAOIFI کے معیار میں صدقے کی شرط پر</li>
+</ul>
+<p>یہ معلومات 31 دسمبر 2026 کو دیکھی گئیں۔ یہ عام معلومات ہیں، اپنے مقدمے کے لیے وکیل سے بات کریں۔ وکیل تلاش کرنے کے لیے <a href="/ur/lawyers">وکلا کی ڈائریکٹری</a> دیکھیں۔</p>
 </div>
 `,
   },

@@ -28,10 +28,10 @@ type Props = {
   isUrdu: boolean;
 };
 
-/** Keep sector codes such as "E-12" on one line without changing the text. */
+/** Keep codes such as "E-12" and "489-F" on one line and in the right order in Urdu, without changing the text. */
 function keepCodesTogether(text: string) {
-  return text.split(/(\b[A-Z]-\d+\b)/).map((part, i) =>
-    i % 2 === 1 ? <span key={i} className="whitespace-nowrap">{part}</span> : part,
+  return text.split(/(\b[A-Z]-\d+\b|\b\d+-[A-Z]\b)/).map((part, i) =>
+    i % 2 === 1 ? <bdi key={i} dir="ltr" className="whitespace-nowrap">{part}</bdi> : part,
   );
 }
 
@@ -41,7 +41,7 @@ function TocLinks({ toc }: { toc: BlogTocItem[] }) {
       {toc.map((item) => (
         <li key={item.id}>
           <a href={`#${item.id}`} className="block py-1.5 leading-snug text-muted-foreground hover:text-brand-text hover:underline">
-            {item.text}
+            {keepCodesTogether(item.text)}
           </a>
         </li>
       ))}
@@ -101,7 +101,7 @@ export function BlogArticle({
         <div className="min-w-0">
           <section aria-labelledby="quick-answer" className="rounded-xl border border-brand/30 bg-brand-soft/60 p-5 sm:p-6" {...language}>
             <h2 id="quick-answer" className="text-base font-bold text-brand-text">{isUrdu ? "مختصر جواب" : "Quick answer"}</h2>
-            <p className="mt-1.5 text-lg font-medium leading-relaxed">{description}</p>
+            <p className="mt-1.5 text-lg font-medium leading-relaxed">{keepCodesTogether(description)}</p>
           </section>
 
           {translationHref ? (
