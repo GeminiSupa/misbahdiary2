@@ -33,6 +33,7 @@ const PHRASES: [phrase: string, href: string][] = [
   ["power of attorney", "/overseas"],
   ["bail application", "/guides/criminal-bail-application-pakistan"],
   ["child custody", "/blog/child-custody-pakistan-mother-father-rights"],
+  ["adopted child", "/blog/adopted-child-pakistan-law-shariah-end-relationship"],
   ["child maintenance", "/blog/maintenance-haq-mehr-pakistan-wife-children"],
   ["haq mehr", "/blog/maintenance-haq-mehr-pakistan-wife-children"],
   ["khula", "/blog/khula-pakistan-how-wife-can-file"],

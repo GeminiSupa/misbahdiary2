@@ -987,6 +987,8 @@ ${table("Custody and guardianship compared", [
 <p>No. In a 2025 case, the Supreme Court said a mother’s job does not make her less suitable.</p>
 <h3>Does the father pay if the child lives with the mother?</h3>
 <p>Yes. Read our <a href="/blog/maintenance-haq-mehr-pakistan-wife-children">guide to maintenance and haq mehr</a>.</p>
+<h3>What if we raised a child who is not our own?</h3>
+<p>Different rules apply. Read our <a href="/blog/adopted-child-pakistan-law-shariah-end-relationship">guide to adopted children</a>.</p>
 <h3>Is a custody order final?</h3>
 <p>Not for all time. If the child’s situation changes in a serious way, a parent can go back to the court.</p>
 
@@ -1203,6 +1205,8 @@ ${table("تحویل اور ولایت کا موازنہ", [
 <p>نہیں۔ 2025 کے ایک مقدمے میں سپریم کورٹ نے کہا کہ نوکری سے ماں کی اہلیت کم نہیں ہوتی۔</p>
 <h3>بچہ ماں کے پاس ہو تو کیا باپ خرچہ دے گا؟</h3>
 <p>جی ہاں۔ ہماری <a href="/blog/maintenance-haq-mehr-pakistan-wife-children-urdu">خرچے اور حق مہر کی رہنمائی</a> پڑھیں۔</p>
+<h3>اگر بچہ گود لیا ہوا ہو؟</h3>
+<p>اس کے اصول الگ ہیں۔ ہماری <a href="/blog/adopted-child-pakistan-law-shariah-end-relationship-urdu">لے پالک بچوں کی رہنمائی</a> پڑھیں۔</p>
 <h3>کیا تحویل کا حکم ہمیشہ کے لیے ہوتا ہے؟</h3>
 <p>نہیں۔ بچے کے حالات میں بڑی تبدیلی آئے تو دوبارہ عدالت جایا جا سکتا ہے۔</p>
 
@@ -1334,6 +1338,399 @@ ${table("بیوی اور بچے کیا مانگ سکتے ہیں", [
   <li><a href="https://sahsol.lums.edu.pk/node/12831" rel="nofollow noopener">LUMS لا جرنل</a>، باپ کی ذمہ داری کی مدت پر</li>
 </ul>
 <p>یہ معلومات 29 دسمبر 2026 کو دیکھی گئیں۔ یہ عام رہنمائی ہے، آپ کے مقدمے پر قانونی مشورہ نہیں۔</p>
+</div>
+`,
+  },
+  {
+    slug: "adopted-child-pakistan-law-shariah-end-relationship",
+    translation: "adopted-child-pakistan-law-shariah-end-relationship-urdu",
+    image: "/images/blog/judge.svg",
+    imageAlt: "Drawing of a judge at a desk",
+    title: "Adopted Child in Pakistan: Can You End the Relationship?",
+    description: "Adoption in Pakistan does not make a child your legal heir, so there is usually no legal tie to cancel. Age, NADRA papers and past gifts decide the rest.",
+    publishedAt: "2026-12-31",
+    author: "Lawyer Diary",
+    badgeLabel: "Legal guide",
+    keywords: ["adopted child Pakistan law", "adoption in Islam", "disown adopted son Pakistan", "adopted child inheritance Pakistan", "aaq nama adopted child", "guardianship of adopted child"],
+    content: `
+<p>You took in a child and raised them. Now they are grown, and there are threats, theft, drugs or constant fights at home. You may be asking whether you can end the relationship, and whether that would be a sin.</p>
+<p>In Pakistan, adoption does not make a child your son or daughter in law. So there is usually no legal tie to cancel. What you can do depends on three things: the child’s age, what the official papers say, and what you have already given them.</p>
+
+<h2>The Short Answer</h2>
+${table("What you can and cannot do in each situation", [
+  ["Situation", "What you can do", "What you must not do"],
+  ["The child is under 18", "Ask the guardian court to release you, or ask child protection for help", "Send the child away or leave them somewhere"],
+  ["They are 18 or over", "Set house rules, agree a date to move out, or go to the civil court or the police", "Throw them out by force"],
+  ["NADRA shows you as the real parents", "See a lawyer before you sign, file or publish anything", "Assume a notice or affidavit will fix the record"],
+], 640)}
+
+<h2>What Adoption Means in Pakistani Law</h2>
+<p>Pakistan has no adoption statute. In February 2025 the Lahore High Court said that a child may be taken in under Islamic principles, but that no law sets out how. The court also said the child inherits from the birth parents, not from the people who raised them.</p>
+<p>Legal responsibility comes from <strong>guardianship</strong>. A court can appoint you under the Guardians and Wards Act 1890. Many families never applied for this. If you did not, there is no court order to end. But anyone who has the care of a child must still keep that child safe.</p>
+
+<h2>If the Child Is Under 18</h2>
+<p>A difficult teenager is still a child. Leaving a child is a crime under the Pakistan Penal Code:</p>
+<ul>
+  <li><strong>Section 328:</strong> leaving a child under 12 with the intention of wholly abandoning them. It covers parents and anyone who has the care of the child. The punishment is up to seven years in prison, a fine, or both.</li>
+  <li><strong>Section 328-A:</strong> assaulting, ill-treating, neglecting or abandoning a child under 18. The punishment is one to three years in prison, a fine, or both.</li>
+</ul>
+<p>If you cannot cope, there are lawful ways to get help:</p>
+<ul>
+  <li><strong>Call 1121</strong>, the child protection helpline in Punjab, Sindh, Khyber Pakhtunkhwa and Islamabad. The Ministry of Human Rights helpline is 1099.</li>
+  <li><strong>If a court appointed you</strong>, apply to it under section 40 to be released. The court must find a good enough reason, and it can appoint someone else. Until then you must look after the child’s support, health and education.</li>
+  <li><strong>If there was no court order</strong>, ask a lawyer about having a new guardian appointed. This may be someone from the birth family.</li>
+  <li><strong>In Punjab</strong>, a 2004 law covers children who are “beyond the parental control”. A child protection court can place the child with a suitable person or in an institution. Other provinces have their own child protection laws.</li>
+</ul>
+<p>The court looks at what is best for the child, not only at what the adults want. Our <a href="/blog/child-custody-pakistan-mother-father-rights">child custody guide</a> explains how judges decide this.</p>
+
+<h2>What Changes at 18 or 21</h2>
+<p>A guardian’s power over a child ends when the child becomes an adult. That is normally at 18. If a court appointed a guardian before then, it is 21. The court can tell the guardian to hand over the child’s property and accounts.</p>
+<p>We found no law that makes you support a healthy adult you once raised. Check any promise you gave to a court. If the person cannot manage alone because of a disability or illness, do not simply close the door. Plan their care with the family, a doctor and a lawyer.</p>
+
+<h2>Can You Ask a Grown Child to Leave Your House?</h2>
+<p>If the house is yours, they live there with your permission. You can ask them to go, in writing, with a fair date. If they refuse, do not change the locks or use force. Someone who forcibly and wrongfully removes an occupier can face a criminal case.</p>
+<p>In 2025 the Supreme Court decided a dispute between a father and his grown children, <em>Abbas Asif Zaman v. The State</em>. It made three useful points:</p>
+<ul>
+  <li>When adult children have lived in the home with permission, the usual route is the civil court, such as a suit for possession or an injunction, or a domestic violence law.</li>
+  <li>If an owner parent is thrown out or kept out by force or threats, a criminal case may follow.</li>
+  <li>The daughter’s place in the home was protected unless a court decided otherwise. Take extra care if the person is a woman with nowhere safe to go.</li>
+</ul>
+<p>Those were children by birth. We found no reported Pakistani judgment on removing a grown adopted child, so ask a lawyer how the court in your area handles it.</p>
+<p>Some websites still describe the Protection of Parents Ordinance 2021, which was used to order grown children out of a parent’s house. It expired in November 2021. We found no record that the bill to replace it became law.</p>
+
+<h2>If There Is Violence, Theft or Drugs</h2>
+<ul>
+  <li><strong>In danger now:</strong> call the police on 15 and move to a safe place.</li>
+  <li><strong>Theft and threats:</strong> theft from a home can bring up to seven years in prison. Threats can bring up to two years, or up to seven for a threat to kill or badly hurt someone. If the police will not act, read <a href="/blog/police-refuse-fir-pakistan-22-a-22-b">what to do when they refuse an FIR</a>.</li>
+  <li><strong>Protection orders:</strong> domestic violence laws in Sindh (2013) and Islamabad (2026) include relationships by adoption. A court can order a violent person to stay away. Ask a lawyer which law applies in your province.</li>
+  <li><strong>Drugs:</strong> addiction needs treatment. The Anti-Narcotics Force helpline is 1415, and its Islamabad centre says treatment there is free.</li>
+</ul>
+
+<h2>Does a Newspaper Aaq Notice Work?</h2>
+<p>An aaq (disowning) notice only tells the public that you have cut ties. It does not remove anyone from your house, change a NADRA record, end a court guardianship or cancel a guarantee you signed.</p>
+<ul>
+  <li><strong>A child by birth</strong> still inherits. The Lahore High Court held this in <em>M. Yaqoob v. Ghulam Rasool</em> in 2010.</li>
+  <li><strong>An adopted child</strong> has no automatic share from you, so the notice takes nothing away.</li>
+</ul>
+<p>Let a lawyer check the wording first. A notice that calls the person your son or daughter could be used later as evidence of parentage.</p>
+
+<h2>Inheritance, Gifts and Wills</h2>
+${table("What an adopted child can receive from you", [
+  ["", "The rule", "If the relationship breaks down"],
+  ["Inheritance", "No automatic share from you. They still inherit from their birth parents.", "There is no share to cancel"],
+  ["Will (wasiyat)", "A Muslim can leave up to one third of the estate to someone who is not an heir", "It takes effect only after death. Ask a lawyer how to change yours."],
+  ["Gift (hiba)", "Complete once it is offered, accepted and handed over", "Very hard to take back. In a 2023 case the Supreme Court said a gift can be revoked only before possession is handed over."],
+], 640)}
+<p>Do not try to take back property in their name by pressure. Ask a lawyer to read the papers first.</p>
+
+<h2>If NADRA Shows You as the Birth Parents</h2>
+<p>Many families did this out of love, or for school admission. It is still a serious problem. The Lahore High Court said in 2022 and again in 2025 that writing the adoptive parents’ names in place of the real ones goes against Islamic teaching. Knowingly giving NADRA false information can bring up to five years in prison, a fine of up to Rs 100,000, or both. Such a case can start only on a written complaint by NADRA.</p>
+<p><strong>Do not assume the entry is easy to undo.</strong> The courts do not all point the same way. In a Sindh High Court case, relatives sued to show that a man was adopted and to keep him out of the inheritance. They lost. The court said only the recorded father may challenge fatherhood, within legal limits, and that a person who has always presented a child as their own may be stopped from denying it later. So a false entry can affect inheritance for years.</p>
+<p>NADRA’s policy of September 2026 says:</p>
+<ul>
+  <li>parents’ details can be corrected only once</li>
+  <li>if there is a birth certificate on record, it must be corrected first</li>
+  <li>the card holder applies, so an adult has to take part</li>
+  <li>some cases go to a verification board</li>
+</ul>
+<p>In the 2025 Lahore case, the birth mother had first gone to court for a declaration. See a lawyer before you file, because what you write may be used in a later case.</p>
+
+<h2>What Shariah Says</h2>
+<p><strong>Raising a child is a great good deed.</strong> In Sahih al-Bukhari (5304), the Prophet (peace be upon him) said that he and the one who looks after an orphan will be close together in Paradise. What the child does later does not cancel your kindness.</p>
+<p><strong>Adoption does not change parentage.</strong> The Quran says: “Call them by [the names of] their fathers” (33:5). If the father is not known, the same verse calls them your brothers in faith. Sunni and Shia scholars we read agree that an adopted child keeps their real family name and does not inherit automatically.</p>
+<p><strong>So there is no divorce-like step to end it.</strong> No words or notice are needed to undo a parentage that was never created. What remains is how you treat a person you raised.</p>
+<p><strong>Mahram rules still matter.</strong> Growing up in your home does not make a child mahram. Breastfeeding in the first two years can. The schools differ on how much:</p>
+<ul>
+  <li>The Hanafi school accepts even a small amount.</li>
+  <li>A hadith in Sahih Muslim (1452) speaks of five feedings, and some scholars require that number.</li>
+  <li>For Shia readers, Ayatollah Sistani’s rulings speak of a full day and night, or fifteen full feedings, with other conditions.</li>
+</ul>
+<p>Milk ties affect marriage and hijab. They do not give inheritance. Where there is no such tie, hijab rules apply after puberty, and separate living space may be needed even when nobody has done wrong.</p>
+
+<h3>May you ask a grown foster child to leave?</h3>
+<p>We did not find a fatwa on exactly this question. The nearest answers are about grown sons by birth:</p>
+<ul>
+  <li>Jamia Usmania Peshawar and Mufti Salman Mansoorpuri say a father does not have to house an adult son and may ask him to leave. The Hanafi text they quote makes an exception for a child who cannot earn because of disability or illness.</li>
+  <li>Jamia Banuri Town, asked about a disobedient child, advises patience, love and good company. It warns that turning the child out may make things worse.</li>
+</ul>
+<p>Taken together, these suggest that asking an adult to live elsewhere can be allowed, but should come last and without cruelty. That is our reading, not a fatwa. Give a mufti you trust the full facts.</p>
+
+<h3>What you still owe them</h3>
+<ul>
+  <li>Do not oppress an orphan (Quran 93:9).</li>
+  <li>Hand over anything that belongs to them, with witnesses (Quran 4:6).</li>
+  <li>Do not shame them for being adopted. If they do not know, tell them gently.</li>
+  <li>You may still leave them something in your will.</li>
+</ul>
+
+<h2>What to Do, Step by Step</h2>
+<ol>
+  <li><strong>Make everyone safe.</strong> If there is violence, get help first and talk later.</li>
+  <li><strong>Talk with someone you both respect.</strong> An elder, an imam or someone from the birth family can help. Speak about what they did, not about being adopted.</li>
+  <li><strong>Look for the cause.</strong> Drugs, debt, bad company, illness or learning late that they were adopted can all be behind it. See a doctor or counsellor.</li>
+  <li><strong>Write down the rules.</strong> If living together is not working, agree a date to move out. Help with rent or a job if you can.</li>
+  <li><strong>Protect your money.</strong> Check joint accounts, guarantees and anyone you have allowed to sign for you.</li>
+  <li><strong>Collect the papers.</strong> Guardianship order, birth certificate, B-Form, CNIC, gift deeds, messages and police reports.</li>
+  <li><strong>See a lawyer</strong> before an aaq notice, a NADRA application or a court case.</li>
+</ol>
+
+<h2>A Family Lawyer You Can Contact</h2>
+<p><strong>Adv. Misbah Akram Rana</strong> is an advocate in Islamabad whose work includes family law, and also writes for this blog. You can get in touch through <a href="https://www.linkedin.com/in/misbahakramadvocatehighcourt/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+<p>You are free to choose any lawyer. See <a href="/lawyers-in-islamabad">lawyers in Islamabad</a> or the <a href="/lawyers">lawyer directory</a>, and ask to see the lawyer’s bar council card before you pay.</p>
+
+<h2>Non-Muslim Families and Adoption Abroad</h2>
+<p>Muslim personal law applies where the parties are Muslims. In a 2012 Karachi case about Roman Catholic children, the couple still had to use the guardianship route, because there is no general adoption law.</p>
+<p>Pakistan is not on the list of countries that have joined the 1993 Hague Adoption Convention. If a foreign court made the adoption order, you may be the legal parent in that country, with duties that do not end here. Take advice in both countries. Our <a href="/overseas">guide for people abroad</a> can help you work with a lawyer in Pakistan.</p>
+
+<h2>Common Questions</h2>
+<h3>Can I cancel an adoption in Pakistan?</h3>
+<p>There is usually nothing to cancel, because adoption does not create legal parentage. A court guardianship can be ended by the court, and it stops when the child becomes an adult.</p>
+<h3>Does an adopted child inherit in Pakistan?</h3>
+<p>Not automatically, if the family is Muslim. You can give a gift in your lifetime or leave up to one third by will. The child still inherits from the birth parents.</p>
+<h3>Can I put my adopted son out of the house when he turns 18?</h3>
+<p>You can ask him to leave. If he refuses, use the civil court, or call the police if there is a crime. Do not use force.</p>
+<h3>Is disowning an adopted child in a newspaper valid?</h3>
+<p>It is only a public statement. It does not change parentage, inheritance or NADRA records.</p>
+<h3>Am I responsible for his crimes or loans?</h3>
+<p>An adult answers for his own crimes. For loans, check whether you signed as a guarantor or borrower. A notice does not cancel your signature.</p>
+<h3>Is it a sin to end contact?</h3>
+<p>Protecting yourself from harm is different from cruelty or false blame. The answer depends on the facts, so ask a mufti you trust.</p>
+
+<h2>Sources</h2>
+<p><strong>Laws and official records</strong></p>
+<ul>
+  <li><a href="https://pakistancode.gov.pk/pdffiles/administratord265c726d2d564a9377ed7a8e04708ae.pdf" rel="noopener">Guardians and Wards Act 1890</a>, sections 7, 24 and 39 to 42</li>
+  <li><a href="https://www.federalshariatcourt.gov.pk/research/17-%20%20Majority%20Act.pdf" rel="noopener">Majority Act 1875, section 3</a>, Federal Shariat Court research paper</li>
+  <li><a href="https://www.wipo.int/wipolex/en/text/497181" rel="noopener">Pakistan Penal Code</a>, sections 328, 380 and 506</li>
+  <li><a href="https://www.ilo.org/media/43096/download" rel="noopener">Punjab Destitute and Neglected Children Act 2004</a></li>
+  <li><a href="https://www.pas.gov.pk/uploads/acts/Sindh%20Act%20No.XX%20of%202013.pdf" rel="noopener">Sindh Domestic Violence Act 2013</a> and <a href="https://www.na.gov.pk/uploads/documents/69799f69ae4c4_844.pdf" rel="noopener">Domestic Violence Act 2026, Islamabad</a></li>
+  <li><a href="https://www.nadra.gov.pk/assests/downloadsPdf/registration-policy-6-0-2-english.pdf" rel="noopener">NADRA Registration Policy 6.0.2</a>, pages 11 and 13, and <a href="https://www.nadra.gov.pk/assests/legalDocuments/nadra-ordianance-2000.pdf" rel="noopener">NADRA Ordinance 2000</a>, sections 30 and 31</li>
+  <li>Senate of Pakistan: <a href="https://senate.gov.pk/en/ordinance.php" rel="noopener">list of ordinances</a> and <a href="https://senate.gov.pk/en/gbna.php?catid=186&amp;subcatid=276&amp;leftcatid=279&amp;cattitle=Bil" rel="noopener">list of bills</a>, on the 2021 parents’ ordinance and the 2022 bill</li>
+  <li>Muslim Personal Law (Shariat) Application Act 1962, section 2, quoted by the <a href="https://www.federalshariatcourt.gov.pk/Judgments/Shariat%20Petition%20No.02-I%20of%202014-Najaat%20Welfare%20.pdf" rel="noopener">Federal Shariat Court in 2021</a></li>
+  <li><a href="https://www.hcch.net/en/instruments/conventions/status-table/?cid=69" rel="noopener">Hague Adoption Convention, list of countries</a></li>
+</ul>
+<p><strong>Judgments</strong></p>
+<ul>
+  <li><a href="https://sys.lhc.gov.pk/appjudgments/2025LHC151.pdf" rel="noopener">Erum Shahzadi v. Additional District Judge, 2025 LHC 151</a>, on adoption, birth records and inheritance</li>
+  <li><a href="https://sys.lhc.gov.pk/appjudgments/2022LHC7138.pdf" rel="noopener">Shahnaz Mai v. Additional District Judge, 2022 LHC 7138</a>, on the father’s name</li>
+  <li><a href="https://sys.lhc.gov.pk/appjudgments/2025LHC368.pdf" rel="noopener">Jannat Gull v. The State, 2025 LHC 368</a>, on sections 328 and 328-A</li>
+  <li><a href="https://www.supremecourt.gov.pk/downloads_judgements/crl.p._61_k_2025.pdf" rel="noopener">Abbas Asif Zaman v. The State, Supreme Court, Criminal Petition 61-K of 2025</a></li>
+  <li><a href="${SHC}/MTQ3OTMzY2Ztcy1kYzgz" rel="noopener">Najmul Hassan v. Romana Qamar, Sindh High Court, HCA 166 of 2019</a>, on challenging parentage</li>
+  <li><a href="https://pakistankanoon.com/supreme-court-law-review/sclr-november-2023/2023-sclr-55/" rel="nofollow noopener">Supreme Court, Civil Appeal 1551 of 2017</a>, on gifts</li>
+  <li><a href="https://pakera.pk/aaq-nama-inheritance-pakistan/" rel="nofollow noopener">Pakera, on aaq notices</a>, reporting M. Yaqoob v. Ghulam Rasool. We could not open the judgment itself.</li>
+  <li><a href="https://asadakhan.wordpress.com/2020/09/06/principles-and-practice-of-adoption-law-in-pakistan/" rel="nofollow noopener">Asad Khan, on Ingrid Pereira v. Additional District Judge, PLD 2012 Karachi 208</a></li>
+</ul>
+<p><strong>Shariah</strong></p>
+<ul>
+  <li>Quran <a href="https://quran.com/33/4-5" rel="noopener">33:4-5</a>, <a href="https://quran.com/93/9" rel="noopener">93:9</a> and <a href="https://quran.com/4/6" rel="noopener">4:6</a></li>
+  <li><a href="https://sunnah.com/bukhari:5304" rel="noopener">Sahih al-Bukhari 5304</a>, on orphans, <a href="https://sunnah.com/bukhari:2742" rel="noopener">2742</a>, on one third, and <a href="https://sunnah.com/muslim:1452a" rel="noopener">Sahih Muslim 1452</a>, on breastfeeding</li>
+  <li>Jamia Banuri Town: <a href="https://www.banuri.edu.pk/readquestion/144409100608/29-03-2023" rel="noopener">rules of adoption</a> and <a href="https://www.banuri.edu.pk/readquestion/nafarman-baitay-ko-ghar-say-nikalnay-ka-hukum-144202200777/06-10-2020" rel="noopener">on a disobedient child</a></li>
+  <li><a href="https://www.darulifta.info/d/usmaniapsh/fatwa/cmk8/baap-ka-bete-ko-ghar-se-nikalna" rel="noopener">Jamia Usmania Peshawar</a> and <a href="https://www.darulifta.info/question/bX9m/nafrman-by-ko-gr-s-bar-nkalna" rel="noopener">Mufti Salman Mansoorpuri</a>, on an adult son and the father’s house</li>
+  <li>Hanafi rulings on <a href="https://fatwaqa.com/en/fatawa/breastfeeding/ruling-on-adopting-a-child" rel="noopener">adoption and hijab</a> and <a href="https://islamqa.org/?p=32717" rel="noopener">the amount of milk</a></li>
+  <li>Ayatollah Sistani: <a href="https://www.sistani.org/english/qa/01122/" rel="noopener">adoption</a>, <a href="https://www.sistani.org/english/qa/15217/" rel="noopener">inheritance</a> and <a href="https://www.sistani.org/english/book/48/8204/" rel="noopener">breastfeeding</a></li>
+</ul>
+<p><strong>Help</strong></p>
+<ul>
+  <li><a href="https://stateofchildren.com/helplines/" rel="nofollow noopener">Child protection helplines</a> and <a href="https://www.app.com.pk/?p=1118576" rel="nofollow noopener">APP, on free drug treatment</a></li>
+</ul>
+<p>Checked on 31 December 2026. This is general information, not a fatwa and not advice on your case.</p>
+`,
+  },
+  {
+    slug: "adopted-child-pakistan-law-shariah-end-relationship-urdu",
+    translation: "adopted-child-pakistan-law-shariah-end-relationship",
+    image: "/images/blog/judge.svg",
+    imageAlt: "میز پر بیٹھے جج کا خاکہ",
+    title: "لے پالک اولاد بڑی ہو کر بگڑ جائے تو کیا رشتہ ختم ہو سکتا ہے؟",
+    seoTitle: "لے پالک اولاد سے رشتہ ختم کرنا: قانون اور شریعت",
+    description: "پاکستان میں گود لینے سے بچہ قانونی وارث نہیں بنتا، اس لیے عموماً ختم کرنے کو کوئی قانونی رشتہ نہیں ہوتا۔ باقی بات عمر، نادرا ریکارڈ اور دیے گئے تحفوں پر ہے۔",
+    publishedAt: "2026-12-31",
+    author: "Lawyer Diary",
+    badgeLabel: "قانونی رہنمائی",
+    keywords: ["لے پالک بچہ", "گود لیا بچہ وراثت", "منہ بولا بیٹا شریعت", "عاق نامہ", "لے پالک کی ولدیت نادرا", "بچہ گود لینے کا قانون"],
+    content: `
+<div lang="ur" dir="rtl">
+<p>آپ نے ایک بچے کو گود لیا اور پال پوس کر بڑا کیا۔ اب وہ بڑا ہو گیا ہے اور گھر میں دھمکیاں، چوری، نشہ یا روز کے جھگڑے ہیں۔ آپ سوچتے ہوں گے کہ کیا یہ رشتہ ختم ہو سکتا ہے، اور کیا ایسا کرنا گناہ ہوگا؟</p>
+<p>پاکستان میں گود لینے سے بچہ قانون کی نظر میں آپ کا حقیقی بیٹا یا بیٹی نہیں بنتا۔ اس لیے عموماً ختم کرنے کو کوئی قانونی رشتہ ہوتا ہی نہیں۔ آپ کیا کر سکتے ہیں، یہ تین باتوں پر ہے: بچے کی عمر، سرکاری کاغذات میں کیا لکھا ہے، اور آپ اسے پہلے کیا دے چکے ہیں۔</p>
+
+<h2>مختصر جواب</h2>
+${table("کس صورت میں کیا ہو سکتا ہے اور کیا نہیں", [
+  ["صورت", "آپ کیا کر سکتے ہیں", "کیا ہرگز نہ کریں"],
+  ["بچہ 18 سال سے کم ہے", "گارڈین کورٹ سے ذمہ داری چھوڑنے کی اجازت مانگیں، یا بچوں کے تحفظ کے ادارے سے مدد لیں", "بچے کو گھر سے نکالنا یا کہیں چھوڑ آنا"],
+  ["عمر 18 سال یا زیادہ ہے", "گھر کے اصول طے کریں، الگ رہنے کی تاریخ طے کریں، یا دیوانی عدالت یا پولیس سے رجوع کریں", "زبردستی گھر سے نکالنا"],
+  ["نادرا میں آپ حقیقی والدین درج ہیں", "کچھ بھی دستخط، دائر یا شائع کرنے سے پہلے وکیل سے ملیں", "یہ سمجھنا کہ اشتہار یا حلف نامے سے ریکارڈ ٹھیک ہو جائے گا"],
+], 640)}
+
+<h2>پاکستانی قانون میں گود لینے کا مطلب</h2>
+<p>پاکستان میں گود لینے کا کوئی الگ قانون نہیں۔ فروری 2025 میں لاہور ہائی کورٹ نے کہا کہ اسلامی اصولوں کے تحت بچہ پالنے کے لیے لیا جا سکتا ہے، مگر اس کا طریقہ کسی قانون میں نہیں لکھا۔ عدالت نے یہ بھی کہا کہ بچہ اپنے حقیقی والدین کا وارث ہوتا ہے، پالنے والوں کا نہیں۔</p>
+<p>قانونی ذمہ داری <strong>ولایت (گارڈین شپ)</strong> سے آتی ہے۔ عدالت گارڈینز اینڈ وارڈز ایکٹ 1890 کے تحت آپ کو ولی مقرر کر سکتی ہے۔ بہت سے گھرانے یہ درخواست دیتے ہی نہیں۔ اگر آپ نے نہیں دی تو ختم کرنے کو کوئی عدالتی حکم بھی نہیں۔ لیکن بچہ جس کی نگرانی میں ہو، اس کی حفاظت اسی کے ذمے ہے۔</p>
+
+<h2>اگر بچہ 18 سال سے کم ہے</h2>
+<p>ضدی یا بگڑا ہوا نوجوان بھی ابھی بچہ ہے۔ بچے کو بے سہارا چھوڑنا تعزیراتِ پاکستان کے تحت جرم ہے:</p>
+<ul>
+  <li><strong>دفعہ 328:</strong> 12 سال سے کم عمر بچے کو ہمیشہ کے لیے چھوڑ دینے کی نیت سے کہیں چھوڑنا۔ یہ دفعہ والدین پر بھی لاگو ہے اور ہر اس شخص پر بھی جس کی نگرانی میں بچہ ہو۔ سزا سات سال تک قید، جرمانہ یا دونوں ہیں۔</li>
+  <li><strong>دفعہ 328-A:</strong> 18 سال سے کم عمر بچے کو مارنا، اس سے برا سلوک کرنا، اس سے لاپروائی برتنا یا اسے چھوڑ دینا۔ سزا ایک سے تین سال قید، جرمانہ یا دونوں ہیں۔</li>
+</ul>
+<p>اگر حالات آپ کے بس سے باہر ہیں تو مدد کے قانونی راستے یہ ہیں:</p>
+<ul>
+  <li><strong>1121 پر کال کریں۔</strong> یہ پنجاب، سندھ، خیبر پختونخوا اور اسلام آباد میں بچوں کے تحفظ کی ہیلپ لائن ہے۔ وزارتِ انسانی حقوق کی ہیلپ لائن 1099 ہے۔</li>
+  <li><strong>عدالت نے آپ کو ولی بنایا تھا</strong> تو دفعہ 40 کے تحت اسی عدالت میں ذمہ داری چھوڑنے کی درخواست دیں۔ وجہ عدالت کو معقول لگنی چاہیے، اور وہ کسی اور کو ولی بنا سکتی ہے۔ تب تک بچے کا خرچہ، صحت اور تعلیم آپ کی ذمہ داری ہے۔</li>
+  <li><strong>عدالتی حکم نہیں تھا</strong> تو وکیل سے پوچھیں کہ نیا ولی کیسے مقرر ہو سکتا ہے۔ وہ بچے کے اصل خاندان سے بھی ہو سکتا ہے۔</li>
+  <li><strong>پنجاب میں</strong> 2004 کا قانون ان بچوں کے لیے بھی ہے جو والدین کے قابو سے باہر ہوں۔ چائلڈ پروٹیکشن کورٹ بچے کو کسی مناسب شخص یا ادارے کے سپرد کر سکتی ہے۔ دوسرے صوبوں کے اپنے قوانین ہیں۔</li>
+</ul>
+<p>عدالت صرف بڑوں کی خواہش نہیں، بچے کی بہتری دیکھتی ہے۔ جج یہ فیصلہ کیسے کرتے ہیں، ہماری <a href="/blog/child-custody-pakistan-mother-father-rights-urdu">بچوں کی تحویل کی رہنمائی</a> میں پڑھیں۔</p>
+
+<h2>18 یا 21 سال پر کیا بدلتا ہے؟</h2>
+<p>بچہ بالغ ہو جائے تو ولی کا اختیار ختم ہو جاتا ہے۔ عام طور پر یہ عمر 18 سال ہے۔ اگر اس سے پہلے عدالت نے ولی مقرر کیا ہو تو 21 سال ہے۔ عدالت ولی سے کہہ سکتی ہے کہ بچے کی جائیداد اور حساب اس کے حوالے کرے۔</p>
+<p>ہمیں ایسا کوئی قانون نہیں ملا جو آپ کو اپنے پالے ہوئے صحت مند بالغ کا خرچہ اٹھانے کا پابند کرے۔ البتہ عدالت میں کوئی وعدہ یا ضمانت دی ہو تو اسے دیکھ لیں۔ اگر وہ معذوری یا بیماری کی وجہ سے اکیلا نہیں رہ سکتا تو اس پر دروازہ بند نہ کریں۔ خاندان، ڈاکٹر اور وکیل کے ساتھ مل کر اس کی دیکھ بھال کا بندوبست کریں۔</p>
+
+<h2>کیا بالغ لے پالک کو گھر چھوڑنے کا کہہ سکتے ہیں؟</h2>
+<p>گھر آپ کا ہے تو وہ آپ کی اجازت سے رہ رہا ہے۔ آپ اسے تحریری طور پر، مناسب وقت دے کر، الگ رہنے کا کہہ سکتے ہیں۔ وہ نہ مانے تو تالے نہ بدلیں اور زور زبردستی نہ کریں۔ کسی رہنے والے کو ناجائز طور پر زبردستی نکالنے پر فوجداری مقدمہ بن سکتا ہے۔</p>
+<p>2025 میں سپریم کورٹ نے ایک باپ اور اس کی بالغ اولاد کے جھگڑے کا فیصلہ کیا (<em>عباس آصف زمان بنام ریاست</em>)۔ اس سے تین باتیں سامنے آتی ہیں:</p>
+<ul>
+  <li>بالغ اولاد اجازت سے گھر میں رہتی آئی ہو تو عام راستہ دیوانی عدالت ہے، مثلاً قبضے کا دعویٰ یا حکمِ امتناعی، یا پھر گھریلو تشدد کا قانون۔</li>
+  <li>مالک باپ یا ماں کو زور یا دھمکی سے گھر سے نکالا یا روکا جائے تو فوجداری کارروائی ہو سکتی ہے۔</li>
+  <li>عدالت نے بیٹی کی رہائش کو تحفظ دیا، جب تک کوئی عدالت قانون کے مطابق اور فیصلہ نہ کرے۔ اگر معاملہ ایسی عورت کا ہے جس کے پاس کوئی محفوظ ٹھکانا نہیں تو خاص احتیاط کریں۔</li>
+</ul>
+<p>یہ سگی اولاد کا مقدمہ تھا۔ بالغ لے پالک کو گھر سے نکالنے پر ہمیں پاکستان کا کوئی شائع شدہ فیصلہ نہیں ملا۔ اس لیے وکیل سے پوچھیں کہ آپ کے علاقے کی عدالت ایسے معاملے میں کیا کرتی ہے۔</p>
+<p>کچھ ویب سائٹوں پر اب بھی والدین کے تحفظ کا آرڈیننس 2021 لکھا ملتا ہے، جس کے تحت بالغ اولاد کو والدین کے گھر سے نکالنے کے حکم دیے گئے۔ وہ نومبر 2021 میں ختم ہو چکا ہے۔ اس کی جگہ لائے گئے بل کے قانون بننے کا ہمیں کوئی ریکارڈ نہیں ملا۔</p>
+
+<h2>اگر تشدد، چوری یا نشے کا معاملہ ہو</h2>
+<ul>
+  <li><strong>فوری خطرہ ہو:</strong> پولیس کو 15 پر کال کریں اور محفوظ جگہ چلے جائیں۔</li>
+  <li><strong>چوری اور دھمکی:</strong> گھر میں چوری پر سات سال تک قید ہو سکتی ہے۔ دھمکی پر دو سال تک، اور جان سے مارنے یا شدید زخمی کرنے کی دھمکی پر سات سال تک۔ پولیس کارروائی نہ کرے تو پڑھیں کہ <a href="/blog/police-refuse-fir-pakistan-22-a-22-b">ایف آئی آر درج نہ ہو تو کیا کریں</a> (انگریزی میں)۔</li>
+  <li><strong>تحفظ کا حکم:</strong> سندھ (2013) اور اسلام آباد (2026) کے گھریلو تشدد کے قوانین میں گود لینے کا رشتہ بھی شامل ہے۔ عدالت تشدد کرنے والے کو دور رہنے کا حکم دے سکتی ہے۔ اپنے صوبے کے قانون کا وکیل سے پوچھیں۔</li>
+  <li><strong>نشہ:</strong> نشے کی لت کا علاج ضروری ہے۔ اینٹی نارکوٹکس فورس کی ہیلپ لائن 1415 ہے، اور اس کے اسلام آباد مرکز کے مطابق وہاں علاج مفت ہے۔</li>
+</ul>
+
+<h2>کیا اخبار میں عاق کرنے کا اشتہار کافی ہے؟</h2>
+<p>عاق نامہ صرف لوگوں کو بتاتا ہے کہ آپ نے تعلق ختم کر دیا ہے۔ اس سے کوئی گھر سے نہیں نکلتا، نادرا کا ریکارڈ نہیں بدلتا، عدالت کی دی ہوئی ولایت ختم نہیں ہوتی اور آپ کی دستخط کی ہوئی ضمانت بھی منسوخ نہیں ہوتی۔</p>
+<ul>
+  <li><strong>سگی اولاد</strong> پھر بھی وارث رہتی ہے۔ لاہور ہائی کورٹ نے 2010 میں <em>ایم یعقوب بنام غلام رسول</em> میں یہی قرار دیا۔</li>
+  <li><strong>لے پالک</strong> کا آپ کی وراثت میں خود بخود کوئی حصہ ہوتا ہی نہیں، اس لیے اشتہار سے کچھ نہیں بدلتا۔</li>
+</ul>
+<p>اشتہار سے پہلے اس کے الفاظ وکیل کو دکھائیں۔ اس میں اسے اپنا بیٹا یا بیٹی لکھا ہو تو یہ بعد میں ولدیت کے ثبوت کے طور پر استعمال ہو سکتا ہے۔</p>
+
+<h2>وراثت، تحفہ اور وصیت</h2>
+${table("لے پالک کو آپ سے کیا مل سکتا ہے", [
+  ["", "اصول", "تعلق خراب ہو جائے تو"],
+  ["وراثت", "آپ کی وراثت میں خود بخود حصہ نہیں۔ وہ اپنے حقیقی والدین کا وارث رہتا ہے۔", "ختم کرنے کو کوئی حصہ ہی نہیں"],
+  ["وصیت", "مسلمان ایک تہائی تک ترکہ ایسے شخص کے لیے چھوڑ سکتا ہے جو وارث نہ ہو", "وصیت وفات کے بعد ہی نافذ ہوتی ہے۔ اسے بدلنے کا طریقہ وکیل سے پوچھیں۔"],
+  ["ہبہ (تحفہ)", "پیشکش، قبولیت اور قبضہ دینے سے مکمل ہو جاتا ہے", "واپس لینا بہت مشکل ہے۔ 2023 کے ایک فیصلے میں سپریم کورٹ نے کہا کہ ہبہ صرف قبضہ دینے سے پہلے منسوخ ہو سکتا ہے۔"],
+], 640)}
+<p>جو جائیداد اس کے نام ہو چکی، اسے دباؤ ڈال کر واپس لینے کی کوشش نہ کریں۔ پہلے کاغذات وکیل کو دکھائیں۔</p>
+
+<h2>اگر نادرا میں آپ حقیقی والدین کے طور پر درج ہیں</h2>
+<p>بہت سے لوگوں نے محبت میں یا سکول کے داخلے کے لیے ایسا کیا، مگر یہ سنجیدہ مسئلہ ہے۔ لاہور ہائی کورٹ نے 2022 میں اور پھر 2025 میں کہا کہ حقیقی والدین کی جگہ پالنے والوں کا نام لکھوانا اسلامی احکام کے خلاف ہے۔ نادرا کو جان بوجھ کر غلط معلومات دینے پر پانچ سال تک قید، ایک لاکھ روپے تک جرمانہ، یا دونوں ہو سکتے ہیں۔ ایسا مقدمہ صرف نادرا کی تحریری شکایت پر شروع ہوتا ہے۔</p>
+<p><strong>یہ نہ سمجھیں کہ اندراج آسانی سے بدل جائے گا۔</strong> عدالتوں کے فیصلے ایک جیسے نہیں۔ سندھ ہائی کورٹ کے ایک مقدمے میں رشتہ داروں نے دعویٰ کیا کہ ایک شخص لے پالک ہے اور اسے وراثت نہ ملے۔ وہ ہار گئے۔ عدالت نے کہا کہ ولدیت کو صرف وہی چیلنج کر سکتا ہے جو باپ کے طور پر درج ہے، اور وہ بھی قانون کی حدود میں۔ جو شخص ہمیشہ کسی کو اپنی اولاد کہتا رہا ہو، اسے بعد میں انکار سے روکا جا سکتا ہے۔ یعنی غلط اندراج کا اثر برسوں تک وراثت پر پڑ سکتا ہے۔</p>
+<p>ستمبر 2026 کی نادرا پالیسی کے مطابق:</p>
+<ul>
+  <li>والدین کے کوائف صرف ایک بار درست ہو سکتے ہیں</li>
+  <li>پیدائش کا سرٹیفکیٹ ریکارڈ میں ہو تو پہلے وہ درست کرانا ہوگا</li>
+  <li>درخواست کارڈ والا خود دیتا ہے، اس لیے بالغ کا شامل ہونا ضروری ہے</li>
+  <li>کچھ معاملے تصدیقی بورڈ کے پاس جاتے ہیں</li>
+</ul>
+<p>لاہور کے 2025 والے مقدمے میں حقیقی ماں نے پہلے عدالت سے ڈگری لی تھی۔ درخواست دینے سے پہلے وکیل سے ملیں، کیونکہ آپ کی لکھی بات بعد کے کسی مقدمے میں سامنے آ سکتی ہے۔</p>
+
+<h2>شریعت کیا کہتی ہے؟</h2>
+<p><strong>بچے کی پرورش بہت بڑی نیکی ہے۔</strong> صحیح بخاری (5304) میں ہے کہ نبی کریم ﷺ نے فرمایا کہ وہ اور یتیم کی کفالت کرنے والا جنت میں ایک دوسرے کے قریب ہوں گے۔ بچہ بعد میں جو بھی کرے، آپ کی نیکی ضائع نہیں ہوتی۔</p>
+<p><strong>گود لینے سے نسب نہیں بدلتا۔</strong> قرآن کا حکم ہے کہ منہ بولے بیٹوں کو ان کے باپوں کی نسبت سے پکارو (الاحزاب: 5)۔ باپ معلوم نہ ہو تو اسی آیت میں انہیں دینی بھائی کہا گیا ہے۔ ہم نے جن سنی اور شیعہ علما کے جواب دیکھے، وہ متفق ہیں کہ بچے کی اصل ولدیت برقرار رہے گی اور وہ خود بخود وارث نہیں بنے گا۔</p>
+<p><strong>اس لیے طلاق جیسا کوئی عمل درکار نہیں۔</strong> جو نسب بنا ہی نہیں، اسے ختم کرنے کے لیے کسی لفظ یا اشتہار کی ضرورت نہیں۔ اصل سوال یہ رہ جاتا ہے کہ جسے آپ نے پالا، اس سے سلوک کیسا ہو۔</p>
+<p><strong>محرم کے احکام باقی رہتے ہیں۔</strong> صرف گھر میں پلنے سے کوئی محرم نہیں بنتا۔ پہلے دو سال میں دودھ پلانے سے بن سکتا ہے۔ کتنا دودھ کافی ہے، اس میں اختلاف ہے:</p>
+<ul>
+  <li>حنفی فقہ میں تھوڑی مقدار بھی کافی ہے۔</li>
+  <li>صحیح مسلم (1452) کی ایک حدیث میں پانچ بار کا ذکر ہے، اور بعض علما یہی تعداد ضروری سمجھتے ہیں۔</li>
+  <li>شیعہ قارئین کے لیے: آیت اللہ سیستانی کے ہاں ایک پورا دن رات، یا پندرہ بار پیٹ بھر کر پینا، دوسری شرطوں کے ساتھ۔</li>
+</ul>
+<p>دودھ کے رشتے کا اثر نکاح اور پردے پر ہے، وراثت پر نہیں۔ جہاں یہ رشتہ نہ ہو وہاں بلوغت کے بعد پردہ ہے، اور کسی کی غلطی نہ ہو تب بھی رہائش الگ رکھنے کی ضرورت پڑ سکتی ہے۔</p>
+
+<h3>کیا بالغ لے پالک کو الگ رہنے کا کہنا جائز ہے؟</h3>
+<p>خاص اس سوال پر ہمیں کوئی فتویٰ نہیں ملا۔ قریب ترین جواب سگے بیٹوں کے بارے میں ہیں:</p>
+<ul>
+  <li>جامعہ عثمانیہ پشاور اور مفتی سلمان منصورپوری کے مطابق بالغ بیٹے کو گھر میں رکھنا باپ پر لازم نہیں، اور وہ اسے جانے کا کہہ سکتا ہے۔ جو حنفی عبارت انہوں نے نقل کی ہے، اس میں وہ اولاد مستثنیٰ ہے جو معذوری یا بیماری کی وجہ سے کما نہ سکے۔</li>
+  <li>جامعہ بنوری ٹاؤن سے نافرمان بچے کے بارے میں پوچھا گیا تو جواب میں صبر، محبت اور اچھی صحبت کا مشورہ دیا گیا، اور خبردار کیا گیا کہ گھر سے نکالنے پر وہ مزید بگڑ سکتا ہے۔</li>
+</ul>
+<p>ان جوابات سے لگتا ہے کہ بالغ کو الگ رہنے کا کہنا جائز ہو سکتا ہے، مگر یہ آخری راستہ ہو اور اس میں ظلم نہ ہو۔ یہ ہماری سمجھ ہے، فتویٰ نہیں۔ پوری صورتحال کسی قابلِ اعتماد مفتی کو بتا کر پوچھیں۔</p>
+
+<h3>آپ پر اب بھی کیا لازم ہے؟</h3>
+<ul>
+  <li>یتیم پر سختی نہ کریں (الضحیٰ: 9)۔</li>
+  <li>اس کی جو چیز آپ کے پاس ہے، گواہوں کے سامنے اس کے حوالے کریں (النساء: 6)۔</li>
+  <li>اسے لے پالک ہونے کا طعنہ نہ دیں۔ اسے معلوم نہ ہو تو نرمی سے بتائیں۔</li>
+  <li>آپ چاہیں تو اب بھی وصیت میں اس کے لیے کچھ چھوڑ سکتے ہیں۔</li>
+</ul>
+
+<h2>کیا کریں، قدم بہ قدم</h2>
+<ol>
+  <li><strong>پہلے سب کو محفوظ کریں۔</strong> تشدد ہو رہا ہو تو پہلے مدد لیں، بات بعد میں کریں۔</li>
+  <li><strong>کسی ایسے شخص کو بٹھا کر بات کریں جس کی دونوں عزت کرتے ہوں۔</strong> خاندان کا بزرگ، امام صاحب یا اصل خاندان کا کوئی فرد۔ بات اس کے کام پر کریں، لے پالک ہونے پر نہیں۔</li>
+  <li><strong>وجہ ڈھونڈیں۔</strong> نشہ، قرض، بری صحبت، بیماری یا دیر سے پتہ چلنا کہ وہ لے پالک ہے، ان میں سے کچھ بھی ہو سکتا ہے۔ ڈاکٹر یا کونسلر سے ملیں۔</li>
+  <li><strong>اصول لکھ لیں۔</strong> ساتھ رہنا ممکن نہ ہو تو الگ ہونے کی تاریخ طے کریں۔ ہو سکے تو کرائے یا نوکری میں مدد کریں۔</li>
+  <li><strong>اپنے پیسے محفوظ کریں۔</strong> مشترکہ اکاؤنٹ، ضمانتیں اور مختار نامے دیکھ لیں۔</li>
+  <li><strong>کاغذات جمع کریں۔</strong> ولایت کا حکم، پیدائش کا سرٹیفکیٹ، ب فارم، شناختی کارڈ، ہبہ نامہ، پیغامات اور پولیس رپورٹیں۔</li>
+  <li><strong>وکیل سے ملیں۔</strong> عاق نامے، نادرا کی درخواست یا مقدمے سے پہلے۔</li>
+</ol>
+
+<h2>فیملی وکیل سے رابطہ</h2>
+<p><strong>ایڈووکیٹ مصباح اکرم رانا</strong> کا تعلق اسلام آباد سے ہے۔ ان کے کام میں عائلی مقدمات شامل ہیں اور ان کے مضامین اس بلاگ پر بھی شائع ہوتے ہیں۔ رابطے کے لیے ان کا <a href="https://www.linkedin.com/in/misbahakramadvocatehighcourt/" target="_blank" rel="noopener noreferrer">لنکڈ اِن پروفائل</a> دیکھیں۔</p>
+<p>آپ کوئی بھی وکیل چن سکتے ہیں۔ <a href="/ur/lawyers-in-islamabad">اسلام آباد کے وکلا</a> یا <a href="/ur/lawyers">وکلا کی ڈائریکٹری</a> دیکھیں، اور فیس دینے سے پہلے وکیل کا بار کونسل کارڈ دیکھ لیں۔</p>
+
+<h2>غیر مسلم خاندان اور بیرونِ ملک گود لینا</h2>
+<p>مسلم پرسنل لا وہاں لاگو ہوتا ہے جہاں فریق مسلمان ہوں۔ کراچی کے 2012 کے ایک مقدمے میں، جو رومن کیتھولک بچوں کے بارے میں تھا، جوڑے کو پھر بھی ولایت کا راستہ لینا پڑا، کیونکہ گود لینے کا کوئی عام قانون نہیں۔</p>
+<p>پاکستان ان ملکوں کی فہرست میں نہیں جو 1993 کے ہیگ کنونشن برائے گود لینے میں شامل ہیں۔ اگر گود لینے کا حکم کسی غیر ملکی عدالت نے دیا تھا تو ہو سکتا ہے آپ وہاں قانونی والدین ہوں، اور وہ ذمہ داریاں یہاں ختم نہیں ہوتیں۔ دونوں ملکوں میں مشورہ لیں۔ پاکستان میں وکیل کے ساتھ کام کرنے کے لیے ہماری <a href="/ur/overseas">بیرونِ ملک رہنے والوں کی رہنمائی</a> دیکھیں۔</p>
+
+<h2>عام سوالات</h2>
+<h3>کیا پاکستان میں گود لینا منسوخ ہو سکتا ہے؟</h3>
+<p>عموماً منسوخ کرنے کو کچھ ہوتا ہی نہیں، کیونکہ گود لینے سے قانونی ولدیت نہیں بنتی۔ عدالت کی دی ہوئی ولایت عدالت ختم کر سکتی ہے، اور بچے کے بالغ ہونے پر وہ خود ختم ہو جاتی ہے۔</p>
+<h3>کیا لے پالک بچے کو وراثت ملتی ہے؟</h3>
+<p>مسلمان گھرانے میں خود بخود نہیں۔ آپ زندگی میں تحفہ دے سکتے ہیں یا ایک تہائی تک وصیت کر سکتے ہیں۔ بچہ اپنے حقیقی والدین کا وارث رہتا ہے۔</p>
+<h3>کیا لے پالک بیٹے کو 18 سال کا ہونے پر گھر سے نکال سکتے ہیں؟</h3>
+<p>آپ اسے الگ رہنے کا کہہ سکتے ہیں۔ وہ نہ مانے تو دیوانی عدالت جائیں، اور جرم ہو تو پولیس کو بلائیں۔ زبردستی نہ کریں۔</p>
+<h3>کیا اخبار میں لے پالک کو عاق کرنا درست ہے؟</h3>
+<p>یہ صرف ایک اعلان ہے۔ اس سے ولدیت، وراثت یا نادرا کا ریکارڈ نہیں بدلتا۔</p>
+<h3>کیا میں اس کے جرم یا قرض کا ذمہ دار ہوں؟</h3>
+<p>بالغ اپنے جرم کا خود ذمہ دار ہے۔ قرض میں دیکھیں کہ آپ نے ضامن یا قرض لینے والے کے طور پر دستخط تو نہیں کیے۔ اشتہار سے آپ کے دستخط منسوخ نہیں ہوتے۔</p>
+<h3>کیا تعلق ختم کرنا گناہ ہے؟</h3>
+<p>نقصان سے اپنا بچاؤ کرنا اور بات ہے، ظلم یا جھوٹا الزام اور بات۔ جواب حالات پر ہے، اس لیے کسی قابلِ اعتماد مفتی سے پوچھیں۔</p>
+
+<h2>حوالہ جات</h2>
+<p><strong>قوانین اور سرکاری ریکارڈ</strong></p>
+<ul>
+  <li><a href="https://pakistancode.gov.pk/pdffiles/administratord265c726d2d564a9377ed7a8e04708ae.pdf" rel="noopener">گارڈینز اینڈ وارڈز ایکٹ 1890</a>، دفعات 7، 24 اور 39 تا 42</li>
+  <li><a href="https://www.federalshariatcourt.gov.pk/research/17-%20%20Majority%20Act.pdf" rel="noopener">میجورٹی ایکٹ 1875، دفعہ 3</a>، وفاقی شرعی عدالت کا تحقیقی مقالہ</li>
+  <li><a href="https://www.wipo.int/wipolex/en/text/497181" rel="noopener">تعزیراتِ پاکستان</a>، دفعات 328، 380 اور 506</li>
+  <li><a href="https://www.ilo.org/media/43096/download" rel="noopener">پنجاب کا بے سہارا اور نظر انداز بچوں کا ایکٹ 2004</a></li>
+  <li><a href="https://www.pas.gov.pk/uploads/acts/Sindh%20Act%20No.XX%20of%202013.pdf" rel="noopener">سندھ گھریلو تشدد ایکٹ 2013</a> اور <a href="https://www.na.gov.pk/uploads/documents/69799f69ae4c4_844.pdf" rel="noopener">گھریلو تشدد ایکٹ 2026، اسلام آباد</a></li>
+  <li><a href="https://www.nadra.gov.pk/assests/downloadsPdf/registration-policy-6-0-2-english.pdf" rel="noopener">نادرا رجسٹریشن پالیسی 6.0.2</a>، صفحات 11 اور 13، اور <a href="https://www.nadra.gov.pk/assests/legalDocuments/nadra-ordianance-2000.pdf" rel="noopener">نادرا آرڈیننس 2000</a>، دفعات 30 اور 31</li>
+  <li>سینیٹ آف پاکستان: <a href="https://senate.gov.pk/en/ordinance.php" rel="noopener">آرڈیننسوں کی فہرست</a> اور <a href="https://senate.gov.pk/en/gbna.php?catid=186&amp;subcatid=276&amp;leftcatid=279&amp;cattitle=Bil" rel="noopener">بلوں کی فہرست</a>، والدین کے آرڈیننس 2021 اور بل 2022 پر</li>
+  <li>مسلم پرسنل لا (شریعت) ایپلیکیشن ایکٹ 1962، دفعہ 2، بحوالہ <a href="https://www.federalshariatcourt.gov.pk/Judgments/Shariat%20Petition%20No.02-I%20of%202014-Najaat%20Welfare%20.pdf" rel="noopener">وفاقی شرعی عدالت، 2021</a></li>
+  <li><a href="https://www.hcch.net/en/instruments/conventions/status-table/?cid=69" rel="noopener">ہیگ کنونشن برائے گود لینے کے رکن ممالک</a></li>
+</ul>
+<p><strong>عدالتی فیصلے</strong></p>
+<ul>
+  <li><a href="https://sys.lhc.gov.pk/appjudgments/2025LHC151.pdf" rel="noopener">ارم شہزادی بنام ایڈیشنل ڈسٹرکٹ جج، 2025 LHC 151</a>، گود لینے، پیدائش کے ریکارڈ اور وراثت پر</li>
+  <li><a href="https://sys.lhc.gov.pk/appjudgments/2022LHC7138.pdf" rel="noopener">شہناز مائی بنام ایڈیشنل ڈسٹرکٹ جج، 2022 LHC 7138</a>، والد کے نام پر</li>
+  <li><a href="https://sys.lhc.gov.pk/appjudgments/2025LHC368.pdf" rel="noopener">جنت گل بنام ریاست، 2025 LHC 368</a>، دفعات 328 اور 328-A پر</li>
+  <li><a href="https://www.supremecourt.gov.pk/downloads_judgements/crl.p._61_k_2025.pdf" rel="noopener">عباس آصف زمان بنام ریاست، سپریم کورٹ، فوجداری پٹیشن 61-K سال 2025</a></li>
+  <li><a href="${SHC}/MTQ3OTMzY2Ztcy1kYzgz" rel="noopener">نجم الحسن بنام رومانہ قمر، سندھ ہائی کورٹ، HCA 166 سال 2019</a>، ولدیت چیلنج کرنے پر</li>
+  <li><a href="https://pakistankanoon.com/supreme-court-law-review/sclr-november-2023/2023-sclr-55/" rel="nofollow noopener">سپریم کورٹ، سول اپیل 1551 سال 2017</a>، ہبہ پر</li>
+  <li><a href="https://pakera.pk/aaq-nama-inheritance-pakistan/" rel="nofollow noopener">پکیرا، عاق نامے پر</a>، بحوالہ ایم یعقوب بنام غلام رسول۔ اصل فیصلہ ہم نہیں کھول سکے۔</li>
+  <li><a href="https://asadakhan.wordpress.com/2020/09/06/principles-and-practice-of-adoption-law-in-pakistan/" rel="nofollow noopener">اسد خان، انگرڈ پریرا بنام ایڈیشنل ڈسٹرکٹ جج، PLD 2012 Karachi 208 پر</a></li>
+</ul>
+<p><strong>شریعت</strong></p>
+<ul>
+  <li>قرآن: <a href="https://quran.com/33/4-5" rel="noopener">الاحزاب 4 اور 5</a>، <a href="https://quran.com/93/9" rel="noopener">الضحیٰ 9</a> اور <a href="https://quran.com/4/6" rel="noopener">النساء 6</a></li>
+  <li><a href="https://sunnah.com/bukhari:5304" rel="noopener">صحیح بخاری 5304</a>، یتیم کی کفالت پر، <a href="https://sunnah.com/bukhari:2742" rel="noopener">2742</a>، ایک تہائی وصیت پر، اور <a href="https://sunnah.com/muslim:1452a" rel="noopener">صحیح مسلم 1452</a>، دودھ پلانے پر</li>
+  <li>جامعہ بنوری ٹاؤن: <a href="https://www.banuri.edu.pk/readquestion/144409100608/29-03-2023" rel="noopener">بچہ گود لینے کے احکام</a> اور <a href="https://www.banuri.edu.pk/readquestion/nafarman-baitay-ko-ghar-say-nikalnay-ka-hukum-144202200777/06-10-2020" rel="noopener">نافرمان بچے کے بارے میں</a></li>
+  <li><a href="https://www.darulifta.info/d/usmaniapsh/fatwa/cmk8/baap-ka-bete-ko-ghar-se-nikalna" rel="noopener">جامعہ عثمانیہ پشاور</a> اور <a href="https://www.darulifta.info/question/bX9m/nafrman-by-ko-gr-s-bar-nkalna" rel="noopener">مفتی سلمان منصورپوری</a>، بالغ بیٹے اور باپ کے گھر پر</li>
+  <li>حنفی جوابات: <a href="https://fatwaqa.com/en/fatawa/breastfeeding/ruling-on-adopting-a-child" rel="noopener">گود لینا اور پردہ</a> اور <a href="https://islamqa.org/?p=32717" rel="noopener">دودھ کی مقدار</a></li>
+  <li>آیت اللہ سیستانی: <a href="https://www.sistani.org/english/qa/01122/" rel="noopener">گود لینا</a>، <a href="https://www.sistani.org/english/qa/15217/" rel="noopener">وراثت</a> اور <a href="https://www.sistani.org/english/book/48/8204/" rel="noopener">دودھ پلانا</a></li>
+</ul>
+<p><strong>مدد</strong></p>
+<ul>
+  <li><a href="https://stateofchildren.com/helplines/" rel="nofollow noopener">بچوں کے تحفظ کی ہیلپ لائنیں</a> اور <a href="https://www.app.com.pk/?p=1118576" rel="nofollow noopener">اے پی پی، نشے کے مفت علاج پر</a></li>
+</ul>
+<p>یہ معلومات 31 دسمبر 2026 کو دیکھی گئیں۔ یہ عام رہنمائی ہے، فتویٰ یا آپ کے مقدمے پر قانونی مشورہ نہیں۔</p>
 </div>
 `,
   },
